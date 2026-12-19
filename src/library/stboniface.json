@@ -1,0 +1,41 @@
+{
+  "id": "stboniface",
+  "name": "Saint-Boniface Cathedral",
+  "arch": "Étienne Gaboury and Denis Lussier",
+  "year": 1972,
+  "yearNote": "The 1906 cathedral burned in July 1968; the new church was built behind and within its surviving walls.",
+  "place": "Winnipeg (Saint-Boniface), Manitoba",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "prairies",
+  "ca": true,
+  "type": "sacred",
+  "scale": "medium",
+  "era": "1945-1975",
+  "mv": "Late modernism; ruin kept as memory",
+  "fame": 1,
+  "divisive": false,
+  "ax": [1, 0, 0, 0, 1],
+  "intent": "After fire gutted the 1906 cathedral in 1968, the parish kept the stone facade and side walls as an open forecourt and built a smaller modern church behind and within them. Gaboury let the ruin stay a ruin.",
+  "ask": "Does keeping the burnt shell feel like honouring the past, or like refusing to let it go?",
+  "bf": [
+    ["site", "The cathedral faces the Red River across from downtown Winnipeg; Louis Riel is buried in the cemetery in front."],
+    ["space", "The ruined nave is now an open-air court; you pass through the old church to reach the new one."],
+    ["form", "The new church is lower and plainer than the basilica, so the ruined facade keeps its place as the landmark."],
+    ["atmos", "The empty rose window frames sky instead of glass, which makes the loss visible every day."]
+  ],
+  "moment": "Built in the years after Vatican II, when Catholic churches across Canada were rethinking liturgy and simplifying form, and when Gaboury was becoming the leading architect of Franco-Manitoban Saint-Boniface.",
+  "idea": "Ruin as architecture: what is missing becomes the most important space.",
+  "cv": ["Kolumba Art Museum", "Zumthor also builds a new body over a ruined church and lets the old fragments show"],
+  "subtract": {"moves": ["Kept the burnt facade", "Left the old nave roofless", "Built smaller than before", "Did not restore the rose window"], "text": "Rather than rebuild the basilica, the new church was set inside the surviving walls, leaving the shell open to the sky as a forecourt.", "src": "https://canadianarchitect.com/in-memoriam-etienne-joseph-gaboury-1930-2022/"},
+  "sources": [
+    {"label": "Canadian Architect: In memoriam, Étienne Gaboury", "url": "https://canadianarchitect.com/in-memoriam-etienne-joseph-gaboury-1930-2022/", "kind": "magazine"},
+    {"label": "Wikipedia: Saint Boniface Cathedral", "url": "https://en.wikipedia.org/wiki/Saint_Boniface_Cathedral", "kind": "reference"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "stboniface", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Saint-Boniface Cathedral: the surviving facade", "alt_blind": "A pale stone church front with columns, a pediment and a cross on top, whose great round window is an empty ring open to the blue sky, framed by tall evergreens.", "credit": {"author": "Beatnik Photos", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:St_Boniface_Cathedral_facade_front_(3707979349).jpg"}, "ph": [["atmos", "The great rose window is empty: you look straight through the facade to the sky behind."], ["form", "A full classical front with pilasters, arches and a pediment survives, but there is no church directly behind it."], ["site", "A wide paved walk between lawns leads straight to the three arched doors, as if the building were still whole."]]},
+    {"vid": "stboniface_2", "type": "detail", "hero": false, "photoQ": 2, "caption": "A doorway in the ruined walls", "alt": "Saint-Boniface Cathedral: doorway in the surviving walls", "alt_blind": "A tall arched opening in a thick, weathered stone wall between heavy pilasters, with steps leading up and daylight showing through.", "credit": {"author": "Thomas Quine", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Doorway_to_ruins_(6815981535).jpg"}, "ph": [["tectonics", "Rough-cut stone, still marked by weather and fire, around an empty arched opening."], ["atmos", "Steps lead up to a doorway that now opens onto sky and the courtyard of the old nave."]]}
+  ]
+}

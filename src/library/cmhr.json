@@ -1,0 +1,43 @@
+{
+  "id": "cmhr",
+  "name": "Canadian Museum for Human Rights",
+  "arch": "Antoine Predock (Smith Carter, architect of record)",
+  "year": 2014,
+  "yearNote": null,
+  "place": "Winnipeg, Manitoba",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "prairies",
+  "ca": true,
+  "type": "museum",
+  "scale": "large",
+  "era": "2000-2019",
+  "mv": "Contemporary expressionism",
+  "fame": 2,
+  "divisive": true,
+  "ax": [1, 2, 1, 2, -1],
+  "intent": "A national museum at The Forks, the meeting of the Red and Assiniboine rivers. Predock described it as roots of stone, a wrapping glass cloud and a Tower of Hope, joined by a long route of ramps that climbs from darkness to light.",
+  "ask": "Is the journey of ramps moving, or is the form trying too hard?",
+  "bf": [
+    ["space", "Visitors climb through the galleries on long ramps lit from within by back-lit alabaster panels."],
+    ["order", "The route rises from dark lower galleries to the glass Tower of Hope at the top, a deliberate narrative from darkness to light."],
+    ["site", "It sits at The Forks, a meeting place for thousands of years; archaeological work on the site preceded construction."],
+    ["tectonics", "The glass cloud is made of many differently angled panes over a steel frame, a costly and complex skin."]
+  ],
+  "moment": "Opened in September 2014 as the first national museum built outside the National Capital Region, after more than a decade of fundraising and debate.",
+  "idea": "A building as a pilgrimage: architecture that stages a moral journey rather than housing a collection.",
+  "cv": ["Yad Vashem Holocaust History Museum", "Safdie’s answer to a similar brief is a single buried prism; Predock’s is an exploding, climbing sculpture"],
+  "reception": {"open": "contested", "now": "mixed", "note": "Debated from the start over cost, curation and form; the building is now a Winnipeg landmark.", "src": "https://www.canadianarchitect.com/difficult-harmonies/"},
+  "sources": [
+    {"label": "Canadian Architect: Difficult harmonies", "url": "https://www.canadianarchitect.com/difficult-harmonies/", "kind": "magazine"},
+    {"label": "Architectural Record: First look, Canadian Museum for Human Rights", "url": "https://www.architecturalrecord.com/articles/3271-first-look-antoine-predock-s-canadian-museum-for-human-rights", "kind": "magazine"},
+    {"label": "Wikipedia: Canadian Museum for Human Rights", "url": "https://en.wikipedia.org/wiki/Canadian_Museum_for_Human_Rights", "kind": "reference"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "cmhr", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Canadian Museum for Human Rights at The Forks, Winnipeg", "alt_blind": "A large building of curving, faceted blue glass wrapped around a pale stone base, with a tall glass spire rising from it, seen from the air above grassy landscaped slopes.", "credit": {"author": "Quintin Soloviev", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Canadian_Museum_for_Human_Rights_(Winnipeg,_MB).jpg"}, "ph": [["form", "Curving bands of angled glass wrap a mass of stone, and a slim glass tower rises from the top."], ["tectonics", "The glass is broken into many differently angled panes, so it reflects the sky in facets."], ["site", "It stands alone in open parkland, set on raised landscaped ground, a landmark rather than a street building."], ["order", "Long stairs and ramped paths climb the slopes toward the entrance, announcing the idea of ascent before you enter."]]},
+    {"vid": "cmhr_2", "type": "interior", "hero": false, "photoQ": 1, "caption": "Back-lit alabaster ramps", "alt": "Canadian Museum for Human Rights: alabaster-clad ramps", "alt_blind": "Ramps clad in glowing translucent stone cross each other in a dark, tall interior.", "credit": {"author": "Tom Arban (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/3271-first-look-antoine-predock-s-canadian-museum-for-human-rights"}, "ph": [["light", "The ramp sides are translucent stone lit from within, so the routes glow against dark walls."], ["space", "Ramps cross at different heights through a tall void, so you see where you are going and where you have been."]]},
+    {"vid": "cmhr_3", "type": "interior", "hero": false, "photoQ": 2, "caption": "The steel of the glass atrium", "alt": "Canadian Museum for Human Rights: steel structure of the atrium", "alt_blind": "A dense web of white steel members holding a glass enclosure, with a curved stair and glass balustrade.", "credit": {"author": "Tom Arban (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/3271-first-look-antoine-predock-s-canadian-museum-for-human-rights"}, "ph": [["tectonics", "A dense, irregular web of white steel members holds the faceted glass; the structure is the ornament."], ["light", "Daylight floods through the glass and is broken up by the steel into a busy pattern of shadows."]]}
+  ]
+}

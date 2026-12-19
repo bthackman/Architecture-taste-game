@@ -1,0 +1,32 @@
+V = {}
+V['farnsworth'] = [
+ dict(vid='farnsworth', type='exterior', hero=True, photoQ=2,
+      alt='Farnsworth House among the trees',
+      alt_blind='A white steel-framed glass pavilion raised above a lawn on slender columns, with a lower open terrace and wide steps, under tall trees in summer.',
+      ph=[['tectonics', 'White steel columns run past the edges of the floor and roof slabs; the frame is all there is.'],
+          ['form', 'Two flat white planes, floor and roof, float above the grass; a lower terrace steps down toward the lawn.'],
+          ['site', 'Tall trees surround and shade it; the glass walls give onto nothing but woods and grass.']]),
+ dict(vid='farnsworth_2', type='exterior', hero=False, photoQ=2, caption='The terrace and the lifted floor',
+      alt='Farnsworth House: terrace',
+      alt_blind='A white steel platform raised on columns above dappled ground, with potted plants and small sculptures, leading up to a glass room behind.',
+      ph=[['order', 'The open terrace, the covered porch and the glass room share the same frame, one step at a time.'],
+          ['tectonics', 'The platform edge is a single thin white steel line; nothing shows how it is held up except the columns.']]),
+ dict(vid='farnsworth_3', type='interior', hero=False, photoQ=2, caption='The kitchen in 1951 and in 2020',
+      alt='Farnsworth House: kitchen then and now',
+      alt_blind='Two photographs side by side of the same narrow galley kitchen along a glass wall: one black and white, one in colour with warm wood cabinets.',
+      ph=[['use', 'The kitchen is a single line of cabinets along the wood-clad core, facing straight out through the glass.'],
+          ['space', 'There is no room for a second person to pass comfortably; the plan gives everything to the view.']]),
+]
+V['bostoncityhall'] = [
+ dict(vid='bostoncityhall', type='exterior', hero=True, photoQ=3,
+      alt='Boston City Hall from the plaza',
+      alt_blind='A massive concrete building with stepped, repeating window bays on its upper floors, overhanging a recessed brick and concrete base, across a wide paved plaza with flagpoles.',
+      ph=[['order', 'The top floors are a dense, repeated rhythm of concrete fins and windows; the lower floors break into larger, irregular blocks.'],
+          ['form', 'The building grows wider as it rises: upper floors overhang the base like an upside-down ziggurat.'],
+          ['site', 'A broad, open paved plaza with almost no shade stretches out in front.'],
+          ['tectonics', 'Board-marked and precast concrete above, red brick at the base and in the plaza.']]),
+ dict(vid='bostoncityhall_2', type='exterior', hero=False, photoQ=2, caption='The plaza side',
+      alt='Boston City Hall: the plaza side',
+      alt_blind='A large concrete building with deep window fins and projecting blocks, seen from below on a brick plaza.',
+      ph=[['form', 'Projecting volumes mark the special rooms; the regular office floors run above them.']]),
+]

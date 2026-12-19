@@ -1,0 +1,40 @@
+{
+  "id": "vanhouse",
+  "name": "Vancouver House",
+  "arch": "Bjarke Ingels Group (BIG) with DIALOG",
+  "year": 2020,
+  "yearNote": null,
+  "place": "Vancouver, British Columbia",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "west",
+  "ca": true,
+  "type": "housing",
+  "scale": "large",
+  "era": "2020-2026",
+  "mv": "Contemporary parametric form-making",
+  "fame": 2,
+  "divisive": true,
+  "ax": [0, 2, 0, 2, -2],
+  "intent": "A residential tower at the south end of downtown on a site squeezed by the Granville Bridge ramps. The tower starts as a narrow triangle to stay clear of the bridge and widens upward into a full rectangle, so it appears to unfold or twist as you move around it.",
+  "ask": "Is the twist a real site response, or a signature shape?",
+  "bf": [
+    ["site", "Required setbacks from the Granville Bridge left a triangular footprint; the cantilevering upper floors recover area above the clearance."],
+    ["form", "From one side the tower looks like a thin blade; from another it looks like a full slab. The effect depends on where you stand."],
+    ["use", "The low triangular buildings around its base sit under and beside the bridge, with shops and public space beneath the ramps."],
+    ["order", "Floor plates grow as the tower rises, stepping out in a smooth, regular progression until the full rectangle is reached."]
+  ],
+  "moment": "Completed in 2020 by the developer Westbank, which brought international architects to Vancouver in the 2010s and made towers into marketing icons.",
+  "idea": "Constraint turned into silhouette: the rule that shaped the plot becomes the image of the building.",
+  "cv": ["Habitat 67", "another Canadian residential icon where the unit stacking makes the form; Habitat’s logic is the unit, Vancouver House’s is the setback"],
+  "sources": [
+    {"label": "Wikipedia: Vancouver House", "url": "https://en.wikipedia.org/wiki/Vancouver_House", "kind": "reference"},
+    {"label": "BIG: Vancouver House", "url": "https://big.dk/projects/vancouver-house-2359", "kind": "architect"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "vanhouse", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Vancouver House seen from the Granville Bridge", "alt_blind": "A tall residential tower with a deep grid of balconies and a pale facade, rising above older apartment towers in warm evening light.", "credit": {"author": "DXR", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Vancouver_House,_southwest_view_20240831_1.jpg"}, "ph": [["form", "From this side the tower reads as a straight, broad slab; the twist that it is known for is almost invisible."], ["order", "Each floor steps slightly outward, and the balconies make a deep, chequered grid of shadow."], ["site", "It rises well above the surrounding towers, so it reads as a marker for this end of the city."]]},
+    {"vid": "vanhouse_2", "type": "exterior", "hero": false, "photoQ": 2, "caption": "From the southeast, under construction", "alt": "Vancouver House under construction, from the southeast", "alt_blind": "A tower that is narrow at its base and widens toward the top, still under construction with cranes on top, behind low houses and a bridge.", "credit": {"author": "W &amp; J", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:The_Tower_Rises,_Vancouver_House,_Vancouver.jpg"}, "ph": [["form", "Seen from this side, the tower is a thin wedge at the bottom that widens as it rises, as if it were unfolding."], ["site", "The low steel structure in the foreground is the bridge whose clearances set the narrow base."]]}
+  ]
+}

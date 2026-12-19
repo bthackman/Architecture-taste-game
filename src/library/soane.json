@@ -1,0 +1,40 @@
+{
+  "id": "soane",
+  "name": "Sir John Soane’s Museum",
+  "arch": "Sir John Soane",
+  "year": 1824,
+  "yearNote": "Built and rebuilt in stages, 1792–1824; preserved by Act of Parliament from 1833.",
+  "place": "London",
+  "country": "UK",
+  "region": "europe",
+  "subregion": null,
+  "ca": false,
+  "type": "house / museum",
+  "scale": "small",
+  "era": "1750-1900",
+  "mv": "Neoclassicism, highly personal",
+  "fame": 2,
+  "divisive": false,
+  "ax": [1, 2, 0, -1, 2],
+  "intent": "Soane joined three terraced houses on Lincoln’s Inn Fields into his home, office and teaching collection. He packed casts, fragments and paintings into rooms carved out by top-lighting, mirrors and hanging arches, and secured an Act of Parliament to keep it exactly as he left it.",
+  "ask": "Overwhelming and wonderful, or just overwhelming?",
+  "bf": [
+    ["light", "Skylights, lanterns and hidden yellow glass bring daylight deep into the plan from above; you rarely see the source."],
+    ["space", "The Breakfast Room has a shallow dome on four slender supports, floating free of the walls, with small convex mirrors set into it."],
+    ["use", "In the Picture Room, hinged panels open out like pages to show three layers of paintings in a small room."],
+    ["order", "Classical fragments are layered and crowded on purpose, turning a terrace house into a memory theatre of architecture."]
+  ],
+  "moment": "Built during Soane’s career as architect of the Bank of England, in the decades when Neoclassicism was turning toward the Picturesque and the Romantic.",
+  "idea": "The house as a collection and a lesson: every wall teaches how light and spatial layering can expand a narrow lot.",
+  "cv": ["Kimbell Art Museum", "another lesson in indirect daylight, but serene and ordered where Soane is crowded and theatrical"],
+  "sources": [
+    {"label": "Wikipedia: Sir John Soane's Museum", "url": "https://en.wikipedia.org/wiki/Sir_John_Soane's_Museum", "kind": "reference"},
+    {"label": "Sir John Soane’s Museum", "url": "https://www.soane.org/", "kind": "institution"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "soane", "type": "interior", "hero": true, "photoQ": 2, "alt": "Sir John Soane’s Museum: a book room with a mirror over the fireplace", "alt_blind": "A warm, dim room lined with glass-fronted bookcases of leather-bound books, with a marble fireplace and a gilt-framed mirror reflecting another room and a visitor.", "credit": {"author": "www.mgaylard.co.uk and thanks for looking", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:2025-09-18_Inside_Sir_John_Soane%27s_Museum_-_02.jpg"}, "ph": [["space", "The mirror over the fireplace reflects a room beyond, so the small room seems to open into another."], ["tectonics", "Dark polished wood bookcases with glazed doors, a pale marble fire surround, and walls painted a warm colour."], ["atmos", "Low light and close-packed books make the room feel private and dense, more like a collector’s den than a museum."]]},
+    {"vid": "soane_2", "type": "interior", "hero": false, "photoQ": 1, "caption": "Casts and fragments packed around a doorway", "alt": "Sir John Soane’s Museum: wall of casts", "alt_blind": "A wall crowded from floor to ceiling with plaster casts and carved stone fragments, capitals and reliefs, around a doorway into a room hung with paintings.", "credit": {"author": "Thaler Tamas", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Sir_John_Soane%27s_Museum_FotoThalerTamas1.jpg"}, "ph": [["order", "Fragments of different sizes and periods are packed edge to edge; the wall itself disappears."], ["space", "A doorway leads through to a small room lined with paintings, one dense room opening into the next."]]}
+  ]
+}

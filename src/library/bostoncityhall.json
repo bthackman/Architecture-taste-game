@@ -1,0 +1,39 @@
+{
+  "id": "bostoncityhall",
+  "name": "Boston City Hall",
+  "arch": "Kallmann McKinnell & Knowles (with Campbell, Aldrich & Nulty)",
+  "year": 1968,
+  "yearNote": "Competition 1962; completed 1968.",
+  "place": "Boston, Massachusetts",
+  "country": "USA",
+  "region": "usa",
+  "subregion": null,
+  "ca": false,
+  "type": "civic",
+  "scale": "large",
+  "era": "1945-1975",
+  "mv": "Brutalism",
+  "fame": 2,
+  "divisive": true,
+  "ax": [2, 1, -2, 2, 0],
+  "intent": "A competition-winning city hall on a vast brick plaza: a concrete building that expresses its parts, with public departments at the base, the mayor’s office and council chamber projecting in the middle, and a repeated band of office windows crowning the top.",
+  "ask": "Do you see civic honesty here, or hostility?",
+  "bf": [
+    ["order", "An inverted ziggurat: upper floors step outward over the lower ones, so the building gets larger as it rises."],
+    ["site", "City Hall Plaza was meant as a civic square, but its scale and exposure have made it hard to occupy outside events."],
+    ["tectonics", "Cast-in-place and precast concrete, with brick paving that flows from the plaza into the lower hall."],
+    ["use", "Public-facing departments sit low and open to the plaza; the most symbolic rooms are expressed as projecting volumes."]
+  ],
+  "moment": "Built during Boston’s urban renewal programme, which cleared Scollay Square, when Brutalism promised a frank, democratic monumentality. It was designated a Boston landmark in 2025.",
+  "idea": "Government made legible: the building’s outline shows what happens inside.",
+  "cv": ["Toronto City Hall", "a contemporary civic competition winner that chose a sculptural, curved image over Boston’s stepped, gridded mass"],
+  "reception": {"open": "acclaimed by critics", "now": "divided; renovated and defended", "note": "Ranked among the greatest American buildings in a 1976 AIA poll, yet regularly named on public lists of ugliest buildings.", "src": "https://en.wikipedia.org/wiki/Boston_City_Hall"},
+  "sources": [
+    {"label": "Wikipedia: Boston City Hall", "url": "https://en.wikipedia.org/wiki/Boston_City_Hall", "kind": "reference"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "bostoncityhall", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Boston City Hall from the plaza", "alt_blind": "A massive concrete building with stepped, repeating window bays on its upper floors, overhanging a recessed brick and concrete base, across a wide paved plaza with flagpoles.", "credit": {"author": "Crisco 1492, Wikimedia Commons (via Architectural Record)", "lic": "Wikimedia Commons licence (see source); personal study use", "page": "https://www.architecturalrecord.com/articles/17330-boston-city-hall-designated-as-historic-landmark"}, "ph": [["order", "The top floors are a dense, repeated rhythm of concrete fins and windows; the lower floors break into larger, irregular blocks."], ["form", "The building grows wider as it rises: upper floors overhang the base like an upside-down ziggurat."], ["site", "A broad, open paved plaza with almost no shade stretches out in front."], ["tectonics", "Board-marked and precast concrete above, red brick at the base and in the plaza."]]}
+  ]
+}

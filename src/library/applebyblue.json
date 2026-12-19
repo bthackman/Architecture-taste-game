@@ -1,0 +1,42 @@
+{
+  "id": "applebyblue",
+  "name": "Appleby Blue Almshouse",
+  "arch": "Witherford Watson Mann Architects",
+  "year": 2023,
+  "yearNote": null,
+  "place": "Bermondsey, London",
+  "country": "UK",
+  "region": "europe",
+  "subregion": null,
+  "ca": false,
+  "type": "housing",
+  "scale": "medium",
+  "era": "2020-2026",
+  "mv": "Contemporary British; reworked typology",
+  "fame": 1,
+  "divisive": false,
+  "ax": [1, -1, -1, -1, 1],
+  "intent": "Fifty-seven homes for older people around a garden court, built by the almshouse charity United St Saviour’s. Witherford Watson Mann stacked two almshouse types, one facing the street and one facing the rear, and lined the court with oak-framed glazed walkways where residents can sit and meet.",
+  "ask": "Does this feel like dignified care to you, or institutional?",
+  "bf": [
+    ["use", "The glazed walkways around the court are wide enough for chairs, so circulation doubles as a place to sit and talk."],
+    ["site", "The building rises to five storeys on the busy Southwark Park Road and steps down to two at the back, toward lower terraced houses."],
+    ["tectonics", "Brick outside, oak-framed bays and linings inside; the warmth is concentrated where people spend time."],
+    ["space", "A double-height communal room with oak-clad walls opens off the street."]
+  ],
+  "moment": "Won the RIBA Stirling Prize in 2025, as British architecture turned its attention to housing for an ageing population.",
+  "idea": "An old charitable type, the almshouse, made new by stacking it and opening it to the street.",
+  "cv": ["Massey College", "another inward-looking court of rooms around a shared garden, for a very different community"],
+  "reception": {"open": "acclaimed", "now": "acclaimed", "note": "Won the 2025 RIBA Stirling Prize.", "src": "https://www.architecturalrecord.com/articles/17799-witherford-watson-manns-appleby-blue-almshouse-in-south-london-wins-2025-stirling-prize"},
+  "sources": [
+    {"label": "Architectural Record: Witherford Watson Mann’s take on the almshouse typology", "url": "https://www.architecturalrecord.com/articles/16555-in-south-london-witherford-watson-mann-offers-a-clever-take-on-the-almshouse-typology", "kind": "magazine"},
+    {"label": "Architectural Record: Appleby Blue wins 2025 Stirling Prize", "url": "https://www.architecturalrecord.com/articles/17799-witherford-watson-manns-appleby-blue-almshouse-in-south-london-wins-2025-stirling-prize", "kind": "magazine"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "applebyblue", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Appleby Blue Almshouse on Southwark Park Road", "alt_blind": "A long five-storey brown-brick building on a busy street, with deep oak-framed bay windows at the ground and first floors and a bus stop in front.", "credit": {"author": "Philip Vile (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/16555-in-south-london-witherford-watson-mann-offers-a-clever-take-on-the-almshouse-typology"}, "ph": [["tectonics", "Dark brick walls with punched windows, and at the base a two-storey band of oak-framed glazed bays under a pale stone cornice."], ["site", "The building holds the street edge directly, with a bus stop and cyclists right in front; it does not retreat behind a lawn."], ["order", "The upper floors are calm and regular; all the richness is concentrated at the base where people pass."], ["use", "The oak bays at street level look like shopfronts; they hold shared rooms that face the public."]]},
+    {"vid": "applebyblue_2", "type": "exterior", "hero": false, "photoQ": 3, "caption": "The garden court", "alt": "Appleby Blue Almshouse: the garden court", "alt_blind": "A planted courtyard with a narrow water channel and young trees, enclosed by timber-framed galleries several storeys high.", "credit": {"author": "Philip Vile (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/16555-in-south-london-witherford-watson-mann-offers-a-clever-take-on-the-almshouse-typology"}, "ph": [["space", "A tall, narrow garden court, enclosed on all sides, with sky above."], ["tectonics", "Every floor of the court is lined with oak-framed glazed galleries."], ["site", "Planting and a thin water rill make the court a garden rather than a yard."]]},
+    {"vid": "applebyblue_3", "type": "interior", "hero": false, "photoQ": 3, "caption": "A glazed gallery around the court", "alt": "Appleby Blue Almshouse: glazed gallery", "alt_blind": "A glazed corridor with a brick-tiled floor, oak-framed windows and armchairs set along it.", "credit": {"author": "Philip Vile (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/16555-in-south-london-witherford-watson-mann-offers-a-clever-take-on-the-almshouse-typology"}, "ph": [["use", "Armchairs and a sofa sit in the corridor; it is wide enough to be a place to stop, not just pass."], ["tectonics", "Oak frames, a warm timber ceiling and a red tile floor make the route feel domestic."], ["light", "Full-height glazing on the court side lights the length of the gallery."]]}
+  ]
+}

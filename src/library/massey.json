@@ -1,0 +1,40 @@
+{
+  "id": "massey",
+  "name": "Massey College",
+  "arch": "Ron Thom (Thompson, Berwick, Pratt and Partners)",
+  "year": 1963,
+  "yearNote": null,
+  "place": "Toronto, Ontario (University of Toronto)",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "central",
+  "ca": true,
+  "type": "academic",
+  "scale": "medium",
+  "era": "1945-1975",
+  "mv": "Romantic, crafted modernism; Arts and Crafts and Wright influences",
+  "fame": 1,
+  "divisive": false,
+  "ax": [1, 0, -1, -1, 2],
+  "intent": "A graduate residential college built around an enclosed quadrangle in the manner of Oxford and Cambridge colleges. Thom designed it down to the furniture and lights, in brick, wood and stone, as a modern building with a medieval sense of enclosure.",
+  "ask": "Does the crafted, romantic detail draw you in, or feel like nostalgia?",
+  "bf": [
+    ["space", "Rooms are reached from stairs off the quad rather than corridors, so the college works like a small walled town."],
+    ["tectonics", "Brick piers in vertical bands, dark-stained wood, and custom furniture and fixtures by Thom."],
+    ["site", "The college turns inward behind high walls on Devonshire Place, with a single gate to the street."],
+    ["order", "A tower over the entrance gate marks the court, an echo of collegiate Gothic made in modern brick."]
+  ],
+  "moment": "Commissioned by the Massey Foundation and opened in 1963, when Thom was a self-taught designer moving from West Coast houses to a major public commission.",
+  "idea": "Modernism that admits tradition: enclosure, ritual and craft brought back into a modern plan.",
+  "cv": ["Säynätsalo Town Hall", "Aalto’s brick courtyard of a decade earlier, the same instinct for an inward-facing communal court"],
+  "sources": [
+    {"label": "Wikipedia: Massey College, Toronto", "url": "https://en.wikipedia.org/wiki/Massey_College,_Toronto", "kind": "reference"},
+    {"label": "Massey College: Architecture", "url": "https://www.masseycollege.ca/about/architecture/", "kind": "institution"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "massey_2", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Massey College: the quadrangle at night", "alt_blind": "A quiet courtyard at night with a reflecting pond and reeds, low brick buildings with warmly lit windows, and a taller block of vertical piers above.", "credit": {"author": "Ilnyckyj", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Free-Massey-quad-at-night.jpg"}, "ph": [["space", "A closed quadrangle with a pond at its centre: the buildings face inward, around one shared room open to the sky."], ["light", "Warm light from the ground-floor rooms spills onto the paving and the water."], ["tectonics", "Brown brick walls with dark-framed windows; above, a taller block with slender vertical piers."]]},
+    {"vid": "massey", "type": "exterior", "hero": false, "photoQ": 3, "caption": "The college’s brick street wall", "alt": "Massey College: the street wall", "alt_blind": "A long, nearly blank wall of tan brick along a sidewalk, topped by a band of shadow, behind a low hedge, with a cyclist and two pedestrians passing; a taller block with vertical piers and pointed finials rises behind.", "credit": {"author": "Maksim Sokolov (maxergon.com)", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Massey_College,_University_of_Toronto.jpg"}, "ph": [["site", "To the street the college shows almost nothing: a long brick wall with a single shadowed band, closed and protective."], ["order", "The horizontal wall is calm and continuous; above it, the upper block’s piers end in pointed finials, a modern echo of Gothic."]]}
+  ]
+}

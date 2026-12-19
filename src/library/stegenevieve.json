@@ -1,0 +1,39 @@
+{
+  "id": "stegenevieve",
+  "name": "Bibliothèque Sainte-Geneviève",
+  "arch": "Henri Labrouste",
+  "year": 1851,
+  "yearNote": "Built 1843–51.",
+  "place": "Paris",
+  "country": "France",
+  "region": "europe",
+  "subregion": null,
+  "ca": false,
+  "type": "library",
+  "scale": "large",
+  "era": "1750-1900",
+  "mv": "Néo-Grec rationalism",
+  "fame": 2,
+  "divisive": false,
+  "ax": [1, 0, -1, 1, 0],
+  "intent": "A public library on the Place du Panthéon: a long masonry box whose upper reading room is roofed by two parallel barrel vaults on slender cast-iron arches, carried down the middle on a single row of iron columns. Outside, the walls are carved with the names of 810 authors, a facade that is itself a catalogue.",
+  "ask": "Does the iron inside a stone box feel honest to you, or uneasy?",
+  "bf": [
+    ["tectonics", "Openwork cast-iron arches spring from thin iron columns on stone bases; the iron structure is shown, not hidden, which was radical for a public building."],
+    ["light", "Tall arched windows along both long sides light the reading room evenly from above the shelves."],
+    ["order", "The plan is one long rectangle; books line the lower walls and the reading tables run in rows under the vaults."],
+    ["form", "The exterior is a severe, flat masonry block with a continuous arcade; only the inscribed names tell you what is inside."]
+  ],
+  "moment": "Built in the 1840s, when iron was entering architecture through railway sheds and markets but was rarely trusted in civic buildings.",
+  "idea": "New material in a classical body: Labrouste lets the structure explain itself.",
+  "cv": ["Gare Maritime", "iron and steel halls of the industrial era again, with modern timber set inside"],
+  "sources": [
+    {"label": "Wikipedia: Bibliothèque Sainte-Geneviève", "url": "https://en.wikipedia.org/wiki/Bibliothèque_Sainte-Geneviève", "kind": "reference"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "stegenevieve", "type": "interior", "hero": true, "photoQ": 3, "alt": "Bibliothèque Sainte-Geneviève: the reading room", "alt_blind": "A long reading room under two parallel barrel vaults carried on slender openwork iron arches, with rows of tables and green glass lamps, book-lined walls and tall arched windows.", "credit": {"author": "Matthias Süßen", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Paris_-_biblioth%C3%A8que_Sainte-Genevi%C3%A8ve_-_2026-09-16_14-03-55_004.jpg"}, "ph": [["tectonics", "Thin iron arches with pierced, lacy webs carry the vaults; a single row of slim iron columns runs down the middle."], ["light", "A continuous row of tall arched windows above the bookshelves lights the room from both long sides."], ["order", "Tables, lamps, columns and arches all repeat at one rhythm down the length of the room."], ["space", "Two vaults side by side make one huge room that still feels divided into two aisles."]]},
+    {"vid": "stegenevieve_p1", "type": "plan", "hero": false, "photoQ": 2, "caption": "Plan of the upper-floor reading room", "alt": "Bibliothèque Sainte-Geneviève: reading-room plan", "alt_blind": "A 19th-century engraved plan of a long rectangular room with shelving all round the walls, rows of reading tables, two long central islands with a line of columns, and a stair block projecting at the middle of one side.", "credit": {"author": "Unknown (19th-century German architectural handbook)", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Biblioth%C3%A8que_Sainte-Genevi%C3%A8ve_floor_plan.jpg"}, "ph": [["order", "One long rectangle, lined with shelves on every wall, with tables in rows parallel to the long sides."], ["use", "The stair arrives at the centre of one long side, facing a supervision desk in the middle of the room."]], "q": "Where are the supports that carry the two vaults?", "a": "In a single line of slender iron columns down the long centre of the room, set within the two long central islands; everything else spans from the outer masonry walls."}
+  ]
+}

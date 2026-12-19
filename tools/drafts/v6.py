@@ -1,0 +1,46 @@
+V = {}
+V['thoronet'] = [
+ dict(vid='thoronet', type='exterior', hero=True, photoQ=2,
+      alt='Le Thoronet Abbey: the church from the southeast',
+      alt_blind='A plain stone church with a low apse and a short square stone tower with a pointed roof, among trees and grass under a blue sky, with low stone outbuildings to the left.',
+      ph=[['tectonics', 'Everything is the same warm stone: walls, roofs of stone slabs and the tower; there is no applied ornament at all.'],
+          ['form', 'Simple volumes step up from the low rounded apse to the nave and the small square tower.'],
+          ['site', 'The buildings sit low among oak trees in a quiet valley, not on a commanding height.']]),
+ dict(vid='thoronet_2', type='exterior', hero=False, photoQ=2, caption='The cloister from its upper walk',
+      alt='Le Thoronet Abbey: the cloister',
+      alt_blind='A square garden court enclosed by thick stone arcades with small round arches, seen from a stone walkway on top of one side, with a pitched stone roof and a short tower beyond.',
+      ph=[['tectonics', 'Massive stone walls and paired round arches, with stone-slab roofs over the walks.'],
+          ['space', 'The cloister is a small, enclosed square of green held by heavy walls on all sides.'],
+          ['site', 'Wooded hills rise directly behind; the cloister is the one ordered room in the landscape.']]),
+ dict(vid='thoronet_p1', type='plan', hero=False, photoQ=2, caption='Plan of the abbey',
+      alt='Le Thoronet Abbey: plan',
+      alt_blind='A plan of a monastery: a church with a rounded apse at the bottom, a slightly irregular square cloister above it with a small hexagon inside, and ranges of rooms around it, walls shaded purple.',
+      ph=[['order', 'The church, cloister and monastic ranges follow the standard Cistercian layout, but the cloister is noticeably out of square.'],
+          ['site', 'The skewed cloister and the shifted ranges record a plan fitted to uneven, sloping ground.']],
+      q='Is the cloister a true square? What might explain it?',
+      a='No: it is an irregular quadrilateral, and its walks step down the slope. The builders adapted the ideal Cistercian plan to the rock and fall of the site rather than levelling it.'),
+]
+V['sharpcentre'] = [
+ dict(vid='sharpcentre', type='exterior', hero=True, photoQ=3,
+      alt='Sharp Centre for Design over McCaul Street',
+      alt_blind='A long white box with a black-and-white pixel pattern held high on slender multicoloured angled legs, above a street with an old gabled house.',
+      ph=[['form', 'A flat-bottomed box hovers high above the roofs on thin, angled legs; it seems to stand on stilts.'],
+          ['tectonics', 'The box is dotted with black and grey squares on white, and the legs are painted different colours.'],
+          ['site', 'Below it, the street keeps its scale: an old gabled house and street trees continue under the new building.'],
+          ['atmos', 'Under a grey sky the pattern reads playful, like a printout or a game board.']]),
+ dict(vid='sharpcentre_2', type='detail', hero=False, photoQ=3, caption='The pixel pattern up close',
+      alt='Sharp Centre for Design: facade detail',
+      alt_blind='Close-up of a white ribbed metal facade scattered with black squares of different sizes, some of them windows.',
+      ph=[['order', 'Windows and black panels of several sizes are scattered so you cannot tell which squares are glass.'],
+          ['tectonics', 'Corrugated white metal cladding gives the flat pattern a fine vertical grain.']]),
+]
+
+V['exeter'] = [
+ dict(vid='exeter', type='interior', hero=True, photoQ=3,
+      alt='Phillips Exeter Academy Library: the central hall',
+      alt_blind='A tall square hall of concrete whose walls are cut by huge circular openings revealing floors of book stacks with timber fronts, above a wooden desk and a patterned rug.',
+      ph=[['form', 'Giant circles cut through the concrete walls on every side; each frames several floors of stacks at once.'],
+          ['space', 'The hall rises the full height of the building, so from the floor you see the whole library around you.'],
+          ['tectonics', 'Smooth concrete with crisp edges against warm oak at the stack fronts and the desk below.'],
+          ['light', 'The stacks seen through the circles are brightly lit, while the concrete corners of the hall stay in shade.']]),
+]

@@ -1,0 +1,43 @@
+{
+  "id": "thebend",
+  "name": "The Bend",
+  "arch": "5468796 Architecture",
+  "year": 2025,
+  "yearNote": "Completed fall 2025.",
+  "place": "Winnipeg (Exchange District), Manitoba",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "prairies",
+  "ca": true,
+  "type": "housing",
+  "scale": "large",
+  "era": "2020-2026",
+  "mv": "Contemporary urban housing; adaptive reuse",
+  "fame": 1,
+  "divisive": false,
+  "ax": [0, 0, -2, 0, -1],
+  "intent": "A seven-storey rental building for the developer RNDSQR that wraps a 1905 yellow-brick and heavy-timber warehouse on the edge of the Exchange District. Its S-shaped plan forms a south-facing courtyard, and the new and old buildings are joined only by an open steel bridge stair, leaving public lanes and passages between them.",
+  "ask": "Do the spaces between the buildings matter more to you than the buildings?",
+  "bf": [
+    ["site", "The S-shaped plan wraps the warehouse without touching it, making a south-facing courtyard and a network of public lanes."],
+    ["tectonics", "The new building is clad in black brake-formed steel strips, all the same length, overlapping in a checkerboard pattern over exterior insulation."],
+    ["form", "Parts of the building lift on canted concrete columns, with glass-walled shops beneath."],
+    ["order", "Shallow floor plates give daylight and cross-ventilation; some units have no internal corridor at all."],
+    ["use", "206 one- and two-bedroom rental units, about 6,000 square feet of retail and a shared roof terrace overlooking the river."]
+  ],
+  "moment": "Completed in 2025, as Prairie downtowns turned old warehouse districts into housing, and as 5468796’s long collaboration with a local developer matured.",
+  "idea": "“We have always been more interested in the spaces between buildings than in buildings themselves,” says partner Sasa Radulovic.",
+  "cv": ["Gare Maritime", "another new body set alongside an industrial shell; Brussels puts the new inside the old, Winnipeg wraps the old from outside"],
+  "sources": [
+    {"label": "Architectural Record: The Bend wraps an adapted Winnipeg warehouse, adding apartments and defining public space", "url": "https://www.architecturalrecord.com/articles/18289-the-bend-wraps-an-adapted-winnipeg-warehouse-adding-apartments-and-defining-public-space", "kind": "magazine"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "thebend", "type": "exterior", "hero": true, "photoQ": 3, "alt": "The Bend: the courtyard at dusk", "alt_blind": "A dark, six- and seven-storey building clad in horizontal black metal, wrapped around a courtyard with young trees, lit at the base at dusk.", "credit": {"author": "James Brittain (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18289-the-bend-wraps-an-adapted-winnipeg-warehouse-adding-apartments-and-defining-public-space"}, "ph": [["tectonics", "Black ribbed metal strips run across the whole facade, overlapping so the surface reads like woven cloth."], ["order", "Windows are scattered in a loose checkerboard rather than stacked in columns."], ["space", "The building wraps a courtyard open to the south; the ground floor glows under the dark mass."]]},
+    {"vid": "thebend_2", "type": "exterior", "hero": false, "photoQ": 3, "caption": "The new building beside the 1905 warehouse", "alt": "The Bend: street corner with the heritage warehouse", "alt_blind": "A black metal-clad apartment block lifted over a glazed ground floor, next to an old yellow-brick warehouse with a painted sign on a long industrial street.", "credit": {"author": "James Brittain (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18289-the-bend-wraps-an-adapted-winnipeg-warehouse-adding-apartments-and-defining-public-space"}, "ph": [["site", "The new block steps up beside the brick warehouse and matches its height at the corner."], ["form", "The ground floor is pulled back behind slanted columns, so the dark mass seems to hover."]]},
+    {"vid": "thebend_3", "type": "exterior", "hero": false, "photoQ": 3, "caption": "The bridge stair in the lane between old and new", "alt": "The Bend: steel bridge stair between the two buildings", "alt_blind": "Open steel stairs zigzag up between a black metal-clad wall and an old stone and brick wall, over a paved lane with a family walking.", "credit": {"author": "James Brittain (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18289-the-bend-wraps-an-adapted-winnipeg-warehouse-adding-apartments-and-defining-public-space"}, "ph": [["space", "A narrow lane runs between the two buildings; the open stair is the only thing that touches both."], ["tectonics", "Light steel and mesh against heavy masonry: the new is deliberately thin where it meets the old."]]},
+    {"vid": "thebend_p1", "type": "plan", "hero": false, "photoQ": 2, "caption": "Ground-floor and third-floor plans", "alt": "The Bend: plans", "alt_blind": "Two floor plans of an S-shaped block wrapping a smaller rectangular building, with a planted courtyard and a numbered legend.", "credit": {"author": "5468796 Architecture (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18289-the-bend-wraps-an-adapted-winnipeg-warehouse-adding-apartments-and-defining-public-space"}, "ph": [["order", "The new block bends around the old one in an S, enclosing a courtyard on one side and a covered plaza on the other."], ["site", "Lanes and passages run between the two buildings at ground level."]], "q": "Where are the two buildings joined?", "a": "Only by a lightweight exterior steel bridge stair in the lane; otherwise the new block wraps the warehouse without touching it."},
+    {"vid": "thebend_s1", "type": "section", "hero": false, "photoQ": 1, "caption": "Section A-A", "alt": "The Bend: section through the lane and stair", "alt_blind": "A building section: a stack of apartments over a tall shop space on the left, an open zigzag stair in a gap, and an older building on the right.", "credit": {"author": "5468796 Architecture (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18289-the-bend-wraps-an-adapted-winnipeg-warehouse-adding-apartments-and-defining-public-space"}, "ph": [["space", "The stair climbs in the open gap between the buildings, from the lane to the top floor."], ["form", "A slanted column carries the corner of the new block over the lane."]], "q": "Why put the stair outside, between the buildings?", "a": "Partner Colin Neufeld says they were not trying to make a cool stair but to make the project more efficient: an exterior stair saves interior corridors and links both buildings."}
+  ]
+}

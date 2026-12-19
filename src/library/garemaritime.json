@@ -1,0 +1,41 @@
+{
+  "id": "garemaritime",
+  "name": "Gare Maritime",
+  "arch": "Neutelings Riedijk Architects (renovation with Bureau Bouwtechniek and JDMA)",
+  "year": 2020,
+  "yearNote": "Original freight station hall c. 1902–07; transformation completed 2020.",
+  "place": "Brussels (Tour & Taxis)",
+  "country": "Belgium",
+  "region": "europe",
+  "subregion": null,
+  "ca": false,
+  "type": "adaptive reuse",
+  "scale": "large",
+  "era": "2020-2026",
+  "mv": "Contemporary adaptive reuse; mass timber",
+  "fame": 1,
+  "divisive": false,
+  "ax": [-1, 0, -1, 1, 0],
+  "intent": "A huge early-1900s railway freight hall, about 280 by 140 metres, restored and filled with free-standing timber pavilions for offices, shops and restaurants. The old steel roof becomes a covered city climate; the pavilions are insulated buildings inside it.",
+  "ask": "Does the new timber inside the old iron hall feel generous to you, or crowded?",
+  "bf": [
+    ["tectonics", "The pavilions use spruce glulam and cross-laminated timber with oak slat facades; about 9,000 m³ of wood in all."],
+    ["space", "Streets and squares run between the pavilions under the glass roof, so the hall works as an indoor town."],
+    ["use", "Shops and restaurants are at ground level; offices are on the upper floors of the pavilions."],
+    ["site", "Part of the Tour & Taxis redevelopment, a former customs and freight complex beside the canal."]
+  ],
+  "moment": "Completed in 2020, as European clients turned to reuse and timber to lower embodied carbon.",
+  "idea": "The building inside the building: keep the old shed, put the climate envelope only where it is needed.",
+  "cv": ["Bibliothèque Sainte-Geneviève", "the 19th-century iron arch inside a masonry box; here a 21st-century timber box sits inside the iron"],
+  "sources": [
+    {"label": "DETAIL: Gare Maritime by Neutelings Riedijk", "url": "https://www.detail.de/de_en/gare-maritime-von-neutelings-riedijk", "kind": "magazine"},
+    {"label": "Wikipedia: Gare Maritime", "url": "https://en.wikipedia.org/wiki/Gare_Maritime", "kind": "reference"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "garemaritime", "type": "interior", "hero": true, "photoQ": 3, "alt": "Gare Maritime: a timber pavilion inside the restored rail hall", "alt_blind": "A two-storey pavilion of pale timber and glass standing beneath an old riveted iron roof truss on cast-iron columns.", "credit": {"author": "Filip Dujardin / Extensa (via DETAIL)", "lic": "© all rights reserved; personal study use", "page": "https://www.detail.de/de_en/gare-maritime-von-neutelings-riedijk"}, "ph": [["tectonics", "Pale timber pavilion, slatted balcony and tall glazed doors, set between old riveted iron columns."], ["order", "The new pavilion is aligned to the bays of the old hall; columns frame its front symmetrically."], ["space", "Above the pavilion the old hall continues, with a timber-lined roof and trusses, so the new building is a room inside a room."]]},
+    {"vid": "garemaritime_2", "type": "exterior", "hero": false, "photoQ": 3, "caption": "The restored street front of the old station", "alt": "Gare Maritime: exterior of the 1900s rail hall", "alt_blind": "A row of tall arched glass gables in pale green iron frames between red-brick and stone pavilions on a city street.", "credit": {"author": "Filip Dujardin / Extensa (via DETAIL)", "lic": "© all rights reserved; personal study use", "page": "https://www.detail.de/de_en/gare-maritime-von-neutelings-riedijk"}, "ph": [["form", "Tall arched gables of iron and glass alternate with brick pavilions along the street."], ["tectonics", "Painted iron frames hold large areas of glass; the brick ends carry stone bands and ornament."], ["site", "From the street there is no sign of the new timber inside; the old frontage is kept as found."]]},
+    {"vid": "garemaritime_3", "type": "interior", "hero": false, "photoQ": 3, "caption": "A timber stair between pavilions", "alt": "Gare Maritime: timber stairs and walkways between pavilions", "alt_blind": "A timber stair with solid wooden balustrades leading down to an interior street under a high glazed iron roof.", "credit": {"author": "Filip Dujardin / Extensa (via DETAIL)", "lic": "© all rights reserved; personal study use", "page": "https://www.detail.de/de_en/gare-maritime-von-neutelings-riedijk"}, "ph": [["tectonics", "Thick solid-timber balustrades and treads; joints and fixings are plain and visible."], ["space", "Below, an interior street runs between pavilions under the glass roof."], ["light", "The glazed roof of the old hall lights everything evenly from above."]]}
+  ]
+}

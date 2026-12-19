@@ -1,0 +1,39 @@
+{
+  "id": "sharpcentre",
+  "name": "Sharp Centre for Design, OCAD University",
+  "arch": "Will Alsop (Alsop Architects) with Robbie/Young + Wright",
+  "year": 2004,
+  "yearNote": null,
+  "place": "Toronto, Ontario",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "central",
+  "ca": true,
+  "type": "academic",
+  "scale": "medium",
+  "era": "2000-2019",
+  "mv": "Contemporary pop expressionism",
+  "fame": 2,
+  "divisive": true,
+  "ax": [-1, 2, -1, 1, -1],
+  "intent": "Instead of demolishing or crowding the college’s existing building, Alsop lifted a new two-storey box about 26 metres into the air on tall, multi-coloured steel legs, leaving the ground and the park behind it open. The box is wrapped in a black-and-white pixel pattern.",
+  "ask": "Joyful and generous, or a gimmick that dates?",
+  "bf": [
+    ["site", "The box hovers over the old building and next to Grange Park; raising it kept the park views and the street open."],
+    ["tectonics", "The legs are steel tubes set at angles; the box is a steel truss structure, and a concrete core holds the stairs and lifts."],
+    ["use", "Studios and teaching spaces sit inside the box, so students work high above the street."]
+  ],
+  "moment": "Completed in 2004 in the wave of “Toronto renaissance” cultural projects that included Gehry’s AGO and Libeskind’s ROM crystal.",
+  "idea": "The tabletop: build above, not beside, and let the gesture be playful.",
+  "cv": ["Royal Ontario Museum, Michael Lee-Chin Crystal", "another early-2000s Toronto icon that splits opinion over whether expression serves the city"],
+  "reception": {"open": "contested", "now": "mixed", "note": "Won the first RIBA Worldwide Award in 2004, while local opinion divided over the pixelated box.", "src": "https://en.wikipedia.org/wiki/Sharp_Centre_for_Design"},
+  "sources": [
+    {"label": "Wikipedia: Sharp Centre for Design", "url": "https://en.wikipedia.org/wiki/Sharp_Centre_for_Design", "kind": "reference"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "sharpcentre", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Sharp Centre for Design over McCaul Street", "alt_blind": "A long white box with a black-and-white pixel pattern held high on slender multicoloured angled legs, above a street with an old gabled house.", "credit": {"author": "Arild Vågen", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Sharp_Centre_for_Design_August_2017_01.jpg"}, "ph": [["form", "A flat-bottomed box hovers high above the roofs on thin, angled legs; it seems to stand on stilts."], ["tectonics", "The box is dotted with black and grey squares on white, and the legs are painted different colours."], ["site", "Below it, the street keeps its scale: an old gabled house and street trees continue under the new building."], ["atmos", "Under a grey sky the pattern reads playful, like a printout or a game board."]]},
+    {"vid": "sharpcentre_2", "type": "detail", "hero": false, "photoQ": 3, "caption": "The pixel pattern up close", "alt": "Sharp Centre for Design: facade detail", "alt_blind": "Close-up of a white ribbed metal facade scattered with black squares of different sizes, some of them windows.", "credit": {"author": "Maksim Sokolov (maxergon.com)", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Sharp_Centre_for_Design_-_fragment_of_facade.jpg"}, "ph": [["order", "Windows and black panels of several sizes are scattered so you cannot tell which squares are glass."], ["tectonics", "Corrugated white metal cladding gives the flat pattern a fine vertical grain."]]}
+  ]
+}

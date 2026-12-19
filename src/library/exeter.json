@@ -1,0 +1,38 @@
+{
+  "id": "exeter",
+  "name": "Phillips Exeter Academy Library",
+  "arch": "Louis Kahn",
+  "year": 1971,
+  "yearNote": "Designed from 1965; completed 1971.",
+  "place": "Exeter, New Hampshire",
+  "country": "USA",
+  "region": "usa",
+  "subregion": null,
+  "ca": false,
+  "type": "library",
+  "scale": "medium",
+  "era": "1945-1975",
+  "mv": "Late modernism; Kahn’s monumental order",
+  "fame": 3,
+  "divisive": false,
+  "ax": [1, -1, -2, 1, 1],
+  "intent": "A school library built as three rings: an outer ring of load-bearing brick with study carrels at the windows, a concrete ring holding the book stacks, and a central hall open to the roof. Kahn described taking a book to the light.",
+  "ask": "Is the central hall a gift of space, or a waste of it?",
+  "bf": [
+    ["space", "The central hall rises the full height and is cut by huge circular openings in concrete walls that show the stacks on every level."],
+    ["light", "Clerestories at the top light the hall; deep X-shaped concrete beams at the ceiling diffuse the light down."],
+    ["tectonics", "The brick piers get thinner as they rise because they carry less load higher up; the brick arches over the windows are true load-bearing flat arches."],
+    ["use", "Each window has a pair of wooden carrels, with a small sliding panel for the reader to control the light."]
+  ],
+  "moment": "Built at the height of Kahn’s late career, alongside the Kimbell Art Museum and the National Assembly in Dhaka.",
+  "idea": "Served by light: books in the dark core, readers at the bright edge, and a civic room in between.",
+  "cv": ["Salk Institute", "Kahn’s concrete and timber again, laid out as an open court instead of a closed hall"],
+  "sources": [
+    {"label": "Wikipedia: Phillips Exeter Academy Library", "url": "https://en.wikipedia.org/wiki/Phillips_Exeter_Academy_Library", "kind": "reference"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "exeter", "type": "interior", "hero": true, "photoQ": 3, "alt": "Phillips Exeter Academy Library: the central hall", "alt_blind": "A tall square hall of concrete whose walls are cut by huge circular openings revealing floors of book stacks with timber fronts, above a wooden desk and a patterned rug.", "credit": {"author": "Carol M. Highsmith", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Phillips_Exeter_Library_atrium_Highsmith.jpg"}, "ph": [["form", "Giant circles cut through the concrete walls on every side; each frames several floors of stacks at once."], ["space", "The hall rises the full height of the building, so from the floor you see the whole library around you."], ["tectonics", "Smooth concrete with crisp edges against warm oak at the stack fronts and the desk below."], ["light", "The stacks seen through the circles are brightly lit, while the concrete corners of the hall stay in shade."]]}
+  ]
+}

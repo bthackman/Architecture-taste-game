@@ -1,0 +1,39 @@
+{
+  "id": "sancarlino",
+  "name": "San Carlo alle Quattro Fontane",
+  "arch": "Francesco Borromini",
+  "year": 1641,
+  "yearNote": "Church 1638–41; facade 1665–67.",
+  "place": "Rome",
+  "country": "Italy",
+  "region": "europe",
+  "subregion": null,
+  "ca": false,
+  "type": "sacred",
+  "scale": "small",
+  "era": "500-1750",
+  "mv": "Roman Baroque",
+  "fame": 2,
+  "divisive": false,
+  "ax": [1, 2, 1, -1, 1],
+  "intent": "A small church and friary for the Spanish Trinitarians on a cramped corner site at the Quattro Fontane crossroads. Borromini generated the plan from interlocking geometric figures, so the walls seem to swell and contract around the visitor, under an oval dome.",
+  "ask": "Does the movement of the walls feel alive to you, or restless?",
+  "bf": [
+    ["order", "The plan is built on triangles and circles that resolve into an oval; columns are packed tightly around an undulating wall."],
+    ["light", "The oval dome is coffered with crosses, octagons and hexagons that shrink toward the lantern, which makes it look deeper and brighter than it is."],
+    ["form", "The later facade ripples concave-convex-concave, carrying the movement of the interior out to the street."],
+    ["site", "The whole church is tiny; it sits on one corner of a narrow crossroads with a fountain at each corner."]
+  ],
+  "moment": "Borromini’s first independent commission, built while Bernini dominated Roman patronage; the two became rivals and the defining pair of the Roman Baroque.",
+  "idea": "Geometry as motion: a few pure figures overlapped until the wall itself seems to breathe.",
+  "cv": ["Pantheon", "the Roman dome Borromini’s generation measured itself against; one pure static circle versus a pulsing oval"],
+  "sources": [
+    {"label": "Wikipedia: San Carlo alle Quattro Fontane", "url": "https://en.wikipedia.org/wiki/San_Carlo_alle_Quattro_Fontane", "kind": "reference"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "sancarlino", "type": "exterior", "hero": true, "photoQ": 3, "alt": "San Carlo alle Quattro Fontane: the facade", "alt_blind": "A tall, narrow stone church front of two storeys of columns whose wall curves in and out, packed with niches, statues and an oval medallion at the top, on a narrow street.", "credit": {"author": "Oursana", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Borromini,_San_Carlo_alle_Quattro_Fontane,_Rome.jpg"}, "ph": [["form", "The wall bends: concave at the sides, convex in the middle, so the whole front seems to move."], ["order", "Two storeys of giant columns frame niches with statues; the upper storey repeats and varies the lower one."], ["site", "The street is so narrow that the front can only be seen steeply from below, which exaggerates its height."]], "blur": [[0.15, 0.38, 0.55, 0.478], [0.55, 0.4, 0.97, 0.478]]},
+    {"vid": "sancarlino_3", "type": "detail", "hero": false, "photoQ": 2, "caption": "The upper storey of the facade", "alt": "San Carlo alle Quattro Fontane: upper facade", "alt_blind": "Looking up at the upper storey of a stone church front: curving cornices, columns, a balcony with balusters, angel figures and a large blank oval medallion at the top.", "credit": {"author": "Oursana", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Borromini,_Francesco_-_S_Carlo_alle_Quatro_Fontane_Rome.JPG"}, "ph": [["form", "Cornices and balcony swell forward and fall back; no line on the facade is straight for long."], ["order", "Paired columns and niches repeat the lower storey at a smaller scale, crowned by a large oval frame held by angels."]]}
+  ]
+}

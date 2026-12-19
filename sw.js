@@ -1,6 +1,6 @@
 // Daily crit service worker (built from src/sw.js; the build fills in the version).
 // Network-first for the page with a 3 s timeout, cache-first for images.
-var VERSION = 'd3810e0e17';
+var VERSION = '521b8a8d80';
 var PAGES = 'dc-pages-' + VERSION, IMGS = 'dc-img-v1';
 var SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-180.png'];
 

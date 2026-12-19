@@ -1,0 +1,43 @@
+{
+  "id": "studiobell",
+  "name": "Studio Bell, National Music Centre",
+  "arch": "Allied Works Architecture (Brad Cloepfil)",
+  "year": 2016,
+  "yearNote": null,
+  "place": "Calgary, Alberta",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "prairies",
+  "ca": true,
+  "type": "museum",
+  "scale": "large",
+  "era": "2000-2019",
+  "mv": "Contemporary sculptural modernism",
+  "fame": 1,
+  "divisive": true,
+  "ax": [2, 2, 1, 1, 1],
+  "intent": "A home for the National Music Centre made of nine tall, curving towers, likened by the architects to vessels or instruments, clad in glazed terracotta. A skybridge over 4th Street links it to the restored King Edward Hotel, a historic blues bar.",
+  "ask": "Do the vessels read as instruments to you, or as a heavy cluster?",
+  "bf": [
+    ["form", "Nine towers lean and curve against each other; no two faces are the same, so the building has no single front."],
+    ["tectonics", "Inside and out, the towers are clad in more than 200,000 glazed terracotta tiles whose sheen shifts with the light."],
+    ["site", "A bridge spans 4th Street SE to join the restored King Eddy Hotel, so a new building and an old bar share one institution."],
+    ["space", "Inside, the voids between the towers become tall, top-lit slots that connect the floors."]
+  ],
+  "moment": "Opened in 2016 as a centrepiece of Calgary’s East Village regeneration, in the same years as the new Central Library a few blocks away.",
+  "idea": "Acoustic and musical form as massing: the building is meant to resonate like the instruments it keeps.",
+  "cv": ["Canadian Museum for Human Rights", "another Prairie museum of the 2010s that bets everything on a sculptural form"],
+  "sources": [
+    {"label": "Canadian Architect: Music of the spheres (Studio Bell)", "url": "https://www.canadianarchitect.com/music-of-the-spheres/", "kind": "magazine"},
+    {"label": "Architectural Record: National Music Centre of Canada by Allied Works", "url": "https://www.architecturalrecord.com/articles/11989-national-music-centre-of-canada-by-allied-works-architecture", "kind": "magazine"},
+    {"label": "Allied Works: National Music Centre", "url": "https://alliedworks.com/projects/national-music-centre", "kind": "architect"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "studiobell", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Studio Bell, the National Music Centre, bridging over 4th Street SE beside the historic King Eddy", "alt_blind": "Two tall tiled blocks joined by a curving bridge high over a street, with a small old brick hotel beneath it, at dusk.", "credit": {"author": "Allied Works Architecture, © Jeremy Bittermann (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/11989-national-music-centre-of-canada-by-allied-works-architecture"}, "ph": [["form", "A bridge with swelling, curved sides spans the street between two tall blocks; its openings are sharp triangles."], ["tectonics", "Every surface is covered in small glazed tiles that pick up the evening light like scales."], ["site", "A small old brick building sits beneath the bridge, kept and joined to the new work rather than replaced."], ["order", "The right-hand blocks are taller and more regular, with a vertical glazed slot between them."]]},
+    {"vid": "studiobell_2", "type": "interior", "hero": false, "photoQ": 2, "caption": "Inside, between the towers", "alt": "Studio Bell: interior between the curved tiled towers", "alt_blind": "A curved interior wall covered in metallic tiles rises to a skylight, with a balcony and a few people in the space.", "credit": {"author": "Allied Works Architecture, © Jeremy Bittermann (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/11989-national-music-centre-of-canada-by-allied-works-architecture"}, "ph": [["tectonics", "The tile cladding continues inside, so the walls feel like the inside of an instrument."], ["light", "Daylight comes from above and slides down the curved tiled walls."], ["space", "The room is shaped by the outside of the towers around it; there are no plain rectangular rooms here."]]},
+    {"vid": "studiobell_3", "type": "detail", "hero": false, "photoQ": 2, "caption": "Looking up at the bridge", "alt": "Studio Bell: looking up at the tiled bridge", "alt_blind": "Looking up at a curving tiled surface and a sharp triangular window against a white sky.", "credit": {"author": "Allied Works Architecture, © Jeremy Bittermann (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/11989-national-music-centre-of-canada-by-allied-works-architecture"}, "ph": [["tectonics", "Thousands of small tiles follow a double curve; some rows are pulled out to make a perforated pattern."], ["form", "The surface flows from wall to underside without a corner."]]},
+    {"vid": "studiobell_s1", "type": "section", "hero": false, "photoQ": 1, "caption": "Section A-A", "alt": "Studio Bell: section through the bridge and both buildings", "alt_blind": "A building section showing two tall blocks joined high up by a bridge over a street, with a numbered legend.", "credit": {"author": "Allied Works Architecture (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/11989-national-music-centre-of-canada-by-allied-works-architecture"}, "ph": [["order", "Two buildings on either side of a street, joined at the upper levels by a bridge."], ["space", "A large performance hall sits within the taller block."]], "q": "Why would the bridge be at the top and not at street level?"}
+  ]
+}

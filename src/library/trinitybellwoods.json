@@ -1,0 +1,42 @@
+{
+  "id": "trinitybellwoods",
+  "name": "Trinity-Bellwoods Residence",
+  "arch": "StudioAC (Andrew Hill, Jennifer Kudlats, Sarah Reid)",
+  "year": 2025,
+  "yearNote": "Completed March 2025.",
+  "place": "Toronto, Ontario",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "central",
+  "ca": true,
+  "type": "house",
+  "scale": "small",
+  "era": "2020-2026",
+  "mv": "Contemporary Toronto infill; reinterpreted local masonry",
+  "fame": 1,
+  "divisive": false,
+  "ax": [0, -1, -2, -1, 0],
+  "intent": "A three-storey, roughly 3,280-square-foot family house on a narrow downtown lot, replacing an undistinguished 1980s house. It is two gabled forms side by side: a wider one for living and bedrooms, and a narrow one for the stair, a gallery and a vertical atrium that brings daylight from roof to ground.",
+  "ask": "Does the house belong on its street of brick gables, or stand politely apart?",
+  "bf": [
+    ["tectonics", "Beige Belgian brick is laid in horizontal courses on the living volume and in a vertical stack bond on the stair tower, so the bond tells you what is inside."],
+    ["light", "A linear atrium in the narrow volume carries daylight from the roof down to the ground floor of a deep, narrow house."],
+    ["site", "The gables pick up the roofline of the gabled houses on narrow, roughly 20-foot lots around it."],
+    ["use", "A laneway house at the rear holds a garage and an apartment, around a sunken outdoor space."]
+  ],
+  "moment": "Completed in 2025, as Toronto’s laneway-housing rules and a generation of small practices turned narrow-lot infill into a laboratory for careful brick architecture.",
+  "idea": "Masonry as a diagram: one material, two bonds, and the plan made legible on the facade.",
+  "cv": ["Arthur Residence", "another 2020s Canadian house that hides its light: courts on the Prairie, an atrium on a Toronto lot"],
+  "sources": [
+    {"label": "Architectural Record: StudioAC orients bricks to suggest the inner workings of a gabled rowhouse in Toronto", "url": "https://www.architecturalrecord.com/articles/18191-studioac-orients-bricks-to-suggest-the-inner-workings-of-a-gabled-rowhouse-in-toronto", "kind": "magazine"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "trinitybellwoods", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Trinity-Bellwoods Residence from the street", "alt_blind": "A narrow three-storey house of pale grey-beige brick with two gables side by side and a few square windows, between an older red-brick house and a planted front garden.", "credit": {"author": "Félix Michaud (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18191-studioac-orients-bricks-to-suggest-the-inner-workings-of-a-gabled-rowhouse-in-toronto"}, "ph": [["form", "Two gables of different widths sit side by side, like two small houses joined."], ["tectonics", "The pale brick is laid in long horizontal courses on the wider part and in vertical stacks on the narrow one."], ["site", "Next door, a red-brick house with bay windows and its own gables; the new house borrows the roof shape but not the ornament."], ["order", "Few, plainly cut windows, placed for the rooms inside rather than to make a symmetrical front."]]},
+    {"vid": "trinitybellwoods_2", "type": "interior", "hero": false, "photoQ": 3, "caption": "The ground floor under the atrium", "alt": "Trinity-Bellwoods Residence: ground floor", "alt_blind": "A long, pale interior of white oak walls and floors, with a sunken sitting area in front, a dining table beyond and a tall slot of light rising to a stair above.", "credit": {"author": "Félix Michaud (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18191-studioac-orients-bricks-to-suggest-the-inner-workings-of-a-gabled-rowhouse-in-toronto"}, "ph": [["tectonics", "White oak on walls, floors and built-in furniture makes one warm, continuous surface."], ["light", "A narrow opening rises through the floors on one side, bringing daylight down from above."], ["space", "Changes of floor level, not walls, separate the sitting area from the dining room."]]},
+    {"vid": "trinitybellwoods_3", "type": "detail", "hero": false, "photoQ": 3, "caption": "The brick bonds at the laneway house", "alt": "Trinity-Bellwoods Residence: brickwork at the rear", "alt_blind": "A pale brick wall with a projecting upper volume laid in vertical stack bond above horizontal courses, a square window, and a small pool in the paved yard below.", "credit": {"author": "Félix Michaud (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18191-studioac-orients-bricks-to-suggest-the-inner-workings-of-a-gabled-rowhouse-in-toronto"}, "ph": [["tectonics", "The upper box is laid in vertical stack bond, the wall below in horizontal courses: one brick, two patterns."]]},
+    {"vid": "trinitybellwoods_s1", "type": "section", "hero": false, "photoQ": 2, "caption": "Section A-A", "alt": "Trinity-Bellwoods Residence: section", "alt_blind": "A cross-section of a narrow gabled house of four levels between two neighbouring walls, with numbered rooms.", "credit": {"author": "StudioAC (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18191-studioac-orients-bricks-to-suggest-the-inner-workings-of-a-gabled-rowhouse-in-toronto"}, "ph": [["space", "The section is one room wide; the main bedroom fills the gable at the top."]], "q": "How does daylight reach the ground floor of a narrow house between party walls?", "a": "Through a vertical atrium in the narrow stair volume, which carries daylight from the roof down past a second-floor gallery to the ground floor."},
+    {"vid": "trinitybellwoods_p1", "type": "plan", "hero": false, "photoQ": 2, "caption": "Ground- and second-floor plans", "alt": "Trinity-Bellwoods Residence: plans", "alt_blind": "Two long, narrow floor plans with numbered rooms: an open ground floor, and an upper floor with bedrooms at each end and a study in the middle beside a long void.", "credit": {"author": "StudioAC (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18191-studioac-orients-bricks-to-suggest-the-inner-workings-of-a-gabled-rowhouse-in-toronto"}, "ph": [["order", "Long, narrow plans: one open room on the ground floor, rooms at each end upstairs with a study between them."]], "q": "What runs along one side of the second-floor plan, and why?", "a": "A long linear opening beside a gallery, part of the atrium that brings light down through the house; the architects saw room “to make a linear atrium and gallery on the second floor.”"}
+  ]
+}

@@ -1,4 +1,60 @@
 {
+"applebyblue": {
+"f": "94f8e8f82557.jpg",
+"sig": "28c011f414f98dad",
+"w": 1400,
+"h": 1235,
+"blur": []
+},
+"applebyblue_2": {
+"f": "375ce08c4827.jpg",
+"sig": "b7ed6f820d728be8",
+"w": 1090,
+"h": 1400,
+"blur": []
+},
+"applebyblue_3": {
+"f": "6c842c68893a.jpg",
+"sig": "a612664191c030de",
+"w": 1400,
+"h": 837,
+"blur": []
+},
+"arthur": {
+"f": "190975afb93c.jpg",
+"sig": "3bb05f70e30a798d",
+"w": 1400,
+"h": 787,
+"blur": []
+},
+"arthur_2": {
+"f": "6da1a9b2eda7.jpg",
+"sig": "ae803a5e574730d4",
+"w": 1200,
+"h": 902,
+"blur": []
+},
+"arthur_3": {
+"f": "0d74edc31c20.jpg",
+"sig": "cec0cf2c78a3e0e6",
+"w": 800,
+"h": 1200,
+"blur": []
+},
+"arthur_p1": {
+"f": "e13fdc2608e1.jpg",
+"sig": "d010c37cbeab7a2c",
+"w": 1400,
+"h": 827,
+"blur": []
+},
+"arthur_s1": {
+"f": "85d286e351ec.jpg",
+"sig": "31fae8cc7aa368d8",
+"w": 636,
+"h": 855,
+"blur": []
+},
 "barcelona": {
 "f": "c63ce75c6b7c.jpg",
 "sig": "4dc91afb9fed726c",
@@ -33,6 +89,27 @@
 0.48
 ]
 ]
+},
+"bostoncityhall": {
+"f": "48eb1bf54b5b.jpg",
+"sig": "8c478f1454ebaf6f",
+"w": 1400,
+"h": 787,
+"blur": []
+},
+"brockcommons": {
+"f": "202c28d3f7f7.jpg",
+"sig": "d89e32e94e3a0aa3",
+"w": 1400,
+"h": 933,
+"blur": []
+},
+"brockcommons_2": {
+"f": "9f9a4d14e8dd.jpg",
+"sig": "85bbd80a822138f5",
+"w": 1400,
+"h": 932,
+"blur": []
 },
 "bruder": {
 "f": "25efa222b6cb.jpg",
@@ -97,11 +174,88 @@
 "h": 541,
 "blur": []
 },
+"ccl_5": {
+"f": "1ddb98fcb59e.jpg",
+"sig": "83eb36ef829665d5",
+"w": 900,
+"h": 550,
+"blur": []
+},
+"ccl_6": {
+"f": "a81718fb0f3e.jpg",
+"sig": "9902f2b061627f64",
+"w": 900,
+"h": 550,
+"blur": []
+},
+"ccl_s1": {
+"f": "0e3c77bdc43d.jpg",
+"sig": "6121a01f9cf899d9",
+"w": 510,
+"h": 180,
+"blur": []
+},
 "cmh": {
 "f": "56561e047a0a.jpg",
 "sig": "7930d782055b90b1",
 "w": 1200,
 "h": 818,
+"blur": []
+},
+"cmhr": {
+"f": "29d9d5f90750.jpg",
+"sig": "b518d767b722e53a",
+"w": 1400,
+"h": 1000,
+"blur": []
+},
+"cmhr_2": {
+"f": "691a7477a066.jpg",
+"sig": "fa68d2245cf78228",
+"w": 333,
+"h": 500,
+"blur": []
+},
+"cmhr_3": {
+"f": "4083a2f4703d.jpg",
+"sig": "6ff2a6092285bed1",
+"w": 650,
+"h": 452,
+"blur": []
+},
+"coronation": {
+"f": "a9599f448b98.jpg",
+"sig": "6918e1f86483111d",
+"w": 1200,
+"h": 675,
+"blur": []
+},
+"coronation_2": {
+"f": "252b81e7a45d.jpg",
+"sig": "b29fa1be245ec0a8",
+"w": 901,
+"h": 1200,
+"blur": []
+},
+"coronation_3": {
+"f": "1bc348cd6a63.jpg",
+"sig": "43509e31ced95deb",
+"w": 1200,
+"h": 607,
+"blur": []
+},
+"coronation_p1": {
+"f": "2c93d0c3738a.jpg",
+"sig": "a442933907bd6a29",
+"w": 1200,
+"h": 516,
+"blur": []
+},
+"coronation_s1": {
+"f": "0beb254d39a6.jpg",
+"sig": "03af0ce159d469eb",
+"w": 1200,
+"h": 399,
 "blur": []
 },
 "emerson": {
@@ -111,11 +265,39 @@
 "h": 386,
 "blur": []
 },
+"exeter": {
+"f": "030e4d7580ac.jpg",
+"sig": "c208fc58cd18a65b",
+"w": 1080,
+"h": 1400,
+"blur": []
+},
 "falling": {
 "f": "0ca4cd7d4c04.jpg",
 "sig": "9b431c85c6898101",
 "w": 1200,
 "h": 788,
+"blur": []
+},
+"farnsworth": {
+"f": "57d270879b1e.jpg",
+"sig": "8d8961a5f835fa52",
+"w": 900,
+"h": 550,
+"blur": []
+},
+"farnsworth_2": {
+"f": "f18485c10f21.jpg",
+"sig": "563f0042f43319c2",
+"w": 900,
+"h": 550,
+"blur": []
+},
+"farnsworth_3": {
+"f": "0e9087681888.jpg",
+"sig": "0271b5ed67420d5a",
+"w": 1400,
+"h": 734,
 "blur": []
 },
 "fogo": {
@@ -137,6 +319,27 @@
 "sig": "ef13aa333ddd42cd",
 "w": 1200,
 "h": 800,
+"blur": []
+},
+"garemaritime": {
+"f": "3bc97fa68c37.jpg",
+"sig": "d3ed19bd23d8c24d",
+"w": 1400,
+"h": 1050,
+"blur": []
+},
+"garemaritime_2": {
+"f": "0f7d078006a8.jpg",
+"sig": "e93bec0208d6320c",
+"w": 1400,
+"h": 953,
+"blur": []
+},
+"garemaritime_3": {
+"f": "e3c4eeff7ef6.jpg",
+"sig": "77d24bba1d70230a",
+"w": 1400,
+"h": 953,
 "blur": []
 },
 "habitat": {
@@ -230,11 +433,88 @@
 "h": 896,
 "blur": []
 },
+"kiweki": {
+"f": "c403accbac68.jpg",
+"sig": "0a56f676a8449d0c",
+"w": 1200,
+"h": 960,
+"blur": []
+},
+"kiweki_2": {
+"f": "706821c95cfc.jpg",
+"sig": "79ee009ffe58a30b",
+"w": 1400,
+"h": 787,
+"blur": []
+},
+"kiweki_3": {
+"f": "df1588a5e612.jpg",
+"sig": "c83e0bf428e586b0",
+"w": 1200,
+"h": 900,
+"blur": []
+},
+"kiweki_d1": {
+"f": "282120e15569.jpg",
+"sig": "f341ad81c0d232b4",
+"w": 1200,
+"h": 675,
+"blur": []
+},
+"kiweki_p1": {
+"f": "9f22945c9c39.jpg",
+"sig": "d9060da55bf0bda5",
+"w": 930,
+"h": 713,
+"blur": []
+},
 "kolumba": {
 "f": "0346e3dd2e39.jpg",
 "sig": "c6a0297b9b1a2724",
 "w": 1200,
 "h": 736,
+"blur": []
+},
+"lacma": {
+"f": "fed6bec51c37.jpg",
+"sig": "38873400e1a139e3",
+"w": 1400,
+"h": 730,
+"blur": []
+},
+"lacma_2": {
+"f": "9cde0f40cbac.jpg",
+"sig": "1eab69ca02c8a706",
+"w": 1200,
+"h": 800,
+"blur": []
+},
+"lacma_3": {
+"f": "2be8f08706a7.jpg",
+"sig": "47c54706c4256c75",
+"w": 1200,
+"h": 800,
+"blur": []
+},
+"lacma_4": {
+"f": "ad3ab30eb7ac.jpg",
+"sig": "d07f14a7b3dfbc02",
+"w": 800,
+"h": 1200,
+"blur": []
+},
+"massey": {
+"f": "356542201c80.jpg",
+"sig": "28d25b4fa73bbfc6",
+"w": 1400,
+"h": 1044,
+"blur": []
+},
+"massey_2": {
+"f": "f426fc86e440.jpg",
+"sig": "bf955442b76c5abc",
+"w": 1400,
+"h": 933,
 "blur": []
 },
 "moa": {
@@ -377,6 +657,33 @@
 "h": 900,
 "blur": []
 },
+"sancarlino": {
+"f": "bd008c9e97f9.jpg",
+"sig": "20eef9370484b7b6",
+"w": 933,
+"h": 1400,
+"blur": [
+[
+0.15,
+0.38,
+0.55,
+0.478
+],
+[
+0.55,
+0.4,
+0.97,
+0.478
+]
+]
+},
+"sancarlino_3": {
+"f": "41893abddc70.jpg",
+"sig": "277133885d93e51b",
+"w": 1400,
+"h": 933,
+"blur": []
+},
 "seagram": {
 "f": "c04c343ca69f.jpg",
 "sig": "3f34cf653a0a98e5",
@@ -419,6 +726,62 @@
 "h": 807,
 "blur": []
 },
+"sharpcentre": {
+"f": "30d6af0d25a6.jpg",
+"sig": "1863936424e52610",
+"w": 1280,
+"h": 855,
+"blur": []
+},
+"sharpcentre_2": {
+"f": "676f9a894ebc.jpg",
+"sig": "fb98976329b84119",
+"w": 1400,
+"h": 881,
+"blur": []
+},
+"soane": {
+"f": "74c04432c0b3.jpg",
+"sig": "693c251e6fcf7ad2",
+"w": 1400,
+"h": 1219,
+"blur": []
+},
+"soane_2": {
+"f": "22712de742aa.jpg",
+"sig": "47b6dfdc92ca8482",
+"w": 1400,
+"h": 1050,
+"blur": []
+},
+"stboniface": {
+"f": "63fd5df189b2.jpg",
+"sig": "ee23b3d2383a96c7",
+"w": 1400,
+"h": 1050,
+"blur": []
+},
+"stboniface_2": {
+"f": "5c57bee2a92d.jpg",
+"sig": "770935381d9771e2",
+"w": 933,
+"h": 1400,
+"blur": []
+},
+"stegenevieve": {
+"f": "01742c150f87.jpg",
+"sig": "1da5b4b7e1fac002",
+"w": 1400,
+"h": 933,
+"blur": []
+},
+"stegenevieve_p1": {
+"f": "9ba428698921.jpg",
+"sig": "3a0b1a2e1e6ebc3f",
+"w": 1400,
+"h": 618,
+"blur": []
+},
 "stmary": {
 "f": "a21d0e4d513a.jpg",
 "sig": "a89e06622275dcfa",
@@ -426,11 +789,74 @@
 "h": 900,
 "blur": []
 },
+"studiobell": {
+"f": "e2073f3b1a8f.jpg",
+"sig": "c421e1035458b641",
+"w": 900,
+"h": 550,
+"blur": []
+},
+"studiobell_2": {
+"f": "c779a7fbe937.jpg",
+"sig": "7b2f5d9a9405e76f",
+"w": 900,
+"h": 550,
+"blur": []
+},
+"studiobell_3": {
+"f": "b43eb7e06954.jpg",
+"sig": "be2cfaf0958103d1",
+"w": 900,
+"h": 550,
+"blur": []
+},
+"studiobell_s1": {
+"f": "3b80b7026f8f.jpg",
+"sig": "fd7b731c416a44c6",
+"w": 900,
+"h": 550,
+"blur": []
+},
 "sydney": {
 "f": "edf07a985d65.jpg",
 "sig": "00ccc408307a91d5",
 "w": 1200,
 "h": 663,
+"blur": []
+},
+"sydneymodern": {
+"f": "1e297bfc6e89.jpg",
+"sig": "5831973c8875b6e4",
+"w": 1400,
+"h": 729,
+"blur": []
+},
+"sydneymodern_2": {
+"f": "597131659caa.jpg",
+"sig": "31a3e827794ccf6f",
+"w": 1200,
+"h": 899,
+"blur": []
+},
+"sydneymodern_3": {
+"f": "ede7d11765bb.jpg",
+"sig": "75ba50029ae2938d",
+"w": 1200,
+"h": 800,
+"blur": []
+},
+"sydneymodern_p1": {
+"f": "d9a85c70d180.jpg",
+"sig": "c2cc0dee12209996",
+"w": 1015,
+"h": 855,
+"blur": []
+},
+"sydneymodern_s1": {
+"f": "6fc56a00209b.jpg",
+"sig": "93f0e161bb780bd8",
+"w": 1034,
+"h": 282,
 "blur": []
 },
 "tch": {
@@ -461,11 +887,116 @@
 "h": 545,
 "blur": []
 },
+"thebend": {
+"f": "1e250df07b80.jpg",
+"sig": "d7fabc4d38c095b5",
+"w": 1400,
+"h": 787,
+"blur": []
+},
+"thebend_2": {
+"f": "5f4f57570c8c.jpg",
+"sig": "9aaef2a86dd23882",
+"w": 1200,
+"h": 741,
+"blur": []
+},
+"thebend_3": {
+"f": "a35e25165b02.jpg",
+"sig": "af46a45ea7b9c7fd",
+"w": 795,
+"h": 1200,
+"blur": []
+},
+"thebend_p1": {
+"f": "385b0fcec25f.jpg",
+"sig": "3b5cf61ac2e6f48f",
+"w": 926,
+"h": 744,
+"blur": []
+},
+"thebend_s1": {
+"f": "b490e0843c14.jpg",
+"sig": "78c5c7ab7302fe82",
+"w": 481,
+"h": 402,
+"blur": []
+},
+"thoronet": {
+"f": "3b9489a712de.jpg",
+"sig": "5086d8bc225a76a6",
+"w": 1400,
+"h": 934,
+"blur": []
+},
+"thoronet_2": {
+"f": "2c97b38bae5e.jpg",
+"sig": "8fd4ae64f8eeb3ad",
+"w": 1400,
+"h": 933,
+"blur": []
+},
+"thoronet_p1": {
+"f": "c3373eddc953.jpg",
+"sig": "e843a132b2d23f29",
+"w": 1400,
+"h": 1349,
+"blur": []
+},
+"trinitybellwoods": {
+"f": "badae7a1ea16.jpg",
+"sig": "425c152238bb7024",
+"w": 1241,
+"h": 1000,
+"blur": []
+},
+"trinitybellwoods_2": {
+"f": "bd149fb80d3c.jpg",
+"sig": "09fbe8965cd21479",
+"w": 900,
+"h": 1200,
+"blur": []
+},
+"trinitybellwoods_3": {
+"f": "a3d4cbabce9d.jpg",
+"sig": "ad8939f85ef62e4c",
+"w": 900,
+"h": 1200,
+"blur": []
+},
+"trinitybellwoods_p1": {
+"f": "8f8660fda8d5.jpg",
+"sig": "68e5133902f38f87",
+"w": 990,
+"h": 907,
+"blur": []
+},
+"trinitybellwoods_s1": {
+"f": "c617c1a91f57.jpg",
+"sig": "146a19a0216f3aae",
+"w": 687,
+"h": 1080,
+"blur": []
+},
 "vals": {
 "f": "c68409cf3fca.jpg",
 "sig": "fb34135fc61538d0",
 "w": 1200,
 "h": 800,
+"blur": []
+},
+"vanhouse": {
+"f": "bbf5199b1e5f.jpg",
+"sig": "34917425c1d5e671",
+"w": 812,
+"h": 1400,
+"blur": []
+},
+"vanhouse_2": {
+"f": "9ece0420f7d7.jpg",
+"sig": "db89195d050b0b5f",
+"w": 1400,
+"h": 1050,
 "blur": []
 },
 "yadvashem": {

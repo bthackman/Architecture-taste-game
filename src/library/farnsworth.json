@@ -1,0 +1,43 @@
+{
+  "id": "farnsworth",
+  "name": "Farnsworth House",
+  "arch": "Ludwig Mies van der Rohe",
+  "year": 1951,
+  "yearNote": "Designed from 1945; completed 1951.",
+  "place": "Plano, Illinois",
+  "country": "USA",
+  "region": "usa",
+  "subregion": null,
+  "ca": false,
+  "type": "house",
+  "scale": "small",
+  "era": "1945-1975",
+  "mv": "International Style; Miesian classicism",
+  "fame": 3,
+  "divisive": false,
+  "ax": [-2, -2, -2, -1, -1],
+  "intent": "A weekend house for Dr Edith Farnsworth beside the Fox River: one room of glass between two white steel-framed planes, lifted above the floodplain on eight columns. A service core holds the kitchen, bathrooms and fireplace; everything else is open to the trees.",
+  "ask": "Is a glass room in a meadow paradise or exposure?",
+  "bf": [
+    ["tectonics", "The steel columns are welded to the outside faces of the floor and roof beams, so the frame is clamped, not stacked; the welds were ground smooth and the steel painted white."],
+    ["site", "The floor is raised about 1.6 m above grade because the river floods; even so, major floods have entered the house."],
+    ["space", "A free-standing wood-clad core divides the single room into living, sleeping and kitchen zones without walls."],
+    ["use", "Mies sued Farnsworth over unpaid fees and she countersued over the costs; she later complained the house was hard to live in."]
+  ],
+  "moment": "Built just as Mies was establishing his American practice in Chicago, in the same years as the Lake Shore Drive apartments; it rivalled Philip Johnson’s Glass House (1949).",
+  "idea": "Almost nothing: structure, glass and a floor, so that nature becomes the wall.",
+  "cv": ["Barcelona Pavilion", "Mies’s earlier free plan on a plinth, here reduced to one lifted room"],
+  "reception": {"open": "acclaimed by architects; disputed by its client", "now": "canonical", "note": "Celebrated in the architectural press while client and architect went to court over fees and costs.", "src": "https://en.wikipedia.org/wiki/Farnsworth_House"},
+  "subtract": {"moves": ["Welded columns to the beam faces", "Ground off the welds", "No solid walls except the core", "Lifted the floor above the floods"], "text": "Mies attached the columns to the sides of the beams and had the welds ground smooth, removing any visible joint so the planes seem to float.", "src": "https://en.wikipedia.org/wiki/Farnsworth_House"},
+  "sources": [
+    {"label": "Wikipedia: Farnsworth House", "url": "https://en.wikipedia.org/wiki/Farnsworth_House", "kind": "reference"},
+    {"label": "Farnsworth House (National Trust for Historic Preservation)", "url": "https://edithfarnsworthhouse.org/", "kind": "institution"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "farnsworth", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Farnsworth House among the trees", "alt_blind": "A white steel-framed glass pavilion raised above a lawn on slender columns, with a lower open terrace and wide steps, under tall trees in summer.", "credit": {"author": "William Zbaren (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/14719-a-second-look-at-edith-farnsworth-and-her-mies-van-der-rohedesigned-retreat"}, "ph": [["tectonics", "White steel columns run past the edges of the floor and roof slabs; the frame is all there is."], ["form", "Two flat white planes, floor and roof, float above the grass; a lower terrace steps down toward the lawn."], ["site", "Tall trees surround and shade it; the glass walls give onto nothing but woods and grass."]]},
+    {"vid": "farnsworth_2", "type": "exterior", "hero": false, "photoQ": 2, "caption": "The terrace and the lifted floor", "alt": "Farnsworth House: terrace", "alt_blind": "A white steel platform raised on columns above dappled ground, with potted plants and small sculptures, leading up to a glass room behind.", "credit": {"author": "William Zbaren (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/14719-a-second-look-at-edith-farnsworth-and-her-mies-van-der-rohedesigned-retreat"}, "ph": [["order", "The open terrace, the covered porch and the glass room share the same frame, one step at a time."], ["tectonics", "The platform edge is a single thin white steel line; nothing shows how it is held up except the columns."]]},
+    {"vid": "farnsworth_3", "type": "interior", "hero": false, "photoQ": 2, "caption": "The kitchen in 1951 and in 2020", "alt": "Farnsworth House: kitchen then and now", "alt_blind": "Two photographs side by side of the same narrow galley kitchen along a glass wall: one black and white, one in colour with warm wood cabinets.", "credit": {"author": "Bill Hedrich, courtesy Chicago History Museum (left); William Zbaren (right) (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/14719-a-second-look-at-edith-farnsworth-and-her-mies-van-der-rohedesigned-retreat"}, "ph": [["use", "The kitchen is a single line of cabinets along the wood-clad core, facing straight out through the glass."], ["space", "There is no room for a second person to pass comfortably; the plan gives everything to the view."]]}
+  ]
+}

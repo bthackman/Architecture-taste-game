@@ -1,0 +1,43 @@
+{
+  "id": "lacma",
+  "name": "David Geffen Galleries, Los Angeles County Museum of Art (LACMA)",
+  "arch": "Peter Zumthor (Atelier Peter Zumthor & Partner)",
+  "year": 2026,
+  "yearNote": "Opened April 2026.",
+  "place": "Los Angeles, California",
+  "country": "USA",
+  "region": "usa",
+  "subregion": null,
+  "ca": false,
+  "type": "art gallery",
+  "scale": "large",
+  "era": "2020-2026",
+  "mv": "Late Zumthor; monumental concrete",
+  "fame": 2,
+  "divisive": true,
+  "ax": [2, 1, 1, 2, -1],
+  "intent": "A single, roughly 900-foot-long gallery floor lifted about 30 feet in the air on seven massive concrete supports, in an amoeba-like outline that crosses Wilshire Boulevard. Glass wraps the perimeter; 27 enclosed concrete galleries with deeply coloured walls sit near the centre. It replaced three 1965 buildings by William Pereira and a 1986 addition.",
+  "ask": "One of your favourites, at his most divisive: is this Zumthor’s rigour scaled up, or lost in the scaling?",
+  "bf": [
+    ["order", "One continuous floor with “no up, no down, no front, and definitely no back,” in the words of LACMA director Michael Govan."],
+    ["tectonics", "Raw grey concrete walls, charcoal concrete floors speckled with seashells, and brass window frames; Zumthor wanted “authentic materials laid bare—instead of wall board.”"],
+    ["light", "Daylight arrives from all sides through the perimeter glass and is tempered by woven-metal drapes by Reiko Sudo."],
+    ["site", "The building bridges Wilshire Boulevard after concerns about the neighbouring La Brea Tar Pits moved it partly off the original site."],
+    ["use", "Critics noted less gallery space than in the buildings it replaced, and no curatorial offices; reviewer Sarah Amelar judged it worth it, “mostly yes, but at a cost.”"]
+  ],
+  "moment": "Opened in 2026 after nearly two decades of debate over the selection, the demolition of the Pereira buildings, a shrinking design and a cost that reached about $720 million.",
+  "idea": "The museum as one horizontal room: no hierarchy of wings, floors or periods, only a loop through the collection.",
+  "cv": ["Therme Vals", "Zumthor’s small, dark, carved stone bath, against this long, lifted concrete loop"],
+  "reception": {"open": "contested", "now": "contested", "note": "Opened to admiration for its interiors and criticism of its cost, reduced gallery area and the demolition it required.", "src": "https://www.architecturalrecord.com/articles/18145-peter-zumthors-bold-behemoth-for-lacma-finally-opens"},
+  "sources": [
+    {"label": "Architectural Record: Peter Zumthor’s bold behemoth for LACMA finally opens", "url": "https://www.architecturalrecord.com/articles/18145-peter-zumthors-bold-behemoth-for-lacma-finally-opens", "kind": "magazine"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "lacma", "type": "exterior", "hero": true, "photoQ": 3, "alt": "David Geffen Galleries, LACMA, at dusk", "alt_blind": "A long, curving concrete underside of a raised building with a continuous band of glass above, lit at dusk, over a plaza with a large black geometric sculpture and palms.", "credit": {"author": "Iwan Baan (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18145-peter-zumthors-bold-behemoth-for-lacma-finally-opens"}, "ph": [["form", "A single horizontal band, curving in plan, is held high above the ground; you stand under it more than in front of it."], ["tectonics", "The soffit and edge are raw grey concrete; the glazing above runs without a break."], ["site", "The plaza below is open and shaded, with palms and sculpture; the building makes a roof for the street."]]},
+    {"vid": "lacma_2", "type": "context", "hero": false, "photoQ": 3, "caption": "From the air, crossing the boulevard", "alt": "David Geffen Galleries from the air", "alt_blind": "An aerial view of a city with a long, white, amoeba-shaped flat roof stretched across a wide boulevard among lower buildings and a park.", "credit": {"author": "Iwan Baan (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18145-peter-zumthors-bold-behemoth-for-lacma-finally-opens"}, "ph": [["form", "From above the plan is a flowing, irregular loop, unlike anything around it."], ["site", "It crosses a major boulevard and sits beside a park; the scale of the single floor is clearest here."]]},
+    {"vid": "lacma_3", "type": "interior", "hero": false, "photoQ": 3, "caption": "A perimeter gallery", "alt": "David Geffen Galleries: perimeter gallery", "alt_blind": "A wide gallery with dark walls and floor, a low concrete ceiling with spotlights, sculptures on plinths, a large framed painting and full-height glass along one side.", "credit": {"author": "Iwan Baan (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18145-peter-zumthors-bold-behemoth-for-lacma-finally-opens"}, "ph": [["light", "Daylight enters from the glass wall and fades toward the dark interior."], ["space", "The ceiling is low and dark for its width, so the room stretches horizontally toward the view."]]},
+    {"vid": "lacma_4", "type": "detail", "hero": false, "photoQ": 3, "caption": "The concrete edge at night", "alt": "David Geffen Galleries: concrete edge and glazing", "alt_blind": "Looking up at a smooth curving concrete edge and a band of glass against a deep blue night sky with the moon.", "credit": {"author": "Iwan Baan (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18145-peter-zumthors-bold-behemoth-for-lacma-finally-opens"}, "ph": [["tectonics", "Concrete with faint formwork lines bends in a single smooth curve, with no visible joint."], ["form", "The building is all edge and soffit: from below, its mass is felt more than seen."]]}
+  ]
+}

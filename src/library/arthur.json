@@ -1,0 +1,43 @@
+{
+  "id": "arthur",
+  "name": "Arthur Residence",
+  "arch": "5468796 Architecture",
+  "year": 2023,
+  "yearNote": "Completed April 2023.",
+  "place": "Regina, Saskatchewan",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "prairies",
+  "ca": true,
+  "type": "house",
+  "scale": "small",
+  "era": "2020-2026",
+  "mv": "Contemporary Prairie modernism; Miesian court-house type reworked",
+  "fame": 1,
+  "divisive": false,
+  "ax": [1, 0, -1, -1, 0],
+  "intent": "A 3,450-square-foot house for David and Jane Arthur on a Regina lot, with a below-grade suite for family or renters. A long concrete ground floor is organised around open courtyards, after Mies van der Rohe’s 1930s court-house studies; above it, two bedroom suites in white stucco each have their own stair and are lit only by triangular windows.",
+  "ask": "Austere and calm, or closed to the street?",
+  "bf": [
+    ["order", "The main floor is one long rectangle broken by open courts, so every room has a private outdoor room beside it."],
+    ["tectonics", "The ground-floor walls are poured in two layers: 8-inch structural concrete inside, a thin self-consolidating concrete skin outside, insulation between."],
+    ["light", "Upstairs, the only windows are triangles formed between a curved line of wood studs and a straight one, so no blinds or curtains are needed."],
+    ["space", "The living and dining room ceiling rises to double height and is wrapped in curved, warped plaster."],
+    ["use", "One of the clients is a carpenter; he made the triangular window openings and the red wooden entrance himself."]
+  ],
+  "moment": "Completed in 2023 by a Winnipeg office that has spent two decades proving that ambitious contemporary architecture can be built on Prairie budgets.",
+  "idea": "The courtyard house brought to the Prairie: privacy and sky inside a closed wall, instead of a lawn and a picture window.",
+  "cv": ["Farnsworth House", "Mies again, but the opposite choice: one glass room exposed to the land rather than rooms hidden behind walls around courts"],
+  "sources": [
+    {"label": "Architectural Record: 5468796 Architecture reprises a Miesian typology for a western Canadian Prairie context", "url": "https://www.architecturalrecord.com/articles/17418-5468796-architecture-reprises-a-miesian-typology-for-a-western-canadian-prairie-context", "kind": "magazine"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "arthur", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Arthur Residence at dusk", "alt_blind": "A white, windowless upper volume with a sliver of warm light rising above a low board-formed concrete wall, half hidden by shrubs and a tree at dusk.", "credit": {"author": "James Brittain (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/17418-5468796-architecture-reprises-a-miesian-typology-for-a-western-canadian-prairie-context"}, "ph": [["form", "Two plain white volumes with no visible windows sit above a long, low concrete wall."], ["light", "A single tall slot of warm light between the volumes is the only sign of the rooms inside."], ["tectonics", "The ground-floor wall is concrete with visible form-tie holes; the upper storey is smooth white stucco."], ["site", "Planting is allowed to grow up against the concrete, so the house reads as a wall in a garden more than a facade on a street."]]},
+    {"vid": "arthur_2", "type": "interior", "hero": false, "photoQ": 3, "caption": "The double-height living room", "alt": "Arthur Residence: living room", "alt_blind": "A tall white room with a curving plaster ceiling, concrete walls at the sides, floor-to-ceiling glass to courtyards and a low fireplace.", "credit": {"author": "James Brittain (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/17418-5468796-architecture-reprises-a-miesian-typology-for-a-western-canadian-prairie-context"}, "ph": [["space", "The ceiling lifts and curves upward into the upper storey, so a modest room gains a tall, soft volume of light."], ["light", "Full-height glass on both sides opens to courts, and the white plaster spreads the daylight."], ["tectonics", "Smooth concrete walls, a polished concrete floor and white plaster: very few materials."]]},
+    {"vid": "arthur_3", "type": "exterior", "hero": false, "photoQ": 3, "caption": "The red entrance between concrete walls", "alt": "Arthur Residence: entrance", "alt_blind": "A narrow passage between a tall concrete wall and a white volume, leading to a bright red timber entrance frame and door.", "credit": {"author": "James Brittain (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/17418-5468796-architecture-reprises-a-miesian-typology-for-a-western-canadian-prairie-context"}, "ph": [["use", "The entrance is set deep in a narrow slot, reached after turning past free-standing walls."], ["tectonics", "A red-painted timber entrance frame is the one colour against grey concrete and white stucco."]]},
+    {"vid": "arthur_p1", "type": "plan", "hero": false, "photoQ": 2, "caption": "Main-level and second-level plans", "alt": "Arthur Residence: plans", "alt_blind": "Two floor plans of a long narrow house: the lower one with courtyards at both ends and in the middle, the upper one with two separate suites with curved walls.", "credit": {"author": "5468796 Architecture (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/17418-5468796-architecture-reprises-a-miesian-typology-for-a-western-canadian-prairie-context"}, "ph": [["order", "The main level is a long strip punctuated by courtyards; the upper level is split into two suites that do not connect."], ["space", "Curved and angled walls upstairs contrast with the straight concrete lines below."]], "q": "Where does each room on the main level get its light and view?", "a": "From courtyards cut into the long plan rather than from the street: there is one at each end and one in the middle, so every main room looks into a private outdoor room."},
+    {"vid": "arthur_s1", "type": "section", "hero": false, "photoQ": 2, "caption": "Upper-level wall section", "alt": "Arthur Residence: wall section through a triangular window", "alt_blind": "A wall section drawing showing a sloped, insulated timber wall rising from a concrete wall below to a roof edge, with a lettered legend.", "credit": {"author": "5468796 Architecture (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/17418-5468796-architecture-reprises-a-miesian-typology-for-a-western-canadian-prairie-context"}, "ph": [["tectonics", "The upper wall leans inward between the roof and the concrete below; the slope is what makes the triangular window."], ["order", "Concrete and insulation below, wood framing and stucco above: two construction systems stacked."]], "q": "Why do the upstairs windows need no blinds or curtains?", "a": "They are triangular openings formed where a curved line of studs meets a straight one, so the glass sits deep and turned away from direct views; they are the only glazing on that level."}
+  ]
+}

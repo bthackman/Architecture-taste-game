@@ -1,0 +1,72 @@
+V = {}
+V['stboniface'] = [
+ dict(vid='stboniface', type='exterior', hero=True, photoQ=2,
+      alt='Saint-Boniface Cathedral: the surviving facade',
+      alt_blind='A pale stone church front with columns, a pediment and a cross on top, whose great round window is an empty ring open to the blue sky, framed by tall evergreens.',
+      ph=[['atmos', 'The great rose window is empty: you look straight through the facade to the sky behind.'],
+          ['form', 'A full classical front with pilasters, arches and a pediment survives, but there is no church directly behind it.'],
+          ['site', 'A wide paved walk between lawns leads straight to the three arched doors, as if the building were still whole.']]),
+ dict(vid='stboniface_2', type='detail', hero=False, photoQ=2, caption='A doorway in the ruined walls',
+      alt='Saint-Boniface Cathedral: doorway in the surviving walls',
+      alt_blind='A tall arched opening in a thick, weathered stone wall between heavy pilasters, with steps leading up and daylight showing through.',
+      ph=[['tectonics', 'Rough-cut stone, still marked by weather and fire, around an empty arched opening.'],
+          ['atmos', 'Steps lead up to a doorway that now opens onto sky and the courtyard of the old nave.']]),
+]
+V['massey'] = [
+ dict(vid='massey_2', type='exterior', hero=True, photoQ=2,
+      alt='Massey College: the quadrangle at night',
+      alt_blind='A quiet courtyard at night with a reflecting pond and reeds, low brick buildings with warmly lit windows, and a taller block of vertical piers above.',
+      ph=[['space', 'A closed quadrangle with a pond at its centre: the buildings face inward, around one shared room open to the sky.'],
+          ['light', 'Warm light from the ground-floor rooms spills onto the paving and the water.'],
+          ['tectonics', 'Brown brick walls with dark-framed windows; above, a taller block with slender vertical piers.']]),
+ dict(vid='massey', type='exterior', hero=False, photoQ=3, caption='The college’s brick street wall',
+      alt='Massey College: the street wall',
+      alt_blind='A long, nearly blank wall of tan brick along a sidewalk, topped by a band of shadow, behind a low hedge, with a cyclist and two pedestrians passing; a taller block with vertical piers and pointed finials rises behind.',
+      ph=[['site', 'To the street the college shows almost nothing: a long brick wall with a single shadowed band, closed and protective.'],
+          ['order', 'The horizontal wall is calm and continuous; above it, the upper block’s piers end in pointed finials, a modern echo of Gothic.']]),
+]
+V['sancarlino'] = [
+ dict(vid='sancarlino', type='exterior', hero=True, photoQ=3,
+      alt='San Carlo alle Quattro Fontane: the facade',
+      alt_blind='A tall, narrow stone church front of two storeys of columns whose wall curves in and out, packed with niches, statues and an oval medallion at the top, on a narrow street.',
+      ph=[['form', 'The wall bends: concave at the sides, convex in the middle, so the whole front seems to move.'],
+          ['order', 'Two storeys of giant columns frame niches with statues; the upper storey repeats and varies the lower one.'],
+          ['site', 'The street is so narrow that the front can only be seen steeply from below, which exaggerates its height.']],
+      blur=[[0.15, 0.38, 0.55, 0.478], [0.55, 0.40, 0.97, 0.478]]),
+ dict(vid='sancarlino_3', type='detail', hero=False, photoQ=2, caption='The upper storey of the facade',
+      alt='San Carlo alle Quattro Fontane: upper facade',
+      alt_blind='Looking up at the upper storey of a stone church front: curving cornices, columns, a balcony with balusters, angel figures and a large blank oval medallion at the top.',
+      ph=[['form', 'Cornices and balcony swell forward and fall back; no line on the facade is straight for long.'],
+          ['order', 'Paired columns and niches repeat the lower storey at a smaller scale, crowned by a large oval frame held by angels.']]),
+]
+
+V['stegenevieve'] = [
+ dict(vid='stegenevieve', type='interior', hero=True, photoQ=3,
+      alt='Bibliothèque Sainte-Geneviève: the reading room',
+      alt_blind='A long reading room under two parallel barrel vaults carried on slender openwork iron arches, with rows of tables and green glass lamps, book-lined walls and tall arched windows.',
+      ph=[['tectonics', 'Thin iron arches with pierced, lacy webs carry the vaults; a single row of slim iron columns runs down the middle.'],
+          ['light', 'A continuous row of tall arched windows above the bookshelves lights the room from both long sides.'],
+          ['order', 'Tables, lamps, columns and arches all repeat at one rhythm down the length of the room.'],
+          ['space', 'Two vaults side by side make one huge room that still feels divided into two aisles.']]),
+ dict(vid='stegenevieve_p1', type='plan', hero=False, photoQ=2, caption='Plan of the upper-floor reading room',
+      alt='Bibliothèque Sainte-Geneviève: reading-room plan',
+      alt_blind='A 19th-century engraved plan of a long rectangular room with shelving all round the walls, rows of reading tables, two long central islands with a line of columns, and a stair block projecting at the middle of one side.',
+      ph=[['order', 'One long rectangle, lined with shelves on every wall, with tables in rows parallel to the long sides.'],
+          ['use', 'The stair arrives at the centre of one long side, facing a supervision desk in the middle of the room.']],
+      q='Where are the supports that carry the two vaults?',
+      a='In a single line of slender iron columns down the long centre of the room, set within the two long central islands; everything else spans from the outer masonry walls.'),
+]
+
+V['soane'] = [
+ dict(vid='soane', type='interior', hero=True, photoQ=2,
+      alt='Sir John Soane’s Museum: a book room with a mirror over the fireplace',
+      alt_blind='A warm, dim room lined with glass-fronted bookcases of leather-bound books, with a marble fireplace and a gilt-framed mirror reflecting another room and a visitor.',
+      ph=[['space', 'The mirror over the fireplace reflects a room beyond, so the small room seems to open into another.'],
+          ['tectonics', 'Dark polished wood bookcases with glazed doors, a pale marble fire surround, and walls painted a warm colour.'],
+          ['atmos', 'Low light and close-packed books make the room feel private and dense, more like a collector’s den than a museum.']]),
+ dict(vid='soane_2', type='interior', hero=False, photoQ=1, caption='Casts and fragments packed around a doorway',
+      alt='Sir John Soane’s Museum: wall of casts',
+      alt_blind='A wall crowded from floor to ceiling with plaster casts and carved stone fragments, capitals and reliefs, around a doorway into a room hung with paintings.',
+      ph=[['order', 'Fragments of different sizes and periods are packed edge to edge; the wall itself disappears.'],
+          ['space', 'A doorway leads through to a small room lined with paintings, one dense room opening into the next.']]),
+]

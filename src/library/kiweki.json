@@ -1,0 +1,42 @@
+{
+  "id": "kiweki",
+  "name": "Kìwekì Point",
+  "arch": "Janet Rosenberg & Studio with Patkau Architects (ERA Architects, heritage)",
+  "year": 2025,
+  "yearNote": "Reopened May 2025 after a decade-long redesign.",
+  "place": "Ottawa, Ontario",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "central",
+  "ca": true,
+  "type": "landscape / lookout",
+  "scale": "medium",
+  "era": "2020-2026",
+  "mv": "Contemporary landscape architecture; timber pavilion",
+  "fame": 1,
+  "divisive": false,
+  "ax": [0, 1, 2, 0, 1],
+  "intent": "The redesign of Nepean Point, a limestone bluff above the Ottawa River, for the National Capital Commission. Its Algonquin name means “returning to one’s homeland.” Curving paths wind through meadow to Whispering Point, a saucer-shaped overlook whose sheltered lower gallery is wrapped in laminated yellow-cedar fins.",
+  "ask": "Is the sculpted overlook a worthy civic gesture, or too much object for a park?",
+  "bf": [
+    ["site", "The bluff looks across the river to Parliament Hill; the park was rebuilt to open those views from a sunken ha-ha instead of guardrails."],
+    ["tectonics", "The overlook’s lower gallery is clad in laminated yellow-cedar fins that flare out to the rim, lit from below at night."],
+    ["use", "Champlain’s stone plinth was taken apart to form a sunken gathering circle; the Anishinaabe scout figure that once knelt at his feet now stands on its own."],
+    ["form", "Paths loop and curve across the site, ending in the circular overlook at the tip of the bluff."]
+  ],
+  "moment": "Reopened in 2025, as Canadian public landscapes began reframing colonial monuments and restoring Algonquin Anishinaabe names in the capital.",
+  "idea": "A monument site rewritten by subtraction and relocation, rather than by removal.",
+  "cv": ["National Gallery of Canada", "Safdie’s glass gallery next door, which shares the same river view from its great hall"],
+  "sources": [
+    {"label": "Architectural Record: Perched high above the Ottawa River, Kìwekì Point showcases sweeping views of the Canadian capital region", "url": "https://www.architecturalrecord.com/articles/18256-perched-high-above-the-ottawa-river-kiweki-point-showcases-sweeping-views-of-the-canadian-capital-region", "kind": "magazine"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "kiweki", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Kìwekì Point: Whispering Point overlook", "alt_blind": "A saucer-shaped overlook with a metal rim, its underside wrapped in flaring golden timber fins, with people sitting and standing on a paved terrace at dusk.", "credit": {"author": "Doublespace / Patkau Architects (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18256-perched-high-above-the-ottawa-river-kiweki-point-showcases-sweeping-views-of-the-canadian-capital-region"}, "ph": [["tectonics", "Hundreds of thin timber fins curve outward from the ground to the rim, like the gills of a mushroom."], ["form", "A wide, thin disc floats over a narrower base; people stand on top at the railing."], ["use", "Benches line the terrace below, so the overhang is a shelter to sit under as well as a lookout above."]]},
+    {"vid": "kiweki_2", "type": "context", "hero": false, "photoQ": 3, "caption": "The bluff from the air", "alt": "Kìwekì Point from the air", "alt_blind": "An aerial view of a wooded rocky bluff above a wide river, with looping paths through meadow ending at a circular platform at the tip.", "credit": {"author": "Doublespace / Patkau Architects (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18256-perched-high-above-the-ottawa-river-kiweki-point-showcases-sweeping-views-of-the-canadian-capital-region"}, "ph": [["site", "A steep limestone cliff drops to the river and a road; the park sits on top like a green plateau."], ["form", "Paths spiral out to the circular overlook at the point."]]},
+    {"vid": "kiweki_3", "type": "exterior", "hero": false, "photoQ": 3, "caption": "The overlook at night", "alt": "Kìwekì Point at night", "alt_blind": "A curving overlook lit from beneath at night, with people on a railed terrace above a river and a city skyline.", "credit": {"author": "Doublespace / Patkau Architects (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18256-perched-high-above-the-ottawa-river-kiweki-point-showcases-sweeping-views-of-the-canadian-capital-region"}, "ph": [["light", "Lit from below, the timber fins glow warm against the blue evening."]]},
+    {"vid": "kiweki_p1", "type": "plan", "hero": false, "photoQ": 3, "caption": "Site plan", "alt": "Kìwekì Point: site plan", "alt_blind": "An aerial site plan of a triangular park with winding paths, a looping path around a circular gathering space at one tip, a zigzag path at one edge and numbered features.", "credit": {"author": "Patkau Architects (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18256-perched-high-above-the-ottawa-river-kiweki-point-showcases-sweeping-views-of-the-canadian-capital-region"}, "ph": [["order", "Curving paths loop through the meadow to the overlook; a zigzag path along one edge is the only straight geometry."]], "q": "Where would you stand for the best view, and how is the edge kept safe without a railing?", "a": "At the circular overlook on the tip of the bluff. Along the edge, a sunken ha-ha with concealed safety rails and planting takes the place of guardrails, so the view stays open."},
+    {"vid": "kiweki_d1", "type": "drawing", "hero": false, "photoQ": 2, "caption": "Overlook elevation", "alt": "Kìwekì Point: Whispering Point elevation", "alt_blind": "An elevation drawing of a long thin disc projecting over a cliff edge, with a fan of fins beneath it and a numbered legend.", "credit": {"author": "Patkau Architects (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18256-perched-high-above-the-ottawa-river-kiweki-point-showcases-sweeping-views-of-the-canadian-capital-region"}, "ph": [["form", "The disc is many times wider than its base; the fins flare to carry the eye to the edge."]], "q": "What carries the eye from the ground up to the rim?", "a": "The fan of laminated yellow-cedar fins, which flare outward from the base to the edge of the disc."}
+  ]
+}

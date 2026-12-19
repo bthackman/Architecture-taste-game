@@ -1,0 +1,42 @@
+{
+  "id": "sydneymodern",
+  "name": "Sydney Modern, Art Gallery of New South Wales",
+  "arch": "SANAA (Kazuyo Sejima and Ryue Nishizawa) with Architectus",
+  "year": 2022,
+  "yearNote": "Opened December 2022.",
+  "place": "Sydney",
+  "country": "Australia",
+  "region": "oceania",
+  "subregion": null,
+  "ca": false,
+  "type": "art gallery",
+  "scale": "large",
+  "era": "2020-2026",
+  "mv": "Contemporary Japanese; SANAA’s light pavilions",
+  "fame": 2,
+  "divisive": false,
+  "ax": [-1, -1, -1, 1, -1],
+  "intent": "An expansion of the state art gallery made of several glass and pale-stone pavilions under thin overlapping roofs, stepping down a steep slope from the Domain toward Woolloomooloo Bay. At the bottom, a Second World War naval fuel bunker with 125 concrete columns has become a gallery called the Tank.",
+  "ask": "Your SANAA test: do the scattered light pavilions feel effortless to you here, or bland?",
+  "bf": [
+    ["site", "The pavilions follow the fall of the land, over a freeway cut and two buried wartime fuel bunkers that limited where the structure could land."],
+    ["tectonics", "Glass, white Portuguese limestone, and a long rammed-earth wall made with local soils, the firm’s first use of rammed earth."],
+    ["space", "Roofs overlap and slide past each other, so interiors flow down the slope as a series of terraces rather than floors."],
+    ["use", "The Tank reuses one bunker as a dark, columned gallery; the other became the loading dock."]
+  ],
+  "moment": "Opened in 2022, the largest Australian cultural project in decades, by the firm whose Kanazawa museum had made scattered pavilions a museum type.",
+  "idea": "The museum as a landscape of roofs: buildings scattered “like cards,” as executive architect Luke Johnson of Architectus put it.",
+  "cv": ["21st Century Museum of Contemporary Art", "SANAA’s own earlier answer: boxes gathered into one pure circle, instead of loose pavilions on a hill"],
+  "sources": [
+    {"label": "Architectural Record: SANAA’s new Sydney landmark at the Art Gallery of New South Wales", "url": "https://www.architecturalrecord.com/articles/15957-sanaas-new-sydney-landmark-at-the-art-gallery-of-new-south-wales", "kind": "magazine"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "sydneymodern", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Sydney Modern, Art Gallery of New South Wales, from the air", "alt_blind": "Low white pavilions with thin flat roofs and glass walls stepping down a wooded slope toward water, with a city of towers beyond.", "credit": {"author": "Iwan Baan (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/15957-sanaas-new-sydney-landmark-at-the-art-gallery-of-new-south-wales"}, "ph": [["form", "Several flat-roofed pavilions are scattered and slightly rotated, stepping down the slope one below another."], ["site", "Trees and green roofs surround the buildings; the city towers in the background stay much taller."], ["light", "Thin roofs and glass walls make the pavilions look weightless in the evening light."]]},
+    {"vid": "sydneymodern_2", "type": "interior", "hero": false, "photoQ": 3, "caption": "The Tank, a former wartime fuel bunker", "alt": "Sydney Modern: the Tank", "alt_blind": "A vast dark underground hall filled with a grid of slender old concrete columns, with a white spiral stair in the distance.", "credit": {"author": "Jenni Carter (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/15957-sanaas-new-sydney-landmark-at-the-art-gallery-of-new-south-wales"}, "ph": [["space", "A forest of columns in a low, dark hall; the space is a found one, not designed."], ["atmos", "Stained concrete and dim light make it the opposite of the bright pavilions above."]]},
+    {"vid": "sydneymodern_3", "type": "interior", "hero": false, "photoQ": 3, "caption": "The atrium", "alt": "Sydney Modern: the atrium", "alt_blind": "A bright, high atrium with glass walls, a thin ceiling grid, an escalator descending and pale stone walls with art.", "credit": {"author": "Iwan Baan (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/15957-sanaas-new-sydney-landmark-at-the-art-gallery-of-new-south-wales"}, "ph": [["light", "Glass walls and a pale ceiling make the interior as bright as the outdoors."], ["space", "Floors are terraces down the slope; an escalator connects them inside one open volume."]]},
+    {"vid": "sydneymodern_p1", "type": "plan", "hero": false, "photoQ": 2, "caption": "Entry-level plan", "alt": "Sydney Modern: entry-level plan", "alt_blind": "A site plan of several overlapping, rotated rectangular and curved pavilions among trees, with numbered rooms.", "credit": {"author": "SANAA (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/15957-sanaas-new-sydney-landmark-at-the-art-gallery-of-new-south-wales"}, "ph": [["order", "The pavilions are rotated against each other; no single axis organises the plan."], ["site", "Landscape and trees run between the pavilions, so outdoor space is part of the plan."]], "q": "How does the plan avoid feeling like one big building?", "a": "It is broken into several separate pavilions rotated against each other and set among trees, so the parts read as a cluster rather than a single mass."},
+    {"vid": "sydneymodern_s1", "type": "section", "hero": false, "photoQ": 2, "caption": "Section A-A", "alt": "Sydney Modern: long section down the slope", "alt_blind": "A long section down a steep slope: an entrance at the top, terraced floors stepping down, a freeway tunnel at the upper end and a large columned hall at the bottom near water.", "credit": {"author": "SANAA (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/15957-sanaas-new-sydney-landmark-at-the-art-gallery-of-new-south-wales"}, "ph": [["site", "The section drops from the entrance level down to the water; a road runs through the top of the site."], ["space", "Floors step down in terraces, ending in a wide, columned hall buried at the bottom."]], "q": "Where is the largest single room, and why is it there?", "a": "At the very bottom: the Tank, a Second World War naval fuel bunker kept and reused as a gallery. The new pavilions had to step down the slope around it and over a freeway cut."}
+  ]
+}

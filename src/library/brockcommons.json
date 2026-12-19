@@ -1,0 +1,40 @@
+{
+  "id": "brockcommons",
+  "name": "Brock Commons Tallwood House",
+  "arch": "Acton Ostry Architects",
+  "year": 2017,
+  "yearNote": null,
+  "place": "Vancouver, British Columbia (UBC campus)",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "west",
+  "ca": true,
+  "type": "housing",
+  "scale": "large",
+  "era": "2000-2019",
+  "mv": "Contemporary mass timber; performance over expression",
+  "fame": 1,
+  "divisive": true,
+  "ax": [0, -2, -2, 0, -1],
+  "intent": "An 18-storey student residence that was among the tallest mass-timber buildings in the world when it opened. Cross-laminated timber floors sit on glulam columns around two concrete cores, and the result was designed to look like an ordinary, well-made residence.",
+  "ask": "Should a structural first be visible, or is it better that it looks ordinary?",
+  "bf": [
+    ["tectonics", "The timber is largely encapsulated in gypsum board for fire safety, so the innovation is mostly hidden from residents."],
+    ["order", "A regular grid of glulam columns supports flat CLT floor panels with no beams; the two concrete cores take lateral load."],
+    ["use", "Prefabricated facade panels and timber elements allowed very fast erection on site."],
+    ["site", "One of many residences on the UBC campus, it was designed partly as a demonstration project for the industry."]
+  ],
+  "moment": "Completed in 2017 as a demonstration of tall wood in British Columbia, ahead of building-code changes that later allowed taller encapsulated mass timber in Canada.",
+  "idea": "Innovation in the section, not the silhouette: the radical part is invisible.",
+  "cv": ["Gare Maritime", "mass timber made visible and celebrated, the opposite choice"],
+  "sources": [
+    {"label": "Wikipedia: Brock Commons Tallwood House", "url": "https://en.wikipedia.org/wiki/Brock_Commons_Tallwood_House", "kind": "reference"},
+    {"label": "Acton Ostry Architects: Brock Commons Tallwood House", "url": "https://www.actonostry.ca/project/brock-commons-tallwood-house", "kind": "architect"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "brockcommons", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Brock Commons Tallwood House, UBC", "alt_blind": "A tall, plain residential slab with a regular grid of windows and pale panels, interrupted by a grey and a dark full-height vertical strip, under a clear blue sky.", "credit": {"author": "Travis Zhang (traviszhang.com)", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Brock_Commons_Tallwood_House,_UBC_-_long_elevation_with_stair_cores.jpg"}, "ph": [["order", "A regular grid of windows and panels; nothing on the facade varies from floor to floor."], ["tectonics", "Pale, wood-coloured panels run in vertical bands; the two stair and lift cores are clad differently, one grey and one dark."], ["form", "A simple slab with a thin roof overhang; it looks like any well-made residence, not a structural experiment."], ["site", "Seen across an empty parking deck, the slab stands among other campus residences of similar height."]]},
+    {"vid": "brockcommons_2", "type": "detail", "hero": false, "photoQ": 3, "caption": "Facade panels close up", "alt": "Brock Commons Tallwood House: facade panel texture", "alt_blind": "Four flat cladding panels printed with a pale wood-grain pattern, separated by dark joints and fixed with small visible fasteners.", "credit": {"author": "Travis Zhang (traviszhang.com)", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Brock_Commons_Tallwood_House,_UBC_-_facade_panel_texture.jpg"}, "ph": [["tectonics", "The wood you see on the outside is a printed grain on flat panels, fixed with small exposed fasteners at the edges."], ["order", "Dark open joints divide the panels into a regular grid that matches the window module."]]}
+  ]
+}

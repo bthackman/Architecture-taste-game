@@ -1,0 +1,42 @@
+{
+  "id": "coronation",
+  "name": "Coronation Park Sports and Recreation Centre",
+  "arch": "HCMA Architecture + Design and Dub Architects (FaulknerBrowns, associate)",
+  "year": 2026,
+  "yearNote": "Completed late 2025 / January 2026.",
+  "place": "Edmonton, Alberta",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "prairies",
+  "ca": true,
+  "type": "recreation",
+  "scale": "large",
+  "era": "2020-2026",
+  "mv": "Contemporary civic; long-span hybrid timber and steel",
+  "fame": 1,
+  "divisive": false,
+  "ax": [0, 1, 1, 2, -1],
+  "intent": "A city recreation centre with an elite-standard banked cycling track, built into bermed earth in Edmonton’s 1953 Coronation Park. A four-lane running track circles above the velodrome, basketball courts fill the infield, and one great oval roof of steel ribs and mass plywood covers everything.",
+  "ask": "Background building or foreground building: which one do you see?",
+  "bf": [
+    ["site", "“It really was a landscape move that started it,” says HCMA’s Darryl Condon: the building is set into berms to repair a park fractured by earlier buildings."],
+    ["tectonics", "Straight radiating steel ribs carry an exposed mass-plywood roof deck, with panels over 2 inches thick and up to 36 feet long, on four massive concrete columns."],
+    ["light", "Copper-tinted stainless steel on the roof sides shifts colour with the sun."],
+    ["use", "Elite cycling, a running track, basketball, a drop-in urban court, play areas and a café share one roof; the infield is public, not reserved."]
+  ],
+  "moment": "Completed in 2026 beside Peter Hemingway’s 1967 leisure centre and Douglas Cardinal’s 1984 science centre, adding to one of the Prairies’ richest clusters of civic modernism.",
+  "idea": "“From one angle it can seem like a background building, and from another it’s a foreground building,” says Michael Dub.",
+  "cv": ["Studio Bell, National Music Centre", "another Alberta civic building wrapped in a shimmering metallic skin, sculptural where this one is calm"],
+  "sources": [
+    {"label": "Architectural Record: A combined velodrome and community recreation hub reinforces the character of an existing park in Edmonton", "url": "https://www.architecturalrecord.com/articles/18206-a-combined-velodrome-and-community-recreation-hub-reinforces-the-character-of-an-existing-park-in-edmonton", "kind": "magazine"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "coronation", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Coronation Park Sports and Recreation Centre", "alt_blind": "A long, low oval building with a sloping copper-coloured metal roof edge and a glazed base, set behind grassy berms and young trees under a big sky.", "credit": {"author": "Nic Lehoux (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18206-a-combined-velodrome-and-community-recreation-hub-reinforces-the-character-of-an-existing-park-in-edmonton"}, "ph": [["form", "A single smooth oval, wide and low, with a band of copper-coloured metal sweeping around its upper edge."], ["site", "Grassy berms and landscaping rise toward the building, so it sits into the park rather than on it."], ["tectonics", "The metallic skin reflects the sky in a warm tone; the base is a continuous strip of glass."]]},
+    {"vid": "coronation_2", "type": "interior", "hero": false, "photoQ": 3, "caption": "The running track under the roof ribs", "alt": "Coronation Park Sports and Recreation Centre: running track", "alt_blind": "A running track along a glazed wall under a dense sequence of white angled steel ribs and a warm wood ceiling.", "credit": {"author": "Nic Lehoux (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18206-a-combined-velodrome-and-community-recreation-hub-reinforces-the-character-of-an-existing-park-in-edmonton"}, "ph": [["tectonics", "Straight steel ribs repeat at close spacing, carrying a warm plywood roof deck."], ["light", "Glazing along the outer edge lights the track with daylight from the side."]]},
+    {"vid": "coronation_3", "type": "interior", "hero": false, "photoQ": 3, "caption": "The banked cycling track", "alt": "Coronation Park Sports and Recreation Centre: velodrome", "alt_blind": "A panoramic interior of a banked oval wooden cycling track with riders, under a long-span roof with a lit perimeter.", "credit": {"author": "Nic Lehoux (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18206-a-combined-velodrome-and-community-recreation-hub-reinforces-the-character-of-an-existing-park-in-edmonton"}, "ph": [["space", "One clear span covers the whole oval; there are no columns inside the track."]]},
+    {"vid": "coronation_p1", "type": "plan", "hero": false, "photoQ": 2, "caption": "First- and second-floor plans", "alt": "Coronation Park Sports and Recreation Centre: plans", "alt_blind": "Two oval floor plans: the lower one full of rooms around a central court, the upper one an oval track around courts.", "credit": {"author": "HCMA Architecture + Design and Dub Architects (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18206-a-combined-velodrome-and-community-recreation-hub-reinforces-the-character-of-an-existing-park-in-edmonton"}, "ph": [["order", "Everything is organised by the oval: rooms ring the ground floor, the track rings the upper floor."]], "q": "Where are the basketball courts?", "a": "In the infield of the cycling track on the upper level, with a third “urban court” on the lower level for drop-in use."},
+    {"vid": "coronation_s1", "type": "section", "hero": false, "photoQ": 2, "caption": "Section A-A", "alt": "Coronation Park Sports and Recreation Centre: section", "alt_blind": "A long building section with a shallow, wide roof, banked track ends at both sides, courts in the middle and rooms below, with a numbered legend.", "credit": {"author": "HCMA Architecture + Design and Dub Architects (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/18206-a-combined-velodrome-and-community-recreation-hub-reinforces-the-character-of-an-existing-park-in-edmonton"}, "ph": [["space", "The roof clears the entire oval; the banked ends of the track rise at either side."]], "q": "Where is the running track in relation to the cycling track?", "a": "Above and outside it, at the very perimeter, so runners circle the cyclists along the glazed edge."}
+  ]
+}
