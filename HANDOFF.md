@@ -1,6 +1,6 @@
 # Handoff: taste game redesign
 
-Updated: 2026-12-19 11:05 (America/Edmonton). Read this first if you are picking the work up.
+Updated: 2026-12-19 12:10 (America/Edmonton). Read this first if you are picking the work up.
 
 ## Goal
 Benjamin asked (2026-12-19) for a research-led redesign of the Daily crit game, with these agents:
@@ -22,10 +22,10 @@ Standing choices from Benjamin:
 | Phase | State | Output |
 |---|---|---|
 | Repo set up | done | this repo |
-| Research 1, 2, 4 | running | /mnt/project-files/research/*.md (copied to research/ here at checkpoints) |
-| Game design (3) | not started | research/game-design.md |
+| Research 1, 2, 4 | done | research/1-rubin.md, 2-library.md/.json (124 candidates), 4-academic.md |
+| Game design (3) | running | research/game-design.md |
 | Plan + review | not started | PLAN.md |
 | Build + review | not started | |
 
 ## Next step
-Wait for the research agents, copy their reports into research/, then run the game-design agent with all of them.
+Game-design agent is reading research/ and writing research/3-game-design.md. Then the orchestrator writes PLAN.md and has it reviewed by an independent critic agent.

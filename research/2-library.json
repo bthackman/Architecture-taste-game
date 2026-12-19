@@ -1,0 +1,3828 @@
+[
+ {
+  "key": "remai",
+  "name": "Remai Modern",
+  "architect": "KPMB Architects with Architecture49",
+  "year": 2017,
+  "era": "2000-2019",
+  "city": "Saskatoon",
+  "country": "Canada",
+  "canadian": true,
+  "type": "art gallery",
+  "note": "Cantilevered horizontal boxes stacked like the prairie and river escarpment; a test of whether restraint reads as calm or as corporate.",
+  "lenses": [
+   "form",
+   "order",
+   "site"
+  ],
+  "rounds": [
+   "section",
+   "plan"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: Governor General's Medal Winner, Remai Modern",
+   "url": "https://www.canadianarchitect.com/governor-generals-medal-winner-remai-modern/"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A2024_08_24_IMG_5889.JPG",
+   "https://commons.wikimedia.org/wiki/File%3A2024_08_24_IMG_5890.JPG",
+   "https://commons.wikimedia.org/wiki/File%3A2024_08_24_IMG_5895.JPG"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "calgarylib",
+  "name": "Calgary Central Library",
+  "architect": "Snøhetta with DIALOG",
+  "year": 2018,
+  "era": "2000-2019",
+  "city": "Calgary",
+  "country": "Canada",
+  "canadian": true,
+  "type": "library",
+  "note": "Chinook-arch timber portal and a hexagonal fritted skin over a light-rail line; crowd-pleaser vs. stunt.",
+  "lenses": [
+   "form",
+   "space",
+   "light",
+   "site"
+  ],
+  "rounds": [
+   "section",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: Editorial, Cultivating Connection at the Calgary Central Library",
+   "url": "https://www.canadianarchitect.com/editorial-cultivating-connection-at-the-calgary-central-library/"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ACalgary_Central_Library_%2848707994073%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A20181109_Calgary_Central_Library_with_Ctrain.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACalgary_Central_Library_%2848708001648%29.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "studiobell",
+  "name": "Studio Bell, National Music Centre",
+  "architect": "Allied Works Architecture",
+  "year": 2016,
+  "era": "2000-2019",
+  "city": "Calgary",
+  "country": "Canada",
+  "canadian": true,
+  "type": "museum / concert venue",
+  "note": "Nine ceramic-clad vessels bridged over a street; acoustic form as massing. Some find it heavy, others sculptural.",
+  "lenses": [
+   "form",
+   "tectonics",
+   "atmos"
+  ],
+  "rounds": [
+   "section",
+   "detail"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Canadian Architect: Music of the Spheres",
+   "url": "https://www.canadianarchitect.com/music-of-the-spheres/"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AThe_Studio_Bell_performance_stage_%2842409029935%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AStudio_Bell%2C_home_of_the_National_Music_Centre_and_Hall_of_Fame_%2843313199661%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AThe_Studio_Bell.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "parkade",
+  "name": "9th Avenue Parkade + Innovation Centre (Parkade of the Future)",
+  "architect": "5468796 Architecture with Kasian",
+  "year": 2021,
+  "era": "2020-2026",
+  "city": "Calgary",
+  "country": "Canada",
+  "canadian": true,
+  "type": "parking / infrastructure",
+  "note": "A parkade designed to become offices or housing when cars decline; flat floors, high ceilings and a bold screen. Infrastructure as architecture.",
+  "lenses": [
+   "use",
+   "order",
+   "tectonics"
+  ],
+  "rounds": [
+   "section",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: Proofing the Future",
+   "url": "https://canadianarchitect.com/proofing-the-future-9th-avenue-parkade-innovation-centre-calgary-alberta/"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://5468796.ca"
+ },
+ {
+  "key": "contemporarycgy",
+  "name": "Contemporary Calgary (Centennial Planetarium reuse)",
+  "architect": "Jack Long / Long & Associates (1967); GGA-Architecture with KPMB (reuse)",
+  "year": 2024,
+  "era": "2020-2026",
+  "city": "Calgary",
+  "country": "Canada",
+  "canadian": true,
+  "type": "gallery / adaptive reuse",
+  "note": "Prairie brutalist planetarium kept and opened up; tests whether you value preservation of rough concrete over a cleaner new building.",
+  "lenses": [
+   "form",
+   "tectonics",
+   "use"
+  ],
+  "rounds": [
+   "section",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: Contemporary Calgary",
+   "url": "https://canadianarchitect.com/contemporary-calgary/"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ACalgary_Centennial_Planetarium_-_Air_plane_collection_-_Sopwith_Camel_1.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACalgary_Centennial_Planetarium_-_Air_plane_collection_-_Sopwith_Camel_2.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACalgary_Centennial_Planetarium_-_Air_plane_collection_-_Sopwith_Camel_3.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "bordenpool",
+  "name": "Borden Park Natural Swimming Pool",
+  "architect": "gh3*",
+  "year": 2018,
+  "era": "2000-2019",
+  "city": "Edmonton",
+  "country": "Canada",
+  "canadian": true,
+  "type": "recreation / landscape",
+  "note": "Chemical-free pool with a long, low timber-and-glass bathhouse; minimal means, Canadian infrastructure poetry.",
+  "lenses": [
+   "site",
+   "order",
+   "use"
+  ],
+  "rounds": [
+   "plan",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: Governor General's Medal Winner, Borden Park Natural Swimming Pool",
+   "url": "https://canadianarchitect.com/governor-generals-medal-winner-borden-park-natural-swimming-pool/"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ABorden_Park_Pavilion.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "windermerefire",
+  "name": "Windermere Fire Station No. 31",
+  "architect": "gh3*",
+  "year": 2024,
+  "era": "2020-2026",
+  "city": "Edmonton",
+  "country": "Canada",
+  "canadian": true,
+  "type": "civic / fire station",
+  "note": "2026 GG Medal: a working fire hall treated with the same seriousness as a gallery; disciplined geometry and graphic clarity.",
+  "lenses": [
+   "order",
+   "form",
+   "use"
+  ],
+  "rounds": [
+   "plan",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "RAIC: 2026 Governor General's Medals in Architecture",
+   "url": "https://raic.org/news/the-2026-governor-generals-medals-in-architecture-honour-exceptional-building-across-canada/"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://www.gh3.ca"
+ },
+ {
+  "key": "stalbertplace",
+  "name": "St. Albert Place",
+  "architect": "Douglas Cardinal",
+  "year": 1983,
+  "era": "1975-1999",
+  "city": "St. Albert, Alberta",
+  "country": "Canada",
+  "canadian": true,
+  "type": "civic / city hall and library",
+  "note": "Cardinal's undulating brick civic building on the Sturgeon River; curvilinear organic form on the prairie.",
+  "lenses": [
+   "form",
+   "site",
+   "tectonics"
+  ],
+  "rounds": [
+   "plan",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "RAIC Gold Medal (Douglas Cardinal, 1999) / Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/St._Albert_Place"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ASt_Albert_Place_St_Albert_Alberta_Canada_05A.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "moapaa",
+  "name": "Museum of Aboriginal Peoples' Art and Artifacts",
+  "architect": "SPECTACLE",
+  "year": 2024,
+  "era": "2020-2026",
+  "city": "Lac La Biche, Alberta",
+  "country": "Canada",
+  "canadian": true,
+  "type": "museum",
+  "note": "2025 Canadian Architect Award: small rural Indigenous museum in northern Alberta; recent Prairie work at modest scale.",
+  "lenses": [
+   "site",
+   "use",
+   "atmos"
+  ],
+  "rounds": [
+   "plan",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: 2025 Awards of Excellence jury comments",
+   "url": "https://canadianarchitect.com/contextual-innovation-jury-comments-on-the-2025-canadian-architect-awards-of-excellence/"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://canadianarchitect.com/contextual-innovation-jury-comments-on-the-2025-canadian-architect-awards-of-excellence/"
+ },
+ {
+  "key": "veilhouse",
+  "name": "Veil House",
+  "architect": "5468796 Architecture",
+  "year": 2022,
+  "era": "2020-2026",
+  "city": "Winnipeg",
+  "country": "Canada",
+  "canadian": true,
+  "type": "house",
+  "note": "A perforated metal veil wraps an infill house; WAF House of the Year 2023 and 2026 GG Medal. Privacy, glow and Prairie light.",
+  "lenses": [
+   "light",
+   "form",
+   "tectonics"
+  ],
+  "rounds": [
+   "detail",
+   "section",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: Two Canadian firms win Project of the Year at WAF",
+   "url": "https://canadianarchitect.com/two-canadian-firms-win-project-of-the-year-at-waf/"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://5468796.ca"
+ },
+ {
+  "key": "pumphouse",
+  "name": "Pumphouse (James Avenue Pumping Station)",
+  "architect": "5468796 Architecture",
+  "year": 2022,
+  "era": "2020-2026",
+  "city": "Winnipeg",
+  "country": "Canada",
+  "canadian": true,
+  "type": "adaptive reuse / housing",
+  "note": "1906 industrial pumping station turned into housing; new insertions read against heavy masonry. 2024 GG Medal.",
+  "lenses": [
+   "tectonics",
+   "use",
+   "order"
+  ],
+  "rounds": [
+   "section",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: Pumphouse Palimpsest",
+   "url": "https://canadianarchitect.com/pumphouse-palimpsest-pumphouse-winnipeg-manitoba/"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://5468796.ca"
+ },
+ {
+  "key": "stboniface",
+  "name": "Saint-Boniface Cathedral (rebuilt within ruins)",
+  "architect": "Étienne Gaboury (with Denis Lussier and Gilles Prud'homme)",
+  "year": 1972,
+  "era": "1945-1975",
+  "city": "Winnipeg",
+  "country": "Canada",
+  "canadian": true,
+  "type": "sacred",
+  "note": "A new low church built inside the burned 1908 façade; memory, ruin and modernism together. Gaboury's best-known Manitoba work.",
+  "lenses": [
+   "site",
+   "form",
+   "atmos"
+  ],
+  "rounds": [
+   "section",
+   "plan"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: In Memoriam, Étienne Joseph Gaboury",
+   "url": "https://canadianarchitect.com/in-memoriam-etienne-joseph-gaboury-1930-2022/"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ABC_trip_%289535951252%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ABelltower%2C_St_Boniface_Cathedral_Winnipeg_MB_%283708791426%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACath%C3%A9drale_de_Saint-Boniface_au_Manitoba_BAnQ_P748S1P2181.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "precieuxsang",
+  "name": "Église du Précieux-Sang",
+  "architect": "Étienne Gaboury",
+  "year": 1968,
+  "era": "1945-1975",
+  "city": "Winnipeg",
+  "country": "Canada",
+  "canadian": true,
+  "type": "sacred",
+  "note": "Spiralling shingled cone like a tipi; light from the oculus. A Prairie answer to Ronchamp.",
+  "lenses": [
+   "form",
+   "light",
+   "atmos"
+  ],
+  "rounds": [
+   "section",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: Église Précieux-Sang",
+   "url": "https://www.canadianarchitect.com/eglise-precieux-sang/"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3APrecious_Blood_Church_%28Gaboury%29.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)",
+  "image_fallback": "https://www.canadianarchitect.com/eglise-precieux-sang/"
+ },
+ {
+  "key": "cmhr",
+  "name": "Canadian Museum for Human Rights",
+  "architect": "Antoine Predock",
+  "year": 2014,
+  "era": "2000-2019",
+  "city": "Winnipeg",
+  "country": "Canada",
+  "canadian": true,
+  "type": "museum",
+  "note": "Glass 'cloud' and alabaster ramps; ambitious and contested (cost, curation, form). Classic divisive test.",
+  "lenses": [
+   "form",
+   "space",
+   "light"
+  ],
+  "rounds": [
+   "section",
+   "interior"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Canadian Architect: Difficult Harmonies",
+   "url": "https://www.canadianarchitect.com/difficult-harmonies/"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ACanadian_Museum_for_Human_Rights_and_downtown_Winnipeg_skyline_at_night%2C_Manitoba%2C_Canada.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACanadian_Museum_for_Human_Rights_at_night%2C_Winnipeg%2C_Manitoba%2C_Canada.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACanadian_Museum_for_Human_Rights_and_WINNIPEG_sign_framed_through_Forever_Bicycles%2C_Winnipeg%2C_Manitoba%2C_Canada.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "qaumajuq",
+  "name": "Qaumajuq, Winnipeg Art Gallery Inuit centre",
+  "architect": "Michael Maltzan Architecture with Cibinel Architecture",
+  "year": 2021,
+  "era": "2020-2026",
+  "city": "Winnipeg",
+  "country": "Canada",
+  "canadian": true,
+  "type": "museum",
+  "note": "White undulating stone volume and a glass visible vault of Inuit carvings; sits beside Gustavo da Roza's 1971 wedge.",
+  "lenses": [
+   "form",
+   "light",
+   "space"
+  ],
+  "rounds": [
+   "interior",
+   "section"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: Letting the Light Out, Qaumajuq",
+   "url": "https://canadianarchitect.com/letting-the-light-out-qaumajuq-winnipeg-manitoba/"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AWAG-Qaumajuq_with_the_United_States_Consulate_of_Canada_%28Winnipeg%29%2C_2023.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "wag",
+  "name": "Winnipeg Art Gallery",
+  "architect": "Gustavo da Roza",
+  "year": 1971,
+  "era": "1945-1975",
+  "city": "Winnipeg",
+  "country": "Canada",
+  "canadian": true,
+  "type": "art gallery",
+  "note": "Tyndall-stone wedge with almost no windows; a hard, beloved Prairie modernist object.",
+  "lenses": [
+   "form",
+   "tectonics",
+   "site"
+  ],
+  "rounds": [
+   "plan",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: Winnipeg Art Gallery",
+   "url": "https://www.canadianarchitect.com/winnipeg-art-gallery/"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://www.canadianarchitect.com/winnipeg-art-gallery/"
+ },
+ {
+  "key": "hydroplace",
+  "name": "Manitoba Hydro Place",
+  "architect": "KPMB Architects with Smith Carter; Transsolar",
+  "year": 2009,
+  "era": "2000-2019",
+  "city": "Winnipeg",
+  "country": "Canada",
+  "canadian": true,
+  "type": "office tower",
+  "note": "A climate-engine tower (solar chimney, winter gardens) for -35C to +35C; performance as form. Ideal for section and daylight rounds.",
+  "lenses": [
+   "light",
+   "tectonics",
+   "use"
+  ],
+  "rounds": [
+   "section"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: Climate-controlled",
+   "url": "https://www.canadianarchitect.com/climate-controlled/"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AManitoba_Hydro_building.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AWinnipeg_Skywalk_and_Manitoba_Hydro_Building.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AManitoba_Hydro_Place_reflections.JPG"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "cornishlib",
+  "name": "Cornish Library renewal",
+  "architect": "Public City Architecture",
+  "year": 2021,
+  "era": "2020-2026",
+  "city": "Winnipeg",
+  "country": "Canada",
+  "canadian": true,
+  "type": "library / heritage addition",
+  "note": "A Carnegie library extended with a glazed reading room toward the river; how to add to a heritage building gently.",
+  "lenses": [
+   "site",
+   "light",
+   "use"
+  ],
+  "rounds": [
+   "plan",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: Healing a Divide, Cornish Library",
+   "url": "https://www.canadianarchitect.com/healing-a-divide-cornish-library-winnipeg-manitoba/"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ACornish_Library_Winnipeg.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACornish_Library_street_view.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACornish_Library_Interior.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "skatingshelters",
+  "name": "Winnipeg Skating Shelters",
+  "architect": "Patkau Architects",
+  "year": 2011,
+  "era": "2000-2019",
+  "city": "Winnipeg",
+  "country": "Canada",
+  "canadian": true,
+  "type": "pavilion / installation",
+  "note": "Bent thin plywood huts clustered against the wind on the river; tectonic invention at tiny scale.",
+  "lenses": [
+   "tectonics",
+   "form",
+   "site"
+  ],
+  "rounds": [
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: Book Review, Warming Huts",
+   "url": "https://canadianarchitect.com/book-review-warming-huts-a-decade-of-art-and-architecture-on-ice/"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://patkau.ca"
+ },
+ {
+  "key": "muscowpetung",
+  "name": "Muscowpetung Powwow Arbour",
+  "architect": "Oxbow Architecture with Richard Kroeker",
+  "year": 2024,
+  "era": "2020-2026",
+  "city": "Muscowpetung Saulteaux Nation, Saskatchewan",
+  "country": "Canada",
+  "canadian": true,
+  "type": "pavilion / cultural",
+  "note": "2026 GG Medal: timber arbour for ceremony; Indigenous-led craft and structure on the open prairie.",
+  "lenses": [
+   "tectonics",
+   "site",
+   "use"
+  ],
+  "rounds": [
+   "detail",
+   "section"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "RAIC: 2026 Governor General's Medals in Architecture",
+   "url": "https://raic.org/news/the-2026-governor-generals-medals-in-architecture-honour-exceptional-building-across-canada/"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://raic.org/news/the-2026-governor-generals-medals-in-architecture-honour-exceptional-building-across-canada/"
+ },
+ {
+  "key": "audain",
+  "name": "Audain Art Museum",
+  "architect": "Patkau Architects",
+  "year": 2016,
+  "era": "2000-2019",
+  "city": "Whistler",
+  "country": "Canada",
+  "canadian": true,
+  "type": "art gallery",
+  "note": "Long steep-roofed bar lifted above the floodplain in a forest; dark, precise, quiet. Patkau at its most Zumthor-adjacent.",
+  "lenses": [
+   "site",
+   "order",
+   "light"
+  ],
+  "rounds": [
+   "section",
+   "plan"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: Audain Art Museum wins 2018 RIBA International Award",
+   "url": "https://www.canadianarchitect.com/audain-museum-canadian-winner-2018-riba-international-prize/"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A1840_Haida_dark_mask_.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A1840_Heiltsuk_ancestor_mask_in_Audain_Museum%2C_British_Columbia_%2831463842467%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A1840_Tlingit_shaman%27s_mask.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "arbourhouse",
+  "name": "Arbour House",
+  "architect": "Patkau Architects",
+  "year": 2024,
+  "era": "2020-2026",
+  "city": "Victoria",
+  "country": "Canada",
+  "canadian": true,
+  "type": "house",
+  "note": "2026 GG Medal; recent Patkau house for a comparison with their 1990s work.",
+  "lenses": [
+   "site",
+   "tectonics",
+   "light"
+  ],
+  "rounds": [
+   "section",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "RAIC: 2026 Governor General's Medals in Architecture",
+   "url": "https://raic.org/news/the-2026-governor-generals-medals-in-architecture-honour-exceptional-building-across-canada/"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://patkau.ca"
+ },
+ {
+  "key": "brockcommons",
+  "name": "Brock Commons Tallwood House",
+  "architect": "Acton Ostry Architects",
+  "year": 2017,
+  "era": "2000-2019",
+  "city": "Vancouver",
+  "country": "Canada",
+  "canadian": true,
+  "type": "student housing / mass timber",
+  "note": "An 18-storey hybrid timber tower that looks completely ordinary; asks whether structural innovation must be visible.",
+  "lenses": [
+   "tectonics",
+   "order"
+  ],
+  "rounds": [
+   "section",
+   "detail"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: Brock Commons Tallwood House",
+   "url": "https://en.wikipedia.org/wiki/Brock_Commons_Tallwood_House"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ABrock_Commons_Tallwood_House%2C_UBC_-_end_elevation_from_the_lawn.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ABrock_Commons_Tallwood_House%2C_UBC_-_long_elevation_from_a_parkade_roof.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ABrock_Commons_Tallwood_House%2C_UBC_-_window_and_panel_detail.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "widc",
+  "name": "Wood Innovation and Design Centre",
+  "architect": "Michael Green Architecture",
+  "year": 2014,
+  "era": "2000-2019",
+  "city": "Prince George, BC",
+  "country": "Canada",
+  "canadian": true,
+  "type": "institutional / mass timber",
+  "note": "Early tall all-wood building; expressed glulam and CLT, legible timber tectonics.",
+  "lenses": [
+   "tectonics",
+   "order"
+  ],
+  "rounds": [
+   "detail",
+   "section"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Wood Innovation and Design Centre",
+   "url": "https://en.wikipedia.org/wiki/Wood_Innovation_and_Design_Centre"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://mg-architecture.ca"
+ },
+ {
+  "key": "vanhouse",
+  "name": "Vancouver House",
+  "architect": "Bjarke Ingels Group with DIALOG",
+  "year": 2020,
+  "era": "2020-2026",
+  "city": "Vancouver",
+  "country": "Canada",
+  "canadian": true,
+  "type": "residential tower",
+  "note": "A tower that twists from triangle to rectangle at the bridge; Instagram icon or genuine site response? Deliberately divisive.",
+  "lenses": [
+   "form",
+   "site"
+  ],
+  "rounds": [
+   "plan"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: Vancouver House",
+   "url": "https://en.wikipedia.org/wiki/Vancouver_House"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A2021-08-08_Vancouver_%2851621665392%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A2021-08-08_Vancouver_%2851623360600%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AThe_Tower_Rises%2C_Vancouver_House%2C_Vancouver.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "woodwards",
+  "name": "Woodward's redevelopment",
+  "architect": "Henriquez Partners Architects",
+  "year": 2010,
+  "era": "2000-2019",
+  "city": "Vancouver",
+  "country": "Canada",
+  "canadian": true,
+  "type": "mixed-use / social housing",
+  "note": "Social and market housing, a university and a covered atrium in the Downtown Eastside; ethics vs. aesthetics.",
+  "lenses": [
+   "use",
+   "site",
+   "order"
+  ],
+  "rounds": [
+   "plan",
+   "section"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Canadian Architect: Constructing Vancouver, Ian Gillespie and Gregory Henriquez",
+   "url": "https://www.canadianarchitect.com/constructing-vancouver-the-role-of-the-patron-a-conversation-with-ian-gillespie-and-gregory-henriqu/"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A2016_366_237_Woodward%27s_%2829212113255%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ADominion_and_Woodwards_Buildings_Vancouver.JPG",
+   "https://commons.wikimedia.org/wiki/File%3ANew_Woodward%27s_Building_Vancouver_2009.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "vpl",
+  "name": "Vancouver Public Library, Central Branch (Library Square)",
+  "architect": "Moshe Safdie with DA Architects",
+  "year": 1995,
+  "era": "1975-1999",
+  "city": "Vancouver",
+  "country": "Canada",
+  "canadian": true,
+  "type": "library",
+  "note": "Safdie's Colosseum-like library; populist and loved by the public, often mocked by critics. Tests a stated favourite.",
+  "lenses": [
+   "form",
+   "space",
+   "use"
+  ],
+  "rounds": [
+   "plan",
+   "interior"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: Vancouver Public Library",
+   "url": "https://en.wikipedia.org/wiki/Vancouver_Public_Library"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A2016_366_288_Looming_%2829699558584%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AChaldecott_Park_2026.JPG",
+   "https://commons.wikimedia.org/wiki/File%3AChild_sitting_near_totem_pole_VPL_14080.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "brickhouse",
+  "name": "Brick House",
+  "architect": "D'Arcy Jones Architects",
+  "year": 2025,
+  "era": "2020-2026",
+  "city": "Vancouver",
+  "country": "Canada",
+  "canadian": true,
+  "type": "house",
+  "note": "Record Houses 2026: a surprising split-level brick house; current West Coast residential craft.",
+  "lenses": [
+   "order",
+   "tectonics",
+   "space"
+  ],
+  "rounds": [
+   "section",
+   "plan",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Architectural Record: Record Houses 2026, Brick House",
+   "url": "https://www.architecturalrecord.com/articles/18385-in-vancouver-darcy-jones-architects-designs-a-surprising-split-level-residence"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://www.architecturalrecord.com/articles/18385-in-vancouver-darcy-jones-architects-designs-a-surprising-split-level-residence"
+ },
+ {
+  "key": "roythomson",
+  "name": "Roy Thomson Hall",
+  "architect": "Arthur Erickson",
+  "year": 1982,
+  "era": "1975-1999",
+  "city": "Toronto",
+  "country": "Canada",
+  "canadian": true,
+  "type": "concert hall",
+  "note": "Glass-netted drum of a concert hall; Erickson at his most corporate. Compare with MOA and SFU.",
+  "lenses": [
+   "form",
+   "space"
+  ],
+  "rounds": [
+   "section",
+   "interior"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: Roy Thomson Hall",
+   "url": "https://en.wikipedia.org/wiki/Roy_Thomson_Hall"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ACatherine_O%27Hara_Plate_at_Roy_Thomson_Hall.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACente-ville_de_Toronto_downtown_%284532545684%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACN_Tower_%285572784721%29.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "massey",
+  "name": "Massey College",
+  "architect": "Ron Thom",
+  "year": 1963,
+  "era": "1945-1975",
+  "city": "Toronto",
+  "country": "Canada",
+  "canadian": true,
+  "type": "academic / residential",
+  "note": "An Oxbridge quad made modern; brick, oak and Arts-and-Crafts detail. Tests appetite for crafted, romantic modernism.",
+  "lenses": [
+   "order",
+   "tectonics",
+   "atmos"
+  ],
+  "rounds": [
+   "plan",
+   "detail",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Massey College",
+   "url": "https://en.wikipedia.org/wiki/Massey_College,_Toronto"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ASarah_Hall_Massey_College.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AMassey_College_in_the_University_of_Toronto_-_51289141839.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AMassey_College%2C_University_of_Toronto.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "scarborough",
+  "name": "Scarborough College (UTSC Science and Humanities wings)",
+  "architect": "John Andrews",
+  "year": 1966,
+  "era": "1945-1975",
+  "city": "Toronto",
+  "country": "Canada",
+  "canadian": true,
+  "type": "academic / megastructure",
+  "note": "Stepped concrete megastructure along a ravine; brutalism that some see as heroic, others as bleak.",
+  "lenses": [
+   "form",
+   "site",
+   "tectonics"
+  ],
+  "rounds": [
+   "section"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: University of Toronto Scarborough",
+   "url": "https://en.wikipedia.org/wiki/University_of_Toronto_Scarborough"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A2011_U_of_T_Scarborough_Campus_%28Highland_Creek%29_%287938675216%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A2011_U_of_T_Scarborough_Campus_%28Highland_Creek%29_%287938683750%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A2011_UTSC_-_The_Andrews_Building_%28Highland_Creek%29_%287938674242%29.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "osc",
+  "name": "Ontario Science Centre",
+  "architect": "Raymond Moriyama",
+  "year": 1969,
+  "era": "1945-1975",
+  "city": "Toronto",
+  "country": "Canada",
+  "canadian": true,
+  "type": "museum",
+  "note": "Buildings stepping down a ravine connected by bridges and escalators; closed in 2024 amid a fight over its future.",
+  "lenses": [
+   "site",
+   "space",
+   "form"
+  ],
+  "rounds": [
+   "section",
+   "plan"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: RAIC Journal, Why Raymond Moriyama Matters",
+   "url": "https://canadianarchitect.com/why-raymond-moriyama-matters/"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AOntario_Science_Centre_at_Harbourfront_Centre.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)",
+  "image_fallback": "https://commons.wikimedia.org/wiki/Category:Ontario_Science_Centre"
+ },
+ {
+  "key": "sharpcentre",
+  "name": "Sharp Centre for Design, OCAD",
+  "architect": "Will Alsop with Robbie/Young + Wright",
+  "year": 2004,
+  "era": "2000-2019",
+  "city": "Toronto",
+  "country": "Canada",
+  "canadian": true,
+  "type": "academic",
+  "note": "A pixelated tabletop on coloured stilts above an old building; joyful or gimmicky?",
+  "lenses": [
+   "form",
+   "site"
+  ],
+  "rounds": [
+   "section"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: Sharp Centre for Design",
+   "url": "https://en.wikipedia.org/wiki/Sharp_Centre_for_Design"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ASharp_Centre_for_Design_-_fragment_of_facade.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AFragment_of_Sharp_Centre_for_Design%2C_Toronto.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ASharp_Centre_for_Design_in_Monochrome.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "daniels",
+  "name": "Daniels Faculty, One Spadina",
+  "architect": "NADAAA with Adamson Associates and ERA",
+  "year": 2017,
+  "era": "2000-2019",
+  "city": "Toronto",
+  "country": "Canada",
+  "canadian": true,
+  "type": "academic / heritage addition",
+  "note": "Gothic revival building plus a new north wing with a folding concrete roof over studios; additions and daylight.",
+  "lenses": [
+   "light",
+   "space",
+   "order"
+  ],
+  "rounds": [
+   "section",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: John H. Daniels Faculty of Architecture, Landscape, and Design",
+   "url": "https://en.wikipedia.org/wiki/John_H._Daniels_Faculty_of_Architecture,_Landscape,_and_Design"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://www.nadaaa.com"
+ },
+ {
+  "key": "acehotel",
+  "name": "Ace Hotel Toronto",
+  "architect": "Shim-Sutcliffe Architects with Atelier Ace",
+  "year": 2022,
+  "era": "2020-2026",
+  "city": "Toronto",
+  "country": "Canada",
+  "canadian": true,
+  "type": "hotel / interior",
+  "note": "2026 GG Medal: brick and exposed concrete arches; hospitality interiors with real tectonic depth.",
+  "lenses": [
+   "tectonics",
+   "atmos",
+   "space"
+  ],
+  "rounds": [
+   "interior",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "RAIC: 2026 Governor General's Medals in Architecture",
+   "url": "https://raic.org/news/the-2026-governor-generals-medals-in-architecture-honour-exceptional-building-across-canada/"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://shim-sutcliffe.com"
+ },
+ {
+  "key": "doubleduplex",
+  "name": "Double Duplex",
+  "architect": "Batay-Csorba Architects",
+  "year": 2017,
+  "era": "2000-2019",
+  "city": "Toronto",
+  "country": "Canada",
+  "canadian": true,
+  "type": "multi-unit housing",
+  "note": "Two stacked units on a narrow Toronto lot with a carved, rippled brick façade; missing-middle housing with flair.",
+  "lenses": [
+   "form",
+   "use",
+   "tectonics"
+  ],
+  "rounds": [
+   "plan",
+   "section",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: Design With Type, Double Duplex",
+   "url": "https://canadianarchitect.com/design-with-type/"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://canadianarchitect.com/design-with-type/"
+ },
+ {
+  "key": "kingcitylib",
+  "name": "King City Public Library and Seniors Centre",
+  "architect": "Kongats Architects",
+  "year": 2023,
+  "era": "2020-2026",
+  "city": "King City, Ontario",
+  "country": "Canada",
+  "canadian": true,
+  "type": "library / community",
+  "note": "2024 GG Medal: a small-town library with a sculpted roofscape and generous daylight.",
+  "lenses": [
+   "light",
+   "form",
+   "use"
+  ],
+  "rounds": [
+   "section",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: 2024 Governor General's Medals in Architecture",
+   "url": "https://canadianarchitect.com/2024-governor-generals-medals-in-architecture/"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://canadianarchitect.com/2024-governor-generals-medals-in-architecture/"
+ },
+ {
+  "key": "spiritgarden",
+  "name": "Spirit Garden, Prince Arthur's Landing",
+  "architect": "Brook McIlroy with Ryan Gorrie",
+  "year": 2011,
+  "era": "2000-2019",
+  "city": "Thunder Bay",
+  "country": "Canada",
+  "canadian": true,
+  "type": "landscape / pavilion",
+  "note": "Anishinaabe-informed timber pavilion and gathering circle on the waterfront; Indigenous placemaking in a public park.",
+  "lenses": [
+   "site",
+   "tectonics",
+   "use"
+  ],
+  "rounds": [
+   "detail",
+   "plan"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: RAIC Journal, The Power of Indigenous Placemaking",
+   "url": "https://www.canadianarchitect.com/raic-journal-power-indigenous-placemaking/"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://www.canadianarchitect.com/raic-journal-power-indigenous-placemaking/"
+ },
+ {
+  "key": "nac",
+  "name": "National Arts Centre renewal",
+  "architect": "Diamond Schmitt Architects (renewal); Fred Lebensold / ARCOP (1969)",
+  "year": 2017,
+  "era": "2000-2019",
+  "city": "Ottawa",
+  "country": "Canada",
+  "canadian": true,
+  "type": "performing arts / addition",
+  "note": "A glass-and-timber lantern added to a hexagonal brutalist complex; does the addition flatter or erase?",
+  "lenses": [
+   "form",
+   "light",
+   "site"
+  ],
+  "rounds": [
+   "plan",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: National Arts Centre",
+   "url": "https://en.wikipedia.org/wiki/National_Arts_Centre"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ANational_Arts_Centre%2C_Ottawa_%2814579914488%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ANational_Arts_Centre%2C_Ottawa_%2839174777942%29.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "kiweki",
+  "name": "Kìwekì Point",
+  "architect": "Patkau Architects",
+  "year": 2025,
+  "era": "2020-2026",
+  "city": "Ottawa",
+  "country": "Canada",
+  "canadian": true,
+  "type": "landscape / commemorative",
+  "note": "2026 GG Medal: lookout and landscape on the Ottawa River, a sacred Algonquin Anishinaabe site.",
+  "lenses": [
+   "site",
+   "atmos"
+  ],
+  "rounds": [
+   "plan",
+   "section"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "RAIC: 2026 Governor General's Medals in Architecture",
+   "url": "https://raic.org/news/the-2026-governor-generals-medals-in-architecture-honour-exceptional-building-across-canada/"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AParliament_Hill_at_sunset%2C_from_K%C3%ACwek%C3%AC_Point.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AParliament_Hill_View_from_Gatineau_Kiweki_Point.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AGatineau_Kiweki_Point_view_Parliament_Hill.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "placebonaventure",
+  "name": "Place Bonaventure",
+  "architect": "Ray Affleck / ARCOP",
+  "year": 1967,
+  "era": "1945-1975",
+  "city": "Montreal",
+  "country": "Canada",
+  "canadian": true,
+  "type": "megastructure / mixed-use",
+  "note": "Corrugated-concrete megastructure with a rooftop hotel garden; Expo-era urbanism, hard to love from the street.",
+  "lenses": [
+   "tectonics",
+   "use",
+   "order"
+  ],
+  "rounds": [
+   "section"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: Place Bonaventure",
+   "url": "https://en.wikipedia.org/wiki/Place_Bonaventure"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ABonaventure_2026-01-27_800_DLG.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ABonaventure_2026-01-27_Porte_M%C3%A9tro_REM.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ABonaventure_2026-01-27_Service_en_cas_interruption_REM.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "nunsisland",
+  "name": "Nuns' Island Esso Station",
+  "architect": "Ludwig Mies van der Rohe",
+  "year": 1969,
+  "era": "1945-1975",
+  "city": "Montreal",
+  "country": "Canada",
+  "canadian": true,
+  "type": "small civic / gas station (now community centre)",
+  "note": "A Miesian gas station: the whole system of steel and glass at the smallest scale. Perfect detail round.",
+  "lenses": [
+   "order",
+   "tectonics"
+  ],
+  "rounds": [
+   "detail",
+   "plan"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Nuns' Island gas station",
+   "url": "https://en.wikipedia.org/wiki/Nuns%27_Island_gas_station"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://commons.wikimedia.org/wiki/Category:Nuns%27_Island_gas_station"
+ },
+ {
+  "key": "lassonde",
+  "name": "Pavillon Pierre Lassonde, Musée national des beaux-arts du Québec",
+  "architect": "OMA with Provencher_Roy",
+  "year": 2016,
+  "era": "2000-2019",
+  "city": "Quebec City",
+  "country": "Canada",
+  "canadian": true,
+  "type": "art gallery",
+  "note": "Three stacked glass galleries, each smaller and cantilevered, stepping toward the park.",
+  "lenses": [
+   "form",
+   "order",
+   "light"
+  ],
+  "rounds": [
+   "section"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Musée national des beaux-arts du Québec",
+   "url": "https://en.wikipedia.org/wiki/Mus%C3%A9e_national_des_beaux-arts_du_Qu%C3%A9bec"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AExposition_dans_le_Mus%C3%A9e_national_des_beaux-arts_du_Qu%C3%A9bec_02.tif",
+   "https://commons.wikimedia.org/wiki/File%3AExposition_dans_le_Mus%C3%A9e_national_des_beaux-arts_du_Qu%C3%A9bec_03.tif",
+   "https://commons.wikimedia.org/wiki/File%3AExposition_dans_le_Mus%C3%A9e_national_des_beaux-arts_du_Qu%C3%A9bec_04.tif"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "gillesvigneault",
+  "name": "Salle Gilles-Vigneault",
+  "architect": "Atelier TAG with Jodoin Lamarre Pratte",
+  "year": 2017,
+  "era": "2000-2019",
+  "city": "Saint-Jérôme, Quebec",
+  "country": "Canada",
+  "canadian": true,
+  "type": "performing arts",
+  "note": "GG Medal: wood-lined hall inserted behind a church, with a carefully tuned public lobby; Quebec acoustic craft.",
+  "lenses": [
+   "atmos",
+   "space",
+   "tectonics"
+  ],
+  "rounds": [
+   "interior",
+   "section"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: Governor General's Medal Winner, Gilles-Vigneault Performance Hall",
+   "url": "https://canadianarchitect.com/governor-generals-medal-winner-gilles-vigneault-performance-hall/"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://canadianarchitect.com/governor-generals-medal-winner-gilles-vigneault-performance-hall/"
+ },
+ {
+  "key": "900stjacques",
+  "name": "900 Saint-Jacques",
+  "architect": "Chevalier Morales and Brian Elsden Burrows (Le Groupe Architex)",
+  "year": 2024,
+  "era": "2020-2026",
+  "city": "Montreal",
+  "country": "Canada",
+  "canadian": true,
+  "type": "housing / mixed-use",
+  "note": "2025 CA Award and 2026 GG Medal: recent Montreal urban housing; a test of quiet urban fabric versus icon.",
+  "lenses": [
+   "order",
+   "use",
+   "site"
+  ],
+  "rounds": [
+   "plan",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: 2025 Awards of Excellence jury comments",
+   "url": "https://canadianarchitect.com/contextual-innovation-jury-comments-on-the-2025-canadian-architect-awards-of-excellence/"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A900_Saint-Jacques_-_2025-04-13.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A900_Saint-Jacques_-_2025-06-22.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A900_Saint-Jacques_-_2025-07-26_-_01.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "halifaxlib",
+  "name": "Halifax Central Library",
+  "architect": "schmidt hammer lassen with Fowler Bauld & Mitchell",
+  "year": 2014,
+  "era": "2000-2019",
+  "city": "Halifax",
+  "country": "Canada",
+  "canadian": true,
+  "type": "library",
+  "note": "Stacked, cantilevered glass boxes with a rooftop reading terrace; adored public room.",
+  "lenses": [
+   "form",
+   "space",
+   "use"
+  ],
+  "rounds": [
+   "section",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: Governor General's Medal Winner, Halifax Central Library",
+   "url": "https://www.canadianarchitect.com/governor-generals-halifax/"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AHalifax_central_library_Oct2014_front.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AHalifax_Central_Library_snow.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACentral_library%2C_Halifax_-_geograph.org.uk_-_4781238.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "twohulls",
+  "name": "Two Hulls House",
+  "architect": "MacKay-Lyons Sweetapple Architects",
+  "year": 2011,
+  "era": "2000-2019",
+  "city": "Nova Scotia",
+  "country": "Canada",
+  "canadian": true,
+  "type": "house",
+  "note": "Two shed-like hulls raised on piers over a beach; regional modernism with boat-building logic.",
+  "lenses": [
+   "site",
+   "tectonics",
+   "order"
+  ],
+  "rounds": [
+   "section",
+   "detail",
+   "plan"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: Governor General's Medal Winner, Two Hulls House",
+   "url": "https://www.canadianarchitect.com/governor-general-two-hulls-house-mackay-lyons-sweetapple/"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ATwo_Hulls_House.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AThe_Nova_Scotia_minstrel_%28IA_novascotiaminstr00cowd%29.pdf",
+   "https://commons.wikimedia.org/wiki/File%3AGenealogical_sketch_of_the_Nova_Scotia_Eatons_%28microform%29_%28IA_cihm_09070%29.pdf"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "rabbitsnare",
+  "name": "Rabbit Snare Gorge",
+  "architect": "Omar Gandhi Architect",
+  "year": 2014,
+  "era": "2000-2019",
+  "city": "Inverness, Cape Breton",
+  "country": "Canada",
+  "canadian": true,
+  "type": "cabin",
+  "note": "Tall thin shingled cabin in a gorge; vertical extrusion of a gabled silhouette.",
+  "lenses": [
+   "form",
+   "site",
+   "atmos"
+  ],
+  "rounds": [
+   "section",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Canadian Architect: Governor General's Medal Winner, Rabbit Snare Gorge",
+   "url": "https://www.canadianarchitect.com/governor-general-rabbit-snare-gorge-omar-gandhi/"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://www.canadianarchitect.com/governor-general-rabbit-snare-gorge-omar-gandhi/"
+ },
+ {
+  "key": "igloochurch",
+  "name": "Our Lady of Victory Church (Igloo Church)",
+  "architect": "Brother Maurice Larocque (builder)",
+  "year": 1960,
+  "era": "1945-1975",
+  "city": "Inuvik",
+  "country": "Canada",
+  "canadian": true,
+  "type": "sacred / vernacular",
+  "note": "Dome church on permafrost with a separate interior structure; northern ingenuity, kitsch or both?",
+  "lenses": [
+   "form",
+   "tectonics",
+   "site"
+  ],
+  "rounds": [
+   "section"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: Igloo Church",
+   "url": "https://en.wikipedia.org/wiki/Igloo_Church"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AF2168827.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AFront_view_of_Our_Lady_of_Victory_Church%2C_Inuvik%2C_NT.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AHwy_5_to_Inuvik_-_the_Dempster_Hwy._Church_in_Inuvik_%285856972809%29.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "thebow",
+  "name": "The Bow",
+  "architect": "Foster + Partners with Zeidler",
+  "year": 2012,
+  "era": "2000-2019",
+  "city": "Calgary",
+  "country": "Canada",
+  "canadian": true,
+  "type": "office tower",
+  "note": "Crescent-plan diagrid tower; skyline icon of the oil economy. Tests whether corporate polish appeals.",
+  "lenses": [
+   "form",
+   "tectonics"
+  ],
+  "rounds": [
+   "plan"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: The Bow (skyscraper)",
+   "url": "https://en.wikipedia.org/wiki/The_Bow_(skyscraper)"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AThe_Bow%2C_Calgary%2C_east_view_20240819_1.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AThe_Bow_%28Calgary%29_July_3_2009.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "parthenon",
+  "name": "Parthenon",
+  "architect": "Iktinos and Kallikrates (Phidias, sculptor)",
+  "year": -438,
+  "era": "antiquity (to 500)",
+  "city": "Athens",
+  "country": "Greece",
+  "canadian": false,
+  "type": "temple",
+  "note": "Optical refinements (entasis, curvature) prove that order is adjusted by eye, not by rule.",
+  "lenses": [
+   "order",
+   "form",
+   "tectonics"
+  ],
+  "rounds": [
+   "detail",
+   "plan"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Parthenon",
+   "url": "https://en.wikipedia.org/wiki/Parthenon"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A%2B_1987_wurde_die_Akropolis_Athens_Teil_des_UNESCO-Welterbes._32.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A%2B_1987_wurde_die_Akropolis_Athens_Teil_des_UNESCO-Welterbes._33.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A%2B_1987_wurde_die_Akropolis_Athens_Teil_des_UNESCO-Welterbes._34.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "ise",
+  "name": "Ise Grand Shrine",
+  "architect": "Unknown (rebuilt every 20 years)",
+  "year": 690,
+  "era": "500-1750",
+  "city": "Ise",
+  "country": "Japan",
+  "canadian": false,
+  "type": "sacred",
+  "note": "Ritually rebuilt timber; authenticity as process, not material. Detail round on joinery and thatch.",
+  "lenses": [
+   "tectonics",
+   "atmos",
+   "site"
+  ],
+  "rounds": [
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Ise Grand Shrine",
+   "url": "https://en.wikipedia.org/wiki/Ise_Grand_Shrine"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A20260105kaiken01.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A500px_photo_%28188687415%29.jpeg",
+   "https://commons.wikimedia.org/wiki/File%3A58th_rebuilding_of_Ise_Shrine.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "hagiasophia",
+  "name": "Hagia Sophia",
+  "architect": "Anthemius of Tralles and Isidore of Miletus",
+  "year": 537,
+  "era": "500-1750",
+  "city": "Istanbul",
+  "country": "Turkey",
+  "canadian": false,
+  "type": "sacred",
+  "note": "A dome that seems to float on a ring of windows; light dissolving structure.",
+  "lenses": [
+   "light",
+   "space",
+   "tectonics"
+  ],
+  "rounds": [
+   "section",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Hagia Sophia",
+   "url": "https://en.wikipedia.org/wiki/Hagia_Sophia"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A17th_century_Picatrix_man_Istanbul%2C_Hagia_Sophia_2443_fol_84r.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A20231005_Replica_of_Hagia_Sophia_in_the_Window_of_the_World.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A20260211_Istanbul_03_%2822810%29.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "thoronet",
+  "name": "Le Thoronet Abbey",
+  "architect": "Cistercian builders",
+  "year": 1175,
+  "era": "500-1750",
+  "city": "Le Thoronet",
+  "country": "France",
+  "canadian": false,
+  "type": "sacred / monastery",
+  "note": "Austere stone and raking light; the root of Pawson-style minimalism.",
+  "lenses": [
+   "light",
+   "atmos",
+   "tectonics"
+  ],
+  "rounds": [
+   "interior",
+   "section"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Le Thoronet Abbey",
+   "url": "https://en.wikipedia.org/wiki/Le_Thoronet_Abbey"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AGrundriss_Thoronet.png",
+   "https://commons.wikimedia.org/wiki/File%3ALucien_B%C3%A9gule_-_L%27abbaye_de_Fontenay_et_l%27architecture_cistercienne_page_097.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AThoronetPlanAbbaye.png"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "chartres",
+  "name": "Chartres Cathedral",
+  "architect": "Unknown master builders",
+  "year": 1220,
+  "era": "500-1750",
+  "city": "Chartres",
+  "country": "France",
+  "canadian": false,
+  "type": "sacred",
+  "note": "Flying buttresses let the wall become coloured glass; structure in service of light.",
+  "lenses": [
+   "light",
+   "tectonics",
+   "order"
+  ],
+  "rounds": [
+   "section",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Chartres Cathedral",
+   "url": "https://en.wikipedia.org/wiki/Chartres_Cathedral"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ASouth_rose_window_of_Chartres_Cathedral_crop1m.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ASouth_rose_window_of_Chartres_Cathedral_crop1.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ASouth_rose_window_of_Chartres_Cathedral.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "alhambra",
+  "name": "Alhambra, Court of the Lions",
+  "architect": "Nasrid builders",
+  "year": 1380,
+  "era": "500-1750",
+  "city": "Granada",
+  "country": "Spain",
+  "canadian": false,
+  "type": "palace / courtyard",
+  "note": "Water, muqarnas and thin columns; ornament as atmosphere.",
+  "lenses": [
+   "atmos",
+   "order",
+   "light"
+  ],
+  "rounds": [
+   "plan",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Alhambra",
+   "url": "https://en.wikipedia.org/wiki/Alhambra"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ACourt_of_the_Lions%2C_Alhambra_by_Juan_Laurent.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACourt_of_the_Lions_%285533207403%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A1911_Britannica-Architecture-Court_of_the_Lions.png"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "laurentian",
+  "name": "Laurentian Library vestibule",
+  "architect": "Michelangelo",
+  "year": 1559,
+  "era": "500-1750",
+  "city": "Florence",
+  "country": "Italy",
+  "canadian": false,
+  "type": "library / interior",
+  "note": "Mannerist stair spilling into a cramped vestibule; rule-breaking classicism.",
+  "lenses": [
+   "form",
+   "space",
+   "order"
+  ],
+  "rounds": [
+   "interior",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Laurentian Library",
+   "url": "https://en.wikipedia.org/wiki/Laurentian_Library"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ABiblioteca_medicea_laurenziana_sala_lettura_moderna.JPG",
+   "https://commons.wikimedia.org/wiki/File%3AFlorence_Biblioteca-Medicea-Laurenziana_Plutei-32.16_f-382v.png",
+   "https://commons.wikimedia.org/wiki/File%3ABiblioteca_Medicea_Laurenziana_-_panoramio.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "rotonda",
+  "name": "Villa La Rotonda",
+  "architect": "Andrea Palladio",
+  "year": 1570,
+  "era": "500-1750",
+  "city": "Vicenza",
+  "country": "Italy",
+  "canadian": false,
+  "type": "house / villa",
+  "note": "Perfect four-fold symmetry on a hill; the plan as an ideal.",
+  "lenses": [
+   "order",
+   "site",
+   "form"
+  ],
+  "rounds": [
+   "plan"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Villa La Rotonda",
+   "url": "https://en.wikipedia.org/wiki/Villa_La_Rotonda"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A%22La_Rotonda%22.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A09-Villa-Rotonda-Palladio.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AVilla_rotonda.JPG"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "katsura",
+  "name": "Katsura Imperial Villa",
+  "architect": "Prince Toshihito and Toshitada (builders)",
+  "year": 1620,
+  "era": "500-1750",
+  "city": "Kyoto",
+  "country": "Japan",
+  "canadian": false,
+  "type": "villa / garden",
+  "note": "Staggered 'flying geese' plan and modular tatami; admired by Gropius and Taut.",
+  "lenses": [
+   "order",
+   "site",
+   "space"
+  ],
+  "rounds": [
+   "plan",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Katsura Imperial Villa",
+   "url": "https://en.wikipedia.org/wiki/Katsura_Imperial_Villa"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A%28Wooden_structure_in_pond_outside_Sh%C5%8Dkintei_in_Katsura_Imperial_Villa%2C_Japan%29_-_DPLA_-_4dae02e5e8d1dd21841f166bee7d9aec.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A20231005_Replica_of_the_Katsura_Imperial_Villa_in_the_Window_of_the_World.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AKatsura_Gepparo.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "sancarlino",
+  "name": "San Carlo alle Quattro Fontane",
+  "architect": "Francesco Borromini",
+  "year": 1641,
+  "era": "500-1750",
+  "city": "Rome",
+  "country": "Italy",
+  "canadian": false,
+  "type": "sacred",
+  "note": "Undulating façade and an oval coffered dome in a tiny site; geometric invention.",
+  "lenses": [
+   "form",
+   "light",
+   "order"
+  ],
+  "rounds": [
+   "plan",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: San Carlo alle Quattro Fontane",
+   "url": "https://en.wikipedia.org/wiki/San_Carlo_alle_Quattro_Fontane"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ACripta_in_San_Carlo_alle_Quattro_Fontane.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACripta_San_Carlino_01.JPG",
+   "https://commons.wikimedia.org/wiki/File%3ACripta_San_Carlino_02.JPG"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "soane",
+  "name": "Sir John Soane's Museum",
+  "architect": "Sir John Soane",
+  "year": 1824,
+  "era": "1750-1900",
+  "city": "London",
+  "country": "UK",
+  "canadian": false,
+  "type": "house / museum interior",
+  "note": "Top-lit, mirrored, collected interiors; layered light in a London terrace.",
+  "lenses": [
+   "light",
+   "space",
+   "atmos"
+  ],
+  "rounds": [
+   "interior",
+   "section"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Sir John Soane's Museum",
+   "url": "https://en.wikipedia.org/wiki/Sir_John_Soane%27s_Museum"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ASoane_Museum_2.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ASoane_Museum_3.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "stegenevieve",
+  "name": "Bibliothèque Sainte-Geneviève",
+  "architect": "Henri Labrouste",
+  "year": 1851,
+  "era": "1750-1900",
+  "city": "Paris",
+  "country": "France",
+  "canadian": false,
+  "type": "library",
+  "note": "Cast-iron arches inside a masonry box; early exposed iron structure.",
+  "lenses": [
+   "tectonics",
+   "order",
+   "light"
+  ],
+  "rounds": [
+   "section",
+   "interior",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Bibliothèque Sainte-Geneviève",
+   "url": "https://en.wikipedia.org/wiki/Biblioth%C3%A8que_Sainte-Genevi%C3%A8ve"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ABiblioth%C3%A8que_Sainte-Genevi%C3%A8ve_by_Piyanist_-_Wikimania_2026_Tour_Event_%288%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ABiblioth%C3%A8que_Sainte-Genevi%C3%A8ve_by_Piyanist_-_Wikimania_2026_Tour_Event_%281%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ABiblioth%C3%A8que_Sainte-Genevi%C3%A8ve_by_Piyanist_-_Wikimania_2026_Tour_Event.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)",
+  "image_fallback": "https://commons.wikimedia.org/wiki/Category:Biblioth%C3%A8que_Sainte-Genevi%C3%A8ve"
+ },
+ {
+  "key": "sagrada",
+  "name": "Basílica de la Sagrada Família",
+  "architect": "Antoni Gaudí; completion by Jordi Faulí",
+  "year": 2026,
+  "era": "2020-2026",
+  "city": "Barcelona",
+  "country": "Spain",
+  "canadian": false,
+  "type": "sacred",
+  "note": "Tower of Jesus topped out in 2026, a century after Gaudí died; genius, kitsch, or a building finished by committee?",
+  "lenses": [
+   "form",
+   "light",
+   "tectonics"
+  ],
+  "rounds": [
+   "interior",
+   "section"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Architectural Record: La Sagrada Familia by Jordi Faulí",
+   "url": "https://www.architecturalrecord.com/articles/7694-la-sagrada-familia-by-jordi-faul%C3%AE-and-anoche"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ASagrada_Familia_March_2015-10a.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ASagrada_Familia_March_2015-19bw.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ABarcelona_-_Exterior_of_the_Apse_of_the_Sagrada_Fam%C3%ADlia_-_Western_exposure.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "robie",
+  "name": "Robie House",
+  "architect": "Frank Lloyd Wright",
+  "year": 1910,
+  "era": "1900-1945",
+  "city": "Chicago",
+  "country": "USA",
+  "canadian": false,
+  "type": "house",
+  "note": "Prairie School horizontals and cantilevered eaves; the plan opened around a hearth. Prairie relevance.",
+  "lenses": [
+   "order",
+   "form",
+   "space"
+  ],
+  "rounds": [
+   "plan",
+   "section"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Robie House",
+   "url": "https://en.wikipedia.org/wiki/Frederick_C._Robie_House"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AP1050093_%283642630761%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AP1060290_%2814241948088%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ARobie_House_Chicago_003.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "savoye",
+  "name": "Villa Savoye",
+  "architect": "Le Corbusier",
+  "year": 1931,
+  "era": "1900-1945",
+  "city": "Poissy",
+  "country": "France",
+  "canadian": false,
+  "type": "house",
+  "note": "The five points as a manifesto; ramp, pilotis, ribbon window.",
+  "lenses": [
+   "order",
+   "form",
+   "space"
+  ],
+  "rounds": [
+   "plan",
+   "section"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Villa Savoye",
+   "url": "https://en.wikipedia.org/wiki/Villa_Savoye"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ACartello_Patrimonio_xx_secolo.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACartello_stradale_in_Rue_de_Villiers.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ALes_heures_claires...%5E1_-_Flickr_-_Biscarotte.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "villamuller",
+  "name": "Villa Müller",
+  "architect": "Adolf Loos",
+  "year": 1930,
+  "era": "1900-1945",
+  "city": "Prague",
+  "country": "Czech Republic",
+  "canadian": false,
+  "type": "house",
+  "note": "Raumplan: rooms at different heights interlock; a section-driven interior.",
+  "lenses": [
+   "space",
+   "order",
+   "atmos"
+  ],
+  "rounds": [
+   "section",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Villa Müller",
+   "url": "https://en.wikipedia.org/wiki/Villa_M%C3%BCller"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AMullerova_vila.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AMullerovavila1.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AMullerovavila2.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (picked from the building's Commons category)",
+  "image_fallback": "https://commons.wikimedia.org/wiki/Category:Villa_M%C3%BCller"
+ },
+ {
+  "key": "maisonverre",
+  "name": "Maison de Verre",
+  "architect": "Pierre Chareau with Bernard Bijvoet",
+  "year": 1932,
+  "era": "1900-1945",
+  "city": "Paris",
+  "country": "France",
+  "canadian": false,
+  "type": "house / clinic",
+  "note": "Glass-block wall and bespoke steel fittings; the detail as the architecture.",
+  "lenses": [
+   "tectonics",
+   "light",
+   "use"
+  ],
+  "rounds": [
+   "detail",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Maison de Verre",
+   "url": "https://en.wikipedia.org/wiki/Maison_de_Verre"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AMaison_de_verre_Chareau.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (picked from the building's Commons category)",
+  "image_fallback": "https://commons.wikimedia.org/wiki/Category:Maison_de_Verre"
+ },
+ {
+  "key": "casadelfascio",
+  "name": "Casa del Fascio",
+  "architect": "Giuseppe Terragni",
+  "year": 1936,
+  "era": "1900-1945",
+  "city": "Como",
+  "country": "Italy",
+  "canadian": false,
+  "type": "civic",
+  "note": "Rationalist masterpiece of proportion built for a fascist party; can form be judged apart from meaning?",
+  "lenses": [
+   "order",
+   "form"
+  ],
+  "rounds": [
+   "plan",
+   "detail"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: Casa del Fascio",
+   "url": "https://en.wikipedia.org/wiki/Casa_del_Fascio_(Como)"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ACasa_del_Fascio_%28Como%29_%2826874234618%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACasa_del_Fascio%2C_Como%2C_interior.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACasa_del_Fascio_%28Como%29_%2840036512774%29.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "mairea",
+  "name": "Villa Mairea",
+  "architect": "Alvar Aalto",
+  "year": 1939,
+  "era": "1900-1945",
+  "city": "Noormarkku",
+  "country": "Finland",
+  "canadian": false,
+  "type": "house",
+  "note": "Forest of poles, rattan-wrapped columns and a sauna; warm, collaged modernism.",
+  "lenses": [
+   "tectonics",
+   "atmos",
+   "site"
+  ],
+  "rounds": [
+   "plan",
+   "detail",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Villa Mairea",
+   "url": "https://en.wikipedia.org/wiki/Villa_Mairea"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A4Y1A7841_Alvar_Aalto%2C_Finland_%2826710745140%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A4Y1A7844_%2826984380645%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A4Y1A7845_%2826984383105%29.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "skogskyrkogarden",
+  "name": "Skogskyrkogården (Woodland Cemetery)",
+  "architect": "Gunnar Asplund and Sigurd Lewerentz",
+  "year": 1940,
+  "era": "1900-1945",
+  "city": "Stockholm",
+  "country": "Sweden",
+  "canadian": false,
+  "type": "landscape / sacred",
+  "note": "A landscape of grief: path, hill, cross and chapel. Site as architecture.",
+  "lenses": [
+   "site",
+   "atmos"
+  ],
+  "rounds": [
+   "plan"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Skogskyrkogården",
+   "url": "https://en.wikipedia.org/wiki/Skogskyrkog%C3%A5rden"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ASkogskyrkog%C3%A5rden_April_2012c.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ASkogskyrkog%C3%A5rden_June_2024_02.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ASkogskyrkog%C3%A5rden_April_2012g.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "eames",
+  "name": "Eames House (Case Study House No. 8)",
+  "architect": "Charles and Ray Eames",
+  "year": 1949,
+  "era": "1945-1975",
+  "city": "Los Angeles",
+  "country": "USA",
+  "canadian": false,
+  "type": "house",
+  "note": "Off-the-shelf steel parts made domestic and colourful.",
+  "lenses": [
+   "tectonics",
+   "use",
+   "order"
+  ],
+  "rounds": [
+   "detail",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Eames House",
+   "url": "https://en.wikipedia.org/wiki/Eames_House"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ACase_Study_House_8_%28Eames_House%29_%2849841751998%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACase_Study_House_8_%28Eames_House%29_%2849841752358%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACase_Study_House_8_%28Eames_House%29_%2849842290206%29.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "farnsworth",
+  "name": "Farnsworth House",
+  "architect": "Ludwig Mies van der Rohe",
+  "year": 1951,
+  "era": "1945-1975",
+  "city": "Plano, Illinois",
+  "country": "USA",
+  "canadian": false,
+  "type": "house",
+  "note": "A glass box floating over a floodplain; beautiful and, per its owner, unlivable.",
+  "lenses": [
+   "order",
+   "tectonics",
+   "site"
+  ],
+  "rounds": [
+   "detail",
+   "plan"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Farnsworth House",
+   "url": "https://en.wikipedia.org/wiki/Farnsworth_House"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ABarnsworth_Gallery_at_Farnsworth_House_Plano-0007.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ADisplay_inside_the_gift_shop_at_the_Farnsworth_House%2C_the_National_Trust_for_Historic_Preservation_property_in_Plano%2C_Illinois_LCCN2011634369.tif",
+   "https://commons.wikimedia.org/wiki/File%3ADisplay_inside_the_gift_shop_at_the_Farnsworth_House%2C_the_National_Trust_for_Historic_Preservation_property_in_Plano%2C_Illinois_LCCN2011635884.tif"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "unite",
+  "name": "Unité d'Habitation",
+  "architect": "Le Corbusier",
+  "year": 1952,
+  "era": "1945-1975",
+  "city": "Marseille",
+  "country": "France",
+  "canadian": false,
+  "type": "housing",
+  "note": "Béton brut slab with an interior street and a rooftop; template for good and bad postwar housing.",
+  "lenses": [
+   "use",
+   "tectonics",
+   "order"
+  ],
+  "rounds": [
+   "section",
+   "plan"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: Unité d'habitation",
+   "url": "https://en.wikipedia.org/wiki/Unit%C3%A9_d%27habitation"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ACit%C3%A9_radieuse_Marseille_%40_Cit%C3%A9_de_l%27architecture_et_du_patrimoine_01.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ALe_Corbusier%2C_La_Cit%C3%A9_Radieuse%2C_Marseille.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACit%C3%A9_radieuse_Marseille_%40_Cit%C3%A9_de_l%27architecture_et_du_patrimoine_02.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)",
+  "image_fallback": "https://commons.wikimedia.org/wiki/Category:Unit%C3%A9_d%27habitation_(Marseille)"
+ },
+ {
+  "key": "saynatsalo",
+  "name": "Säynätsalo Town Hall",
+  "architect": "Alvar Aalto",
+  "year": 1952,
+  "era": "1945-1975",
+  "city": "Jyväskylä",
+  "country": "Finland",
+  "canadian": false,
+  "type": "civic",
+  "note": "A small brick town hall around a raised grass court; humane civic scale.",
+  "lenses": [
+   "site",
+   "order",
+   "tectonics"
+  ],
+  "rounds": [
+   "plan",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Säynätsalo Town Hall",
+   "url": "https://en.wikipedia.org/wiki/S%C3%A4yn%C3%A4tsalo_Town_Hall"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AKaipio_safe_S%C3%A4yn%C3%A4tsalo_Town_Hall.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AS%C3%A4yn%C3%A4tsalo_town_hall.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AS%C3%A4yn%C3%A4tsalo_town_hall_aloe.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "ronchamp",
+  "name": "Notre-Dame du Haut, Ronchamp",
+  "architect": "Le Corbusier",
+  "year": 1955,
+  "era": "1945-1975",
+  "city": "Ronchamp",
+  "country": "France",
+  "canadian": false,
+  "type": "sacred",
+  "note": "Sculptural chapel; the gap below the roof and the deep-set windows.",
+  "lenses": [
+   "form",
+   "light",
+   "atmos"
+  ],
+  "rounds": [
+   "section",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Notre Dame du Haut",
+   "url": "https://en.wikipedia.org/wiki/Notre_Dame_du_Haut"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AChapelle_Notre-Dame-du-Haut_de_Ronchamp_Nebenkapelle.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "tourette",
+  "name": "Couvent Sainte-Marie de La Tourette",
+  "architect": "Le Corbusier with Iannis Xenakis",
+  "year": 1960,
+  "era": "1945-1975",
+  "city": "Éveux",
+  "country": "France",
+  "canadian": false,
+  "type": "monastery",
+  "note": "Rough concrete monastery on a slope; light cannons and rhythmic glazing.",
+  "lenses": [
+   "light",
+   "site",
+   "tectonics"
+  ],
+  "rounds": [
+   "section",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Sainte Marie de La Tourette",
+   "url": "https://en.wikipedia.org/wiki/Sainte_Marie_de_La_Tourette"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ACh%C3%A2teau_de_la_Tourette_%281935%29%2C_%C3%89veux_sur_L%E2%80%99Arbresle_%28Rh%C3%B4ne%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACouvent_de_la_Tourette_-_9.JPG",
+   "https://commons.wikimedia.org/wiki/File%3ACouvent_Sainte-Marie_de_La_Tourette_Detail_1.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "nordicpavilion",
+  "name": "Nordic Pavilion, Venice Biennale",
+  "architect": "Sverre Fehn",
+  "year": 1962,
+  "era": "1945-1975",
+  "city": "Venice",
+  "country": "Italy",
+  "canadian": false,
+  "type": "pavilion / gallery",
+  "note": "Deep concrete fins filter light and let trees grow through; a master class in daylight.",
+  "lenses": [
+   "light",
+   "tectonics",
+   "site"
+  ],
+  "rounds": [
+   "section",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Nordic Pavilion",
+   "url": "https://en.wikipedia.org/wiki/Nordic_Pavilion"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A2006-11-Nordic_pavilion-Venice-2.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A2006-11-Nordic_pavilion-Venice-1.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "castelvecchio",
+  "name": "Museo di Castelvecchio",
+  "architect": "Carlo Scarpa",
+  "year": 1964,
+  "era": "1945-1975",
+  "city": "Verona",
+  "country": "Italy",
+  "canadian": false,
+  "type": "museum / reuse",
+  "note": "Scarpa's joints and the Cangrande statue on a cantilever; the detail as narration.",
+  "lenses": [
+   "tectonics",
+   "order",
+   "light"
+  ],
+  "rounds": [
+   "detail",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Castelvecchio Museum",
+   "url": "https://en.wikipedia.org/wiki/Castelvecchio_Museum"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AVerona_-_Museo_di_Castelvecchio_-_202209122216.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A20200101_Verona_Museo_di_Castelvecchio_1.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACamminamento_di_ronda%2C_Verona_-_Museo_di_Castelvecchio_-_2023-09-09_11-23-31_001.JPG"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "vannaventuri",
+  "name": "Vanna Venturi House",
+  "architect": "Robert Venturi",
+  "year": 1964,
+  "era": "1945-1975",
+  "city": "Philadelphia",
+  "country": "USA",
+  "canadian": false,
+  "type": "house",
+  "note": "Split gable and a 'wrong' chimney; complexity and contradiction in a small house. Divisive by design.",
+  "lenses": [
+   "form",
+   "order"
+  ],
+  "rounds": [
+   "plan"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: Vanna Venturi House",
+   "url": "https://en.wikipedia.org/wiki/Vanna_Venturi_House"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ACasa_Vanna_Venturi_Planos_2.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ALongitudinal12sa.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AThe_Vanna_Venturi_House%2C_one_of_the_first_prominent_works_of_the_postmodern_architecture_movement%2C_is_located_in_the_suburban_neighborhood_of_Chestnut_Hill_in_Philadelphia%2C_Pennsylvania_LCCN2011633216.tif"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "searanch",
+  "name": "Sea Ranch Condominium One",
+  "architect": "MLTW (Moore Lyndon Turnbull Whitaker)",
+  "year": 1965,
+  "era": "1945-1975",
+  "city": "Sea Ranch, California",
+  "country": "USA",
+  "canadian": false,
+  "type": "housing",
+  "note": "Shed roofs facing the wind on a bluff; regional modernism relevant to MacKay-Lyons and Salmela.",
+  "lenses": [
+   "site",
+   "form",
+   "tectonics"
+  ],
+  "rounds": [
+   "section",
+   "plan"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: The Sea Ranch",
+   "url": "https://en.wikipedia.org/wiki/The_Sea_Ranch,_California"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A-california_-coast_-ocean.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACove_in_front_of_Sea_Ranch_Abalone_Bay.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AGuidelines_for_Sea_Ranch_Dog_Park.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "klippan",
+  "name": "St. Peter's Church, Klippan",
+  "architect": "Sigurd Lewerentz",
+  "year": 1966,
+  "era": "1945-1975",
+  "city": "Klippan",
+  "country": "Sweden",
+  "canadian": false,
+  "type": "sacred",
+  "note": "Only whole bricks, never cut; dark, mortar-heavy, extraordinary detail discipline.",
+  "lenses": [
+   "tectonics",
+   "atmos",
+   "light"
+  ],
+  "rounds": [
+   "detail",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: St. Peter's Church, Klippan",
+   "url": "https://en.wikipedia.org/wiki/St._Peter%27s_Church,_Klippan"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A%2801%29_St_Petri_kyrka.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A%2802%29_St_Petri_kyrka.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A%2803%29_St_Petri_kyrka.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "bostoncityhall",
+  "name": "Boston City Hall",
+  "architect": "Kallmann McKinnell & Knowles",
+  "year": 1968,
+  "era": "1945-1975",
+  "city": "Boston",
+  "country": "USA",
+  "canadian": false,
+  "type": "civic",
+  "note": "Brutalist civic landmark repeatedly voted 'ugliest'; fiercely defended by architects.",
+  "lenses": [
+   "form",
+   "order",
+   "tectonics"
+  ],
+  "rounds": [
+   "section"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: Boston City Hall",
+   "url": "https://en.wikipedia.org/wiki/Boston_City_Hall"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ABoston_city_hall.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A2010_Boston_City_Hall_68.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A2010_Boston_City_Hall_52014.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "masp",
+  "name": "São Paulo Museum of Art (MASP)",
+  "architect": "Lina Bo Bardi",
+  "year": 1968,
+  "era": "1945-1975",
+  "city": "São Paulo",
+  "country": "Brazil",
+  "canadian": false,
+  "type": "art gallery",
+  "note": "A red-framed box spanning 74 m over a public belvedere; glass easels inside.",
+  "lenses": [
+   "tectonics",
+   "use",
+   "site"
+  ],
+  "rounds": [
+   "section",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: São Paulo Museum of Art",
+   "url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo_Museum_of_Art"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AMASP_Brazil.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "exeter",
+  "name": "Phillips Exeter Academy Library",
+  "architect": "Louis Kahn",
+  "year": 1971,
+  "era": "1945-1975",
+  "city": "Exeter, New Hampshire",
+  "country": "USA",
+  "canadian": false,
+  "type": "library",
+  "note": "Brick outside, concrete inside, giant circular openings around a central void; carrel by the window.",
+  "lenses": [
+   "order",
+   "light",
+   "space"
+  ],
+  "rounds": [
+   "section",
+   "plan",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Phillips Exeter Academy Library",
+   "url": "https://en.wikipedia.org/wiki/Phillips_Exeter_Academy_Library"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A2014-04-17-Phillips-Exeter-Academy-Library.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A2014-04-18-Phillips-Exeter-Academy-Library-4.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A2014-04-18-Phillips-Exeter-Academy-Library-5.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "canlis",
+  "name": "Can Lis",
+  "architect": "Jørn Utzon",
+  "year": 1972,
+  "era": "1945-1975",
+  "city": "Porto Petro, Mallorca",
+  "country": "Spain",
+  "canadian": false,
+  "type": "house",
+  "note": "Separate pavilions of sandstone with framed sea views; ritual of dwelling.",
+  "lenses": [
+   "site",
+   "light",
+   "order"
+  ],
+  "rounds": [
+   "plan",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Can Lis",
+   "url": "https://en.wikipedia.org/wiki/Can_Lis"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ACan_Lis2.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AUtzon_Can_Lis.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "trellick",
+  "name": "Trellick Tower",
+  "architect": "Ernő Goldfinger",
+  "year": 1972,
+  "era": "1945-1975",
+  "city": "London",
+  "country": "UK",
+  "canadian": false,
+  "type": "housing tower",
+  "note": "Detached service tower and sky bridges; once hated, now Grade II* and fashionable. Taste changes over time.",
+  "lenses": [
+   "form",
+   "use"
+  ],
+  "rounds": [
+   "section"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: Trellick Tower",
+   "url": "https://en.wikipedia.org/wiki/Trellick_Tower"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A2002-05-Trellick-Tower-London.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A2002-05-Trellick-Tower.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A20110607_London_30.JPG"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "bagsvaerd",
+  "name": "Bagsværd Church",
+  "architect": "Jørn Utzon",
+  "year": 1976,
+  "era": "1975-1999",
+  "city": "Bagsværd",
+  "country": "Denmark",
+  "canadian": false,
+  "type": "sacred",
+  "note": "Plain industrial exterior, billowing concrete cloud ceiling inside; the section is everything.",
+  "lenses": [
+   "light",
+   "space",
+   "form"
+  ],
+  "rounds": [
+   "section",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Bagsværd Church",
+   "url": "https://en.wikipedia.org/wiki/Bagsv%C3%A6rd_Church"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ABagsv%C3%A6rd_Kirke_2009.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AJ%C3%B8rn_utzon%2C_bagsv%C3%A6rd_kirke_-_bagsvaerd_church%2C_copenhagen_1967-1976_%285958688179%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ABagsv%C3%A6rd_Church.10.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "pompidou",
+  "name": "Centre Pompidou",
+  "architect": "Renzo Piano and Richard Rogers",
+  "year": 1977,
+  "era": "1975-1999",
+  "city": "Paris",
+  "country": "France",
+  "canadian": false,
+  "type": "cultural centre",
+  "note": "Services worn on the outside in primary colours; outrage in 1977, beloved now.",
+  "lenses": [
+   "tectonics",
+   "use",
+   "form"
+  ],
+  "rounds": [
+   "section",
+   "detail"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: Centre Pompidou",
+   "url": "https://en.wikipedia.org/wiki/Centre_Pompidou"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ACentre_Pompidou_as_seen_from_Notre_Dame_cathedral_in_Paris.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (picked from the building's Commons category)",
+  "image_fallback": "https://commons.wikimedia.org/wiki/Category:Centre_Pompidou"
+ },
+ {
+  "key": "brion",
+  "name": "Brion Tomb",
+  "architect": "Carlo Scarpa",
+  "year": 1978,
+  "era": "1975-1999",
+  "city": "San Vito d'Altivole",
+  "country": "Italy",
+  "canadian": false,
+  "type": "funerary / landscape",
+  "note": "Interlocking circles, stepped concrete edges, water; obsessive detail.",
+  "lenses": [
+   "tectonics",
+   "atmos",
+   "site"
+  ],
+  "rounds": [
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Brion tomb",
+   "url": "https://en.wikipedia.org/wiki/Brion_tomb"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A04_Tomba_Brion_-_San_Vito_d%27Altivole%2C_Treviso%2C_Italy_-_Carlo_Scarpa-FPPL3045.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A14_Tomba_Brion_-_San_Vito_d%27Altivole%2C_Treviso%2C_Italy_-_Carlo_Scarpa-FPPL3035.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AAltivole_-_Tomba_Brion_-_2024-09-28_20-27-56_002.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "iimb",
+  "name": "Indian Institute of Management Bangalore",
+  "architect": "B. V. Doshi",
+  "year": 1983,
+  "era": "1975-1999",
+  "city": "Bangalore",
+  "country": "India",
+  "canadian": false,
+  "type": "academic",
+  "note": "Shaded stone corridors, pergolas and courtyards; climate as spatial order.",
+  "lenses": [
+   "light",
+   "order",
+   "site"
+  ],
+  "rounds": [
+   "plan",
+   "section"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: IIM Bangalore",
+   "url": "https://en.wikipedia.org/wiki/Indian_Institute_of_Management_Bangalore"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AManagement_development_center_at_IIM_Bangalore.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AOpen_air_theater_at_IIM_Bangalore.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AHighway_69_at_IIM_Bangalore_during_Unmaad_2014.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "portland",
+  "name": "Portland Building",
+  "architect": "Michael Graves",
+  "year": 1982,
+  "era": "1975-1999",
+  "city": "Portland, Oregon",
+  "country": "USA",
+  "canadian": false,
+  "type": "civic office",
+  "note": "Postmodern icon with tiny windows and a cartoon keystone; poster-child of PoMo. Expect a strong reaction.",
+  "lenses": [
+   "form"
+  ],
+  "rounds": [
+   "detail"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: Portland Building",
+   "url": "https://en.wikipedia.org/wiki/Portland_Building"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://commons.wikimedia.org/wiki/Category:Portland_Building"
+ },
+ {
+  "key": "dhaka",
+  "name": "National Parliament House (Jatiya Sangsad Bhaban)",
+  "architect": "Louis Kahn",
+  "year": 1982,
+  "era": "1975-1999",
+  "city": "Dhaka",
+  "country": "Bangladesh",
+  "canadian": false,
+  "type": "civic",
+  "note": "Monumental geometry cut with circles and triangles, set in water; Kahn's last and largest.",
+  "lenses": [
+   "form",
+   "light",
+   "order"
+  ],
+  "rounds": [
+   "plan",
+   "section"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Jatiya Sangsad Bhaban",
+   "url": "https://en.wikipedia.org/wiki/Jatiya_Sangsad_Bhaban"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ANational_Assembly_of_Bangladesh%2C_Jatiyo_Sangsad_Bhaban%2C_2008%2C_6.JPG",
+   "https://commons.wikimedia.org/wiki/File%3ASangshad_2.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ANational_Assembly_of_Bangladesh%2C_Dhaka_%2826%29.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)",
+  "image_fallback": "https://commons.wikimedia.org/wiki/Category:National_Parliament_Building_of_Bangladesh"
+ },
+ {
+  "key": "churchlight",
+  "name": "Church of the Light",
+  "architect": "Tadao Ando",
+  "year": 1989,
+  "era": "1975-1999",
+  "city": "Ibaraki, Osaka",
+  "country": "Japan",
+  "canadian": false,
+  "type": "sacred",
+  "note": "A cross cut into a concrete wall; minimal means, maximum light.",
+  "lenses": [
+   "light",
+   "atmos",
+   "tectonics"
+  ],
+  "rounds": [
+   "interior",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Church of the Light",
+   "url": "https://en.wikipedia.org/wiki/Church_of_the_Light"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A%22Maquette_de_l%27%C3%A9glise_de_la_lumi%C3%A8re_de_Tadao_Ando_%28C._Pompidou%2C_Paris%29%22.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AChurch_of_Light.JPG",
+   "https://commons.wikimedia.org/wiki/File%3AChurch_of_the_Light_exterior.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "kandalama",
+  "name": "Heritance Kandalama",
+  "architect": "Geoffrey Bawa",
+  "year": 1994,
+  "era": "1975-1999",
+  "city": "Dambulla",
+  "country": "Sri Lanka",
+  "canadian": false,
+  "type": "hotel",
+  "note": "A hotel along a rock face, being swallowed by jungle; tropical modernism and site.",
+  "lenses": [
+   "site",
+   "atmos"
+  ],
+  "rounds": [
+   "section"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Heritance Kandalama",
+   "url": "https://en.wikipedia.org/wiki/Heritance_Kandalama"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AHeritance_Kandalama_Exterior_View.JPG",
+   "https://commons.wikimedia.org/wiki/File%3AKandalamaHotel.JPG",
+   "https://commons.wikimedia.org/wiki/File%3AHeritance_Kandalama_%28231860229%29.jpeg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "bregenz",
+  "name": "Kunsthaus Bregenz",
+  "architect": "Peter Zumthor",
+  "year": 1997,
+  "era": "1975-1999",
+  "city": "Bregenz",
+  "country": "Austria",
+  "canadian": false,
+  "type": "art gallery",
+  "note": "Etched-glass shingle cube with daylight ceilings; a favourite architect, but cool rather than warm.",
+  "lenses": [
+   "light",
+   "tectonics",
+   "order"
+  ],
+  "rounds": [
+   "section",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Kunsthaus Bregenz",
+   "url": "https://en.wikipedia.org/wiki/Kunsthaus_Bregenz"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ABregenz_asv2022-10_img28_Kunsthaus.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (picked from the building's Commons category)",
+  "image_fallback": "https://commons.wikimedia.org/wiki/Category:Kunsthaus_Bregenz"
+ },
+ {
+  "key": "bilbao",
+  "name": "Guggenheim Museum Bilbao",
+  "architect": "Frank Gehry",
+  "year": 1997,
+  "era": "1975-1999",
+  "city": "Bilbao",
+  "country": "Spain",
+  "canadian": false,
+  "type": "art gallery",
+  "note": "Titanium curves that started the 'Bilbao effect'; icon vs. urban fit.",
+  "lenses": [
+   "form",
+   "site"
+  ],
+  "rounds": [
+   "section"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: Guggenheim Museum Bilbao",
+   "url": "https://en.wikipedia.org/wiki/Guggenheim_Museum_Bilbao"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ABilbao_-_Guggenheim_Bilbao_Museoa_%2829339615785%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ABilbao_-_Guggenheim_Bilbao_Museoa_%2828620572824%29.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "chickenpoint",
+  "name": "Chicken Point Cabin",
+  "architect": "Olson Kundig (Tom Kundig)",
+  "year": 2002,
+  "era": "2000-2019",
+  "city": "Hayden Lake, Idaho",
+  "country": "USA",
+  "canadian": false,
+  "type": "cabin",
+  "note": "A 9 x 6 m window wall opened by a hand-cranked gizmo; mechanical tectonics. A favourite.",
+  "lenses": [
+   "tectonics",
+   "site",
+   "use"
+  ],
+  "rounds": [
+   "detail",
+   "section"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Architect: Olson Kundig project page",
+   "url": "https://olsonkundig.com/projects/chicken-point-cabin/"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://olsonkundig.com/projects/chicken-point-cabin/"
+ },
+ {
+  "key": "sendai",
+  "name": "Sendai Mediatheque",
+  "architect": "Toyo Ito",
+  "year": 2001,
+  "era": "2000-2019",
+  "city": "Sendai",
+  "country": "Japan",
+  "canadian": false,
+  "type": "library / media centre",
+  "note": "Thin slabs and 13 twisting steel-tube 'seaweed' columns; structure as space.",
+  "lenses": [
+   "tectonics",
+   "space",
+   "light"
+  ],
+  "rounds": [
+   "section",
+   "plan"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Sendai Mediatheque",
+   "url": "https://en.wikipedia.org/wiki/Sendai_Mediatheque"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AExterior_view_of_Sendai_Mediatheque_from_Jozenji_Street_20220910a.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AExterior_view_of_Sendai_Mediatheque_from_Jozenji_Street_20220910b.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AExterior_view_of_Sendai_Mediatheque_from_Jozenji_Street_20220910c.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "seattlelib",
+  "name": "Seattle Central Library",
+  "architect": "OMA / Rem Koolhaas with LMN",
+  "year": 2004,
+  "era": "2000-2019",
+  "city": "Seattle",
+  "country": "USA",
+  "canadian": false,
+  "type": "library",
+  "note": "Program stacked and shifted inside a diamond net; the book spiral. Diagram as architecture.",
+  "lenses": [
+   "use",
+   "form",
+   "space"
+  ],
+  "rounds": [
+   "section",
+   "interior"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: Seattle Central Library",
+   "url": "https://en.wikipedia.org/wiki/Seattle_Central_Library"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ASeattle_Central_Library_by_architect_Rem_Koolhaas%2C_view_from_5th_Ave.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ASeattle_Central_Library_10.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ASeattle_Central_Library_06.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)",
+  "image_fallback": "https://commons.wikimedia.org/wiki/Category:Seattle_Central_Library"
+ },
+ {
+  "key": "quintamonroy",
+  "name": "Quinta Monroy",
+  "architect": "ELEMENTAL (Alejandro Aravena)",
+  "year": 2004,
+  "era": "2000-2019",
+  "city": "Iquique",
+  "country": "Chile",
+  "canadian": false,
+  "type": "social housing",
+  "note": "Half a good house, the rest built by residents; is the messy result beautiful?",
+  "lenses": [
+   "use",
+   "order"
+  ],
+  "rounds": [
+   "plan",
+   "section"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: Quinta Monroy",
+   "url": "https://en.wikipedia.org/wiki/Quinta_Monroy"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AQuinta_Monroy_Infill_Diagram.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "moriyamahouse",
+  "name": "Moriyama House",
+  "architect": "Ryue Nishizawa (SANAA)",
+  "year": 2005,
+  "era": "2000-2019",
+  "city": "Tokyo",
+  "country": "Japan",
+  "canadian": false,
+  "type": "house / housing",
+  "note": "A house broken into small white boxes with gardens between; plan as a village. SANAA test.",
+  "lenses": [
+   "order",
+   "use",
+   "site"
+  ],
+  "rounds": [
+   "plan"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Moriyama House",
+   "url": "https://en.wikipedia.org/wiki/Moriyama_House"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://commons.wikimedia.org/wiki/Special:Search?search=Moriyama+House+Nishizawa"
+ },
+ {
+  "key": "bardill",
+  "name": "Atelier Bardill",
+  "architect": "Valerio Olgiati",
+  "year": 2007,
+  "era": "2000-2019",
+  "city": "Scharans",
+  "country": "Switzerland",
+  "canadian": false,
+  "type": "studio",
+  "note": "Red-tinted concrete with carved rosettes around an open courtyard; strange, rigorous, cast-in-place.",
+  "lenses": [
+   "tectonics",
+   "form",
+   "atmos"
+  ],
+  "rounds": [
+   "detail",
+   "section"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Valerio Olgiati",
+   "url": "https://en.wikipedia.org/wiki/Valerio_Olgiati"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AAtelier_Bardill_Olgiati%2C_Brutarchitekt.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AAtelier_Bardill_Scharans.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ABrutarchitekt%2C_Atelier_Scharans.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "kait",
+  "name": "KAIT Workshop",
+  "architect": "Junya Ishigami",
+  "year": 2008,
+  "era": "2000-2019",
+  "city": "Atsugi",
+  "country": "Japan",
+  "canadian": false,
+  "type": "academic workshop",
+  "note": "305 thin, randomly placed columns make a forest-like room; order without grid.",
+  "lenses": [
+   "order",
+   "space",
+   "light"
+  ],
+  "rounds": [
+   "plan",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Kanagawa Institute of Technology",
+   "url": "https://en.wikipedia.org/wiki/Kanagawa_Institute_of_Technology"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AKAIT_Workshop_Junya_Ishigami_external_view.JPG",
+   "https://commons.wikimedia.org/wiki/File%3AKAIT_Workshop_Junya_Ishigami_internal_view.JPG"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "ningbo",
+  "name": "Ningbo History Museum",
+  "architect": "Wang Shu (Amateur Architecture Studio)",
+  "year": 2008,
+  "era": "2000-2019",
+  "city": "Ningbo",
+  "country": "China",
+  "canadian": false,
+  "type": "museum",
+  "note": "Walls built of salvaged tile and brick (wapan); memory in material.",
+  "lenses": [
+   "tectonics",
+   "form",
+   "site"
+  ],
+  "rounds": [
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Ningbo Museum",
+   "url": "https://en.wikipedia.org/wiki/Ningbo_Museum"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ANingbo_Museum_-_55494434322.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "osloopera",
+  "name": "Oslo Opera House",
+  "architect": "Snøhetta",
+  "year": 2008,
+  "era": "2000-2019",
+  "city": "Oslo",
+  "country": "Norway",
+  "canadian": false,
+  "type": "performing arts",
+  "note": "A marble roof you can walk up from the fjord; building as landscape.",
+  "lenses": [
+   "site",
+   "form",
+   "use"
+  ],
+  "rounds": [
+   "section"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Oslo Opera House",
+   "url": "https://en.wikipedia.org/wiki/Oslo_Opera_House"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AOslo_Opera_House_-_2025.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AOslo_Opera_House_2023_1.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AOslo_Opera_House_2023_2.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "neuesmuseum",
+  "name": "Neues Museum",
+  "architect": "David Chipperfield Architects with Julian Harrap",
+  "year": 2009,
+  "era": "2000-2019",
+  "city": "Berlin",
+  "country": "Germany",
+  "canadian": false,
+  "type": "museum / restoration",
+  "note": "War-damaged ruin repaired without faking it; new precast stair in old shell. Reuse ethics.",
+  "lenses": [
+   "tectonics",
+   "atmos",
+   "order"
+  ],
+  "rounds": [
+   "interior",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Neues Museum",
+   "url": "https://en.wikipedia.org/wiki/Neues_Museum"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A%2820260607%29_Berlin_Museum_Island_131735.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AIn_the_Neues_Museum._Berlin%2C_Germany.jpg",
+   "https://commons.wikimedia.org/wiki/File%3A2006-12-Kupfergraben-Neues-Museum-Baustelle.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)",
+  "image_fallback": "https://commons.wikimedia.org/wiki/Category:Neues_Museum_(Berlin)"
+ },
+ {
+  "key": "teshima",
+  "name": "Teshima Art Museum",
+  "architect": "Ryue Nishizawa with Rei Naito",
+  "year": 2010,
+  "era": "2000-2019",
+  "city": "Teshima",
+  "country": "Japan",
+  "canadian": false,
+  "type": "art space",
+  "note": "A thin concrete shell with two openings; water droplets as exhibit. Pure atmosphere.",
+  "lenses": [
+   "atmos",
+   "light",
+   "site"
+  ],
+  "rounds": [
+   "section",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Teshima Art Museum",
+   "url": "https://en.wikipedia.org/wiki/Teshima_Art_Museum"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AExterior_of_the_Teshima_Art_Museum.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ATeshima_Art_Museum_%288797572559%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ATeshima_Art_Museum_%288808148270%29.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "housena",
+  "name": "House NA",
+  "architect": "Sou Fujimoto",
+  "year": 2011,
+  "era": "2000-2019",
+  "city": "Tokyo",
+  "country": "Japan",
+  "canadian": false,
+  "type": "house",
+  "note": "A glass tree-house of shifting floor plates; total exposure, privacy optional.",
+  "lenses": [
+   "space",
+   "order"
+  ],
+  "rounds": [
+   "section"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: Sou Fujimoto",
+   "url": "https://en.wikipedia.org/wiki/Sou_Fujimoto"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AHouse_NA.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "heydaraliyev",
+  "name": "Heydar Aliyev Center",
+  "architect": "Zaha Hadid Architects",
+  "year": 2012,
+  "era": "2000-2019",
+  "city": "Baku",
+  "country": "Azerbaijan",
+  "canadian": false,
+  "type": "cultural centre",
+  "note": "Seamless white surface flowing from plaza to roof; parametric spectacle for an authoritarian client.",
+  "lenses": [
+   "form",
+   "space"
+  ],
+  "rounds": [
+   "section",
+   "interior"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: Heydar Aliyev Center",
+   "url": "https://en.wikipedia.org/wiki/Heydar_Aliyev_Center"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AAdbtiaTGTkomanda.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AAta_Bank_Building_Baku_-_panoramio_%284%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AAta_Bank_Building_Baku_-_panoramio_%288%29.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "baitrouf",
+  "name": "Bait Ur Rouf Mosque",
+  "architect": "Marina Tabassum",
+  "year": 2012,
+  "era": "2000-2019",
+  "city": "Dhaka",
+  "country": "Bangladesh",
+  "canadian": false,
+  "type": "sacred",
+  "note": "Aga Khan Award 2016: brick mosque lit by a light well, no dome or minaret.",
+  "lenses": [
+   "light",
+   "tectonics",
+   "atmos"
+  ],
+  "rounds": [
+   "section",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Aga Khan Award for Architecture 2016",
+   "url": "https://en.wikipedia.org/wiki/Bait_Ur_Rouf_Mosque"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ABait_Ur_Rouf_mosque.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ABait_Ur_Rouf_mosque_Prayer.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ABait_Ur_Rouf_mosque_wall.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "astley",
+  "name": "Astley Castle",
+  "architect": "Witherford Watson Mann",
+  "year": 2012,
+  "era": "2000-2019",
+  "city": "Nuneaton",
+  "country": "UK",
+  "canadian": false,
+  "type": "house / ruin reuse",
+  "note": "Stirling Prize 2013: a holiday house built inside a castle ruin; new brick stitched to old stone.",
+  "lenses": [
+   "tectonics",
+   "site",
+   "atmos"
+  ],
+  "rounds": [
+   "detail",
+   "section"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "DETAIL Inspiration: Astley Castle in Nuneaton",
+   "url": "https://inspiration.detail.de/en/article/astley-castle-in-nuneaton-warwickshire-2801"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AAstley_Castle_-_50992841253.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AAstley_Castle_-_50992844123.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AAstley_Castle_-_50992844448.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "westvillage",
+  "name": "West Village (Xicun Dayuan)",
+  "architect": "Jiakun Architects (Liu Jiakun)",
+  "year": 2015,
+  "era": "2000-2019",
+  "city": "Chengdu",
+  "country": "China",
+  "canadian": false,
+  "type": "mixed-use / civic",
+  "note": "Pritzker 2025: a perimeter block with ramps for cycling and running on its roof; everyday civic life.",
+  "lenses": [
+   "use",
+   "order",
+   "site"
+  ],
+  "rounds": [
+   "plan",
+   "section"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Pritzker Prize 2025 (Liu Jiakun)",
+   "url": "https://en.wikipedia.org/wiki/Liu_Jiakun"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://www.pritzkerprize.com"
+ },
+ {
+  "key": "elbphil",
+  "name": "Elbphilharmonie",
+  "architect": "Herzog & de Meuron",
+  "year": 2017,
+  "era": "2000-2019",
+  "city": "Hamburg",
+  "country": "Germany",
+  "canadian": false,
+  "type": "concert hall",
+  "note": "Wave-crowned glass atop a brick warehouse; massively over budget and adored.",
+  "lenses": [
+   "form",
+   "site",
+   "atmos"
+  ],
+  "rounds": [
+   "section",
+   "interior"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Wikipedia: Elbphilharmonie",
+   "url": "https://en.wikipedia.org/wiki/Elbphilharmonie"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AHamburg%2C_Elbphilharmonie_--_2023_--_6610_%28bw%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AElbphilharmonie_Hamburg.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AHamburg_Elbphilharmonie_Dach.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "grandparc",
+  "name": "Grand Parc Bordeaux transformation",
+  "architect": "Lacaton & Vassal with Druot and Hutin",
+  "year": 2017,
+  "era": "2000-2019",
+  "city": "Bordeaux",
+  "country": "France",
+  "canadian": false,
+  "type": "housing / retrofit",
+  "note": "EUmies 2019: 530 flats wrapped with winter gardens instead of demolition. Ugly-or-beautiful generosity.",
+  "lenses": [
+   "use",
+   "light",
+   "tectonics"
+  ],
+  "rounds": [
+   "section",
+   "detail"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Mies van der Rohe Award 2019",
+   "url": "https://en.wikipedia.org/wiki/Lacaton_%26_Vassal"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AGrand_Parc_-_Bordeaux_%288012249172%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AGrand_Parc_-_Bordeaux_%288012224156%29.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AGrand_Parc_-_Bordeaux_%288012207918%29.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "biobio",
+  "name": "Teatro Regional del Biobío",
+  "architect": "Smiljan Radić with Gabriela Medrano and Ricardo Serpell",
+  "year": 2018,
+  "era": "2000-2019",
+  "city": "Concepción",
+  "country": "Chile",
+  "canadian": false,
+  "type": "performing arts",
+  "note": "Pritzker 2026 laureate: a box wrapped in translucent PTFE that glows at night; fragile-looking, rigorous.",
+  "lenses": [
+   "light",
+   "form",
+   "tectonics"
+  ],
+  "rounds": [
+   "section",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Architectural Record: Smiljan Radić wins the 2026 Pritzker Prize",
+   "url": "https://www.architecturalrecord.com/articles/18073-smiljan-radi-wins-the-2026-pritzker-prize"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ATeatro_Regional_del_Biob%C3%ADo_02.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ATeatro_Regional_del_Biob%C3%ADo_07.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ATeatro_Regional_del_Biob%C3%ADo_08.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "goldsmith",
+  "name": "Goldsmith Street",
+  "architect": "Mikhail Riches with Cathy Hawley",
+  "year": 2019,
+  "era": "2000-2019",
+  "city": "Norwich",
+  "country": "UK",
+  "canadian": false,
+  "type": "social housing",
+  "note": "Stirling Prize 2019: Passivhaus council housing in terraces; ordinary and excellent.",
+  "lenses": [
+   "order",
+   "use",
+   "tectonics"
+  ],
+  "rounds": [
+   "plan",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Wikipedia: Goldsmith Street",
+   "url": "https://en.wikipedia.org/wiki/Goldsmith_Street"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AGoldsmith_Street%2C_Norwich_-_geograph.org.uk_-_6357537.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AGoldsmith_Street%2C_Norwich_-_geograph.org.uk_-_6357512.jpg",
+   "https://commons.wikimedia.org/wiki/File%3AGoldsmith_Street%2C_Norwich_geograph-6293171-by-Evelyn-Simak.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "badaibling",
+  "name": "Research Houses, Bad Aibling (Einfach Bauen)",
+  "architect": "Florian Nagler Architekten",
+  "year": 2020,
+  "era": "2020-2026",
+  "city": "Bad Aibling",
+  "country": "Germany",
+  "canadian": false,
+  "type": "housing / research",
+  "note": "Three houses of single materials (timber, masonry, concrete) testing 'simple building'; DETAIL favourite.",
+  "lenses": [
+   "tectonics",
+   "order"
+  ],
+  "rounds": [
+   "detail",
+   "section"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "DETAIL: Building Affordably? Building Simply! (interview, Florian Nagler)",
+   "url": "https://inspiration.detail.de/en/article/building-affordably-building-simply-interview-florian-nagler-5942"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://inspiration.detail.de/en/article/building-affordably-building-simply-interview-florian-nagler-5942"
+ },
+ {
+  "key": "garemaritime",
+  "name": "Gare Maritime",
+  "architect": "Neutelings Riedijk Architects",
+  "year": 2020,
+  "era": "2020-2026",
+  "city": "Brussels",
+  "country": "Belgium",
+  "canadian": false,
+  "type": "adaptive reuse / timber",
+  "note": "Timber pavilions built inside a 1902 rail shed; EUmies 2022 winner. Mass timber as urban interior.",
+  "lenses": [
+   "tectonics",
+   "space",
+   "use"
+  ],
+  "rounds": [
+   "section",
+   "detail",
+   "interior"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "DETAIL: Gare Maritime by Neutelings Riedijk",
+   "url": "https://www.detail.de/de_en/gare-maritime-von-neutelings-riedijk"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://www.detail.de/de_en/gare-maritime-von-neutelings-riedijk"
+ },
+ {
+  "key": "applebyblue",
+  "name": "Appleby Blue Almshouse",
+  "architect": "Witherford Watson Mann Architects",
+  "year": 2023,
+  "era": "2020-2026",
+  "city": "London",
+  "country": "UK",
+  "canadian": false,
+  "type": "seniors housing",
+  "note": "Stirling Prize 2025: brick almshouse around a garden, oak-lined cloisters; care made architectural.",
+  "lenses": [
+   "tectonics",
+   "use",
+   "atmos"
+  ],
+  "rounds": [
+   "plan",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Architectural Record: Appleby Blue wins 2025 Stirling Prize",
+   "url": "https://www.architecturalrecord.com/articles/17799-witherford-watson-manns-appleby-blue-almshouse-in-south-london-wins-2025-stirling-prize"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3AAppleby_Blue_Almshouses%2C_Bermondsey_2025-09-04.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "charleroi",
+  "name": "Palais des Expositions renovation",
+  "architect": "AgwA with Architecten Jan de Vylder Inge Vinck",
+  "year": 2025,
+  "era": "2020-2026",
+  "city": "Charleroi",
+  "country": "Belgium",
+  "canadian": false,
+  "type": "adaptive reuse / exhibition",
+  "note": "EUmies 2026 winner: a 1950s expo hall cut open and remade; deliberately rough, anti-polish aesthetics.",
+  "lenses": [
+   "use",
+   "tectonics",
+   "space"
+  ],
+  "rounds": [
+   "section",
+   "interior"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Architectural Record: Renovation and reuse projects honored with 2026 EUmies Awards",
+   "url": "https://www.architecturalrecord.com/articles/18149-renovation-and-reuse-projects-in-belgium-and-slovenia-honored-with-2026-eumies-awards"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3ACharleroi_-_Palais_des_expositions_-_08.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ACharleroi_-_Palais_des_expositions_-_07.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ALucien_Guyaux_-_Charleroi_-_Palais_des_expositions_-_02.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "obamacenter",
+  "name": "Obama Presidential Center",
+  "architect": "Tod Williams Billie Tsien Architects",
+  "year": 2026,
+  "era": "2020-2026",
+  "city": "Chicago",
+  "country": "USA",
+  "canadian": false,
+  "type": "museum / civic",
+  "note": "Stone tower in Jackson Park; long-awaited, contested for its form and its siting in a historic park.",
+  "lenses": [
+   "form",
+   "site",
+   "use"
+  ],
+  "rounds": [
+   "section",
+   "plan"
+  ],
+  "divisive": true,
+  "source": {
+   "label": "Architectural Record: Presidential libraries primer",
+   "url": "https://www.architecturalrecord.com/articles/18328-records-primer-on-us-presidential-libraries"
+  },
+  "images": [
+   "https://commons.wikimedia.org/wiki/File%3A22021105_Barack_Obama_Presidential_Center.jpg",
+   "https://commons.wikimedia.org/wiki/File%3ABarack_Obama_Presidential_Center_April_2026_01.jpg"
+  ],
+  "image_note": "Wikimedia Commons file pages (auto-matched by title; spot-check before download)"
+ },
+ {
+  "key": "cerronegro",
+  "name": "Casa Cerro Negro",
+  "architect": "Leggett & Cahuas",
+  "year": 2025,
+  "era": "2020-2026",
+  "city": "Lima region",
+  "country": "Peru",
+  "canadian": false,
+  "type": "house",
+  "note": "Record Houses 2026: fully open-air, off-grid desert retreat; minimal enclosure as luxury.",
+  "lenses": [
+   "site",
+   "atmos",
+   "tectonics"
+  ],
+  "rounds": [
+   "plan",
+   "section"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Architectural Record: Record Houses 2026, Casa Cerro Negro",
+   "url": "https://www.architecturalrecord.com/articles/18384-in-perus-coastal-desert-leggett-and-cahuas-designs-a-fully-open-air-and-off-grid-retreat-from-modern-life"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://www.architecturalrecord.com/articles/18384-in-perus-coastal-desert-leggett-and-cahuas-designs-a-fully-open-air-and-off-grid-retreat-from-modern-life"
+ },
+ {
+  "key": "fifthaveapt",
+  "name": "Fifth Avenue Apartment",
+  "architect": "Diller Scofidio + Renfro",
+  "year": 2025,
+  "era": "2020-2026",
+  "city": "New York",
+  "country": "USA",
+  "canadian": false,
+  "type": "interior / residential",
+  "note": "Record Interiors 2026: an apartment rebuilt for museum-grade art; is a home a gallery?",
+  "lenses": [
+   "space",
+   "light",
+   "use"
+  ],
+  "rounds": [
+   "interior",
+   "plan"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Architectural Record: Record Interiors 2026, DS+R Fifth Avenue Apartment",
+   "url": "https://www.architecturalrecord.com/articles/18106-diller-scofidio-renfro-rebuilds-a-manhattan-apartment-to-house-museum-quality-art-and-its-collector"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://www.architecturalrecord.com/articles/18106-diller-scofidio-renfro-rebuilds-a-manhattan-apartment-to-house-museum-quality-art-and-its-collector"
+ },
+ {
+  "key": "roomcloset",
+  "name": "Room in Front of the Closet",
+  "architect": "StuffStudio",
+  "year": 2025,
+  "era": "2020-2026",
+  "city": "Bucharest",
+  "country": "Romania",
+  "canadian": false,
+  "type": "interior / small apartment",
+  "note": "Record Interiors 2026: transformable compact apartment; small-space ingenuity.",
+  "lenses": [
+   "use",
+   "space"
+  ],
+  "rounds": [
+   "interior",
+   "plan",
+   "detail"
+  ],
+  "divisive": false,
+  "source": {
+   "label": "Architectural Record: Record Interiors 2026, Room in Front of the Closet",
+   "url": "https://www.architecturalrecord.com/articles/18112-within-a-compact-bucharest-apartment-stuffstudio-creates-an-inventively-transformable-living-space"
+  },
+  "images": [],
+  "image_note": "No suitable Commons file found; pull from the source page or architect's site (image_fallback)",
+  "image_fallback": "https://www.architecturalrecord.com/articles/18112-within-a-compact-bucharest-apartment-stuffstudio-creates-an-inventively-transformable-living-space"
+ }
+]
