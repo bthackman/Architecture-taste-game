@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily crit</title>
+<meta name="claude:search" content="A three-minute daily architecture taste journal. Each day shows a real building photographed without its name: the player rates it, tags the lenses behind the reaction (light, material, form, hierarchy and more), writes a sentence, then sees what it is and what the architect intended. Preference pairs and a taste profile show where the player's taste leans, such as heavy versus light or restrained versus expressive. Black ink type on white with a cobalt accent, like an architect's sketchbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#f1f1ee);--mute:light-dark(#5d5d5a,#a9a9a3);
+--paper:light-dark(#f3f2ee,#1c1c1b);--line:light-dark(#d9d7d0,#353533);
+--acc:light-dark(#2343d6,#8ea0ff);--accbg:light-dark(#e8ecff,#1f2547)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-variation-settings:"wdth" 112;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,48px)}
+h2{font-size:clamp(22px,3.4vw,30px);font-weight:700}
+h3{font-size:clamp(26px,4.4vw,40px)}
+header,main,footer{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header{border-bottom:3px solid var(--ink);padding-top:22px;padding-bottom:16px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+header p{margin:6px 0 0;color:var(--mute)}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+main{max-width:1240px;margin:0 auto;padding-top:20px;padding-bottom:40px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:12px}
+.dots{display:flex;gap:6px}.dots i{width:28px;height:6px;background:var(--line)}.dots i.on{background:var(--ink)}.dots i.now{background:var(--acc)}
+.read{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 32px;align-items:start}
+@media(max-width:820px){.read{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;background:var(--paper)}
+figure img{display:block;width:100%;height:auto;max-height:70vh;object-fit:cover}
+.views{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px 0;padding-bottom:6px}.views figure{flex:0 0 min(88%,640px);scroll-snap-align:start}.views img{aspect-ratio:4/3;object-fit:cover}
+figcaption{font-size:13px;color:var(--mute);padding:6px 2px}
+figcaption a{color:inherit}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,24px);margin:14px 0}
+@media(max-width:560px){.pair{grid-template-columns:minmax(0,1fr)}}
+.pick{appearance:none;border:3px solid transparent;padding:0;background:var(--paper);cursor:pointer;color:inherit;font:inherit;text-align:left;display:block;width:100%}
+.pick img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.pick:hover:not(:disabled){border-color:var(--line)}
+.pick.sel{border-color:var(--acc)}.pick:disabled{cursor:default}
+.pick .cap{padding:8px 10px 10px}
+.pick .cap b{display:block;font-family:Archivo,sans-serif;font-variation-settings:"wdth" 112;font-size:18px}
+.pick .cap span{font-size:14px;color:var(--mute)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label.q{display:block;font-weight:600;margin:16px 0 8px}
+.rate{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.rate button,.chips button,.btn{min-height:44px;font:inherit;padding:8px 10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.rate button{display:flex;flex-direction:column;align-items:center;line-height:1.1;font-size:13px}
+.rate button b{font:800 20px Archivo,sans-serif}
+.rate button.on,.chips button.on{border-color:var(--acc);background:var(--accbg);color:var(--acc);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font-size:15px;padding:8px 12px}
+textarea{width:100%;min-height:76px;font:16px/1.4 Inter,sans-serif;padding:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.btn{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600;padding:10px 22px}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.alt{background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.hint{font-size:14px;color:var(--mute)}
+.reveal .who{font-size:15px;color:var(--mute);margin:6px 0 12px}
+.reveal p{margin:8px 0;max-width:68ch}
+.notes{list-style:none;padding:0;margin:14px 0 0}
+.notes li{padding:10px 0;border-top:1px solid var(--line)}
+.notes li b{display:block;font-size:14px}
+.notes li.mine b{color:var(--acc)}
+.notes li.mine b::after{content:" \00b7 you named this"}
+.draft{font-size:13px;color:var(--mute)}
+details{margin-top:12px}summary{cursor:pointer;font-size:14px;color:var(--mute);min-height:32px}
+.ask{background:var(--paper);padding:12px 14px;margin-top:14px}
+.ask b{display:block;margin-bottom:6px}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;margin-top:8px}
+@media(max-width:760px){.sum{grid-template-columns:minmax(0,1fr)}}
+.axis{margin:14px 0}
+.axis .ends{display:flex;justify-content:space-between;font-size:14px}
+.axis .ends span.on{color:var(--acc);font-weight:600}
+.track{position:relative;height:14px;background:var(--line);margin-top:4px}
+.track::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--mute)}
+.track i{position:absolute;top:0;height:100%;background:var(--acc)}
+.bar{display:grid;grid-template-columns:8em minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar div{height:12px;background:var(--line)}.bar div i{display:block;height:100%;background:var(--ink)}
+.journal{list-style:none;padding:0;margin:0}
+.journal li{padding:10px 0;border-bottom:1px solid var(--line)}
+.journal small{display:block;color:var(--mute);font-size:13px}
+.empty{color:var(--mute);background:var(--paper);padding:16px}
+footer{border-top:1px solid var(--line);padding-top:14px;padding-bottom:28px;color:var(--mute);font-size:14px;max-width:1240px;margin:0 auto}
+footer details{margin:0}
+footer ul{padding-left:18px;font-size:13px}
+footer a{color:inherit}
+@media(prefers-reduced-motion:no-preference){button{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Daily crit</h1>
+    <p>Three minutes a day to find out what your taste is.</p>
+  </div>
+  <nav>
+    <button class="btn alt" id="nav-play">Today</button>
+    <button class="btn alt" id="nav-study">Study</button>
+    <button class="btn alt" id="nav-profile">My taste</button>
+  </nav>
+</header>
+
+<main id="app" aria-live="polite"><p>Loading today's set…</p></main>
+
+<footer>
+  There are no right answers here. Readings of each building are drafts by Claude, so correct anything you disagree with and it will be saved with your notes. Your answers stay in this browser.
+  <details><summary>Photo credits and licences</summary><ul id="credits"></ul></details>
+</footer>
+
+<script>
+// axes: [mass(+)/lightness(-), expression(+)/restraint(-), organic(+)/geometric(-), monumental(+)/intimate(-), handmade(+)/machined(-)]
+const PRECEDENTS=[
+{id:'habitat',name:'Habitat 67',arch:'Moshe Safdie',year:1967,place:'Montréal, Québec',ca:1,ax:[1,2,-1,1,-1],
+ intent:'Safdie’s master’s thesis, built for Expo 67: dense urban housing with the qualities of a house, where every unit gets its own garden on a neighbour’s roof, light on several sides and a view.',
+ notes:{form:'354 near-identical precast boxes are stacked and offset into a silhouette that reads more like a hill town than a slab.',principles:'Repetition of one module, varied by position rather than by shape. The order is in the part; the variety is in the assembly.',technical:'Modules were cast in a factory on site, finished, then craned into place and tied together. Each weighs roughly 70 to 90 tonnes, so the structure is the stack itself.',emotion:'From the river it feels like a village; up close, the open-air streets and terraces feel private and sheltered.'},
+ ask:'Does the stacking read to you as order or as noise?'},
+{id:'ngc',name:'National Gallery of Canada',arch:'Moshe Safdie',year:1988,place:'Ottawa, Ontario',ca:1,ax:[0,1,-1,2,0],
+ intent:'A national institution that answers Parliament Hill across the river: a glass Great Hall that echoes the Library of Parliament, reached by a long, rising colonnade.',
+ notes:{hierarchy:'The procession is the plan: a long, sloped glass colonnade rises to the Great Hall, which is the building’s crown and its main event.',context:'The faceted glass hall deliberately rhymes with the Gothic Revival Library of Parliament across the Ottawa River.',light:'The colonnade and Great Hall are flooded with daylight; the galleries use light wells and shafts to bring daylight into lower floors.',form:'Granite masses below, crystalline glass above: a heavy base supporting a light, faceted crown.'},
+ ask:'Is the long approach a pleasure or a delay for you?'},
+{id:'moa',name:'Museum of Anthropology',arch:'Arthur Erickson',year:1976,place:'Vancouver, British Columbia',ca:1,ax:[1,0,-1,1,0],
+ intent:'A post-and-beam concrete frame that recalls the timber big houses of the Northwest Coast peoples, opening the Great Hall to the sea and mountains behind huge poles.',
+ notes:{context:'Sited on the cliffs of Point Grey, the Great Hall faces the water and mountains; the landscape is part of the exhibit.',technical:'Massive cast-in-place concrete posts and beams, with very large glass panes held between them, scaled to the poles they shelter.',form:'Simple repeated frames that step up in height toward the Great Hall, like a procession of gateways.',emotion:'The scale shift from low entry to the tall, glassy hall is a deliberate moment of awe.'},
+ ask:'How do you feel about concrete standing in for timber?'},
+{id:'sfu',name:'Simon Fraser University',arch:'Erickson and Massey',year:1965,place:'Burnaby, British Columbia',ca:1,ax:[2,-1,-2,2,0],
+ intent:'A whole university conceived as one linked building along the top of Burnaby Mountain, an acropolis organised by covered malls and courtyards rather than separate faculty buildings.',
+ notes:{principles:'Strong horizontals and a strict, repeated concrete frame tie a huge campus into one composition.',context:'The building follows the ridge of the mountain and shelters people from the coastal rain with long covered routes.',hierarchy:'The Academic Quadrangle and the covered central mall act as the campus’s rooms, with everything else threaded along them.',emotion:'Austere and calm. Some find it monastic and serene, others find it bleak in grey weather.'},
+ ask:'Serene or bleak to you? What tips it?'},
+{id:'tch',name:'Toronto City Hall',arch:'Viljo Revell',year:1965,place:'Toronto, Ontario',ca:1,ax:[1,2,1,2,-1],
+ intent:'Won in an international competition: two curved towers of unequal height cradle a saucer-shaped council chamber, with Nathan Phillips Square as the city’s civic room.',
+ notes:{form:'Two concave towers face each other like hands around the council chamber, an image of government protecting democracy.',hierarchy:'The council chamber, the most important room, is given the most distinct form and the central position.',context:'The square in front, with its pool and arches, matters as much as the building; together they made a civic centre.',principles:'Strong symmetry broken by the different heights of the towers.'},
+ ask:'Do you read a symbol in the form? Does that help or hinder it for you?'},
+{id:'cmh',name:'Canadian Museum of History',arch:'Douglas Cardinal',year:1989,place:'Gatineau, Québec',ca:1,ax:[2,2,2,2,1],
+ intent:'Cardinal shaped the curving Tyndall limestone masses after a Canadian landscape carved by wind, water and glaciers, facing Parliament across the river.',
+ notes:{form:'Flowing, layered curves with almost no straight lines, read as geological strata rather than as floors.',material:'Tyndall stone, a mottled Manitoba limestone, wraps the curves and gives them weight and texture.',technical:'Curved forms of this size were an early test of computer-aided design in Canadian practice.',emotion:'Earthy and continuous; the building seems to grow out of the riverbank.'},
+ ask:'Organic curves at this scale: grounded or overwrought for you?'},
+{id:'bnq',name:'Grande Bibliothèque',arch:'Patkau Architects with Croft Pelletier and Menkès Shooner Dagenais',year:2005,place:'Montréal, Québec',ca:1,ax:[-1,-1,-1,0,1],
+ intent:'A public library wrapped in cast glass panels, with a warm yellow birch inner skin: a protective glass box outside, a wooden reading room inside.',
+ notes:{material:'Green-tinted cast glass outside, yellow birch (Québec’s tree) inside, so the building warms as you move in.',light:'The glass skin filters daylight softly across the reading areas without harsh glare.',context:'Set on a dense downtown block with direct metro access; it acts as a covered public street.',principles:'A clear inside/outside idea: hard and cool outside, soft and warm within.'},
+ ask:'Does the shift from glass to wood make you want to go in?'},
+{id:'ccl',name:'Calgary Central Library',arch:'Snøhetta with DIALOG',year:2018,place:'Calgary, Alberta',ca:1,ax:[-1,1,1,1,1],
+ intent:'A library that bridges a curving light-rail line: the entrance is a cedar-lined arch, said to recall the chinook arch cloud, under a facade of hexagonal glazing.',
+ notes:{form:'The building lifts over the LRT, and the entrance is carved from that constraint as a sweeping wooden arch.',material:'Western red cedar at the entry and in the atrium; a patterned skin of fritted glass and aluminium outside.',context:'Ties East Village to downtown across a rail line that once divided them.',light:'A central atrium brings daylight down through all levels to the entrance.'},
+ ask:'You know this one in person. What do you feel walking in under the arch?'},
+{id:'fogo',name:'Fogo Island Inn',arch:'Saunders Architecture',year:2013,place:'Fogo Island, Newfoundland and Labrador',ca:1,ax:[-1,1,-1,0,1],
+ intent:'A 29-room inn on stilts over the rocks, a modern relative of the island’s fishing stages, built and furnished largely by local hands.',
+ notes:{context:'The stilts let the building touch the rock lightly, as outport stages do, and every room faces the North Atlantic.',form:'A cross-shaped volume whose wings cantilever and frame different views.',material:'Painted wood cladding in white, in the tradition of the island’s houses.',emotion:'Exposed and sheltered at once: a lookout on the edge of the world.'},
+ ask:'Does it feel at home on the island, or like a visitor?'},
+{id:'robson',name:'Robson Square',arch:'Arthur Erickson',year:1983,place:'Vancouver, British Columbia',ca:1,ax:[1,0,-1,1,0],
+ intent:'Erickson laid the province’s courthouse on its side: three city blocks of terraces, water, planting and stairs, ending in the glass-roofed Law Courts.',
+ notes:{principles:'Horizontal instead of vertical: a civic complex as a landscape you walk through rather than a tower you look at.',form:'The stair-ramps let you walk up the steps or wheel up the slopes woven between them.',context:'Planting by landscape architect Cornelia Hahn Oberlander softens the concrete and makes the terraces a park.',hierarchy:'The procession builds toward the Law Courts’ great sloping glass roof.'},
+ ask:'A building as landscape: does it read as one to you?'},
+{id:'bio',name:'Biosphère',arch:'R. Buckminster Fuller with Shoji Sadao',year:1967,place:'Montréal, Québec',ca:1,ax:[-2,1,-2,1,-2],
+ intent:'The US pavilion for Expo 67: a 76-metre geodesic sphere of steel tubes, once clad in acrylic panels that burned away in a 1976 fire.',
+ notes:{technical:'A double-layer geodesic frame distributes loads through triangles, enclosing huge volume with very little material.',form:'A three-quarter sphere, a pure geometric figure that reads the same from every side.',principles:'Structure as the whole architecture: there is nothing else to look at.',emotion:'Weightless, optimistic, futuristic; now also a ruin-like skeleton.'},
+ ask:'Pure structure: enough for you, or does it need more?'},
+{id:'rom',name:'Royal Ontario Museum, Michael Lee-Chin Crystal',arch:'Daniel Libeskind',year:2007,place:'Toronto, Ontario',ca:1,ax:[0,2,-1,1,-2],
+ intent:'A crystalline addition of tilted, aluminium-and-glass prisms that bursts out of the older museum onto Bloor Street.',
+ notes:{form:'Sharp, leaning prisms with almost no vertical walls; the addition deliberately contrasts with the 1914 heritage wings.',context:'It makes the museum visible from the street, at the cost of a contested relationship with the old building.',technical:'A steel frame of irregular geometry; the sloped walls made gallery display and weatherproofing harder.',emotion:'Dramatic and restless, divisive since it opened.'},
+ ask:'Contrast with the old building: exciting or disrespectful?'},
+{id:'vals',name:'Therme Vals',arch:'Peter Zumthor',year:1996,place:'Vals, Switzerland',ca:0,ax:[2,-2,-1,-1,2],
+ intent:'A bath built into the hillside from layered local quartzite, conceived as a quarry of caves for bathing in warm and cold water, light and darkness.',
+ notes:{material:'About 60,000 slabs of Valser quartzite laid in thin courses of varied depth, quarried a short distance away.',light:'Narrow glass slots between the roof slabs let thin blades of light fall into dim water.',emotion:'Slow, quiet, bodily; Zumthor speaks of the building’s atmosphere before its form.',technical:'Each stone table is a cantilevered slab on a hollow stone-faced block, with joints in the roof that let in the light.'},
+ ask:'Do you trust your first feeling about this place? What caused it?'},
+{id:'kolumba',name:'Kolumba Art Museum',arch:'Peter Zumthor',year:2007,place:'Cologne, Germany',ca:0,ax:[1,-2,-1,0,2],
+ intent:'A museum for the Archdiocese built over the ruins of a Gothic church destroyed in the Second World War, enclosing the ruins in a perforated brick filter.',
+ notes:{material:'A pale grey brick developed for the project, laid in places with gaps so the wall breathes and glows.',context:'The new wall rises directly from the old ruins, absorbing them instead of standing apart.',light:'Over the ruins, the perforated brick turns daylight into a soft, speckled haze.',principles:'Extreme restraint: one material, few openings, rooms of different heights and light.'},
+ ask:'How much restraint is too much for you?'},
+{id:'bruder',name:'Bruder Klaus Field Chapel',arch:'Peter Zumthor',year:2007,place:'Mechernich-Wachendorf, Germany',ca:0,ax:[2,-1,-1,-2,2],
+ intent:'A small chapel built by local farmers: a tent of tree trunks was cast in 24 layers of rammed concrete, then the trunks were burned out, leaving a blackened interior.',
+ notes:{technical:'Each day, a 50 cm lift of concrete was rammed by hand; after curing, a slow fire removed the 112 tree trunks of the formwork.',material:'Outside, layered, warm concrete; inside, charred surfaces and the imprint of the trunks.',light:'An opening at the top and small glass stoppers in the formwork tie holes let in pinpricks of light.',emotion:'Cave-like, smoky, solitary: a place for one person.'},
+ ask:'Does knowing the process change how you feel about the result?'},
+{id:'burke',name:'Burke Museum',arch:'Olson Kundig',year:2019,place:'Seattle, Washington',ca:0,ax:[0,0,-1,0,0],
+ intent:'A natural history museum turned inside out: research labs and collections sit behind big windows on the gallery routes, so visitors watch the science happen.',
+ notes:{principles:'Transparency as programme: what is usually hidden becomes the exhibit.',material:'Concrete, steel, timber and glass in a frank, industrial palette, typical of the firm.',context:'Faces a landscape of native plants that extends the museum’s subject outdoors.',hierarchy:'A tall central space organises galleries and labs around it.'},
+ ask:'Do you like buildings that show their workings?'},
+{id:'pantheon',name:'Pantheon',arch:'Roman, under Hadrian',year:125,place:'Rome, Italy',ca:0,ax:[2,0,-2,2,1],
+ intent:'A temple to all the gods whose rotunda holds a perfect sphere: the dome’s diameter equals the height to its oculus, about 43 metres.',
+ notes:{technical:'Unreinforced concrete, with lighter aggregates (including pumice) toward the top and coffers that cut weight; still the largest unreinforced concrete dome.',light:'The single oculus is the only window: a disc of sun moves across the coffers through the day.',principles:'Pure geometry, a sphere within a cylinder, makes the room instantly legible.',emotion:'Vast, still, and centred: the sky is part of the room.'},
+ ask:'Is there anything in this room you would change?'},
+{id:'savoye',name:'Villa Savoye',arch:'Le Corbusier and Pierre Jeanneret',year:1931,place:'Poissy, France',ca:0,ax:[-1,-1,-2,0,-1],
+ intent:'A manifesto of Le Corbusier’s Five Points: pilotis, free plan, free facade, ribbon windows and a roof garden, approached by car and climbed by a ramp.',
+ notes:{principles:'A box lifted on thin columns with a continuous ribbon window: the frame frees the walls from carrying load.',hierarchy:'The ramp at the centre is the spine; you understand the house by walking up it.',form:'A pure white prism hovering over the meadow, with curved screens on the roof.',technical:'The flat roof leaked badly from the start, a reminder that manifestos must still keep the rain out.'},
+ ask:'Is the purity worth the leaks?'},
+{id:'barcelona',name:'Barcelona Pavilion',arch:'Ludwig Mies van der Rohe and Lilly Reich',year:1929,place:'Barcelona, Spain',ca:0,ax:[-1,-2,-2,0,1],
+ intent:'Germany’s pavilion for the 1929 Exposition, rebuilt in 1986: free-standing planes of marble, onyx and glass under a thin roof on eight chrome-clad steel columns.',
+ notes:{principles:'Walls do not meet to form rooms; they slide past each other, so space flows continuously.',material:'Rich stone (onyx doré, Tinos marble, travertine) used as flat planes, luxurious and restrained at once.',technical:'Cruciform columns clad in chrome carry the roof so the walls carry nothing.',emotion:'Calm, cool, and endlessly moving: you never stand in a corner.'},
+ ask:'Does flowing space relax you or leave you unsettled?'},
+{id:'falling',name:'Fallingwater',arch:'Frank Lloyd Wright',year:1939,place:'Mill Run, Pennsylvania',ca:0,ax:[0,1,1,-1,1],
+ intent:'A weekend house built over a waterfall: concrete terraces cantilever from a stone core anchored on the rocks of Bear Run.',
+ notes:{context:'Wright put the house on the falls rather than facing them: you hear the water everywhere and see it rarely.',form:'Horizontal concrete trays against vertical rubble stone, nature and geometry in tension.',technical:'The cantilevers deflected for decades and were post-tensioned in 2002 to stop the sag.',emotion:'Low ceilings, then views that open out; compression and release.'},
+ ask:'Would you live there?'},
+{id:'ronchamp',name:'Notre-Dame du Haut',arch:'Le Corbusier',year:1955,place:'Ronchamp, France',ca:0,ax:[1,2,2,0,1],
+ intent:'A pilgrimage chapel on a hilltop: a billowing concrete roof floats over thick, curved walls punched with deep, coloured openings.',
+ notes:{form:'Sculptural, almost body-like massing, very different from Le Corbusier’s earlier white boxes.',light:'Small openings in a very thick south wall splay inward, so light arrives coloured and diffused.',technical:'The roof rests on short columns hidden in the walls, leaving a thin gap of light between roof and wall.',emotion:'Mysterious and intimate inside; heroic and strange outside.'},
+ ask:'A late, freer Le Corbusier: do you prefer this or Savoye?'},
+{id:'salk',name:'Salk Institute',arch:'Louis Kahn',year:1965,place:'La Jolla, California',ca:0,ax:[2,-1,-2,2,1],
+ intent:'Laboratories for Jonas Salk around a bare travertine plaza split by a thin channel of water that runs to the Pacific horizon.',
+ notes:{principles:'Kahn’s served and servant spaces: lab floors alternate with full-height service floors so labs can change freely.',material:'Concrete with a warm pozzolanic mix and visible form-tie holes, teak panels at the study towers.',context:'The plaza is a facade to the sky and sea; Luis Barragán advised leaving it empty.',emotion:'Monumental, silent, and timeless; sunset on the water channel is famous.'},
+ ask:'Is the empty plaza generous or cold?'},
+{id:'kimbell',name:'Kimbell Art Museum',arch:'Louis Kahn',year:1972,place:'Fort Worth, Texas',ca:0,ax:[1,-1,-1,0,1],
+ intent:'Galleries under long concrete cycloid vaults, each split at the top by a slot of daylight that a perforated aluminium reflector bounces onto the curved ceiling.',
+ notes:{light:'Natural light reaches the art indirectly, washing the vault in a silvery glow.',technical:'The vaults are post-tensioned concrete shells that span about 30 metres as beams, resting only on four corner columns.',principles:'A single repeated room-type creates a calm, measured plan.',material:'Concrete, travertine and white oak, used with great care at every joint.'},
+ ask:'Can you feel the difference indirect light makes, even in a photo?'},
+{id:'sydney',name:'Sydney Opera House',arch:'Jørn Utzon',year:1973,place:'Sydney, Australia',ca:0,ax:[0,2,1,2,0],
+ intent:'Sail- or shell-like vaults on a massive stepped podium on Bennelong Point, now a symbol of a whole country.',
+ notes:{technical:'The shells were finally made buildable by cutting every one from a single sphere, so the ribs could be precast from shared moulds.',form:'A sculpture in the harbour, seen from all sides and from above.',material:'Over a million glazed and matte off-white tiles, made in Sweden, catch the changing light.',context:'Utzon resigned in 1966; the interiors were finished by others, a lasting debate.'},
+ ask:'Symbol first, building second: is that okay with you?'},
+{id:'seagram',name:'Seagram Building',arch:'Ludwig Mies van der Rohe with Philip Johnson',year:1958,place:'New York City, New York',ca:0,ax:[-1,-2,-2,1,-1],
+ intent:'A bronze and glass office tower set back from Park Avenue behind an open granite plaza, which became the model for countless corporate towers.',
+ notes:{principles:'Rigorous proportion and repetition: every element is part of one system.',material:'Bronze mullions and tinted glass, a rare luxury that weathers to a dark brown.',technical:'The bronze I-beam mullions are not structural: they express the steel frame, which fire codes required to be encased.',context:'The plaza gave New York a public space and prompted the 1961 zoning rules that rewarded them.'},
+ ask:'Do non-structural mullions bother you?'},
+{id:'kanazawa',name:'21st Century Museum of Contemporary Art',arch:'SANAA',year:2004,place:'Kanazawa, Japan',ca:0,ax:[-2,-2,-2,0,-2],
+ intent:'A low, round glass drum with no front or back, holding galleries of many sizes and courtyards, open to the city from every side.',
+ notes:{principles:'A circle has no hierarchy of facades: the museum is meant to be approached from anywhere, like a park.',form:'White boxes of different heights rise through a flat roof inside a thin glass ring.',light:'Courtyards and skylights mix daylight throughout; the glass edge blurs inside and out.',emotion:'Airy, playful, and egalitarian.'},
+ ask:'A building with no front: freeing or confusing?'},
+{id:'rolex',name:'Rolex Learning Center',arch:'SANAA',year:2010,place:'Lausanne, Switzerland',ca:0,ax:[-2,-1,1,0,-1],
+ intent:'A single, gently undulating floor and roof, pierced by patios, holding a library and study spaces as one continuous landscape.',
+ notes:{form:'The floor rises and dips so that parts of the building lift off the ground to let people walk underneath.',technical:'The shell-like slabs were cast in place in a precise sequence, a difficult engineering feat.',principles:'Rooms are replaced by topography: you find your place by slope and view, not by walls.',emotion:'Light and dreamy to some; disorienting to others.'},
+ ask:'Would you study here? What would you change?'},
+{id:'jewel',name:'Jewel Changi Airport',arch:'Safdie Architects',year:2019,place:'Singapore',ca:0,ax:[-2,2,2,2,-1],
+ intent:'A glass and steel torus filled with a terraced indoor forest and the world’s tallest indoor waterfall, linking airport terminals.',
+ notes:{technical:'A gridshell roof of steel and glass spans without interior columns, with the oculus feeding the Rain Vortex waterfall.',emotion:'Spectacle and refuge at once: a garden in a terminal.',form:'A doughnut-shaped dome, symmetrical, with the void at its centre as the event.',context:'Built as a destination in its own right, to make Singapore’s airport memorable.'},
+ ask:'Spectacle in architecture: thrilling or tiring for you?'},
+{id:'yadvashem',name:'Yad Vashem Holocaust History Museum',arch:'Moshe Safdie',year:2005,place:'Jerusalem',ca:0,ax:[2,-1,-2,1,0],
+ intent:'A triangular concrete prism that cuts through the mountain, with galleries off its sides; the route zigzags until it opens to a view of the landscape.',
+ notes:{hierarchy:'The visitor is forced to zigzag through the galleries rather than walk straight, so the story unfolds in order.',light:'A slit of skylight runs the length of the prism; the far end opens onto the hills in a burst of daylight.',form:'A single, knife-like form, mostly buried, emerging only at its ends.',emotion:'Compression, grief, and then release into the view.'},
+ ask:'Should architecture steer emotions this strongly?'},
+];
+PRECEDENTS.push(
+{id:'integral',name:'Integral House',arch:'Shim-Sutcliffe Architects',year:2009,place:'Toronto, Ontario',ca:1,ax:[-1,0,1,-1,2],
+ intent:'A house for a mathematician that doubles as a concert hall for 150 people, curving along the edge of a Toronto ravine and wrapped in oak fins and glass.',
+ notes:{},ask:'Does a house this crafted feel generous or precious to you?'},
+{id:'perimeter',name:'Perimeter Institute for Theoretical Physics',arch:'Saucier + Perrotte',year:2004,place:'Waterloo, Ontario',ca:1,ax:[-1,1,-2,0,-2],
+ intent:'A research institute where physicists are meant to meet by chance: offices, blackboards and lounges stacked behind a shifting glass facade beside a reflecting pool.',
+ notes:{},ask:'Does the restless facade suit a building about ideas?'},
+{id:'stmary',name:'St. Mary’s Church',arch:'Douglas Cardinal',year:1968,place:'Red Deer, Alberta',ca:1,ax:[2,2,2,0,2],
+ intent:'Cardinal’s first major building: a Catholic church whose curving brick walls and swept roof gather the congregation around the altar, close to home for you in Alberta.',
+ notes:{},ask:'Compare it with his later Museum of History. What carried through?'},
+{id:'polygon',name:'The Polygon Gallery',arch:'Patkau Architects',year:2017,place:'North Vancouver, British Columbia',ca:1,ax:[-1,0,-2,0,-2],
+ intent:'A photography gallery on the waterfront, lifted above a glazed ground floor that keeps the harbour edge open, under a sawtooth roof that brings north light into the galleries.',
+ notes:{},ask:'Does a shiny metal skin suit a gallery for photographs?'},
+{id:'sesc',name:'SESC Pompéia',arch:'Lina Bo Bardi',year:1986,place:'São Paulo, Brazil',ca:0,ax:[2,1,-1,1,1],
+ intent:'A leisure and sports centre made from an old drum factory, plus two raw concrete towers joined by flying walkways; Bo Bardi called it a citadel of freedom.',
+ notes:{},ask:'Raw and rough on purpose: does it read as generous or harsh to you?'},
+{id:'gando',name:'Gando Primary School',arch:'Diébédo Francis Kéré',year:2001,place:'Gando, Burkina Faso',ca:0,ax:[0,-1,-2,-2,2],
+ intent:'Kéré’s first building, for his home village: classrooms of compressed earth blocks built by the community, under a raised metal roof that shades and ventilates.',
+ notes:{},ask:'How much of your reaction is about the story rather than the building?'},
+{id:'barragan',name:'Luis Barragán House and Studio',arch:'Luis Barragán',year:1948,place:'Mexico City, Mexico',ca:0,ax:[1,-2,-2,-2,1],
+ intent:'Barragán’s own home: almost blank to the street, then a sequence of rooms, light and colour inside, opening to a walled garden.',
+ notes:{},ask:'Would you give the street this little?'},
+{id:'jacksonmeadow',name:'Jackson Meadow',arch:'Salmela Architect with Coen + Partners',year:2000,place:'Marine on St. Croix, Minnesota',ca:0,ax:[-1,-2,-2,-2,1],
+ intent:'A rural subdivision that clusters 64 houses so most of the land stays open prairie: narrow gabled houses no wider than 24 feet, with steep 12/12 roofs drawn from the nearby historic village.',
+ notes:{},ask:'Is this what you want suburbs to be?'},
+{id:'emerson',name:'Emerson Sauna',arch:'Salmela Architect',year:2003,place:'Duluth, Minnesota',ca:0,ax:[1,0,-2,-2,2],
+ intent:'A Finnish-style sauna in the woods: a brick box with a sod roof for the sauna, and a sleeping room above an outdoor shower under an exaggerated pitched roof.',
+ notes:{},ask:'What makes such a small building feel like architecture?'}
+);
+
+// v3: notes split into what this photo shows (ph) and what lies beyond the frame (bf); movement (mv) and a conversation partner (cv)
+const V3={
+barcelona:{ph:[['order','The thin roof plate and the travertine plinth are two strong horizontals; everything between them is free-standing planes.'],['tectonics','You can see that the walls stop short of the roof edge and that the roof oversails them. The walls are clearly not what holds it up.'],['light','Dusk light reflects in the shallow pool, so the pavilion appears twice, and the water doubles the horizontals.'],['site','The long travertine bench wall at left extends the building out into the site, blurring where building ends and terrace begins.']],
+ bf:[['space','Inside, walls slide past each other rather than enclosing rooms; you are never in a corner.'],['tectonics','Eight cruciform steel columns clad in chrome carry the roof.']],mv:'Modernism, 1920s Germany',cv:['Villa Savoye (1931)','the other manifesto of the period: a lifted object instead of flowing planes on a plinth']},
+bio:{ph:[['form','A three-quarter sphere, legible as a single pure figure even at a distance across the water.'],['tectonics','The steel lattice is transparent here: you can read the triangulated mesh and see structures standing inside it.'],['site','Set back across the river behind trees, it reads as an object in a landscape rather than part of a street.']],
+ bf:[['tectonics','The sphere is a double-layer geodesic frame, about 76 m across; its acrylic skin burned away in 1976.'],['use','Built as the US pavilion for Expo 67, now an environment museum.']],mv:'Expo 67 futurism, structural experimentation',cv:['Habitat 67','built for the same fair: Fuller makes one light structure, Safdie stacks heavy boxes']},
+bnq:{ph:[['tectonics','A rainscreen of green-tinted glass panels hangs in horizontal bands in front of the clear glazing; the layering is visible at the corner.'],['order','Long horizontal bands and a projecting entrance canopy carried on a single round column mark the way in.'],['site','A dense corner with snow and pedestrians: the building meets the sidewalk directly, with little setback.'],['atmos','In winter light the green glass reads cool and crisp; the warmth is promised inside, not shown here.']],
+ bf:[['tectonics','Inside, the reading areas are lined in yellow birch, so the building warms as you move in.'],['use','Direct link to the metro; it works as a covered public route as much as a library.']],mv:'Contemporary Canadian institutional, early 2000s',cv:['Calgary Central Library','another big Canadian library that tries to be a public living room']},
+bruder:{ph:[['form','A single, closed, slightly irregular prism standing alone in a field: almost no openings, no visible door from this side.'],['site','The field of rapeseed, the low horizon and the tree line make the chapel a vertical marker in flat farmland.'],['tectonics','Faint horizontal lines in the concrete show it was built up in layers.'],['atmos','From here it is mute and solitary, like a standing stone.']],
+ bf:[['tectonics','The concrete was rammed in 24 lifts around a tent of tree trunks, which were then burned out, leaving a blackened interior.'],['light','Inside, light enters from an opening at the top and through glass stoppers in the tie holes.']],mv:'Phenomenological architecture, 2000s',cv:['Ronchamp','another pilgrimage chapel where the inside is the opposite of the outside']},
+burke:{ph:[['tectonics','Timber-clad bays and dark metal frame a rhythm of vertical fins; large glazed openings cut through the cladding.'],['order','The facade is a regular grid of bays, broken by a few full-height glazed openings and a canopy at the entrance.'],['site','The building sits behind a landscape of planted terraces and paths, with people sitting on the steps.'],['use','You can see people using the outdoor terraces as a place to stay, not just to pass.']],
+ bf:[['use','Labs and collection rooms are visible from the galleries through large windows: the museum shows its work.']],mv:'Pacific Northwest contemporary',cv:['Salk Institute','another building where research and its spaces are the architecture']},
+ccl:{ph:[['form','A rounded, lens-shaped volume lifted over a dark band at its base, with a stair rising to the entry.'],['tectonics','The facade is a field of hexagons, some white and solid, some glazed, scattered like a pattern of light and snow.'],['use','A skateboarder, people with bags and a public stair: the forecourt is clearly used by the city.'],['order','The scattered hexagons deliberately avoid a regular rhythm, unlike the strict grid of most civic buildings.']],
+ bf:[['site','The building spans a curving LRT line; the entrance is a cedar-lined arch carved under it.'],['light','A central atrium brings daylight down through every level.']],mv:'Contemporary civic, 2010s',cv:['Grande Bibliothèque','an earlier Canadian library that wraps a warm wood interior in a cool skin']},
+cmh:{ph:[['form','Curved, layered masses with no straight corners: the roof domes and the stepped curves read as one flowing figure.'],['tectonics','Rough-textured stone banding wraps the curves; tall glazed bays between thin piers show the interior lit up.'],['light','At dusk, the building glows from inside, turning the glass wall into a lantern.'],['site','A curving drive leads to it; landscape and building share the same rounded lines.']],
+ bf:[['tectonics','The stone is Tyndall limestone from Manitoba.'],['atmos','Cardinal describes the forms as a landscape shaped by wind, water and glaciers.']],mv:'Organic architecture, Indigenous-led design',cv:['Fallingwater','another building that wants to be read as landscape']},
+falling:{ph:[['form','Cream concrete trays cantilever horizontally over the stream, stacked and offset like rock ledges.'],['site','The house sits directly over the waterfall, almost hidden in dense trees; the falls are in the foreground.'],['tectonics','The vertical stone core and chimney contrast with the smooth horizontal concrete.'],['atmos','Seen from below, it feels like part of the ravine rather than a house placed in it.']],
+ bf:[['tectonics','The cantilevers sagged for decades and were post-tensioned in 2002.'],['space','Inside, low ceilings compress and then release toward the terraces and views.']],mv:'Organic architecture, US 1930s',cv:['Canadian Museum of History','a later, larger attempt to build landscape']},
+fogo:{ph:[['form','A long white box cantilevers out on thin stilts, with a heavier block holding the land.'],['site','Bare granite rock and the sea: the stilts keep the building off the shore, touching the ground lightly.'],['order','Narrow vertical windows of varied widths keep the long facade from feeling like an institution.'],['tectonics','The stilts are slender and slightly irregular in spacing, like timber posts of a fishing stage.']],
+ bf:[['context','A 29-room inn built largely by local hands as part of a community economic project.']],mv:'Critical regionalism, Atlantic Canada',cv:['MacKay-Lyons Sweetapple (Nova Scotia)','another Atlantic practice working from fishing sheds and stages']},
+habitat:{ph:[['form','Identical concrete boxes stacked and shifted so the mass becomes a broken, hill-like silhouette.'],['order','The order is in the single repeated module; the variety comes entirely from how the modules are placed.'],['use','Planted roof terraces on top of neighbouring units are visible: each home gets its own garden.'],['tectonics','The precast concrete boxes and the dark joints between them are clearly legible.']],
+ bf:[['tectonics','Modules were cast on site and craned into place; each weighs roughly 70 to 90 tonnes.'],['site','Built on a peninsula in the St. Lawrence for Expo 67.']],mv:'Expo 67, prefabrication and megastructure',cv:['Japanese Metabolism','modular, growing cities of the same years']},
+jewel:{ph:[['form','A vast doughnut-shaped glass roof with the waterfall falling through its central opening.'],['tectonics','A gridshell of steel and glass triangles spans the whole space without interior columns.'],['space','Terraced planting climbs the sides like a valley; a train bridge crosses the void.'],['atmos','Spectacle: the eye goes straight to the falling water.']],
+ bf:[['use','It links airport terminals and is a destination in its own right.']],mv:'Contemporary spectacle, biophilic design',cv:['Pantheon','another room organised around a single hole in a dome']},
+kanazawa:{ph:[['form','A low glass ring under a flat roof, with white boxes of different heights rising through it.'],['site','The round building sits in a lawn crossed by curving paths, approachable from all sides.'],['order','No front facade: the circle gives every side equal importance.'],['light','The glass edge is fully transparent, so inside and outside blur.']],
+ bf:[['space','Galleries of many sizes are scattered inside with courtyards between them.']],mv:'Japanese minimalism, 2000s',cv:['Rolex Learning Center','SANAA again: one floor, no hierarchy']},
+kimbell:{ph:[['space','You look down a long hall toward a gallery under a vaulted ceiling, a sequence from low entry to high vault.'],['light','A strip of daylight runs along the crown of the vault and washes the curved ceiling silvery.'],['tectonics','Concrete columns, travertine walls and a white oak floor: a small palette joined precisely.'],['order','Strict symmetry and a clear frame-within-frame view.']],
+ bf:[['tectonics','The vaults are post-tensioned concrete shells spanning about 30 m, resting on four columns.']],mv:'Late modernism, Louis Kahn',cv:['Salk Institute','Kahn’s other masterwork in concrete and travertine']},
+kolumba:{ph:[['tectonics','A thin, pale grey brick laid in very long, slender courses gives the wall a fine horizontal grain.'],['space','An enclosed courtyard with trees and a gravel floor: a quiet outdoor room inside the city.'],['order','Very few openings, each a deep rectangular cut in the brick, and an old stone wall fragment at left.'],['use','People sitting in the courtyard with chairs scattered: it is used as a place to pause.']],
+ bf:[['site','The museum is built over the ruins of a Gothic church destroyed in the Second World War.'],['light','Over the ruins, a perforated brick wall filters daylight into a soft haze.']],mv:'Phenomenological architecture, 2000s',cv:['Bruder Klaus Field Chapel','Zumthor in the same year, at the opposite scale']},
+moa:{ph:[['form','A tall glazed hall framed by heavy concrete posts and beams, scaled up from the lower wing beside it.'],['site','The poles and houses in the open field relate the building to the Northwest Coast landscape outside.'],['tectonics','Deep concrete beams rest on square posts with very large glass panes between them.'],['atmos','The dry grass and grey sky make this view austere; the building’s warmth is inside.']],
+ bf:[['site','Inside, the Great Hall faces the sea and mountains from the cliffs of Point Grey.']],mv:'West Coast modernism, Arthur Erickson',cv:['Simon Fraser University','Erickson’s other great concrete frame']},
+ngc:{ph:[['form','A faceted glass pavilion rises above lower granite and glass wings, like a crown.'],['site','A park with tulips in the foreground: the photo shows the building as a landmark in a landscape, not up close.'],['order','The glass crown is clearly the most important element; the rest is a calm base.']],
+ bf:[['context','The glass Great Hall echoes the Library of Parliament across the river.'],['space','Visitors climb a long sloped glass colonnade to reach the Great Hall.']],mv:'Postmodern-era civic, 1980s',cv:['Library of Parliament','the Gothic Revival building it answers across the river']},
+pantheon:{ph:[['order','Five rings of coffers diminish toward the oculus: perfect radial geometry.'],['light','The oculus is the only light source; it reads as a bright disc in shadowed concrete.'],['tectonics','The coffers are stepped, which lightens the dome and shows its thickness.'],['atmos','Looking straight up removes the walls entirely: there is only dome and sky.']],
+ bf:[['tectonics','Unreinforced concrete with lighter aggregate toward the top; still the largest such dome.'],['order','The interior holds a perfect sphere: dome diameter equals the height to the oculus, about 43 m.']],mv:'Imperial Roman',cv:['Jewel Changi Airport','a contemporary room organised around a hole in the roof']},
+robson:{ph:[['space','Long stair-ramps and terraces step down toward the Law Courts, inviting you to walk through.'],['site','Planting, blossoming trees and terraced beds soften the concrete.'],['use','Steps double as seating; the space is a public landscape rather than a plaza in front of a building.']],
+ bf:[['context','Landscape architect Cornelia Hahn Oberlander designed the planting.'],['space','The sequence ends at the Law Courts’ sloping glass roof.']],mv:'West Coast modernism, megastructure-as-landscape',cv:['Toronto City Hall','another Canadian civic centre built around a public square']},
+rolex:{ph:[['form','The floor slab curves upward to make a wide covered opening you can walk under.'],['tectonics','A thin concrete edge carries a continuous band of glass; the slab seems almost weightless.'],['space','Indoors and outdoors run into each other: the space under the lift is a shaded plaza.']],
+ bf:[['tectonics','The undulating slabs were cast in place in a precise sequence, a hard engineering feat.'],['use','A library and study spaces as one continuous landscape, with no doors between areas.']],mv:'Japanese minimalism, 2000s',cv:['21st Century Museum, Kanazawa','SANAA’s earlier non-hierarchical plan']},
+rom:{ph:[['form','Tilted prisms of aluminium and glass lean out over the sidewalk; no wall is vertical.'],['tectonics','Narrow strips of glazing follow the crystalline edges; metal cladding is laid in thin horizontal strips.'],['site','The older stone museum is visible behind; crowds on the sidewalk show how close the addition comes to the street.']],
+ bf:[['use','The sloped walls make displaying objects inside more difficult.']],mv:'Deconstructivism',cv:['Kolumba','the opposite way to add to a historic building: absorb rather than contrast']},
+salk:{ph:[['order','Mirror symmetry: two rows of concrete study towers frame a bare travertine plaza.'],['tectonics','Concrete with visible form-tie holes and joints, and warm teak panels inset in each tower.'],['space','The emptiness of the plaza is the main event; only a seagull breaks it.']],
+ bf:[['site','The water channel runs down the middle of the plaza toward the Pacific horizon.'],['order','Lab floors alternate with full-height service floors: served and servant spaces.']],mv:'Late modernism, Louis Kahn',cv:['Kimbell Art Museum','Kahn’s concrete with travertine, indoors']},
+seagram:{ph:[['order','A strict grid of bronze mullions and spandrels, identical floor after floor.'],['site','The tower stands back from the avenue behind an open plaza; lit floors glow in the evening.'],['tectonics','Bronze and tinted glass give a dark, rich surface unlike the silver glass of most towers.']],
+ bf:[['tectonics','The bronze I-beam mullions are not structural; they express the steel frame within.'],['context','The plaza helped prompt New York’s 1961 zoning rules.']],mv:'International Style, 1950s',cv:['Toronto City Hall','a competing image of the modern civic tower, built a few years later']},
+sfu:{ph:[['tectonics','Massive concrete piers with a rough exposed-aggregate finish carry a deep, smooth concrete beam; the contrast in finish is deliberate.'],['space','A long covered colonnade frames an arch at the end that opens onto bright green lawn: compression, then release.'],['order','The piers repeat at a steady rhythm down the colonnade, pulling your eye to the end.'],['light','The arcade is in shade; the courtyard beyond is lit, so you are drawn out toward the light.']],
+ bf:[['site','The campus is one linked building along the ridge of Burnaby Mountain.'],['use','Long covered routes shelter people from the coastal rain.']],mv:'Brutalism, 1960s campus building',cv:['La Tourette (Le Corbusier)','a concrete monastery that SFU’s quadrangle is often compared to']},
+sydney:{ph:[['form','White shells rise in a cluster from a massive podium on the point.'],['site','Seen at night across the water, with the city behind, the building is a landmark in the harbour.'],['light','Floodlighting and the warm glow inside the shells make it read as a sculpture at night.']],
+ bf:[['tectonics','Every shell was cut from a single sphere so the ribs could be precast from shared moulds.'],['context','Utzon resigned in 1966; the interiors were finished by others.']],mv:'Expressionist modernism',cv:['Toronto City Hall','another 1950s competition winner that became a civic symbol']},
+tch:{ph:[['form','Two curved towers of unequal height cradle a low saucer-shaped council chamber.'],['site','The wide paved square and the raised walkway are part of the composition.'],['order','Near-symmetry, broken deliberately by the different tower heights.']],
+ bf:[['context','Won in an international competition in 1958; Nathan Phillips Square became Toronto’s civic room.']],mv:'Expressive modernism, 1960s',cv:['Seagram Building','the neutral modern tower Revell’s curves argue against']},
+vals:{ph:[['tectonics','Thin, long courses of grey quartzite stone, laid like a wall in a quarry.'],['order','Large deep-set glazed openings cut into the stone mass, with a band of small square windows above.'],['site','The grass slope runs up to the building, which sits into the hillside with mountains behind.'],['atmos','Heavy, grounded and quiet, even from outside.']],
+ bf:[['light','Inside, narrow glass slots between roof slabs let thin blades of light into dim water.'],['atmos','Zumthor designed the baths around atmosphere and bodily experience.']],mv:'Phenomenological architecture, 1990s',cv:['Kolumba','Zumthor’s later building with long, thin masonry courses']},
+yadvashem:{ph:[['space','You look along a narrow, tall triangular volume toward a bright opening at the far end.'],['light','A continuous glass skylight runs along the ridge, washing the walls.'],['form','The triangular section narrows overhead, giving a strong sense of compression and direction.']],
+ bf:[['space','The route zigzags through galleries on either side before it opens onto a view of the hills.'],['site','The prism cuts through the mountain; only its ends emerge.']],mv:'Memorial architecture, 2000s',cv:['Bruder Klaus Field Chapel','another space that uses darkness and a single source of light']},
+};
+Object.assign(V3,{
+integral:{ph:[['tectonics','Frosted glass panels in curved upper volumes sit over a base of vertical timber fins and dark recessed glass.'],['space','A paved forecourt enclosed by hedges and the house: the arrival is a quiet outdoor room.'],['form','The upper volumes bend in soft curves, while the base stays straight and low.']],
+ bf:[['site','The house steps down into a ravine; from inside, the curving glass faces the trees.'],['use','The main room is a performance space for chamber music.']],mv:'Contemporary Canadian craft modernism',cv:['Barcelona Pavilion','another building where precious materials meet a strict frame']},
+perimeter:{ph:[['tectonics','Glazed boxes in dark frames are set at slightly shifting angles, so the facade looks stacked and restless.'],['form','A long, low volume that leans and steps instead of standing as one plain box.'],['site','An ivy-covered base wall and lawn sit in front; the building rises above them.']],
+ bf:[['use','Lounges, blackboards and bridges are placed to cause chance meetings between researchers.'],['site','A reflecting pool runs along the north facade.']],mv:'Contemporary Canadian, Québec school',cv:['Salk Institute','another research institute that designs for thinking together']},
+stmary:{ph:[['form','Curving brick walls sweep up into a tall, scooped form, with no straight lines in the main mass.'],['tectonics','Brick laid into continuous curves, almost like clay shaped by hand.'],['site','A flat lawn and a big prairie sky make the building read as a sculpture in open ground.']],
+ bf:[['space','Inside, the curves gather the congregation around a central altar.'],['atmos','Light enters from above and the sides, softened by the curved brick.']],mv:'Organic architecture, Indigenous-led design',cv:['Canadian Museum of History','Cardinal twenty years later, at national scale']},
+polygon:{ph:[['form','A long, low gallery with a sawtooth roofline sits at the water’s edge in front of towers and mountains.'],['tectonics','Bright metal cladding catches the sky and reflects the harbour light.'],['site','Seen across the water, it holds its own against the taller buildings behind by staying low and horizontal.']],
+ bf:[['light','The sawtooth roof brings in north light for the photography galleries.'],['use','The glazed ground floor stays open to the public waterfront.']],mv:'Contemporary West Coast',cv:['Museum of Anthropology','another Vancouver gallery shaped by its waterfront setting']},
+sesc:{ph:[['tectonics','Board-formed concrete with the timber grain left visible on every surface.'],['order','Irregular, cave-like window openings scattered across the tower, each with a red frame.'],['form','Heavy concrete walkways cross the sky between towers at steep angles.']],
+ bf:[['use','The old factory sheds hold a library, restaurant and leisure spaces; the towers hold sports courts and changing rooms.']],mv:'Brazilian brutalism, adaptive reuse',cv:['Simon Fraser University','a calmer, more orderly kind of raw concrete']},
+gando:{ph:[['tectonics','Walls of earth blocks sit under a separate steel roof, held up by concrete columns well above them.'],['form','A wide, low roof plane hovers over the classrooms and casts deep shade.'],['site','Red earth, bright sun and scattered trees: you can feel the heat the roof is answering.']],
+ bf:[['tectonics','A perforated clay ceiling under the raised roof lets hot air escape.'],['use','Villagers made the bricks and built the school; it won an Aga Khan Award in 2004.']],mv:'Contemporary African, community-built',cv:['Fogo Island Inn','another building made by local hands for a remote community']},
+barragan:{ph:[['form','A plain grey stucco wall to the street, with only a few small, barred windows and one large gridded window.'],['site','A narrow neighbourhood street with bollards and street trees: the house gives almost nothing away.'],['order','Openings are placed sparingly and irregularly, making the wall feel more like a mass than a facade.']],
+ bf:[['light','Inside, light and strong colour are composed room by room.'],['site','The rooms open to a private walled garden at the back.']],mv:'Mexican modernism',cv:['Kolumba','another blank, restrained exterior that protects an inner world']},
+jacksonmeadow:{ph:[['form','A tall, narrow, dark timber tower with a steep gabled roof stands alone in the prairie.'],['site','Open grassland in the foreground, houses clustered in the distance: the land is the main subject.'],['order','The distant houses repeat one simple gabled shape, like a farmstead or village.']],
+ bf:[['order','Houses are capped at 24 feet wide and use 12/12 roofs drawn from the historic village nearby.'],['site','Landscape architects Shane Coen and Jon Stumpf co-planned the site.']],mv:'Midwestern modern regionalism',cv:['Habitat 67','another attempt to give each home a house-like identity in a dense group']},
+emerson:{ph:[['form','A low brick box and a tall pitched-roof volume sit side by side, joined but clearly separate.'],['tectonics','Warm red brick below, weathered wood above; small square windows punched in a row.'],['site','Mown lawn and a dense forest edge: the building sits quietly at the clearing.']],
+ bf:[['tectonics','The sauna box has a sod roof; the upper room is a sleeping space above an outdoor shower.'],['atmos','Reviewers compared it to Finnish farmsteads.']],mv:'Midwestern modern regionalism',cv:['Bruder Klaus Field Chapel','another tiny building that feels monumental']}
+});
+
+// Technical reads: predict how it works, then compare. Claude-drafted answers.
+const TECH=[
+{id:'kimbell',img:'kimbell_2',q:'Daylight reaches the paintings here, but never direct sun. Looking at the vault, how do you think that works?',
+ a:'A narrow skylight slot runs along the crown of each concrete vault. Under it hangs a curved, perforated aluminium reflector. It blocks direct sun and bounces daylight up onto the curved concrete ceiling, which spreads it as a soft, silvery wash. Some light also passes through the perforations, so the reflector itself does not read as a dark shape.'},
+{id:'pantheon',q:'This dome is unreinforced concrete spanning about 43 m, and it has stood for nearly 1,900 years. What lets it stand without steel?',
+ a:'It works almost entirely in compression, which concrete handles well. The aggregate gets lighter toward the top, down to pumice near the oculus, and the coffers remove mass where it is least needed. Stepped rings on the outside at the base of the dome add weight that helps resist the outward thrust, and very thick walls take what is left. The oculus ring acts as a compression ring at the crown.'},
+{id:'bruder',q:'The inside of this chapel is charred black and carries the imprint of tree trunks. How would you build that?',
+ a:'About 112 spruce trunks were leaned together like a tent to form the inner formwork. Local farmers rammed concrete around them in 24 layers of about 50 cm, one layer a day. Once the concrete had cured, a slow fire inside burned out the trunks over about three weeks, leaving a blackened, ribbed interior and an opening at the top.'},
+{id:'habitat',q:'Heavy concrete boxes are stacked off-centre, some cantilevering over open space. How do you think they stay up?',
+ a:'Each module is a load-bearing precast concrete box rather than infill in a frame. Once craned into place, modules were tied together with post-tensioned steel, so a stack acts as one structure. Loads find their way down through the walls of the boxes beneath, and cantilevered boxes are balanced by the weight of those above and behind them.'},
+{id:'falling',q:'These concrete terraces cantilever far over the stream. What happens to a long concrete cantilever over decades?',
+ a:'Concrete keeps deforming slowly under constant load, a process called creep. The main terrace sagged steadily from construction onward. In 2002 engineers added post-tensioning cables inside the structure to stop the sag and take load off the original reinforcement.'},
+{id:'bio',q:'Why is this enormous sphere built from triangles?',
+ a:'A triangle is the only polygon that cannot change shape without its members changing length, so a triangulated mesh is rigid even with pinned joints. A geodesic sphere spreads loads across many short members, enclosing a huge volume with very little material. The Biosphère uses two layers of tubes, which makes the shell deep enough to resist buckling.'},
+{id:'sydney',q:'The shells looked unbuildable for years after the competition. How were they finally made buildable?',
+ a:'Utzon and the engineers at Ove Arup redefined every shell as a piece cut from the surface of one sphere of the same radius. That meant the ribs could be built from precast segments cast in shared moulds, and the tile panels could repeat. The geometry was changed so that it could be built.'},
+{id:'salk',q:'Labs need lots of ducts and pipes, and they need to change often. How does Kahn keep the lab floors open?',
+ a:'Every lab floor has a full-height service floor above it, carried on deep Vierendeel trusses. Ducts and pipes run in that space and drop down wherever they are needed, so the labs below span without interior columns and can be rearranged freely. Kahn called these served and servant spaces.'},
+{id:'gando',q:'A school in one of the hottest places on earth, with no air conditioning. How does the classroom stay cooler?',
+ a:'Thick walls of compressed earth blocks store heat and slow it down. Above the classrooms, a perforated ceiling of clay blocks sits well below a separate, raised metal roof. Hot air rises through the ceiling and is carried away by the breeze moving through the gap, while the big overhanging roof shades the walls.'},
+{id:'seagram',q:'Are those bronze I-beams on the facade holding the building up?',
+ a:'No. Fire codes required the steel frame to be encased in concrete, which would have hidden it. Mies attached non-structural bronze I-sections to the mullions to express the structure inside. It is the most famous example of "honest" expression that is not literally honest.'},
+{id:'vals',q:'How do you think the stone roof is supported, and where does the light come from?',
+ a:'The building is made of many stone-faced blocks, each carrying its own concrete roof slab that cantilevers out like a table top. The slabs stop just short of each other, and the narrow gaps between them are glazed. Those gaps are the thin lines of light that fall into the baths.'},
+{id:'jewel',q:'A huge glass dome with no interior columns and a waterfall falling through it. How is the roof structured?',
+ a:'It is a steel gridshell: a double-curved lattice of members joined at nodes and glazed with thousands of panels. The doughnut shape lets the shell work like a dome, carrying load mostly along its surface to supports around the edge. The central opening, which feeds the waterfall, is framed by a stiff ring.'},
+];
+
+const CREDITS={"habitat": {"author": "Dllu", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Habitat_67_2019_dllu_02.jpg"}, "ngc": {"author": "Maksim Sokolov (maxergon.com)", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:National_Gallery_of_Canada_-_May_2019.jpg"}, "moa": {"author": "Xicotencatl", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:UBC_Museum_of_Anthropology_04.jpg"}, "sfu": {"author": "RestfulC401 (WinterforceMedia)", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Academic-Quadrangle-SFU-Burnaby-British-Columbia-Canada-06-A.jpg"}, "tch": {"author": "Arild Vågen", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Toronto_city_hall_August_2017_01.jpg"}, "cmh": {"author": "Wladyslaw", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Gatineau_-_QC_-_Museum_of_Civilisation.jpg"}, "bnq": {"author": "Jeangagnon", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Grande_Bibliotheque_13.JPG"}, "ccl": {"author": "Bernard Spragg. NZ", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Calgary_Central_Library%2C_Canada%3B_October_2019_%28cropped%29.jpg"}, "fogo": {"author": "Flickr user 72874821@N03", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Fogo_Island_Inn.jpg"}, "robson": {"author": "Xicotencatl", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Robson_Square_Vancouver_04.JPG"}, "bio": {"author": "Maela Ohana", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Montreal_Biosphere%2C_Le_Moyne_Channel%2C_St_Lawrence_River.jpg"}, "rom": {"author": "Staka", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Royal_Ontario_Museum_-_Michael_Lee-Chin_Crystal.jpg"}, "vals": {"author": "p2cl", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Therme_Vals_wall_structure%2C_Vals%2C_Graub%C3%BCnden%2C_Switzerland_-_20040530.jpg"}, "kolumba": {"author": "Raimond Spekking", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kolumba_K%C3%B6ln_-_Innenhof.jpg"}, "bruder": {"author": "Mr.Nutt", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Bruder-Klaus-Feldkapelle_Wachendorf.jpg"}, "burke": {"author": "Richard N Horne", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Burke_Museum_of_Natural_History_and_Culture_in_Seattle%2C_Washington.jpg"}, "pantheon": {"author": "Livioandronico2013", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Pantheon_%28Rome%29_-_Dome_interior.jpg"}, "barcelona": {"author": "Ashley Pomeroy", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:The_Barcelona_Pavilion%2C_Barcelona%2C_2010.jpg"}, "falling": {"author": "Carol M. Highsmith", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Fallingwater_2007.jpg"}, "salk": {"author": "Daniel L. Lu (dllu)", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Salk_Institute_for_Biological_Studies_and_a_seagull_dllu.jpg"}, "kimbell": {"author": "Joe Mabel", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kimbell_Art_Museum_interior_01.jpg"}, "sydney": {"author": "see file page", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_-_Dec_2008.jpg"}, "seagram": {"author": "dandeluca", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Seagram_Building-NewYork-3.jpg"}, "kanazawa": {"author": "City of Kanazawa", "lic": "CC BY 2.1 JP", "page": "https://commons.wikimedia.org/wiki/File:21st_Century_Museum_of_Contemporary_Art%2C_Kanazawa011.jpg"}, "rolex": {"author": "Guilhem Vellut", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:EPFL_Rolex_Learning_Center_%40_EPFL_%40_Lausanne_%2836749824932%29.jpg"}, "jewel": {"author": "Matteo Morando", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:JewelSingaporeVortex1.jpg"}, "yadvashem": {"author": "Godot13", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Yad_Vashem_%28Prism_Skylight%29_2008.jpg"}, "integral": {"author": "David e cooper", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Canada-toronto-integral-ho.jpg"}, "perimeter": {"author": "Ryan Hodnett", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Perimeter_Institute_for_Theoretical_Physics_-_Waterloo%2C_Ontario_2019-10-11_%2802%29.jpg"}, "stmary": {"author": "Tsc9i8", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:St_Mary%27s_Church%2C_Red_Deer.png"}, "polygon": {"author": "see file page", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:The_Polygon_Gallery.jpg"}, "sesc": {"author": "paulisson miura", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Lina_Bo_Bardi%2C_SESC_Pomp%C3%A9ia_%285391718290%29.jpg"}, "gando": {"author": "Schulbausteine", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Primary_School_Gando.jpg"}, "barragan": {"author": "Thomas Ledl", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Luis_Barrag%C3%A1n_House_and_Studio_Street_view.JPG"}, "habitat_2": {"author": "dee em", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Habitat_%2767_interior_-_Flickr_-_deeelem.jpg"}, "habitat_3": {"author": "Concierge.2C", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Montr%C3%A9al_-_Habitat_67_%2801%29.jpg"}, "habitat_4": {"author": "氏子", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:%E4%BA%BA%E5%B1%8567%E6%A8%A1%E5%9E%8B.jpg"}, "sfu_2": {"author": "RestfulC401 (WinterforceMedia)", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Courtyard-Academic-Quadrangle-SFU-Burnaby-British-Columbia-Canada-02-A.jpg"}, "sfu_3": {"author": "RestfulC401 (WinterforceMedia)", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Courtyard-Academic-Quadrangle-SFU-Burnaby-British-Columbia-Canada-01-A.jpg"}, "sfu_4": {"author": "see file page", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Simon_Fraser_University%2C_Burnaby_%281967%29.jpg"}, "moa_2": {"author": "Leoboudv", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:UBC_MOA_interior_view_%282009%29.jpg"}, "moa_3": {"author": "Travis Zhang", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Museum_of_Anthropology_at_UBC_-_beam_detail.jpg"}, "moa_4": {"author": "Travis Zhang", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Museum_of_Anthropology_at_UBC_-_reflected_in_the_pond.jpg"}, "ccl_2": {"author": "Uzoma Ozurumba", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Central_Library_Calgary_-_Interior_sectional_view.jpg"}, "ccl_3": {"author": "Uzoma Ozurumba", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Central_Library_Calgary-_Atrium.jpg"}, "ccl_4": {"author": "Uzoma Ozurumba", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Central_Library_Calgary-_Interior_View_02.jpg"}, "pantheon_2": {"author": "Nicholas Hartmann", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Rome_Pantheon_facade.jpg"}, "pantheon_3": {"author": "kevinmcgill", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Pantheon_fa%C3%A7ade_detail_-_Rome_%288653413314%29.jpg"}, "salk_2": {"author": "Travis Zhang (Qi Zhang)", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Salk_Institute_courtyard_looking_west_to_the_Pacific.jpg"}, "salk_3": {"author": "Carol M. Highsmith", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Salk_Institute_Highsmith.jpg"}, "salk_4": {"author": "Sam Felder", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Salk_Institute_%2820%29.jpg"}, "kimbell_2": {"author": "grabadonut", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Kimbell_Art_Museum_vault_and_light_reflector.jpg"}, "tch_2": {"author": "Canmenwalker", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Toronto_City_Hall_Council_Chamber.jpg"}, "tch_3": {"author": "Ken Lund", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Ontario_Superior_Court_of_Justice_and_Toronto_City_Hall%2C_Toronto%2C_Ontario.jpg"}, "fogo_2": {"author": "GregMcCollum", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Fogo_Island_Inn_-_North_Side%2C_viewed_from_ocean_-_June_4%2C_2026.jpg"}, "jacksonmeadow": {"author": "© Peter Bastianelli-Kerze, via salmelaarchitect.com", "lic": "used for private study", "page": "https://www.salmelaarchitect.com/Jackson-Meadow"}, "emerson": {"author": "© Peter Bastianelli-Kerze, via salmelaarchitect.com", "lic": "used for private study", "page": "https://www.salmelaarchitect.com/Emerson-Sauna"}};
+// Precedent study sets: extra views beyond the main photo
+const DEEP_ALL={
+habitat:[['habitat_3','From across the river: the whole complex'],['habitat_2','Inside a unit'],['habitat_4','Model of two modules, showing how units combine']],
+sfu:[['sfu_2','Across the quadrangle to the colonnade'],['sfu_3','A framed opening onto the hedge'],['sfu_4','Aerial view, 1967']],
+moa:[['moa_2','Inside the Great Hall, poles against the glass wall'],['moa_3','Beam detail'],['moa_4','Reflected in the pond']],
+ccl:[['ccl_2','Looking across the atrium from an upper floor'],['ccl_3','Book stacks around the curved timber atrium'],['ccl_4','Ground floor and the timber stair']],
+pantheon:[['pantheon_2','The portico on the piazza'],['pantheon_3','Where the portico meets the brick rotunda']],
+salk:[['salk_2','The water channel running west to the Pacific'],['salk_3','Study towers stepping along the plaza'],['salk_4','Steps and a fountain at the end of the plaza']],
+kimbell:[['kimbell_2','Looking up at the reflector under the skylight slot']],
+tch:[['tch_2','The council chamber'],['tch_3','From the street behind, with the courthouse beside it']],
+fogo:[['fogo_2','North side, from the ocean'],['fogo_3','Looking north'],['fogo_4','With the island cemetery']],
+};
+
+const DEEP=Object.fromEntries(Object.entries(DEEP_ALL).map(([k,v])=>[k,v.filter(x=>CREDITS[x[0]])]).filter(([k,v])=>v.length));
+</script>
+<script>
+{
+const LENSES={form:'Form and massing',order:'Order, hierarchy, proportion',space:'Space and sequence',light:'Light',tectonics:'Material and tectonics',site:'Site and context',use:'Use and life',atmos:'Atmosphere and meaning'};
+const LABEL=k=>LENSES[k]||({context:'Site and context'})[k]||k;
+const OLD={principles:'order',hierarchy:'order',emotion:'atmos',technical:'tectonics',material:'tectonics',context:'site'};
+const AXES=[['Light','Massive'],['Restrained','Expressive'],['Geometric','Organic'],['Intimate','Monumental'],['Machined','Handmade']];
+const RATES=[['1','Not for me'],['2','Meh'],['3','Neutral'],['4','Like'],['5','Love']];
+const P=PRECEDENTS.filter(p=>CREDITS[p.id]);
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const rng=seed=>{let h=1779033703^seed.length;for(const c of seed){h=Math.imul(h^c.charCodeAt(0),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}};
+const shuffle=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='dailycrit.v2';
+let store;try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){store={}}
+store=Object.assign({days:{},ratings:{},pairs:[],notes:{},place:{},deep:{},tech:{},defend:[]},store);
+for(const v of Object.values(store.ratings))v.lenses=[...new Set((v.lenses||[]).map(l=>OLD[l]||l))];
+for(const p of store.pairs)if(OLD[p.lens])p.lens=OLD[p.lens];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const img=(id,alt)=>`<img src="img/${id}.jpg" alt="${esc(alt)}" loading="lazy">`;
+const credit=id=>{const c=CREDITS[id];if(!c)return '';return `Photo: ${esc(c.author||'Unknown')}, <a href="${esc(c.page)}">${esc(c.lic)}</a>${/commons\.wikimedia/.test(c.page)?', via Wikimedia Commons, resized':''}`};
+const axOf=p=>p.ax.map((a,i)=>store.place[p.id]?.[i]??a);
+
+function makeSet(seed){
+  const r=rng(seed);
+  const unseen=P.filter(p=>!store.ratings[p.id]);
+  const read=shuffle(unseen.length?unseen:P,r)[0];
+  const rest=shuffle(P.filter(p=>p!==read),r);
+  const pairs=[];const used=new Set();
+  for(const a of rest){if(pairs.length>=2)break;if(used.has(a.id))continue;
+    const b=rest.find(b=>b!==a&&!used.has(b.id)&&a.ax.some((v,k)=>Math.abs(v-b.ax[k])>=3));
+    if(b){used.add(a.id);used.add(b.id);pairs.push(r()<.5?[a.id,b.id]:[b.id,a.id])}}
+  return [{t:'read',id:read.id},...pairs.map(([a,b])=>({t:'pair',a,b}))];
+}
+let S;
+const fresh=(extra)=>({date:today(),extra:!!extra,steps:makeSet(extra?'x'+Math.random():'d'+today()),i:0,cur:{},phase:'ask',view:'play'});
+
+function render(){
+  const app=document.getElementById('app');
+  if(S.view==='profile')return renderProfile(app);
+  if(S.view==='study')return renderStudy(app);
+  if(S.i>=S.steps.length)return renderDone(app);
+  const st=S.steps[S.i];
+  const dots=S.steps.map((_,k)=>`<i class="${k<S.i?'on':k===S.i?'now':''}"></i>`).join('');
+  const meta=`<div class="meta"><span>${S.extra?'Extra set':'Today'} · ${S.i+1} of ${S.steps.length} · ${st.t==='read'?'Blind read':'Preference pair'}</span><span class="dots">${dots}</span></div>`;
+  app.innerHTML=meta+(st.t==='read'?readHTML(st):pairHTML(st));
+  bind(app,st);
+}
+
+function readHTML(st){
+  const p=byId[st.id],c=S.cur;
+  if(S.phase==='ask'){
+    return `<div class="read"><figure>${img(p.id,'A building, name hidden until you react')}</figure>
+    <div><h2>What do you make of this?</h2><p class="hint">Name hidden until you react, so reputation can't steer you.</p>
+    <label class="q">Your gut</label><div class="rate">${RATES.map(([n,l])=>`<button id="r${n}" data-r="${n}" class="${c.r==n?'on':''}"><b>${n}</b>${l}</button>`).join('')}</div>
+    <label class="q">What drives that? Pick up to three</label><div class="chips">${Object.entries(LENSES).map(([k,l])=>`<button id="l-${k}" data-l="${k}" class="${(c.lenses||[]).includes(k)?'on':''}">${l}</button>`).join('')}</div>
+    <label class="q" for="why">Say why in one sentence</label><textarea id="why" placeholder="The thing I keep looking at is…">${esc(c.text||'')}</textarea>
+    <div class="row"><button class="btn" id="reveal" ${c.r?'':'disabled'}>Reveal</button><span class="hint">${c.r?'':'Rate it to continue'}</span></div></div></div>`;
+  }
+  const mine=c.lenses||[],x=V3[p.id];
+  const ph=x.ph.slice().sort((a,b)=>mine.includes(b[0])-mine.includes(a[0]));
+  const unmatched=mine.filter(l=>!x.ph.some(n=>n[0]===l));
+  const li=([k,v],m)=>`<li class="${m?'mine':''}"><b>${esc(LABEL(k))}</b>${esc(v)}</li>`;
+  return `<div class="read"><figure>${img(p.id,p.name)}<figcaption>${credit(p.id)}</figcaption></figure>
+  <div class="reveal"><h3>${esc(p.name)}</h3><div class="who">${esc(p.arch)} · ${p.year} · ${esc(p.place)}<br>${esc(x.mv)}</div>
+  <p>You gave it <b>${c.r}/5</b> blind${c.text?`: “${esc(c.text)}”`:'.'}</p>
+  <label class="q">Now that you know what it is, would you change your rating?</label>
+  <div class="rate">${RATES.map(([n,l])=>`<button id="rr${n}" data-rr="${n}" class="${(c.r2||c.r)==n?'on':''}"><b>${n}</b>${l}</button>`).join('')}</div>
+  <h2 style="margin-top:22px;font-size:20px">In this photo</h2>
+  <ul class="notes">${ph.map(n=>li(n,mine.includes(n[0]))).join('')}
+  ${unmatched.map(l=>`<li class="mine"><b>${esc(LABEL(l))}</b>No note on this lens for this photo. Your eye found something the reading missed, so add it below.</li>`).join('')}</ul>
+  <h2 style="margin-top:22px;font-size:20px">Beyond the frame</h2>
+  <p class="hint">Things this photo can't show you.</p>
+  <p>${esc(p.intent)}</p>
+  <ul class="notes">${x.bf.map(n=>li(n,false)).join('')}
+  <li><b>In conversation with</b>${esc(x.cv[0])}: ${esc(x.cv[1])}.</li></ul>
+  ${placeHTML(p)}
+  <div class="ask"><b>${esc(p.ask)}</b><textarea id="ans" placeholder="Optional, saved to your journal">${esc(c.ans||'')}</textarea></div>
+  <details><summary>Disagree with this reading?</summary><textarea id="corr" placeholder="What's wrong or missing">${esc(store.notes[p.id]||'')}</textarea></details>
+  <p class="draft">Reading drafted by Claude.</p>
+  <div class="row"><button class="btn" id="next">Next</button></div></div></div>`;
+}
+
+function pairHTML(st){
+  const c=S.cur,done=S.phase==='reveal',ps=[byId[st.a],byId[st.b]];
+  const lens=c.lens;
+  return `<h2>${done?'Here’s what you compared':'Which would you rather spend an hour in?'}</h2>
+  <div class="pair">${ps.map((p,k)=>`<button class="pick ${c.win===p.id?'sel':''}" id="pick-${k}" data-id="${p.id}" ${done?'disabled':''} aria-label="${done?esc(p.name):'Option '+(k?'B':'A')}">
+    ${img(p.id,done?p.name:'Option '+(k?'B':'A'))}
+    <div class="cap">${done?`<b>${esc(p.name)}</b><span>${esc(p.arch)} · ${p.year}</span>${(()=>{const n=V3[p.id].ph.find(n=>n[0]===lens)||V3[p.id].ph[0];return `<p style="margin:6px 0 0;font-size:15px"><b style="display:inline;font:inherit;font-weight:600">${esc(LABEL(n[0]))}:</b> ${esc(n[1])}</p>`})()}`:`<b>${k?'B':'A'}</b>`}</div></button>`).join('')}</div>
+  ${c.win&&!done?`<label class="q">What tipped it?</label><div class="chips">${Object.entries(LENSES).map(([k,l])=>`<button id="pl-${k}" data-pl="${k}" class="${lens===k?'on':''}">${l}</button>`).join('')}</div>
+   <label class="q" for="pwhy">Why this one over the other? Name something you can point to in the photos.</label>
+   <textarea id="pwhy" placeholder="I chose it because…">${esc(c.ptext||'')}</textarea>
+   <div class="row"><button class="btn" id="preveal" ${lens?'':'disabled'}>Reveal</button><span class="hint">${lens?'':'Pick what tipped it to continue'}</span></div>`:''}
+  ${done&&c.ptext?`<p>You wrote: “${esc(c.ptext)}”</p>`:''}
+  ${done?`<p class="hint">${ps.map(p=>credit(p.id)).join('<br>')}</p><div class="row"><button class="btn" id="next">Next</button></div>`:''}`;
+}
+
+function bind(app,st){
+  const c=S.cur,q=(s)=>app.querySelector(s);
+  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{keep();c.r=+b.dataset.r;render()});
+  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{keep();const l=c.lenses=c.lenses||[];const k=b.dataset.l;const i=l.indexOf(k);if(i>=0)l.splice(i,1);else if(l.length<3)l.push(k);render()});
+  const keep=()=>{const w=q('#why');if(w)c.text=w.value.trim()};
+  q('#reveal')&&(q('#reveal').onclick=()=>{keep();S.phase='reveal';
+    store.ratings[st.id]={r:c.r,lenses:c.lenses||[],text:c.text||'',date:S.date};save();render();window.scrollTo({top:0})});
+  q('#ans')&&(q('#ans').oninput=e=>{c.ans=e.target.value;store.ratings[st.id].ans=c.ans.trim();save()});
+  q('#corr')&&(q('#corr').oninput=e=>{store.notes[st.id]=e.target.value;save()});
+  app.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>{const [i,v]=b.dataset.place.split(':').map(Number);(store.place[b.dataset.id]=store.place[b.dataset.id]||{})[i]=v;save();
+    b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+  const pk=()=>{const w=q('#pwhy');if(w)c.ptext=w.value.trim()};
+  app.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{pk();c.win=b.dataset.id;render()});
+  app.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{pk();c.lens=b.dataset.pl;render()});
+  app.querySelectorAll('[data-rr]').forEach(b=>b.onclick=()=>{c.r2=+b.dataset.rr;store.ratings[st.id].r2=c.r2;save();
+    app.querySelectorAll('[data-rr]').forEach(x=>x.classList.toggle('on',x===b))});
+  q('#preveal')&&(q('#preveal').onclick=()=>{pk();S.phase='reveal';const lose=c.win===st.a?st.b:st.a;
+    store.pairs.push({win:c.win,lose,lens:c.lens,text:c.ptext||'',date:S.date});save();render()});
+  q('#next')&&(q('#next').onclick=()=>{S.i++;S.cur={};S.phase='ask';
+    if(S.i>=S.steps.length&&!S.extra){store.days[S.date]=true;save()}render();window.scrollTo({top:0})});
+}
+
+
+function placeHTML(p){
+  const i=(P.indexOf(p)+new Date().getDate())%AXES.length,[l,r]=AXES[i],cur=store.place[p.id]?.[i];
+  const labs=['Very '+l.toLowerCase(),l,'Between',r,'Very '+r.toLowerCase()];
+  return `<label class="q">Place it yourself: ${l} or ${r}?</label><div class="rate">${[-2,-1,0,1,2].map((v,k)=>`<button data-place="${i}:${v}" data-id="${p.id}" class="${cur===v?'on':''}">${labs[k]}</button>`).join('')}</div>
+  <p class="hint">Your placements replace mine on the taste page.</p>`;
+}
+const VOCAB='proportion,rhythm,scale,hierarchy,axis,symmetry,asymmetry,datum,grid,module,mass,massing,volume,void,solid,plane,threshold,sequence,procession,compression,release,section,plan,elevation,cantilever,span,structure,tectonic,joint,detail,reveal,soffit,parapet,cornice,plinth,base,podium,colonnade,arcade,pier,column,beam,vault,dome,oculus,clerestory,skylight,daylight,shadow,texture,grain,patina,weathering,board-formed,aggregate,brick,timber,stone,concrete,glass,steel,cladding,facade,fenestration,opening,frame,figure,ground,context,site,landscape,topography,material,materiality,craft,atmosphere,monumental,intimate,restraint,expression,legible,order,composition,silhouette,porosity,transparency,enclosure,courtyard,circulation'.split(',');
+function writing(){
+  const texts=[...Object.values(store.ratings).flatMap(v=>[[v.date,v.text],[v.date,v.ans]]),...store.pairs.map(p=>[p.date,p.text]),...Object.values(store.deep).flatMap(d=>[[d.date,Object.values(d.ladder||{}).join(' ')]])].filter(x=>x[1]).sort((a,b)=>(a[0]||'').localeCompare(b[0]||''));
+  if(texts.length<2)return null;
+  const h=Math.floor(texts.length/2),words=a=>a.reduce((s,x)=>s+x[1].split(/\s+/).length,0)/a.length;
+  const used=new Set();for(const [,x] of texts){const w=x.toLowerCase();for(const v of VOCAB)if(w.includes(v))used.add(v)}
+  return{n:texts.length,early:words(texts.slice(0,h)),late:words(texts.slice(h)),vocab:[...used]};
+}
+const DEEP_IDS=()=>Object.keys(DEEP).filter(id=>byId[id]);
+function due(){const lim=new Date();lim.setDate(lim.getDate()-14);const k=`${lim.getFullYear()}-${String(lim.getMonth()+1).padStart(2,'0')}-${String(lim.getDate()).padStart(2,'0')}`;
+  return Object.entries(store.ratings).filter(([id,v])=>byId[id]&&(v.revisits?.at(-1)?.date||v.date||'9')<=k).map(([id])=>id)}
+const LADDER=[['describe','Describe','What is actually there? Materials, shapes, sizes, light. No opinions yet.'],['analyse','Analyse','How is it organised? Hierarchy, rhythm, proportion, sequence, structure.'],['interpret','Interpret','What does it mean or do? What is it trying to make you feel, and how?'],['judge','Judge','Is it good? By what standard, and compared with what?']];
+function renderStudy(app){
+  const st=S.st=S.st||{},menu=()=>{S.st={};render()};
+  if(!st.mode){
+    const d=due(),lost=store.pairs.filter(p=>byId[p.lose]);
+    app.innerHTML=`<h2>Study</h2><p class="hint">Longer sessions for when you have more than three minutes.</p>
+    <div class="pair">${[['deep','Precedent study',`Four views and the critic's ladder: describe, analyse, interpret, judge. ${DEEP_IDS().length} buildings with full sets.`],
+     ['tech','Technical read',`Predict how it works, then compare. ${TECH.filter(t=>byId[t.id]).length} questions.`],
+     ['revisit','Revisit',d.length?`${d.length} building${d.length>1?'s':''} rated more than two weeks ago. Has your view moved?`:'Nothing is due yet. Buildings come back two weeks after you rate them.'],
+     ['defend','Defend the other one',lost.length?'Make the best case for a building you passed over in a pair.':'Play some pairs first.']].map(([k,t,s])=>`<button class="pick" data-mode="${k}" id="m-${k}"><div class="cap"><b>${t}</b><span>${s}</span></div></button>`).join('')}</div>`;
+    app.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.mode;render()});return;
+  }
+  const back=`<div class="row"><button class="btn alt" id="back">Back to study</button></div>`;
+  if(st.mode==='deep'){
+    if(!st.id){const ids=DEEP_IDS();
+      app.innerHTML=`<h2>Pick a precedent to study</h2><div class="pair">${ids.map(id=>`<button class="pick" data-id="${id}" id="d-${id}">${img(id,byId[id].name)}<div class="cap"><b>${esc(byId[id].name)}</b><span>${esc(byId[id].arch)}${store.deep[id]?' · studied':''}</span></div></button>`).join('')}</div>`+back;
+      app.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{st.id=b.dataset.id;st.done=false;render()});}
+    else{const p=byId[st.id],views=[[p.id,'Main view'],...DEEP[p.id]],d=store.deep[p.id]||{ladder:{}},x=V3[p.id];
+      app.innerHTML=`<h2>${esc(p.name)}</h2><div class="who hint">${esc(p.arch)} · ${p.year} · ${esc(p.place)} · ${esc(x.mv)}</div>
+      <div class="views">${views.map(([k,cap])=>`<figure>${img(k,cap)}<figcaption><b>${esc(cap)}</b><br>${credit(k)}</figcaption></figure>`).join('')}</div>
+      ${LADDER.map(([k,l,h])=>`<label class="q" for="lad-${k}">${l}</label><p class="hint" style="margin:0 0 6px">${h}</p><textarea id="lad-${k}" data-lad="${k}">${esc(d.ladder[k]||'')}</textarea>`).join('')}
+      <div class="row"><button class="btn" id="dsave">Save and compare</button></div>
+      ${st.done?`<section class="reveal"><h2 style="margin-top:22px;font-size:20px">What the reading noticed</h2><ul class="notes">${x.ph.concat(x.bf).map(([k,v])=>`<li><b>${esc(LABEL(k))}</b>${esc(v)}</li>`).join('')}<li><b>In conversation with</b>${esc(x.cv[0])}: ${esc(x.cv[1])}.</li></ul><p>${esc(p.intent)}</p></section>`:''}`+back;
+      app.querySelector('#dsave').onclick=()=>{const l={};app.querySelectorAll('[data-lad]').forEach(t=>l[t.dataset.lad]=t.value.trim());store.deep[p.id]={ladder:l,date:today()};save();st.done=true;render()};}
+  }
+  if(st.mode==='tech'){
+    const list=TECH.filter(t=>byId[t.id]);if(st.i==null)st.i=list.findIndex(t=>!store.tech[t.id]);if(st.i<0)st.i=0;
+    const t=list[st.i],p=byId[t.id],rec=store.tech[t.id];
+    app.innerHTML=`<div class="meta"><span>Technical read ${st.i+1} of ${list.length}</span></div><div class="read"><figure>${img(t.img||t.id,p.name)}<figcaption>${esc(p.name)} · ${credit(t.img||t.id)}</figcaption></figure>
+    <div><h2>${esc(t.q)}</h2><label class="q" for="tp">Your prediction</label><textarea id="tp">${esc(rec?.guess||'')}</textarea>
+    <div class="row"><button class="btn" id="treveal">Compare</button><button class="btn alt" id="tnext">Next question</button></div>
+    ${st.shown?`<div class="ask"><b>How it works</b>${esc(t.a)}<p class="draft">Drafted by Claude.</p></div>`:''}</div></div>`+back;
+    app.querySelector('#treveal').onclick=()=>{store.tech[t.id]={guess:app.querySelector('#tp').value.trim(),date:today()};save();st.shown=true;render()};
+    app.querySelector('#tnext').onclick=()=>{st.i=(st.i+1)%list.length;st.shown=false;render()};
+  }
+  if(st.mode==='revisit'){
+    const d=due();if(!d.length){app.innerHTML=`<p class="empty">Nothing is due yet. Buildings come back two weeks after you rate them.</p>`+back}
+    else{const id=st.id||(st.id=d[0]),p=byId[id],v=store.ratings[id];
+      app.innerHTML=`<div class="read"><figure>${img(id,p.name)}<figcaption>${credit(id)}</figcaption></figure><div><h2>${esc(p.name)}</h2>
+      <p>On ${esc(v.date||'')} you gave it <b>${v.r}/5</b>${v.text?`: “${esc(v.text)}”`:'.'}</p>
+      <label class="q">How would you rate it today?</label><div class="rate">${RATES.map(([n,l])=>`<button data-rv="${n}" id="rv${n}"><b>${n}</b>${l}</button>`).join('')}</div>
+      <label class="q" for="rvt">What, if anything, has changed in how you see it?</label><textarea id="rvt"></textarea>
+      <div class="row"><button class="btn" id="rvsave" disabled>Save</button></div></div></div>`+back;
+      let r=0;app.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{r=+b.dataset.rv;app.querySelectorAll('[data-rv]').forEach(x=>x.classList.toggle('on',x===b));app.querySelector('#rvsave').disabled=false});
+      app.querySelector('#rvsave').onclick=()=>{(v.revisits=v.revisits||[]).push({date:today(),r,text:app.querySelector('#rvt').value.trim()});save();st.id=null;render()};}
+  }
+  if(st.mode==='defend'){
+    const lost=store.pairs.filter(p=>byId[p.lose]&&byId[p.win]);
+    if(!lost.length){app.innerHTML=`<p class="empty">Play some preference pairs first.</p>`+back}
+    else{if(st.k==null)st.k=Math.floor(Math.random()*lost.length);const pr=lost[st.k],p=byId[pr.lose],w=byId[pr.win];
+      app.innerHTML=`<div class="read"><figure>${img(p.id,p.name)}<figcaption>${credit(p.id)}</figcaption></figure><div><h2>Make the best case for ${esc(p.name)}</h2>
+      <p class="hint">You chose ${esc(w.name)} over it${pr.text?`, saying “${esc(pr.text)}”`:''}. Argue the other side as well as you can.</p>
+      <textarea id="dft" style="min-height:140px"></textarea><div class="row"><button class="btn" id="dfsave">Save</button><button class="btn alt" id="dfnext">Another</button></div></div></div>`+back;
+      app.querySelector('#dfsave').onclick=()=>{store.defend.push({id:p.id,over:w.id,text:app.querySelector('#dft').value.trim(),date:today()});save();st.k=null;render()};
+      app.querySelector('#dfnext').onclick=()=>{st.k=null;render()};}
+  }
+  const b=app.querySelector('#back');if(b)b.onclick=menu;
+}
+
+function profile(){
+  const sum=[0,0,0,0,0];let w=0;
+  for(const [id,v] of Object.entries(store.ratings)){const p=byId[id];if(!p)continue;const k=v.r-3;if(!k)continue;axOf(p).forEach((a,i)=>sum[i]+=a*k);w+=Math.abs(k)}
+  for(const pr of store.pairs){const a=byId[pr.win],b=byId[pr.lose];if(!a||!b)continue;const bx=axOf(b);axOf(a).forEach((x,i)=>sum[i]+=(x-bx[i])/2);w+=1}
+  const lens={};for(const v of Object.values(store.ratings))for(const l of v.lenses||[])lens[l]=(lens[l]||0)+1;
+  for(const pr of store.pairs)if(pr.lens)lens[pr.lens]=(lens[pr.lens]||0)+1;
+  return{ax:sum.map(s=>w?Math.max(-1,Math.min(1,s/(w*2))):0),n:w,lens};
+}
+function streak(){let n=0;const d=new Date();const k=()=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  if(!store.days[k()])d.setDate(d.getDate()-1);while(store.days[k()]){n++;d.setDate(d.getDate()-1)}return n}
+
+function profileHTML(){
+  const pr=profile(),entries=Object.entries(store.ratings).filter(([id])=>byId[id]);
+  if(!entries.length&&!store.pairs.length)return `<p class="empty">Play today's set and your taste profile starts here.</p>`;
+  const axes=AXES.map(([l,r],i)=>{const v=pr.ax[i],pct=Math.abs(v)*50;
+    return `<div class="axis"><div class="ends"><span class="${v<-.08?'on':''}">${l}</span><span class="${v>.08?'on':''}">${r}</span></div>
+    <div class="track"><i style="left:${v<0?50-pct:50}%;width:${pct}%"></i></div></div>`}).join('');
+  const max=Math.max(1,...Object.values(pr.lens));
+  const lens=Object.entries(LENSES).map(([k,l])=>`<div class="bar"><span>${l}</span><div><i style="width:${(pr.lens[k]||0)/max*100}%"></i></div><span>${pr.lens[k]||0}</span></div>`).join('');
+  const unused=Object.entries(LENSES).filter(([k])=>!pr.lens[k]).map(([,l])=>l.toLowerCase());
+  const top=entries.sort((a,b)=>b[1].r-a[1].r).slice(0,3).map(([id,v])=>`${esc(byId[id].name)} (${v.r})`).join(', ');
+  const journal=entries.sort((a,b)=>(b[1].date||'').localeCompare(a[1].date||'')).map(([id,v])=>`<li><b>${esc(byId[id].name)}</b> · ${v.r}/5${v.text?`<br>“${esc(v.text)}”`:''}${v.ans?`<br>${esc(byId[id].ask)} ${esc(v.ans)}`:''}${store.notes[id]?`<br><i>Your correction:</i> ${esc(store.notes[id])}`:''}${v.r2&&v.r2!==v.r?` <i>(${v.r2}/5 after reveal)</i>`:''}<small>${esc(v.date||'')} · ${(v.lenses||[]).map(LABEL).join(', ')}</small></li>`).join('')
+   +store.pairs.filter(p=>p.text&&byId[p.win]&&byId[p.lose]).slice().reverse().map(p=>`<li><b>${esc(byId[p.win].name)}</b> over ${esc(byId[p.lose].name)}<br>“${esc(p.text)}”<small>${esc(p.date||'')} · ${esc(LABEL(p.lens))}</small></li>`).join('');
+  const rr=entries.filter(([,v])=>v.r2);const gap=rr.length?rr.reduce((s,[,v])=>s+(v.r2-v.r),0)/rr.length:0;
+  return `<div class="sum"><div><h2>Where your taste leans</h2><p class="hint">From ${entries.length} reads and ${store.pairs.length} pairs. Day streak: ${streak()}. The scales use your own placements where you've made them (${Object.keys(store.place).length} buildings so far) and Claude's draft placements elsewhere.</p>${axes}
+   <h2 style="margin-top:28px">Lenses you reach for</h2>${lens}
+   ${(()=>{const wg=writing();return wg?`<h2 style="margin-top:28px">Your writing</h2><p>${wg.n} pieces of writing. Average length went from <b>${wg.early.toFixed(0)}</b> words in your first half to <b>${wg.late.toFixed(0)}</b> in your second half. You've used ${wg.vocab.length} architectural terms${wg.vocab.length?': '+esc(wg.vocab.slice(0,24).join(', ')):''}.</p>`:''})()}
+   ${unused.length?`<p class="hint">Not used yet: ${unused.join(', ')}. Try one tomorrow.</p>`:''}
+   ${top?`<p>Highest rated: ${top}</p>`:''}
+   ${rr.length?`<p>Reputation effect: after seeing the name, your ratings moved ${gap>0?'up':gap<0?'down':'not at all'}${gap?' by '+Math.abs(gap).toFixed(1)+' on average':''}, across ${rr.length} reveal${rr.length>1?'s':''}.</p>`:''}</div>
+   <div><h2>Your journal</h2><ul class="journal">${journal||'<li class="hint">Your sentences will collect here.</li>'}</ul>
+   <div class="row"><button class="btn alt" id="copy">Copy journal</button><span class="hint" id="copied"></span></div></div></div>`;
+}
+function renderProfile(app){app.innerHTML=profileHTML();bindCopy()}
+function renderDone(app){
+  app.innerHTML=`<div class="meta"><span>${S.extra?'Extra set done':'Today’s set done'}</span></div>`+profileHTML()+
+  `<div class="row"><button class="btn" id="more">Play an extra set</button><span class="hint">A new daily set arrives tomorrow.</span></div>`;
+  bindCopy();document.getElementById('more').onclick=()=>{S=fresh(true);render()};
+}
+function bindCopy(){const b=document.getElementById('copy');if(!b)return;b.onclick=async()=>{
+  const t=Object.entries(store.ratings).filter(([id])=>byId[id]).map(([id,v])=>`${byId[id].name} (${v.r}/5 blind${v.r2?', '+v.r2+'/5 after':''}) [${(v.lenses||[]).map(LABEL).join(', ')}]: ${v.text||''}${v.ans?' | '+v.ans:''}${store.notes[id]?' | correction: '+store.notes[id]:''}`)
+   .concat(store.pairs.filter(p=>byId[p.win]&&byId[p.lose]).map(p=>`PAIR ${byId[p.win].name} over ${byId[p.lose].name} [${LABEL(p.lens)}]: ${p.text||''}`)).join('\n');
+  try{await navigator.clipboard.writeText(t);document.getElementById('copied').textContent='Copied'}catch(e){document.getElementById('copied').textContent='Copy was blocked by the browser'}}}
+
+document.getElementById('nav-play').onclick=()=>{S.view='play';if(S.date!==today())S=fresh();render()};
+document.getElementById('nav-profile').onclick=()=>{S.view='profile';render()};
+document.getElementById('nav-study').onclick=()=>{S.view='study';S.st={};render()};
+document.getElementById('credits').innerHTML=P.map(p=>`<li>${esc(p.name)}: ${credit(p.id)}</li>`).join('');
+
+function start(data){
+  if(data&&data.steps&&data.date===today())S=data;
+  else{S=fresh();if(store.days[today()])S.i=S.steps.length}
+  window.claude?.hot?.snapshot?.(()=>S);
+  render();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

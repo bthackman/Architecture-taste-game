@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily crit</title>
+<meta name="claude:search" content="A quick-round architecture taste game. Each round shows two line drawings of a facade, interior, floor plan or construction detail; the player picks the stronger design, then picks the reason, and gets a short lesson on the principle behind it. Five rounds a day with a score, streak and a taste profile by category. Looks like an architect's sketchbook: black ink drawings on white with a cobalt accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#f1f1ee);--mute:light-dark(#5d5d5a,#a9a9a3);
+--paper:light-dark(#f3f2ee,#1b1b1a);--line:light-dark(#d9d7d0,#333331);
+--acc:light-dark(#2343d6,#8ea0ff);--bad:light-dark(#c8102e,#ff7a86);
+--sky:light-dark(#eef3f6,#1d2328);--wall:light-dark(#ebe5d9,#3b3731);--shade:light-dark(#cbc2b1,#2a2723);
+--glass:light-dark(#a9cbe0,#3f6378);--base:light-dark(#b9ad99,#4b453d);--grd:light-dark(#dcd8cd,#262522);
+--sun:light-dark(#ffd75e,#d9b13a);--dark:light-dark(#5a554d,#0b0b0a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-variation-settings:"wdth" 112;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,48px)}
+h2{font-size:clamp(22px,3.4vw,30px);font-weight:700}
+h3{font-size:clamp(24px,4vw,34px)}
+header,main,footer{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header{border-bottom:3px solid var(--ink);padding-top:22px;padding-bottom:16px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+header p{margin:6px 0 0;color:var(--mute)}
+.stats{display:flex;gap:20px}
+.stat b{display:block;font:800 28px/1 Archivo,sans-serif;font-variation-settings:"wdth" 112}
+.stat span{font-size:13px;color:var(--mute)}
+main{max-width:1240px;margin:0 auto;padding-top:20px;padding-bottom:40px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:10px}
+.dots{display:flex;gap:6px}
+.dots i{width:28px;height:6px;background:var(--line)}
+.dots i.on{background:var(--ink)}.dots i.now{background:var(--acc)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,24px);margin:18px 0}
+@media(max-width:520px){.pair{grid-template-columns:minmax(0,1fr)}}
+.opt{appearance:none;border:2px solid var(--line);background:var(--paper);padding:0;cursor:pointer;text-align:left;color:inherit;font:inherit;display:block;width:100%;position:relative}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opt svg{display:block;width:100%;height:auto}
+.opt .tag{position:absolute;left:10px;top:8px;font:800 20px Archivo,sans-serif}
+.opt .flag{position:absolute;right:8px;top:8px;font-size:13px;font-weight:600;padding:2px 8px;background:var(--bg)}
+.opt.win{border-color:var(--acc);border-width:4px}
+.opt.win .flag{color:var(--acc)}
+.opt.lose .flag{color:var(--bad)}
+.opt:disabled{cursor:default}
+.why{display:grid;gap:8px;margin-top:8px}
+.why button,.btn{min-height:44px;font:inherit;text-align:left;padding:10px 14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.why button:hover:not(:disabled){border-color:var(--ink)}
+.why button.right{border-color:var(--acc);color:var(--acc);font-weight:600}
+.why button.wrong{border-color:var(--bad);color:var(--bad)}
+.btn{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600;text-align:center;padding:10px 22px}
+.btn.alt{background:var(--bg);color:var(--ink)}
+.lesson{margin-top:20px;border-top:3px solid var(--acc);padding-top:14px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px 32px}
+@media(max-width:700px){.lesson{grid-template-columns:minmax(0,1fr)}}
+.lesson p{margin:8px 0 0;max-width:68ch}
+.lesson .try{background:var(--paper);padding:12px 14px;font-size:15px;align-self:start}
+.lesson .try b{display:block;margin-bottom:4px}
+.verdict{font-weight:600;color:var(--acc)}.verdict.no{color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.big{font:800 clamp(64px,14vw,120px)/0.9 Archivo,sans-serif;font-variation-settings:"wdth" 112}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 48px;margin-top:12px}
+@media(max-width:700px){.sum{grid-template-columns:minmax(0,1fr)}}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar div{height:14px;background:var(--line)}.bar div i{display:block;height:100%;background:var(--acc)}
+.learned{list-style:none;padding:0;margin:8px 0 0}
+.learned li{padding:8px 0;border-bottom:1px solid var(--line)}
+.learned li b{display:block}
+.learned small{color:var(--mute);font-size:14px}
+footer{border-top:1px solid var(--line);padding-top:14px;padding-bottom:28px;color:var(--mute);font-size:14px;max-width:1240px;margin:0 auto}
+svg .k{fill:var(--sky)} svg .gd{fill:var(--grd)}
+svg .w{fill:var(--wall);stroke:var(--ink);stroke-width:1.3}
+svg .s{fill:var(--shade)} svg .b{fill:var(--base);stroke:var(--ink);stroke-width:1.3}
+svg .g{fill:var(--glass);stroke:var(--ink);stroke-width:1}
+svg .l{fill:none;stroke:var(--ink);stroke-width:1.3}
+svg .th{fill:none;stroke:var(--ink);stroke-width:5}
+svg .d{fill:none;stroke:var(--acc);stroke-width:2.2;stroke-dasharray:5 4}
+svg .f{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+svg .dk{fill:var(--dark)} svg .sun{fill:var(--sun)}
+svg .lt{fill:var(--sun);opacity:.38} svg .gloom{fill:var(--dark);opacity:.22}
+svg .c{fill:var(--acc);opacity:.28}
+svg .t{font:600 9px Inter,sans-serif;fill:var(--ink)} svg .tm{font:9px Inter,sans-serif;fill:var(--mute)}
+svg .tc{text-anchor:middle}
+svg .br{fill:url(#brick);stroke:var(--ink);stroke-width:1.3}
+svg .m1{fill:#c0583b;stroke:var(--ink)} svg .m2{fill:#6f93b8;stroke:var(--ink)} svg .m3{fill:url(#stripe);stroke:var(--ink)}
+svg .m4{fill:#d9b65a;stroke:var(--ink)} svg .m5{fill:#8a8a86;stroke:var(--ink)}
+@media(prefers-reduced-motion:no-preference){.opt,.why button{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="brick" width="12" height="6" patternUnits="userSpaceOnUse"><rect width="12" height="6" fill="var(--base)"/><path d="M0 0H12M0 3H12M3 0V3M9 3V6" stroke="var(--ink)" stroke-width=".4" opacity=".6"/></pattern>
+<pattern id="stripe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e2dccd"/><path d="M0 0V6" stroke="#2c6e5a" stroke-width="3"/></pattern>
+</defs></svg>
+
+<header>
+  <div>
+    <h1>Daily crit</h1>
+    <p>Five pairs a day. Pick the stronger design, then say why.</p>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<main id="app" aria-live="polite"></main>
+
+<footer>
+  First draft. Drawings, pairings and lessons are by Claude and meant to be argued with. Two lessons draw on Christopher Alexander's A Pattern Language and one on François Blondel's stair rule.
+</footer>
+
+<script>
+{
+// ---------- drawing helpers (viewBox 0 0 240 180) ----------
+const R=(x,y,w,h,c='w')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${c}"/>`;
+const P=(d,c='l')=>`<path d="${d}" class="${c}"/>`;
+const T=(x,y,s,c='t tc')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
+const sky=()=>R(0,0,240,150,'k')+R(0,150,240,30,'gd')+P('M0 150H240');
+const grid=(x0,y0,cols,rows,dx,dy,w,h)=>{let s='';for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)s+=R(x0+i*dx,y0+j*dy,w,h,'g');return s};
+const wins=a=>a.map(([x,y,w,h])=>R(x,y,w,h,'g')).join('');
+const plan=(x,y,w,h)=>R(x,y,w,h,'f')+`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="th"/>`;
+const north=(x,y)=>P(`M${x} ${y+14}L${x} ${y}M${x-4} ${y+5}L${x} ${y}L${x+4} ${y+5}`)+T(x,y-3,'N');
+
+const D={
+rhythmG:()=>sky()+R(190,36,10,114,'s')+R(50,30,140,120)+grid(62,42,4,4,32,27,20,18),
+rhythmB:()=>sky()+R(190,36,10,114,'s')+R(50,30,140,120)+wins([[60,40,14,22],[84,48,28,14],[122,38,18,18],[152,52,24,12],[66,74,22,16],[100,70,12,26],[132,80,30,14],[172,66,10,22],[58,104,18,18],[86,112,30,12],[140,100,14,26],[162,112,20,14],[108,126,16,24]]),
+tripG:()=>sky()+R(180,26,8,124,'s')+R(60,40,120,110)+R(56,34,128,6)+R(60,20,120,14)+grid(72,23,5,1,21,0,10,8)
+  +R(60,110,120,40,'b')+R(68,118,104,32,'g')+P('M94 118V150M146 118V150')+R(112,124,16,26,'dk')+grid(70,48,4,3,26,21,18,14),
+tripB:()=>sky()+R(180,26,8,124,'s')+R(60,20,120,130)+grid(70,27,4,5,26,24,18,14)+R(166,134,8,16,'dk'),
+entryG:()=>sky()+R(210,76,8,74,'s')+R(30,70,180,80)+grid(42,92,2,1,34,0,20,30)+grid(156,92,2,1,34,0,20,30)
+  +R(104,98,32,52,'s')+R(110,104,20,46,'g')+R(98,92,44,5,'b')+P('M102 150L96 146H144L138 150')+P('M104 180L112 150H128L136 180','f')+P('M112 150L104 180M128 150L136 180'),
+entryB:()=>sky()+R(210,76,8,74,'s')+R(30,70,180,80)+grid(42,92,5,1,34,0,20,30)+R(186,118,10,32,'dk')
+  +P('M104 180L112 150H128L136 180','f')+P('M112 150L104 180M128 150L136 180'),
+matG:()=>sky()+R(190,36,10,114,'s')+R(50,30,140,80)+R(50,110,140,40,'br')+R(48,107,144,3,'l')+grid(62,42,4,3,32,22,20,14)+grid(62,118,4,1,32,0,20,32),
+matB:()=>sky()+R(190,36,10,114,'s')+R(50,30,50,40,'m1')+R(100,30,90,30,'m2')+R(50,70,70,40,'m3')+R(120,60,70,50,'m4')+R(50,110,90,40,'m5')+R(140,110,50,40,'m2')
+  +grid(62,42,4,3,32,22,20,14)+grid(62,118,4,1,32,0,20,32),
+lightG:()=>plan(40,30,160,120)+P('M70 150L60 175H180L170 150Z','lt')+P('M200 50L230 40V140L200 130Z','lt')+P('M70 150L90 60H190L200 50V130L170 150Z','lt')
+  +R(70,146,100,8,'g')+R(196,50,8,80,'g')+R(95,75,50,30,'f')+T(120,94,'table')+T(120,22,'plan · windows on two walls','tm tc'),
+lightB:()=>plan(40,30,160,120)+R(40,30,160,120,'gloom')+P('M60 150L74 120H94L100 150Z','lt')+R(60,146,40,8,'g')+R(95,75,50,30,'f')+T(120,94,'table')+T(120,22,'plan · one small window','tm tc'),
+circG:()=>plan(30,30,180,120)+R(30,124,5,22,'f')+R(205,34,5,22,'f')+R(78,72,84,42,'s')+R(72,50,96,16,'f')+T(120,61,'sofa')
+  +R(62,80,14,24,'f')+R(164,80,14,24,'f')+R(98,82,44,14,'f')+R(92,136,56,8,'f')+T(120,133,'TV','tm tc')
+  +P('M34 135H196V46H208','d')+T(120,26,'path from door to door','tm tc'),
+circB:()=>plan(30,30,180,120)+R(30,78,5,22,'f')+R(205,78,5,22,'f')+R(72,36,96,16,'f')+T(120,47,'sofa')+R(98,58,44,14,'f')
+  +R(62,58,14,24,'f')+R(164,58,14,24,'f')+R(92,132,56,8,'f')+T(120,129,'TV','tm tc')+P('M34 89H206','d')+T(120,26,'path from door to door','tm tc'),
+focG:()=>R(0,0,240,160)+R(0,160,240,20,'gd')+P('M0 160H240')+R(92,46,56,40,'g')+R(88,106,64,4,'b')+R(95,110,50,50)+P('M106 160V128Q120 116 134 128V160Z','dk')
+  +P('M70 62v14M66 62h8l-2 8h-4z')+P('M170 62v14M166 62h8l-2 8h-4z'),
+focB:()=>R(0,0,240,160)+R(0,160,240,20,'gd')+P('M0 160H240')+R(36,106,64,4,'b')+R(43,110,50,50)+P('M54 160V128Q68 116 82 128V160Z','dk')
+  +wins([[110,40,16,20],[132,60,22,16],[162,34,14,14],[186,62,20,26],[116,88,12,12],[46,50,20,16],[74,70,12,18]])+R(150,104,60,34,'dk')+P('M118 98L150 94'),
+corrG:()=>plan(40,30,160,120)+R(105,70,30,40,'c')+P('M105 30V70M135 30V70M105 110V150M135 110V150M40 90H105M135 90H200M105 70H135M105 110H135','l')
+  +T(72,64,'Living')+T(168,64,'Kitchen')+T(72,124,'Bed')+T(168,124,'Bed')+T(120,52,'Bath')+T(120,132,'Store')+T(120,172,'≈ 6% circulation','tm tc'),
+corrB:()=>plan(20,50,200,90)+R(20,86,180,14,'c')+P('M20 86H200M20 100H200M70 50V86M120 50V86M160 50V86M70 100V140M120 100V140M160 100V140M200 86V100','l')
+  +T(45,72,'Living')+T(95,72,'Kitchen')+T(140,72,'Bath')+T(180,72,'Bed')+T(45,124,'Store')+T(95,124,'Bed')+T(140,124,'Bed')+T(120,172,'≈ 15% circulation','tm tc'),
+sunG:()=>north(26,20)+`<circle cx="120" cy="166" r="9" class="sun"/>`+plan(50,30,140,110)+P('M50 82H190M120 30V82')+R(60,136,120,8,'g')+R(80,26,20,8,'g')+R(140,26,20,8,'g')
+  +T(85,58,'Bed')+T(155,58,'Bed · bath')+T(120,114,'Living + kitchen'),
+sunB:()=>north(26,20)+`<circle cx="120" cy="166" r="9" class="sun"/>`+plan(50,30,140,110)+P('M50 88H190M120 88V140')+R(60,26,120,8,'g')+R(140,136,20,8,'g')
+  +T(120,62,'Living + kitchen')+T(85,118,'Garage')+T(155,118,'Store · utility'),
+intG:()=>plan(30,30,180,120)+R(30,30,180,50,'gloom')+R(30,80,180,70,'k')+P('M30 80H210M120 30V80M100 150V122H140V150')+R(106,146,28,8,'f')
+  +T(75,58,'Bed')+T(165,58,'Bed')+T(75,110,'Living')+T(175,110,'Kitchen')+T(120,138,'Entry')+P('M120 178V158M116 163L120 158L124 163'),
+intB:()=>plan(30,30,180,120)+R(30,100,180,50,'gloom')+R(30,30,180,70,'k')+P('M30 100H100M140 100H210M100 100V150M140 100V150')+R(106,146,28,8,'f')
+  +T(65,128,'Bed')+T(175,128,'Bed')+T(120,128,'Hall')+T(120,66,'Living + kitchen')+P('M120 178V158M116 163L120 158L124 163'),
+stairG:()=>{let d='M30 150',x=30,y=150;for(let i=0;i<6;i++){y-=17.5;d+=`V${y}`;x+=28;d+=`H${x}`}return R(0,150,240,30,'gd')+P(d+'V150Z','w')+P('M40 118L198 24')+T(120,172,'riser 17.5 · tread 28 · 2R+T = 63 cm','tm tc')},
+stairB:()=>{let d='M50 150',x=50,y=150;for(let i=0;i<6;i++){y-=22;d+=`V${y}`;x+=22;d+=`H${x}`}return R(0,150,240,30,'gd')+P(d+'V150Z','w')+P('M60 112L180 -8')+T(120,172,'riser 22 · tread 22 · 2R+T = 66 cm','tm tc')},
+jointG:()=>{let s=P('M40 20L120 40V150L40 130Z','w')+P('M120 40L210 18V128L120 150Z','s');for(let k=22;k<110;k+=22)s+=P(`M40 ${20+k}L120 ${40+k}L210 ${18+k}`);return s+P('M120 40V150')+T(120,172,'joints continue around the corner','tm tc')},
+jointB:()=>{let s=P('M40 20L120 40V150L40 130Z','w')+P('M120 40L210 18V128L120 150Z','s');for(let k=22;k<110;k+=22)s+=P(`M40 ${20+k}L120 ${40+k}`);for(let k=11;k<110;k+=22)s+=P(`M120 ${40+k}L210 ${18+k}`);return s+P('M118 40L124 39V149L118 150Z','m5')+T(120,172,'joints jump, trim covers the corner','tm tc')},
+revG:()=>R(0,0,240,180)+[60,140].map(x=>P(`M${x} 40H${x+50}L${x+42} 48H${x+8}V130H${x}Z`,'s')+R(x+8,48,42,82,'g')+P(`M${x+29} 48V130`)+R(x-4,130,58,5,'b')+P(`M${x-2} 135H${x+54}L${x+52} 140H${x}Z`,'s')).join('')+T(120,166,'window set back 15 cm, projecting sill','tm tc'),
+revB:()=>R(0,0,240,180)+[60,140].map(x=>R(x,40,50,90,'g')+P(`M${x+25} 40V130`)).join('')+T(120,166,'glass flush with the wall face','tm tc'),
+};
+
+// ---------- rounds ----------
+const ROUNDS=[
+{id:'rhythm',cat:'Buildings',q:'Two office facades. Which reads as the stronger whole?',g:'rhythmG',b:'rhythmB',p:'Order and rhythm',
+ why:['Its openings share sizes and line up, so the facade reads as one rhythm','It has more glass, so more daylight inside','Varied windows are more interesting'],
+ lesson:'When openings repeat on a shared grid, the eye grasps the whole building at once, and any departure from the grid becomes meaningful. Random sizes and positions make every window compete. Variety works best against a clear underlying order.',
+ tryit:'On your next walk, trace the window heads of a facade with your eye. Do they form lines?'},
+{id:'trip',cat:'Buildings',q:'Two mid-rise buildings on a city street. Which sits better on the street?',g:'tripG',b:'tripB',p:'Base, middle and top',
+ why:['It has a distinct base, a repeated middle and a finished top','It is taller and more imposing','Identical floors all the way up are more honest'],
+ lesson:'A classical column has a base, a shaft and a capital, and so do many good city buildings. A taller, glassier ground floor meets people at street level, the repeated middle gives calm, and a cornice or attic tells the eye where the building ends. Without them, a building looks like a slice cut from an endless extrusion.',
+ tryit:'Find a building whose ground floor looks like its upper floors. How does it feel to walk past it?'},
+{id:'entry',cat:'Buildings',q:'You are visiting for the first time. Which building tells you where to go?',g:'entryG',b:'entryB',p:'A legible entrance',
+ why:['The door is marked by the centre bay, a canopy, a larger opening and the path','It has more windows on the front','A discreet door keeps the facade pure'],
+ lesson:'An entrance should be found without a sign. Architects mark it with several cues at once: a break in the rhythm, a larger or recessed opening, a canopy, steps, and a path that leads to it. When the door looks like one more window, visitors hesitate, and the path that ends at a blank wall makes it worse.',
+ tryit:'Count the seconds it takes to find the door of the next public building you visit.'},
+{id:'mat',cat:'Buildings',q:'Same windows, same massing. Which facade is stronger?',g:'matG',b:'matB',p:'Material restraint',
+ why:['Two materials, with the change marking something real: the heavy base','It is more colourful and lively','Brick is always better than metal panels'],
+ lesson:'Each change of material should mean something: where the building meets the ground, where a volume turns, where the use changes. Two or three materials read as a decision. Many arbitrary patches read as noise, and they hide the massing instead of explaining it.',
+ tryit:'Count the materials on a building you like, then on one you dislike.'},
+{id:'light',cat:'Interiors',q:'Two rooms of the same size, seen in plan. Which would you rather spend an afternoon in?',g:'lightG',b:'lightB',p:'Light on two sides',
+ why:['Windows on two walls give even light and soften glare','It has a larger table','One window makes the room more focused'],
+ lesson:'Christopher Alexander’s A Pattern Language observes that people gravitate to rooms lit from two sides. One small window makes a bright patch against a dark room, which causes glare and makes faces hard to read. A second wall of windows fills the shadows and lets light change through the day.',
+ tryit:'Which room do you use most at home? Count the walls with windows.'},
+{id:'circ',cat:'Interiors',q:'A living room with two doors. Which layout works better?',g:'circG',b:'circB',p:'Paths skirt the seating',
+ why:['The route between the doors runs past the seating, not through it','The sofa is larger','The TV is closer to the sofa'],
+ lesson:'A seating group is a place to stay; a path is a place to move. When the route between doors cuts through the conversation, people are interrupted and the room never settles. Put doors near corners and let the path run along an edge, so the sitting area becomes a calm pocket.',
+ tryit:'Sketch the routes people actually walk through your living room. Do they cross the seating?'},
+{id:'focal',cat:'Interiors',q:'Two living room walls. Which feels more composed?',g:'focG',b:'focB',p:'One focal point',
+ why:['A centred fireplace and one large work give the wall a single centre','Fewer objects is always better','Scattered frames feel more personal'],
+ lesson:'A wall works like a picture: it needs a centre of attention. A few elements on one axis, with matching pieces on either side, let the eye rest. Many small things at different heights compete, and a fireplace and a TV on the same wall fight each other. A gallery wall can work too, if its frames share edges or a centre line.',
+ tryit:'Stand in a doorway at home and notice where your eye lands first.'},
+{id:'corr',cat:'Plans',q:'Two houses with the same rooms. Which plan is stronger?',g:'corrG',b:'corrB',p:'Little wasted circulation',
+ why:['A compact hall reaches every room, so little floor goes to corridor','Long corridors give more privacy','The long house has more wall for art'],
+ lesson:'Every square metre of corridor is built and heated but not lived in. Here the compact hall uses about 6% of the floor, the long spine about 15% (measured from these drawings). Corridors are not always bad: a generous one can be a gallery or a place to pause. A narrow tube that only connects is usually a missed opportunity.',
+ tryit:'Shade the corridors on the plan of your own home. What share of the floor is it?'},
+{id:'sun',cat:'Plans',q:'Same site in the northern hemisphere. Which plan is better arranged?',g:'sunG',b:'sunB',p:'Orient to the sun',
+ why:['The rooms used by day face south and get the sun','A garage on the south shields the house from heat','North light is best for living rooms'],
+ lesson:'North of the equator, the sun is in the southern sky for most of the day. Living rooms and kitchens belong on that side with generous glass; bedrooms, baths and storage can take the north. Spending the sunny side on a garage throws away free light and warmth. Steady north light suits an artist’s studio, not daily living. South of the equator, flip it.',
+ tryit:'Check which way your main living room faces, and when the sun reaches it.'},
+{id:'intim',cat:'Plans',q:'You open the front door. Which house is better ordered?',g:'intG',b:'intB',p:'Public to private',
+ why:['Rooms get more private the deeper you go, so guests stay in shared rooms','Bedrooms near the door are quicker to reach','A living room at the back is quieter'],
+ lesson:'Alexander calls this the intimacy gradient: entry, then shared rooms, then private rooms, in that order from the door. Guests are welcomed without passing bedrooms, and private rooms gain quiet and depth. When the front door opens onto bedrooms, every visitor walks through the most private part of the house.',
+ tryit:'Walk in your front door and list the rooms in the order you meet them.'},
+{id:'stair',cat:'Details',q:'Two stairs in section. Which would you rather climb every day?',g:'stairG',b:'stairB',p:'A stair that fits the stride',
+ why:['Its riser and tread fit a normal stride: two risers plus a tread is about 63 cm','It takes less floor space','Fewer, taller steps are safer'],
+ lesson:'Since François Blondel in the 1600s, builders have used two risers plus one tread of about 60 to 64 cm, which matches a normal stride: here 2 × 17.5 + 28 = 63. The other stair, with 22 cm risers and 22 cm treads, climbs at 45°, close to a ship’s ladder, and its tread does not hold a whole foot. Most codes cap house risers around 18 to 22 cm.',
+ tryit:'Measure a stair you enjoy climbing. Does it fit the rule?'},
+{id:'joint',cat:'Details',q:'Two cladding corners. Which is better detailed?',g:'jointG',b:'jointB',p:'Joints turn the corner',
+ why:['Panel joints continue around the corner, so the volume reads as one solid','A trim strip neatly hides the meeting','Offset joints are more dynamic'],
+ lesson:'Detailing decides whether a building reads as the thing it means to be. When joints line up around a corner, the volume reads as one carved object. When they jump and a trim strip covers the meeting, it reads as two flat walls stuck together. Architects often set out cladding from the corners first for this reason.',
+ tryit:'Look at the corners of a clad or brick building. Do the lines turn the corner?'},
+{id:'rev',cat:'Details',q:'Two versions of the same wall. Which gives the facade more presence?',g:'revG',b:'revB',p:'Depth and shadow',
+ why:['The windows sit back in a deep reveal that catches shadow','Flush glass is easier to clean','A thinner frame always looks better'],
+ lesson:'A window set back from the wall face casts a shadow line that changes through the day and shows the wall is thick and solid. A projecting sill throws a second shadow and sheds rain. Flush glass can look sleek on purpose, but more often it makes a building look thin, like a drawing of itself.',
+ tryit:'Notice which windows on your street cast a shadow, and at what time.'},
+];
+const CATS=['Buildings','Interiors','Plans','Details'];
+const byId=Object.fromEntries(ROUNDS.map(r=>[r.id,r]));
+
+// ---------- utils ----------
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const rng=seed=>{let h=1779033703^seed.length;for(const c of seed){h=Math.imul(h^c.charCodeAt(0),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}};
+const shuffle=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='dailycrit.v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
+const save=s=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+let store=Object.assign({days:{},cats:{}},load());
+
+function makeSet(seed){
+  const r=rng(seed),pool=shuffle(ROUNDS,r),pick=[];
+  for(const c of CATS)pick.push(pool.find(x=>x.cat===c));
+  pick.push(pool.find(x=>!pick.includes(x)));
+  return shuffle(pick,r).map(x=>({id:x.id,left:r()<.5?'g':'b',order:shuffle([0,1,2],r)}));
+}
+
+let S;
+function fresh(mode){const seed=mode==='daily'?'daily-'+today():'p-'+Math.random();return{mode,date:today(),set:makeSet(seed),i:0,phase:'pick',pick:null,reason:null,score:0,log:[]}}
+
+function streak(){let n=0;const d=new Date();for(;;){const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;if(store.days[k]){n++;d.setDate(d.getDate()-1)}else if(n===0&&k===today()){d.setDate(d.getDate()-1)}else break}return n}
+function drawStats(){
+  const t=store.days[today()];
+  document.getElementById('stats').innerHTML=
+   `<div class="stat"><b>${streak()}</b><span>day streak</span></div><div class="stat"><b>${t?t+'/10':S.score}</b><span>${t?'today':'this set'}</span></div>`;
+}
+
+const svg=k=>`<svg viewBox="0 0 240 180" role="img">${D[k]()}</svg>`;
+
+function render(){
+  const app=document.getElementById('app');drawStats();
+  if(S.phase==='done')return renderEnd(app);
+  const cur=S.set[S.i],r=byId[cur.id],right=cur.left==='g'?'b':'g';
+  const sides=[['A',cur.left],['B',right]];
+  const picked=S.pick!==null;
+  const dots=S.set.map((_,k)=>`<i class="${k<S.i?'on':k===S.i?'now':''}"></i>`).join('');
+  let h=`<div class="meta"><span>${S.mode==='daily'?'Daily set':'Practice set'} · round ${S.i+1} of ${S.set.length} · ${r.cat}</span><span class="dots">${dots}</span></div>
+  <h2>${r.q}</h2>
+  <div class="pair">${sides.map(([lab,k])=>{
+    let cls='',flag='';
+    if(picked){if(k==='g'){cls='win';flag=S.pick===k?'Your pick · stronger':'Stronger'}else if(S.pick===k){cls='lose';flag='Your pick'}}
+    return `<button class="opt ${cls}" id="opt-${lab}" data-k="${k}" aria-label="Design ${lab}" ${picked?'disabled':''}><span class="tag">${lab}</span>${flag?`<span class="flag">${flag}</span>`:''}${svg(r[k==='g'?'g':'b']+'')}</button>`}).join('')}</div>`;
+  if(picked){
+    const strongLab=cur.left==='g'?'A':'B';
+    h+=`<p class="verdict ${S.pick==='g'?'':'no'}">${S.pick==='g'?'Yes, '+strongLab+' is stronger.':'Not quite: '+strongLab+' is stronger.'} Why?</p>
+    <div class="why">${cur.order.map(o=>{let c='';if(S.reason!==null){if(o===0)c='right';else if(o===S.reason)c='wrong'}
+      return `<button id="why-${o}" data-o="${o}" class="${c}" ${S.reason!==null?'disabled':''}>${r.why[o]}</button>`}).join('')}</div>`;
+  }
+  if(S.reason!==null){
+    h+=`<section class="lesson"><div><h3>${r.p}</h3><p>${r.lesson}</p>
+    <div class="row"><button class="btn" id="next">${S.i+1<S.set.length?'Next pair':'See results'}</button></div></div>
+    <div class="try"><b>Try this</b>${r.tryit}</div></section>`;
+  }
+  app.innerHTML=h;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.pick=b.dataset.k;render();document.querySelector('.verdict')?.scrollIntoView({block:'nearest'})});
+  app.querySelectorAll('.why button').forEach(b=>b.onclick=()=>{S.reason=+b.dataset.o;render();document.querySelector('.lesson')?.scrollIntoView({block:'nearest'})});
+  const n=document.getElementById('next');if(n)n.onclick=next;
+}
+
+function next(){
+  const cur=S.set[S.i],r=byId[cur.id],pts=(S.pick==='g'?1:0)+(S.reason===0?1:0);
+  S.score+=pts;S.log.push({id:cur.id,pts});
+  const c=store.cats[r.cat]||{n:0,pts:0};c.n++;c.pts+=pts;store.cats[r.cat]=c;
+  S.i++;S.pick=null;S.reason=null;
+  if(S.i>=S.set.length){S.phase='done';if(S.mode==='daily'&&!store.days[S.date])store.days[S.date]=S.score}
+  save(store);render();window.scrollTo({top:0});
+}
+
+function renderEnd(app){
+  const bars=CATS.map(c=>{const v=store.cats[c];const p=v?Math.round(v.pts/(v.n*2)*100):0;
+    return `<div class="bar"><span>${c}</span><div><i style="width:${p}%"></i></div><span>${v?p+'%':'none'}</span></div>`}).join('');
+  app.innerHTML=`<div class="meta"><span>${S.mode==='daily'?'Daily set complete':'Practice set complete'}</span></div>
+  <div class="sum"><div><div class="big">${S.score}/10</div><p>One point for picking the stronger design, one for naming why.</p>
+   <div class="row"><button class="btn" id="practice">Play a practice set</button>${S.mode==='practice'?'<button class="btn alt" id="again">Back to today</button>':''}</div>
+   <h2 style="margin-top:28px">Your eye so far</h2>${bars}<p style="color:var(--mute);font-size:14px">All sets played in this browser.</p></div>
+   <div><h2>Principles in this set</h2><ul class="learned">${S.log.map(l=>{const r=byId[l.id];return `<li><b>${r.p}</b><small>${r.cat} · ${l.pts}/2</small></li>`}).join('')}</ul>
+   <p style="color:var(--mute)">A new daily set arrives tomorrow.</p></div></div>`;
+  document.getElementById('practice').onclick=()=>{S=fresh('practice');render()};
+  const a=document.getElementById('again');if(a)a.onclick=()=>{S=fresh('daily');S.phase=store.days[today()]!==undefined?'done':'pick';if(S.phase==='done')S.score=store.days[today()];render()};
+}
+
+function start(data){
+  if(data&&data.set&&data.date===today())S=data;
+  else{S=fresh('daily');if(store.days[today()]!==undefined){S.phase='done';S.score=store.days[today()]}}
+  window.claude?.hot?.snapshot?.(()=>S);
+  render();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
