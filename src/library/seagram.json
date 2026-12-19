@@ -1,0 +1,40 @@
+{
+  "id": "seagram",
+  "name": "Seagram Building",
+  "arch": "Ludwig Mies van der Rohe with Philip Johnson",
+  "year": 1958,
+  "yearNote": null,
+  "place": "New York City, New York",
+  "country": "USA",
+  "region": "usa",
+  "subregion": null,
+  "ca": false,
+  "type": "office tower",
+  "scale": "large",
+  "era": "1945-1975",
+  "mv": "International Style, 1950s",
+  "fame": 3,
+  "divisive": false,
+  "ax": [-1, -2, -2, 1, -1],
+  "intent": "A bronze and glass office tower set back from Park Avenue behind an open granite plaza, which became the model for countless corporate towers.",
+  "ask": "Do non-structural mullions bother you?",
+  "bf": [
+    ["tectonics", "The bronze I-beam mullions are not structural; they express the steel frame within."],
+    ["site", "The plaza helped prompt New York’s 1961 zoning rules."]
+  ],
+  "cv": ["Toronto City Hall", "a competing image of the modern civic tower, built a few years later"],
+  "notes": [
+    ["order", "Rigorous proportion and repetition: every element is part of one system."],
+    ["tectonics", "Bronze mullions and tinted glass, a rare luxury that weathers to a dark brown."],
+    ["tectonics", "The bronze I-beam mullions are not structural: they express the steel frame, which fire codes required to be encased."],
+    ["site", "The plaza gave New York a public space and prompted the 1961 zoning rules that rewarded them."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "seagram", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Seagram Building", "alt_blind": "A dark tower of bronze-coloured mullions and tinted glass behind an open plaza, lit from inside at dusk.", "credit": {"author": "dandeluca", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Seagram_Building-NewYork-3.jpg"}, "ph": [["order", "A strict grid of bronze mullions and spandrels, identical floor after floor."], ["site", "The tower stands back from the avenue behind an open plaza; lit floors glow in the evening."], ["tectonics", "Bronze and tinted glass give a dark, rich surface unlike the silver glass of most towers."]]}
+  ],
+  "tech": [
+    {"vid": "seagram", "q": "Are those bronze I-beams on the facade holding the building up?", "a": "No. Fire codes required the steel frame to be encased in concrete, which would have hidden it. Mies attached non-structural bronze I-sections to the mullions to express the structure inside. It is the most famous example of \"honest\" expression that is not literally honest."}
+  ]
+}

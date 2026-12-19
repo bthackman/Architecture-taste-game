@@ -1,0 +1,37 @@
+{
+  "id": "robson",
+  "name": "Robson Square",
+  "arch": "Arthur Erickson",
+  "year": 1983,
+  "yearNote": null,
+  "place": "Vancouver, British Columbia",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "west",
+  "ca": true,
+  "type": "civic",
+  "scale": "urban",
+  "era": "1975-1999",
+  "mv": "West Coast modernism, megastructure-as-landscape",
+  "fame": 2,
+  "divisive": false,
+  "ax": [1, 0, -1, 1, 0],
+  "intent": "Erickson laid the province’s courthouse on its side: three city blocks of terraces, water, planting and stairs, ending in the glass-roofed Law Courts.",
+  "ask": "A building as landscape: does it read as one to you?",
+  "bf": [
+    ["site", "Landscape architect Cornelia Hahn Oberlander designed the planting."],
+    ["space", "The sequence ends at the Law Courts’ sloping glass roof."]
+  ],
+  "cv": ["Toronto City Hall", "another Canadian civic centre built around a public square"],
+  "notes": [
+    ["order", "Horizontal instead of vertical: a civic complex as a landscape you walk through rather than a tower you look at."],
+    ["form", "The stair-ramps let you walk up the steps or wheel up the slopes woven between them."],
+    ["site", "Planting by landscape architect Cornelia Hahn Oberlander softens the concrete and makes the terraces a park."],
+    ["order", "The procession builds toward the Law Courts’ great sloping glass roof."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "robson", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Robson Square", "alt_blind": "Broad concrete steps and sloping ramps woven together, with planting and a flowering tree, rising toward glass towers.", "credit": {"author": "Xicotencatl", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Robson_Square_Vancouver_04.JPG"}, "ph": [["space", "Long stair-ramps and terraces step down toward the Law Courts, inviting you to walk through."], ["site", "Planting, blossoming trees and terraced beds soften the concrete."], ["use", "Steps double as seating; the space is a public landscape rather than a plaza in front of a building."]]}
+  ]
+}

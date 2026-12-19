@@ -1,0 +1,31 @@
+{
+  "id": "barragan",
+  "name": "Luis Barragán House and Studio",
+  "arch": "Luis Barragán",
+  "year": 1948,
+  "yearNote": null,
+  "place": "Mexico City, Mexico",
+  "country": "Mexico",
+  "region": "latam",
+  "subregion": null,
+  "ca": false,
+  "type": "house",
+  "scale": "small",
+  "era": "1945-1975",
+  "mv": "Mexican modernism",
+  "fame": 3,
+  "divisive": false,
+  "ax": [1, -2, -2, -2, 1],
+  "intent": "Barragán’s own home: almost blank to the street, then a sequence of rooms, light and colour inside, opening to a walled garden.",
+  "ask": "Would you give the street this little?",
+  "bf": [
+    ["light", "Inside, light and strong colour are composed room by room."],
+    ["site", "The rooms open to a private walled garden at the back."]
+  ],
+  "cv": ["Kolumba", "another blank, restrained exterior that protects an inner world"],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "barragan", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Luis Barragán House and Studio", "alt_blind": "A plain grey rendered wall along a quiet city street, with a few small, deep windows and trees at the kerb.", "credit": {"author": "Thomas Ledl", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Luis_Barrag%C3%A1n_House_and_Studio_Street_view.JPG"}, "ph": [["form", "A plain grey stucco wall to the street, with only a few small, barred windows and one large gridded window."], ["site", "A narrow neighbourhood street with bollards and street trees: the house gives almost nothing away."], ["order", "Openings are placed sparingly and irregularly, making the wall feel more like a mass than a facade."]]}
+  ]
+}

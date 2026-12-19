@@ -1,0 +1,37 @@
+{
+  "id": "ngc",
+  "name": "National Gallery of Canada",
+  "arch": "Moshe Safdie",
+  "year": 1988,
+  "yearNote": null,
+  "place": "Ottawa, Ontario",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "central",
+  "ca": true,
+  "type": "art gallery",
+  "scale": "large",
+  "era": "1975-1999",
+  "mv": "Postmodern-era civic, 1980s",
+  "fame": 2,
+  "divisive": false,
+  "ax": [0, 1, -1, 2, 0],
+  "intent": "A national institution that answers Parliament Hill across the river: a glass Great Hall that echoes the Library of Parliament, reached by a long, rising colonnade.",
+  "ask": "Is the long approach a pleasure or a delay for you?",
+  "bf": [
+    ["site", "The glass Great Hall echoes the Library of Parliament across the river."],
+    ["space", "Visitors climb a long sloped glass colonnade to reach the Great Hall."]
+  ],
+  "cv": ["Library of Parliament", "the Gothic Revival building it answers across the river"],
+  "notes": [
+    ["order", "The procession is the plan: a long, sloped glass colonnade rises to the Great Hall, which is the building’s crown and its main event."],
+    ["site", "The faceted glass hall deliberately rhymes with the Gothic Revival Library of Parliament across the Ottawa River."],
+    ["light", "The colonnade and Great Hall are flooded with daylight; the galleries use light wells and shafts to bring daylight into lower floors."],
+    ["form", "Granite masses below, crystalline glass above: a heavy base supporting a light, faceted crown."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "ngc", "type": "exterior", "hero": true, "photoQ": 2, "alt": "National Gallery of Canada", "alt_blind": "Across a bed of red tulips, a faceted glass pavilion and a long glazed colonnade on a broad stone base.", "credit": {"author": "Maksim Sokolov (maxergon.com)", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:National_Gallery_of_Canada_-_May_2019.jpg"}, "ph": [["form", "A faceted glass pavilion rises above lower granite and glass wings, like a crown."], ["site", "A park with tulips in the foreground: the photo shows the building as a landmark in a landscape, not up close."], ["order", "The glass crown is clearly the most important element; the rest is a calm base."]]}
+  ]
+}

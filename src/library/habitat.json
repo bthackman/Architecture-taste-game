@@ -1,0 +1,43 @@
+{
+  "id": "habitat",
+  "name": "Habitat 67",
+  "arch": "Moshe Safdie",
+  "year": 1967,
+  "yearNote": null,
+  "place": "Montréal, Québec",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "central",
+  "ca": true,
+  "type": "housing",
+  "scale": "large",
+  "era": "1945-1975",
+  "mv": "Expo 67, prefabrication and megastructure",
+  "fame": 3,
+  "divisive": false,
+  "ax": [1, 2, -1, 1, -1],
+  "intent": "Safdie’s master’s thesis, built for Expo 67: dense urban housing with the qualities of a house, where every unit gets its own garden on a neighbour’s roof, light on several sides and a view.",
+  "ask": "Does the stacking read to you as order or as noise?",
+  "bf": [
+    ["tectonics", "Modules were cast on site and craned into place; each weighs roughly 70 to 90 tonnes."],
+    ["site", "Built on a peninsula in the St. Lawrence for Expo 67."]
+  ],
+  "cv": ["Japanese Metabolism", "modular, growing cities of the same years"],
+  "notes": [
+    ["form", "354 near-identical precast boxes are stacked and offset into a silhouette that reads more like a hill town than a slab."],
+    ["order", "Repetition of one module, varied by position rather than by shape. The order is in the part; the variety is in the assembly."],
+    ["tectonics", "Modules were cast in a factory on site, finished, then craned into place and tied together. Each weighs roughly 70 to 90 tonnes, so the structure is the stack itself."],
+    ["atmos", "From the river it feels like a village; up close, the open-air streets and terraces feel private and sheltered."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "habitat", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Habitat 67", "alt_blind": "Dozens of identical concrete boxes stacked and offset into a hill-like mass, with planted terraces on their roofs.", "credit": {"author": "Dllu", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Habitat_67_2019_dllu_02.jpg"}, "ph": [["form", "Identical concrete boxes stacked and shifted so the mass becomes a broken, hill-like silhouette."], ["order", "The order is in the single repeated module; the variety comes entirely from how the modules are placed."], ["use", "Planted roof terraces on top of neighbouring units are visible: each home gets its own garden."], ["tectonics", "The precast concrete boxes and the dark joints between them are clearly legible."]]},
+    {"vid": "habitat_3", "type": "context", "hero": false, "photoQ": 2, "alt": "Habitat 67: From across the river: the whole complex", "alt_blind": "Across open water, a long low cluster of stacked concrete boxes along a waterfront, with boats in the foreground.", "credit": {"author": "Concierge.2C", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Montr%C3%A9al_-_Habitat_67_%2801%29.jpg"}, "caption": "From across the river: the whole complex"},
+    {"vid": "habitat_2", "type": "interior", "hero": false, "photoQ": 1, "alt": "Habitat 67: Inside a unit", "alt_blind": "A dim living room with a large window looking out at stacked concrete boxes, and a board-marked concrete wall at right.", "credit": {"author": "dee em", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Habitat_%2767_interior_-_Flickr_-_deeelem.jpg"}, "caption": "Inside a unit"},
+    {"vid": "habitat_4", "type": "model", "hero": false, "photoQ": 2, "alt": "Habitat 67: Model of two modules, showing how units combine", "alt_blind": "A cut-away model of two box-shaped units, outlined in red and blue, showing the stairs and rooms inside.", "credit": {"author": "氏子", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:%E4%BA%BA%E5%B1%8567%E6%A8%A1%E5%9E%8B.jpg"}, "caption": "Model of two modules, showing how units combine"}
+  ],
+  "tech": [
+    {"vid": "habitat", "q": "Heavy concrete boxes are stacked off-centre, some cantilevering over open space. How do you think they stay up?", "a": "Each module is a load-bearing precast concrete box rather than infill in a frame. Once craned into place, modules were tied together with post-tensioned steel, so a stack acts as one structure. Loads find their way down through the walls of the boxes beneath, and cantilevered boxes are balanced by the weight of those above and behind them."}
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "halifaxlib",
+  "name": "Halifax Central Library",
+  "arch": "schmidt hammer lassen architects with Fowler Bauld & Mitchell",
+  "year": 2014,
+  "yearNote": "Opened 13 December 2014.",
+  "place": "Halifax, Nova Scotia",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "atlantic",
+  "ca": true,
+  "type": "library",
+  "scale": "large",
+  "era": "2000-2019",
+  "mv": "Contemporary Scandinavian civic modernism",
+  "fame": 1,
+  "divisive": false,
+  "ax": [-1, 1, -2, 1, -1],
+  "intent": "A downtown library on Spring Garden Road made of five glass volumes stacked and turned on a bias, with the top one cantilevered out toward Citadel Hill. Extensive public forums shaped the design as it developed.",
+  "ask": "Do the stacked, shifted boxes feel lively to you, or restless?",
+  "bf": [
+    ["space", "A skylit central atrium is crossed by zigzagging stairs and bridges, so you see people moving on every level."],
+    ["site", "The cantilevered top floor points north to Citadel Hill, with the other end turned toward the harbour."],
+    ["use", "The tall room inside the top cantilever is called “Halifax’s Living Room”."],
+    ["light", "A ceramic dot frit turns one level orange; on others, a frit of scattered letters forms abstracted leaf patterns."]
+  ],
+  "moment": "Built in the 2010s, when Canadian cities turned central libraries into all-ages public rooms, and Danish firms brought their civic-library experience to North America. It replaced a library less than a third its size.",
+  "idea": "The library as a stack of public rooms you can read from the street.",
+  "cv": ["Calgary Central Library", "a peer in scale and ambition with a single unified skin instead of stacked, shifted boxes"],
+  "reception": {"open": "acclaimed", "now": "acclaimed", "note": "Embraced by the public and recognised with a Governor General’s Medal in Architecture.", "src": "https://www.canadianarchitect.com/governor-generals-halifax/"},
+  "sources": [
+    {"label": "Architectural Record: Halifax Central Library", "url": "https://www.architecturalrecord.com/articles/7436-halifax-central-library", "kind": "magazine"},
+    {"label": "Canadian Architect: Governor General’s Medal, Halifax Central Library", "url": "https://www.canadianarchitect.com/governor-generals-halifax/", "kind": "magazine"},
+    {"label": "Government of Canada: Halifax Central Library grand opening, 13 December 2014", "url": "https://www.canada.ca/en/news/archive/2014/12/halifax-celebrates-new-municipal-icon-official-grand-opening-halifax-central-library.html", "kind": "news"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "halifaxlib", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Halifax Central Library from the street corner", "alt_blind": "A stack of glass boxes, the top one clad in copper-red panels and cantilevered far out over the entrance, under a bright sky.", "credit": {"author": "Adam Mørk (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/7436-halifax-central-library"}, "ph": [["form", "Boxes are stacked and turned against each other; the top one overhangs the corner by several bays."], ["tectonics", "Most of the skin is glass; the oversailing box is clad in a red-copper colour that marks it as the special room."], ["site", "A wide paved forecourt with a diagonal path runs toward the entrance beneath the cantilever."], ["light", "The glass reflects the sky and the street, so the lower floors read light and the top box reads solid."]]},
+    {"vid": "halifaxlib_2", "type": "interior", "hero": false, "photoQ": 2, "caption": "The tall room inside the top-floor cantilever", "alt": "Halifax Central Library: the top-floor reading room", "alt_blind": "A tall reading room with full-height glazing on two sides, a large drum-shaped pendant light, black sofas and bookshelves.", "credit": {"author": "Adam Mørk (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/7436-halifax-central-library"}, "ph": [["light", "Glass on two sides, partly patterned with a frit, floods the room with soft daylight."], ["space", "The room is about two storeys high; a single oversized pendant fills the volume and lowers its apparent scale."], ["use", "Lounge seating faces the windows, so the room is for sitting and looking out as much as reading."]]},
+    {"vid": "halifaxlib_s1", "type": "section", "hero": false, "photoQ": 2, "caption": "Section A-A", "alt": "Halifax Central Library: long section", "alt_blind": "A long building section showing stacked, shifted floors, a central atrium with stairs and bridges, and a skylight above.", "credit": {"author": "schmidt hammer lassen architects (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/7436-halifax-central-library"}, "ph": [["order", "Floors are stacked and offset; the uppermost one projects well past the floors beneath it."], ["space", "A central atrium cuts through every level, crossed by stairs and bridges; parking sits below grade."], ["light", "A skylight caps the atrium, so daylight drops to the middle of the deep plan."]], "q": "Where does light reach the middle of the plan?"}
+  ]
+}

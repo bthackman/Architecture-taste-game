@@ -1,0 +1,42 @@
+{
+  "id": "pantheon",
+  "name": "Pantheon",
+  "arch": "Roman, under Hadrian",
+  "year": 125,
+  "yearNote": null,
+  "place": "Rome, Italy",
+  "country": "Italy",
+  "region": "europe",
+  "subregion": null,
+  "ca": false,
+  "type": "sacred",
+  "scale": "large",
+  "era": "antiquity (to 500)",
+  "mv": "Imperial Roman",
+  "fame": 3,
+  "divisive": false,
+  "ax": [2, 0, -2, 2, 1],
+  "intent": "A temple to all the gods whose rotunda holds a perfect sphere: the dome’s diameter equals the height to its oculus, about 43 metres.",
+  "ask": "Is there anything in this room you would change?",
+  "bf": [
+    ["tectonics", "Unreinforced concrete with lighter aggregate toward the top; still the largest such dome."],
+    ["order", "The interior holds a perfect sphere: dome diameter equals the height to the oculus, about 43 m."]
+  ],
+  "cv": ["Jewel Changi Airport", "a contemporary room organised around a hole in the roof"],
+  "notes": [
+    ["tectonics", "Unreinforced concrete, with lighter aggregates (including pumice) toward the top and coffers that cut weight; still the largest unreinforced concrete dome."],
+    ["light", "The single oculus is the only window: a disc of sun moves across the coffers through the day."],
+    ["order", "Pure geometry, a sphere within a cylinder, makes the room instantly legible."],
+    ["atmos", "Vast, still, and centred: the sky is part of the room."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "pantheon", "type": "interior", "hero": true, "photoQ": 3, "alt": "Pantheon", "alt_blind": "Looking straight up into a coffered concrete dome with a round opening to the sky at its centre.", "credit": {"author": "Livioandronico2013", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Pantheon_%28Rome%29_-_Dome_interior.jpg"}, "ph": [["order", "Five rings of coffers diminish toward the oculus: perfect radial geometry."], ["light", "The oculus is the only light source; it reads as a bright disc in shadowed concrete."], ["tectonics", "The coffers are stepped, which lightens the dome and shows its thickness."], ["atmos", "Looking straight up removes the walls entirely: there is only dome and sky."]]},
+    {"vid": "pantheon_2", "type": "exterior", "hero": false, "photoQ": 2, "alt": "Pantheon: The portico on the piazza", "alt_blind": "A temple front of granite columns under a triangular pediment, with a shallow dome behind.", "credit": {"author": "Nicholas Hartmann", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Rome_Pantheon_facade.jpg"}, "caption": "The portico on the piazza", "blur": [[0.0, 0.53, 0.7, 0.64]]},
+    {"vid": "pantheon_3", "type": "exterior", "hero": false, "photoQ": 2, "alt": "Pantheon: Where the portico meets the brick rotunda", "alt_blind": "A weathered brick drum meeting a columned portico at an angle, in bright sun.", "credit": {"author": "kevinmcgill", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Pantheon_fa%C3%A7ade_detail_-_Rome_%288653413314%29.jpg"}, "caption": "Where the portico meets the brick rotunda", "blur": [[0.74, 0.35, 1.0, 0.48]]}
+  ],
+  "tech": [
+    {"vid": "pantheon", "q": "This dome is unreinforced concrete spanning about 43 m, and it has stood for nearly 1,900 years. What lets it stand without steel?", "a": "It works almost entirely in compression, which concrete handles well. The aggregate gets lighter toward the top, down to pumice near the oculus, and the coffers remove mass where it is least needed. Stepped rings on the outside at the base of the dome add weight that helps resist the outward thrust, and very thick walls take what is left. The oculus ring acts as a compression ring at the crown."}
+  ]
+}

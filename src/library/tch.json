@@ -1,0 +1,38 @@
+{
+  "id": "tch",
+  "name": "Toronto City Hall",
+  "arch": "Viljo Revell",
+  "year": 1965,
+  "yearNote": null,
+  "place": "Toronto, Ontario",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "central",
+  "ca": true,
+  "type": "civic",
+  "scale": "large",
+  "era": "1945-1975",
+  "mv": "Expressive modernism, 1960s",
+  "fame": 2,
+  "divisive": false,
+  "ax": [1, 2, 1, 2, -1],
+  "intent": "Won in an international competition: two curved towers of unequal height cradle a saucer-shaped council chamber, with Nathan Phillips Square as the city’s civic room.",
+  "ask": "Do you read a symbol in the form? Does that help or hinder it for you?",
+  "bf": [
+    ["site", "Won in an international competition in 1958; Nathan Phillips Square became Toronto’s civic room."]
+  ],
+  "cv": ["Seagram Building", "the neutral modern tower Revell’s curves argue against"],
+  "notes": [
+    ["form", "Two concave towers face each other like hands around the council chamber, an image of government protecting democracy."],
+    ["order", "The council chamber, the most important room, is given the most distinct form and the central position."],
+    ["site", "The square in front, with its pool and arches, matters as much as the building; together they made a civic centre."],
+    ["order", "Strong symmetry broken by the different heights of the towers."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "tch", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Toronto City Hall", "alt_blind": "Two curved towers of unequal height facing each other around a low round building, beyond a wide paved square and a ramp.", "credit": {"author": "Arild Vågen", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Toronto_city_hall_August_2017_01.jpg"}, "ph": [["form", "Two curved towers of unequal height cradle a low saucer-shaped council chamber."], ["site", "The wide paved square and the raised walkway are part of the composition."], ["order", "Near-symmetry, broken deliberately by the different tower heights."]]},
+    {"vid": "tch_2", "type": "interior", "hero": false, "photoQ": 2, "alt": "Toronto City Hall: The council chamber", "alt_blind": "A round chamber with curved desks in rings, under a domed ceiling studded with lights.", "credit": {"author": "Canmenwalker", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Toronto_City_Hall_Council_Chamber.jpg"}, "caption": "The council chamber", "blur": [[0.47, 0.45, 0.57, 0.52]]},
+    {"vid": "tch_3", "type": "context", "hero": false, "photoQ": 1, "alt": "Toronto City Hall: From the street behind, with the courthouse beside it", "alt_blind": "A busy downtown street with a curved tower partly hidden behind a stone office building and trees.", "credit": {"author": "Ken Lund", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Ontario_Superior_Court_of_Justice_and_Toronto_City_Hall%2C_Toronto%2C_Ontario.jpg"}, "caption": "From the street behind, with the courthouse beside it"}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "falling",
+  "name": "Fallingwater",
+  "arch": "Frank Lloyd Wright",
+  "year": 1939,
+  "yearNote": null,
+  "place": "Mill Run, Pennsylvania",
+  "country": "USA",
+  "region": "usa",
+  "subregion": null,
+  "ca": false,
+  "type": "house",
+  "scale": "small",
+  "era": "1900-1945",
+  "mv": "Organic architecture, US 1930s",
+  "fame": 3,
+  "divisive": false,
+  "ax": [0, 1, 1, -1, 1],
+  "intent": "A weekend house built over a waterfall: concrete terraces cantilever from a stone core anchored on the rocks of Bear Run.",
+  "ask": "Would you live there?",
+  "bf": [
+    ["tectonics", "The cantilevers sagged for decades and were post-tensioned in 2002."],
+    ["space", "Inside, low ceilings compress and then release toward the terraces and views."]
+  ],
+  "cv": ["Canadian Museum of History", "a later, larger attempt to build landscape"],
+  "notes": [
+    ["site", "Wright put the house on the falls rather than facing them: you hear the water everywhere and see it rarely."],
+    ["form", "Horizontal concrete trays against vertical rubble stone, nature and geometry in tension."],
+    ["tectonics", "The cantilevers deflected for decades and were post-tensioned in 2002 to stop the sag."],
+    ["atmos", "Low ceilings, then views that open out; compression and release."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "falling", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Fallingwater", "alt_blind": "A house of cream concrete terraces stacked over a waterfall in dense woods, with a tall stone mass behind.", "credit": {"author": "Carol M. Highsmith", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Fallingwater_2007.jpg"}, "ph": [["form", "Cream concrete trays cantilever horizontally over the stream, stacked and offset like rock ledges."], ["site", "The house sits directly over the waterfall, almost hidden in dense trees; the falls are in the foreground."], ["tectonics", "The vertical stone core and chimney contrast with the smooth horizontal concrete."], ["atmos", "Seen from below, it feels like part of the ravine rather than a house placed in it."]]}
+  ],
+  "tech": [
+    {"vid": "falling", "q": "These concrete terraces cantilever far over the stream. What happens to a long concrete cantilever over decades?", "a": "Concrete keeps deforming slowly under constant load, a process called creep. The main terrace sagged steadily from construction onward. In 2002 engineers added post-tensioning cables inside the structure to stop the sag and take load off the original reinforcement."}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "bio",
+  "name": "Biosphère",
+  "arch": "R. Buckminster Fuller with Shoji Sadao",
+  "year": 1967,
+  "yearNote": null,
+  "place": "Montréal, Québec",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "central",
+  "ca": true,
+  "type": "pavilion",
+  "scale": "large",
+  "era": "1945-1975",
+  "mv": "Expo 67 futurism, structural experimentation",
+  "fame": 2,
+  "divisive": false,
+  "ax": [-2, 1, -2, 1, -2],
+  "intent": "The US pavilion for Expo 67: a 76-metre geodesic sphere of steel tubes, once clad in acrylic panels that burned away in a 1976 fire.",
+  "ask": "Pure structure: enough for you, or does it need more?",
+  "bf": [
+    ["tectonics", "The sphere is a double-layer geodesic frame, about 76 m across; its acrylic skin burned away in 1976."],
+    ["use", "Built as the US pavilion for Expo 67, now an environment museum."]
+  ],
+  "cv": ["Habitat 67", "built for the same fair: Fuller makes one light structure, Safdie stacks heavy boxes"],
+  "notes": [
+    ["tectonics", "A double-layer geodesic frame distributes loads through triangles, enclosing huge volume with very little material."],
+    ["form", "A three-quarter sphere, a pure geometric figure that reads the same from every side."],
+    ["order", "Structure as the whole architecture: there is nothing else to look at."],
+    ["atmos", "Weightless, optimistic, futuristic; now also a ruin-like skeleton."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "bio", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Biosphère", "alt_blind": "A black-and-white view across a river to a large lattice sphere rising above a line of trees.", "credit": {"author": "Maela Ohana", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Montreal_Biosphere%2C_Le_Moyne_Channel%2C_St_Lawrence_River.jpg"}, "ph": [["form", "A three-quarter sphere, legible as a single pure figure even at a distance across the water."], ["tectonics", "The steel lattice is transparent here: you can read the triangulated mesh and see structures standing inside it."], ["site", "Set back across the river behind trees, it reads as an object in a landscape rather than part of a street."]]}
+  ],
+  "tech": [
+    {"vid": "bio", "q": "Why is this enormous sphere built from triangles?", "a": "A triangle is the only polygon that cannot change shape without its members changing length, so a triangulated mesh is rigid even with pinned joints. A geodesic sphere spreads loads across many short members, enclosing a huge volume with very little material. The Biosphère uses two layers of tubes, which makes the shell deep enough to resist buckling."}
+  ]
+}

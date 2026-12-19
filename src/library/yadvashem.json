@@ -1,0 +1,37 @@
+{
+  "id": "yadvashem",
+  "name": "Yad Vashem Holocaust History Museum",
+  "arch": "Moshe Safdie",
+  "year": 2005,
+  "yearNote": null,
+  "place": "Jerusalem",
+  "country": "Israel",
+  "region": "mideast",
+  "subregion": null,
+  "ca": false,
+  "type": "museum",
+  "scale": "large",
+  "era": "2000-2019",
+  "mv": "Memorial architecture, 2000s",
+  "fame": 2,
+  "divisive": false,
+  "ax": [2, -1, -2, 1, 0],
+  "intent": "A triangular concrete prism that cuts through the mountain, with galleries off its sides; the route zigzags until it opens to a view of the landscape.",
+  "ask": "Should architecture steer emotions this strongly?",
+  "bf": [
+    ["space", "The route zigzags through galleries on either side before it opens onto a view of the hills."],
+    ["site", "The prism cuts through the mountain; only its ends emerge."]
+  ],
+  "cv": ["Bruder Klaus Field Chapel", "another space that uses darkness and a single source of light"],
+  "notes": [
+    ["order", "The visitor is forced to zigzag through the galleries rather than walk straight, so the story unfolds in order."],
+    ["light", "A slit of skylight runs the length of the prism; the far end opens onto the hills in a burst of daylight."],
+    ["form", "A single, knife-like form, mostly buried, emerging only at its ends."],
+    ["atmos", "Compression, grief, and then release into the view."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "yadvashem", "type": "interior", "hero": true, "photoQ": 2, "alt": "Yad Vashem Holocaust History Museum", "alt_blind": "Looking along a long, narrow triangular prism of concrete and glass toward a bright opening at the far end.", "credit": {"author": "Godot13", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Yad_Vashem_%28Prism_Skylight%29_2008.jpg"}, "ph": [["space", "You look along a narrow, tall triangular volume toward a bright opening at the far end."], ["light", "A continuous glass skylight runs along the ridge, washing the walls."], ["form", "The triangular section narrows overhead, giving a strong sense of compression and direction."]]}
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "emerson",
+  "name": "Emerson Sauna",
+  "arch": "Salmela Architect",
+  "year": 2003,
+  "yearNote": null,
+  "place": "Duluth, Minnesota",
+  "country": "USA",
+  "region": "usa",
+  "subregion": null,
+  "ca": false,
+  "type": "sauna",
+  "scale": "small",
+  "era": "2000-2019",
+  "mv": "Midwestern modern regionalism",
+  "fame": 1,
+  "divisive": false,
+  "ax": [1, 0, -2, -2, 2],
+  "intent": "A Finnish-style sauna in the woods: a brick box with a sod roof for the sauna, and a sleeping room above an outdoor shower under an exaggerated pitched roof.",
+  "ask": "What makes such a small building feel like architecture?",
+  "bf": [
+    ["tectonics", "The sauna box has a sod roof; the upper room is a sleeping space above an outdoor shower."],
+    ["atmos", "Reviewers compared it to Finnish farmsteads."]
+  ],
+  "cv": ["Bruder Klaus Field Chapel", "another tiny building that feels monumental"],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "emerson", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Emerson Sauna", "alt_blind": "A small brick building with a chimney in a forest clearing, beside a raised pale timber volume under a steep, oversized pitched roof.", "credit": {"author": "© Peter Bastianelli-Kerze, via salmelaarchitect.com", "lic": "used for private study", "page": "https://www.salmelaarchitect.com/Emerson-Sauna"}, "ph": [["form", "A low brick box and a tall pitched-roof volume sit side by side, joined but clearly separate."], ["tectonics", "Warm red brick below, weathered wood above; small square windows punched in a row."], ["site", "Mown lawn and a dense forest edge: the building sits quietly at the clearing."]]}
+  ]
+}

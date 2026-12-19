@@ -1,0 +1,30 @@
+{
+  "id": "ronchamp",
+  "name": "Notre-Dame du Haut",
+  "arch": "Le Corbusier",
+  "year": 1955,
+  "yearNote": null,
+  "place": "Ronchamp, France",
+  "country": "France",
+  "region": "europe",
+  "subregion": null,
+  "ca": false,
+  "type": "sacred",
+  "scale": "small",
+  "era": "1945-1975",
+  "fame": 3,
+  "divisive": false,
+  "ax": [1, 2, 2, 0, 1],
+  "intent": "A pilgrimage chapel on a hilltop: a billowing concrete roof floats over thick, curved walls punched with deep, coloured openings.",
+  "ask": "A late, freer Le Corbusier: do you prefer this or Savoye?",
+  "bf": [],
+  "notes": [
+    ["form", "Sculptural, almost body-like massing, very different from Le Corbusier’s earlier white boxes."],
+    ["light", "Small openings in a very thick south wall splay inward, so light arrives coloured and diffused."],
+    ["tectonics", "The roof rests on short columns hidden in the walls, leaving a thin gap of light between roof and wall."],
+    ["atmos", "Mysterious and intimate inside; heroic and strange outside."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": []
+}

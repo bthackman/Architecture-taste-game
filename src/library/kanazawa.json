@@ -1,0 +1,36 @@
+{
+  "id": "kanazawa",
+  "name": "21st Century Museum of Contemporary Art",
+  "arch": "SANAA",
+  "year": 2004,
+  "yearNote": null,
+  "place": "Kanazawa, Japan",
+  "country": "Japan",
+  "region": "asia",
+  "subregion": null,
+  "ca": false,
+  "type": "art gallery",
+  "scale": "large",
+  "era": "2000-2019",
+  "mv": "Japanese minimalism, 2000s",
+  "fame": 2,
+  "divisive": false,
+  "ax": [-2, -2, -2, 0, -2],
+  "intent": "A low, round glass drum with no front or back, holding galleries of many sizes and courtyards, open to the city from every side.",
+  "ask": "A building with no front: freeing or confusing?",
+  "bf": [
+    ["space", "Galleries of many sizes are scattered inside with courtyards between them."]
+  ],
+  "cv": ["Rolex Learning Center", "SANAA again: one floor, no hierarchy"],
+  "notes": [
+    ["order", "A circle has no hierarchy of facades: the museum is meant to be approached from anywhere, like a park."],
+    ["form", "White boxes of different heights rise through a flat roof inside a thin glass ring."],
+    ["light", "Courtyards and skylights mix daylight throughout; the glass edge blurs inside and out."],
+    ["atmos", "Airy, playful, and egalitarian."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "kanazawa", "type": "exterior", "hero": true, "photoQ": 3, "alt": "21st Century Museum of Contemporary Art", "alt_blind": "From above: a low circular glass building with white boxes of different heights rising through its flat roof, in a lawn crossed by curving paths.", "credit": {"author": "City of Kanazawa", "lic": "CC BY 2.1 JP", "page": "https://commons.wikimedia.org/wiki/File:21st_Century_Museum_of_Contemporary_Art%2C_Kanazawa011.jpg"}, "ph": [["form", "A low glass ring under a flat roof, with white boxes of different heights rising through it."], ["site", "The round building sits in a lawn crossed by curving paths, approachable from all sides."], ["order", "No front facade: the circle gives every side equal importance."], ["light", "The glass edge is fully transparent, so inside and outside blur."]]}
+  ]
+}

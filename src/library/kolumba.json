@@ -1,0 +1,37 @@
+{
+  "id": "kolumba",
+  "name": "Kolumba Art Museum",
+  "arch": "Peter Zumthor",
+  "year": 2007,
+  "yearNote": null,
+  "place": "Cologne, Germany",
+  "country": "Germany",
+  "region": "europe",
+  "subregion": null,
+  "ca": false,
+  "type": "museum",
+  "scale": "medium",
+  "era": "2000-2019",
+  "mv": "Phenomenological architecture, 2000s",
+  "fame": 2,
+  "divisive": false,
+  "ax": [1, -2, -1, 0, 2],
+  "intent": "A museum for the Archdiocese built over the ruins of a Gothic church destroyed in the Second World War, enclosing the ruins in a perforated brick filter.",
+  "ask": "How much restraint is too much for you?",
+  "bf": [
+    ["site", "The museum is built over the ruins of a Gothic church destroyed in the Second World War."],
+    ["light", "Over the ruins, a perforated brick wall filters daylight into a soft haze."]
+  ],
+  "cv": ["Bruder Klaus Field Chapel", "Zumthor in the same year, at the opposite scale"],
+  "notes": [
+    ["tectonics", "A pale grey brick developed for the project, laid in places with gaps so the wall breathes and glows."],
+    ["site", "The new wall rises directly from the old ruins, absorbing them instead of standing apart."],
+    ["light", "Over the ruins, the perforated brick turns daylight into a soft, speckled haze."],
+    ["order", "Extreme restraint: one material, few openings, rooms of different heights and light."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "kolumba", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Kolumba Art Museum", "alt_blind": "A gravel courtyard with slender trees and scattered chairs, enclosed by a pale grey wall of long thin bricks with a deep glazed opening.", "credit": {"author": "Raimond Spekking", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kolumba_K%C3%B6ln_-_Innenhof.jpg"}, "ph": [["tectonics", "A thin, pale grey brick laid in very long, slender courses gives the wall a fine horizontal grain."], ["space", "An enclosed courtyard with trees and a gravel floor: a quiet outdoor room inside the city."], ["order", "Very few openings, each a deep rectangular cut in the brick, and an old stone wall fragment at left."], ["use", "People sitting in the courtyard with chairs scattered: it is used as a place to pause."]]}
+  ]
+}

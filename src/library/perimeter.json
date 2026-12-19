@@ -1,0 +1,31 @@
+{
+  "id": "perimeter",
+  "name": "Perimeter Institute for Theoretical Physics",
+  "arch": "Saucier + Perrotte",
+  "year": 2004,
+  "yearNote": null,
+  "place": "Waterloo, Ontario",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "central",
+  "ca": true,
+  "type": "research",
+  "scale": "medium",
+  "era": "2000-2019",
+  "mv": "Contemporary Canadian, Québec school",
+  "fame": 1,
+  "divisive": false,
+  "ax": [-1, 1, -2, 0, -2],
+  "intent": "A research institute where physicists are meant to meet by chance: offices, blackboards and lounges stacked behind a shifting glass facade beside a reflecting pool.",
+  "ask": "Does the restless facade suit a building about ideas?",
+  "bf": [
+    ["use", "Lounges, blackboards and bridges are placed to cause chance meetings between researchers."],
+    ["site", "A reflecting pool runs along the north facade."]
+  ],
+  "cv": ["Salk Institute", "another research institute that designs for thinking together"],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "perimeter", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Perimeter Institute for Theoretical Physics", "alt_blind": "A long building with a shifting facade of large glazed panels in dark frames, above a planted bank and a lawn.", "credit": {"author": "Ryan Hodnett", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Perimeter_Institute_for_Theoretical_Physics_-_Waterloo%2C_Ontario_2019-10-11_%2802%29.jpg"}, "ph": [["tectonics", "Glazed boxes in dark frames are set at slightly shifting angles, so the facade looks stacked and restless."], ["form", "A long, low volume that leans and steps instead of standing as one plain box."], ["site", "An ivy-covered base wall and lawn sit in front; the building rises above them."]]}
+  ]
+}

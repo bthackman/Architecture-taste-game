@@ -1,0 +1,40 @@
+{
+  "id": "kimbell",
+  "name": "Kimbell Art Museum",
+  "arch": "Louis Kahn",
+  "year": 1972,
+  "yearNote": null,
+  "place": "Fort Worth, Texas",
+  "country": "USA",
+  "region": "usa",
+  "subregion": null,
+  "ca": false,
+  "type": "art gallery",
+  "scale": "medium",
+  "era": "1945-1975",
+  "mv": "Late modernism, Louis Kahn",
+  "fame": 3,
+  "divisive": false,
+  "ax": [1, -1, -1, 0, 1],
+  "intent": "Galleries under long concrete cycloid vaults, each split at the top by a slot of daylight that a perforated aluminium reflector bounces onto the curved ceiling.",
+  "ask": "Can you feel the difference indirect light makes, even in a photo?",
+  "bf": [
+    ["tectonics", "The vaults are post-tensioned concrete shells spanning about 30 m, resting on four columns."]
+  ],
+  "cv": ["Salk Institute", "Kahn’s other masterwork in concrete and travertine"],
+  "notes": [
+    ["light", "Natural light reaches the art indirectly, washing the vault in a silvery glow."],
+    ["tectonics", "The vaults are post-tensioned concrete shells that span about 30 metres as beams, resting only on four corner columns."],
+    ["order", "A single repeated room-type creates a calm, measured plan."],
+    ["tectonics", "Concrete, travertine and white oak, used with great care at every joint."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "kimbell", "type": "interior", "hero": true, "photoQ": 3, "alt": "Kimbell Art Museum", "alt_blind": "A long gallery under a vaulted concrete ceiling with a strip of light along its crown, travertine walls and a wood floor.", "credit": {"author": "Joe Mabel", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kimbell_Art_Museum_interior_01.jpg"}, "ph": [["space", "You look down a long hall toward a gallery under a vaulted ceiling, a sequence from low entry to high vault."], ["light", "A strip of daylight runs along the crown of the vault and washes the curved ceiling silvery."], ["tectonics", "Concrete columns, travertine walls and a white oak floor: a small palette joined precisely."], ["order", "Strict symmetry and a clear frame-within-frame view."]]},
+    {"vid": "kimbell_2", "type": "detail", "hero": false, "photoQ": 3, "alt": "Kimbell Art Museum: Looking up at the reflector under the skylight slot", "alt_blind": "Looking straight up at a vaulted concrete ceiling, with a long perforated reflector hanging under a skylight slot.", "credit": {"author": "grabadonut", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Kimbell_Art_Museum_vault_and_light_reflector.jpg"}, "caption": "Looking up at the reflector under the skylight slot"}
+  ],
+  "tech": [
+    {"vid": "kimbell_2", "q": "Daylight reaches the paintings here, but never direct sun. Looking at the vault, how do you think that works?", "a": "A narrow skylight slot runs along the crown of each concrete vault. Under it hangs a curved, perforated aluminium reflector. It blocks direct sun and bounces daylight up onto the curved concrete ceiling, which spreads it as a soft, silvery wash. Some light also passes through the perforations, so the reflector itself does not read as a dark shape."}
+  ]
+}

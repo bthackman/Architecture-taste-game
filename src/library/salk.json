@@ -1,0 +1,43 @@
+{
+  "id": "salk",
+  "name": "Salk Institute",
+  "arch": "Louis Kahn",
+  "year": 1965,
+  "yearNote": null,
+  "place": "La Jolla, California",
+  "country": "USA",
+  "region": "usa",
+  "subregion": null,
+  "ca": false,
+  "type": "laboratory",
+  "scale": "urban",
+  "era": "1945-1975",
+  "mv": "Late modernism, Louis Kahn",
+  "fame": 3,
+  "divisive": false,
+  "ax": [2, -1, -2, 2, 1],
+  "intent": "Laboratories for Jonas Salk around a bare travertine plaza split by a thin channel of water that runs to the Pacific horizon.",
+  "ask": "Is the empty plaza generous or cold?",
+  "bf": [
+    ["site", "The water channel runs down the middle of the plaza toward the Pacific horizon."],
+    ["order", "Lab floors alternate with full-height service floors: served and servant spaces."]
+  ],
+  "cv": ["Kimbell Art Museum", "Kahn’s concrete with travertine, indoors"],
+  "notes": [
+    ["order", "Kahn’s served and servant spaces: lab floors alternate with full-height service floors so labs can change freely."],
+    ["tectonics", "Concrete with a warm pozzolanic mix and visible form-tie holes, teak panels at the study towers."],
+    ["site", "The plaza is a facade to the sky and sea; Luis Barragán advised leaving it empty."],
+    ["atmos", "Monumental, silent, and timeless; sunset on the water channel is famous."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "salk", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Salk Institute", "alt_blind": "A symmetrical view between two rows of concrete towers with warm timber panels, across a bare stone plaza.", "credit": {"author": "Daniel L. Lu (dllu)", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Salk_Institute_for_Biological_Studies_and_a_seagull_dllu.jpg"}, "ph": [["order", "Mirror symmetry: two rows of concrete study towers frame a bare travertine plaza."], ["tectonics", "Concrete with visible form-tie holes and joints, and warm teak panels inset in each tower."], ["space", "The emptiness of the plaza is the main event; only a seagull breaks it."]]},
+    {"vid": "salk_2", "type": "exterior", "hero": false, "photoQ": 3, "alt": "Salk Institute: The water channel running west to the Pacific", "alt_blind": "A narrow water channel running across a stone plaza toward the sea horizon, between rows of concrete towers.", "credit": {"author": "Travis Zhang (Qi Zhang)", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Salk_Institute_courtyard_looking_west_to_the_Pacific.jpg"}, "caption": "The water channel running west to the Pacific"},
+    {"vid": "salk_3", "type": "exterior", "hero": false, "photoQ": 2, "alt": "Salk Institute: Study towers stepping along the plaza", "alt_blind": "Angled concrete towers stepping away in a row under a deep blue sky, with trees in front.", "credit": {"author": "Carol M. Highsmith", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Salk_Institute_Highsmith.jpg"}, "caption": "Study towers stepping along the plaza"},
+    {"vid": "salk_4", "type": "exterior", "hero": false, "photoQ": 2, "alt": "Salk Institute: Steps and a fountain at the end of the plaza", "alt_blind": "Concrete towers in warm evening light stepping down toward steps and a small fountain.", "credit": {"author": "Sam Felder", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Salk_Institute_%2820%29.jpg"}, "caption": "Steps and a fountain at the end of the plaza"}
+  ],
+  "tech": [
+    {"vid": "salk", "q": "Labs need lots of ducts and pipes, and they need to change often. How does Kahn keep the lab floors open?", "a": "Every lab floor has a full-height service floor above it, carried on deep Vierendeel trusses. Ducts and pipes run in that space and drop down wherever they are needed, so the labs below span without interior columns and can be rearranged freely. Kahn called these served and servant spaces."}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "sydney",
+  "name": "Sydney Opera House",
+  "arch": "Jørn Utzon",
+  "year": 1973,
+  "yearNote": null,
+  "place": "Sydney, Australia",
+  "country": "Australia",
+  "region": "oceania",
+  "subregion": null,
+  "ca": false,
+  "type": "performing arts",
+  "scale": "large",
+  "era": "1945-1975",
+  "mv": "Expressionist modernism",
+  "fame": 3,
+  "divisive": false,
+  "ax": [0, 2, 1, 2, 0],
+  "intent": "Sail- or shell-like vaults on a massive stepped podium on Bennelong Point, now a symbol of a whole country.",
+  "ask": "Symbol first, building second: is that okay with you?",
+  "bf": [
+    ["tectonics", "Every shell was cut from a single sphere so the ribs could be precast from shared moulds."],
+    ["site", "Utzon resigned in 1966; the interiors were finished by others."]
+  ],
+  "cv": ["Toronto City Hall", "another 1950s competition winner that became a civic symbol"],
+  "notes": [
+    ["tectonics", "The shells were finally made buildable by cutting every one from a single sphere, so the ribs could be precast from shared moulds."],
+    ["form", "A sculpture in the harbour, seen from all sides and from above."],
+    ["tectonics", "Over a million glazed and matte off-white tiles, made in Sweden, catch the changing light."],
+    ["site", "Utzon resigned in 1966; the interiors were finished by others, a lasting debate."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "sydney", "type": "context", "hero": true, "photoQ": 3, "alt": "Sydney Opera House", "alt_blind": "At night, a cluster of white shell-like roofs on a waterfront podium, lit against a city skyline across the harbour.", "credit": {"author": "see file page", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_-_Dec_2008.jpg"}, "ph": [["form", "White shells rise in a cluster from a massive podium on the point."], ["site", "Seen at night across the water, with the city behind, the building is a landmark in the harbour."], ["light", "Floodlighting and the warm glow inside the shells make it read as a sculpture at night."]]}
+  ],
+  "tech": [
+    {"vid": "sydney", "q": "The shells looked unbuildable for years after the competition. How were they finally made buildable?", "a": "Utzon and the engineers at Ove Arup redefined every shell as a piece cut from the surface of one sphere of the same radius. That meant the ribs could be built from precast segments cast in shared moulds, and the tile panels could repeat. The geometry was changed so that it could be built."}
+  ]
+}

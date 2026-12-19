@@ -1,0 +1,31 @@
+{
+  "id": "stmary",
+  "name": "St. Mary’s Church",
+  "arch": "Douglas Cardinal",
+  "year": 1968,
+  "yearNote": null,
+  "place": "Red Deer, Alberta",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "prairies",
+  "ca": true,
+  "type": "sacred",
+  "scale": "medium",
+  "era": "1945-1975",
+  "mv": "Organic architecture, Indigenous-led design",
+  "fame": 1,
+  "divisive": false,
+  "ax": [2, 2, 2, 0, 2],
+  "intent": "Cardinal’s first major building: a Catholic church whose curving brick walls and swept roof gather the congregation around the altar, close to home for you in Alberta.",
+  "ask": "Compare it with his later Museum of History. What carried through?",
+  "bf": [
+    ["space", "Inside, the curves gather the congregation around a central altar."],
+    ["atmos", "Light enters from above and the sides, softened by the curved brick."]
+  ],
+  "cv": ["Canadian Museum of History", "Cardinal twenty years later, at national scale"],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "stmary", "type": "exterior", "hero": true, "photoQ": 2, "alt": "St. Mary’s Church", "alt_blind": "A brick building with curving walls and a swept, rising roof, under a dramatic cloudy sky.", "credit": {"author": "Tsc9i8", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:St_Mary%27s_Church%2C_Red_Deer.png"}, "ph": [["form", "Curving brick walls sweep up into a tall, scooped form, with no straight lines in the main mass."], ["tectonics", "Brick laid into continuous curves, almost like clay shaped by hand."], ["site", "A flat lawn and a big prairie sky make the building read as a sculpture in open ground."]]}
+  ]
+}

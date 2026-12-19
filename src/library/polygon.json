@@ -1,0 +1,31 @@
+{
+  "id": "polygon",
+  "name": "The Polygon Gallery",
+  "arch": "Patkau Architects",
+  "year": 2017,
+  "yearNote": null,
+  "place": "North Vancouver, British Columbia",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "west",
+  "ca": true,
+  "type": "art gallery",
+  "scale": "medium",
+  "era": "2000-2019",
+  "mv": "Contemporary West Coast",
+  "fame": 1,
+  "divisive": false,
+  "ax": [-1, 0, -2, 0, -2],
+  "intent": "A photography gallery on the waterfront, lifted above a glazed ground floor that keeps the harbour edge open, under a sawtooth roof that brings north light into the galleries.",
+  "ask": "Does a shiny metal skin suit a gallery for photographs?",
+  "bf": [
+    ["light", "The sawtooth roof brings in north light for the photography galleries."],
+    ["use", "The glazed ground floor stays open to the public waterfront."]
+  ],
+  "cv": ["Museum of Anthropology", "another Vancouver gallery shaped by its waterfront setting"],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "polygon", "type": "context", "hero": true, "photoQ": 2, "alt": "The Polygon Gallery", "alt_blind": "A low building with a sawtooth roof clad in shiny perforated metal on a harbour edge, with towers and mountains behind.", "credit": {"author": "see file page", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:The_Polygon_Gallery.jpg"}, "ph": [["form", "A long, low gallery with a sawtooth roofline sits at the water’s edge in front of towers and mountains."], ["tectonics", "Bright metal cladding catches the sky and reflects the harbour light."], ["site", "Seen across the water, it holds its own against the taller buildings behind by staying low and horizontal."]]}
+  ]
+}

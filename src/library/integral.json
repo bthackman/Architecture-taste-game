@@ -1,0 +1,31 @@
+{
+  "id": "integral",
+  "name": "Integral House",
+  "arch": "Shim-Sutcliffe Architects",
+  "year": 2009,
+  "yearNote": null,
+  "place": "Toronto, Ontario",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "central",
+  "ca": true,
+  "type": "house",
+  "scale": "small",
+  "era": "2000-2019",
+  "mv": "Contemporary Canadian craft modernism",
+  "fame": 1,
+  "divisive": false,
+  "ax": [-1, 0, 1, -1, 2],
+  "intent": "A house for a mathematician that doubles as a concert hall for 150 people, curving along the edge of a Toronto ravine and wrapped in oak fins and glass.",
+  "ask": "Does a house this crafted feel generous or precious to you?",
+  "bf": [
+    ["site", "The house steps down into a ravine; from inside, the curving glass faces the trees."],
+    ["use", "The main room is a performance space for chamber music."]
+  ],
+  "cv": ["Barcelona Pavilion", "another building where precious materials meet a strict frame"],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "integral", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Integral House", "alt_blind": "A paved forecourt enclosed by a house with curved frosted-glass upper volumes over a low base of timber fins and dark glass.", "credit": {"author": "David e cooper", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Canada-toronto-integral-ho.jpg"}, "ph": [["tectonics", "Frosted glass panels in curved upper volumes sit over a base of vertical timber fins and dark recessed glass."], ["space", "A paved forecourt enclosed by hedges and the house: the arrival is a quiet outdoor room."], ["form", "The upper volumes bend in soft curves, while the base stays straight and low."]]}
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "jewel",
+  "name": "Jewel Changi Airport",
+  "arch": "Safdie Architects",
+  "year": 2019,
+  "yearNote": null,
+  "place": "Singapore",
+  "country": "Singapore",
+  "region": "asia",
+  "subregion": null,
+  "ca": false,
+  "type": "airport / mixed-use",
+  "scale": "large",
+  "era": "2000-2019",
+  "mv": "Contemporary spectacle, biophilic design",
+  "fame": 2,
+  "divisive": true,
+  "ax": [-2, 2, 2, 2, -1],
+  "intent": "A glass and steel torus filled with a terraced indoor forest and the world’s tallest indoor waterfall, linking airport terminals.",
+  "ask": "Spectacle in architecture: thrilling or tiring for you?",
+  "bf": [
+    ["use", "It links airport terminals and is a destination in its own right."]
+  ],
+  "cv": ["Pantheon", "another room organised around a single hole in a dome"],
+  "notes": [
+    ["tectonics", "A gridshell roof of steel and glass spans without interior columns, with the oculus feeding the Rain Vortex waterfall."],
+    ["atmos", "Spectacle and refuge at once: a garden in a terminal."],
+    ["form", "A doughnut-shaped dome, symmetrical, with the void at its centre as the event."],
+    ["site", "Built as a destination in its own right, to make Singapore’s airport memorable."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "jewel", "type": "interior", "hero": true, "photoQ": 3, "alt": "Jewel Changi Airport", "alt_blind": "Inside a vast glass-and-steel dome, a waterfall pours through a central opening into a terraced indoor forest crowded with people.", "credit": {"author": "Matteo Morando", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:JewelSingaporeVortex1.jpg"}, "ph": [["form", "A vast doughnut-shaped glass roof with the waterfall falling through its central opening."], ["tectonics", "A gridshell of steel and glass triangles spans the whole space without interior columns."], ["space", "Terraced planting climbs the sides like a valley; a train bridge crosses the void."], ["atmos", "Spectacle: the eye goes straight to the falling water."]]}
+  ],
+  "tech": [
+    {"vid": "jewel", "q": "A huge glass dome with no interior columns and a waterfall falling through it. How is the roof structured?", "a": "It is a steel gridshell: a double-curved lattice of members joined at nodes and glazed with thousands of panels. The doughnut shape lets the shell work like a dome, carrying load mostly along its surface to supports around the edge. The central opening, which feeds the waterfall, is framed by a stiff ring."}
+  ]
+}

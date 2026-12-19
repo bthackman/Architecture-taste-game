@@ -1,0 +1,40 @@
+{
+  "id": "vals",
+  "name": "Therme Vals",
+  "arch": "Peter Zumthor",
+  "year": 1996,
+  "yearNote": null,
+  "place": "Vals, Switzerland",
+  "country": "Switzerland",
+  "region": "europe",
+  "subregion": null,
+  "ca": false,
+  "type": "bath",
+  "scale": "medium",
+  "era": "1975-1999",
+  "mv": "Phenomenological architecture, 1990s",
+  "fame": 3,
+  "divisive": false,
+  "ax": [2, -2, -1, -1, 2],
+  "intent": "A bath built into the hillside from layered local quartzite, conceived as a quarry of caves for bathing in warm and cold water, light and darkness.",
+  "ask": "Do you trust your first feeling about this place? What caused it?",
+  "bf": [
+    ["light", "Inside, narrow glass slots between roof slabs let thin blades of light into dim water."],
+    ["atmos", "Zumthor designed the baths around atmosphere and bodily experience."]
+  ],
+  "cv": ["Kolumba", "Zumthor’s later building with long, thin masonry courses"],
+  "notes": [
+    ["tectonics", "About 60,000 slabs of Valser quartzite laid in thin courses of varied depth, quarried a short distance away."],
+    ["light", "Narrow glass slots between the roof slabs let thin blades of light fall into dim water."],
+    ["atmos", "Slow, quiet, bodily; Zumthor speaks of the building’s atmosphere before its form."],
+    ["tectonics", "Each stone table is a cantilevered slab on a hollow stone-faced block, with joints in the roof that let in the light."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "vals", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Therme Vals", "alt_blind": "A long wall of thin layered grey stone with deep-set windows, half buried in a grassy slope, with snowy peaks beyond.", "credit": {"author": "p2cl", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Therme_Vals_wall_structure%2C_Vals%2C_Graub%C3%BCnden%2C_Switzerland_-_20040530.jpg"}, "ph": [["tectonics", "Thin, long courses of grey quartzite stone, laid like a wall in a quarry."], ["order", "Large deep-set glazed openings cut into the stone mass, with a band of small square windows above."], ["site", "The grass slope runs up to the building, which sits into the hillside with mountains behind."], ["atmos", "Heavy, grounded and quiet, even from outside."]]}
+  ],
+  "tech": [
+    {"vid": "vals", "q": "How do you think the stone roof is supported, and where does the light come from?", "a": "The building is made of many stone-faced blocks, each carrying its own concrete roof slab that cantilevers out like a table top. The slabs stop just short of each other, and the narrow gaps between them are glazed. Those gaps are the thin lines of light that fall into the baths."}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "sesc",
+  "name": "SESC Pompéia",
+  "arch": "Lina Bo Bardi",
+  "year": 1986,
+  "yearNote": null,
+  "place": "São Paulo, Brazil",
+  "country": "Brazil",
+  "region": "latam",
+  "subregion": null,
+  "ca": false,
+  "type": "cultural / recreation",
+  "scale": "large",
+  "era": "1975-1999",
+  "mv": "Brazilian brutalism, adaptive reuse",
+  "fame": 2,
+  "divisive": false,
+  "ax": [2, 1, -1, 1, 1],
+  "intent": "A leisure and sports centre made from an old drum factory, plus two raw concrete towers joined by flying walkways; Bo Bardi called it a citadel of freedom.",
+  "ask": "Raw and rough on purpose: does it read as generous or harsh to you?",
+  "bf": [
+    ["use", "The old factory sheds hold a library, restaurant and leisure spaces; the towers hold sports courts and changing rooms."]
+  ],
+  "cv": ["Simon Fraser University", "a calmer, more orderly kind of raw concrete"],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "sesc", "type": "exterior", "hero": true, "photoQ": 3, "alt": "SESC Pompéia", "alt_blind": "Looking up at a raw concrete tower with irregular small windows in red frames, crossed by heavy concrete walkways.", "credit": {"author": "paulisson miura", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Lina_Bo_Bardi%2C_SESC_Pomp%C3%A9ia_%285391718290%29.jpg"}, "ph": [["tectonics", "Board-formed concrete with the timber grain left visible on every surface."], ["order", "Irregular, cave-like window openings scattered across the tower, each with a red frame."], ["form", "Heavy concrete walkways cross the sky between towers at steep angles."]]}
+  ]
+}

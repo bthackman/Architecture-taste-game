@@ -1,0 +1,37 @@
+{
+  "id": "barcelona",
+  "name": "Barcelona Pavilion",
+  "arch": "Ludwig Mies van der Rohe and Lilly Reich",
+  "year": 1929,
+  "yearNote": null,
+  "place": "Barcelona, Spain",
+  "country": "Spain",
+  "region": "europe",
+  "subregion": null,
+  "ca": false,
+  "type": "pavilion",
+  "scale": "small",
+  "era": "1900-1945",
+  "mv": "Modernism, 1920s Germany",
+  "fame": 3,
+  "divisive": false,
+  "ax": [-1, -2, -2, 0, 1],
+  "intent": "Germany’s pavilion for the 1929 Exposition, rebuilt in 1986: free-standing planes of marble, onyx and glass under a thin roof on eight chrome-clad steel columns.",
+  "ask": "Does flowing space relax you or leave you unsettled?",
+  "bf": [
+    ["space", "Inside, walls slide past each other rather than enclosing rooms; you are never in a corner."],
+    ["tectonics", "Eight cruciform steel columns clad in chrome carry the roof."]
+  ],
+  "cv": ["Villa Savoye (1931)", "the other manifesto of the period: a lifted object instead of flowing planes on a plinth"],
+  "notes": [
+    ["order", "Walls do not meet to form rooms; they slide past each other, so space flows continuously."],
+    ["tectonics", "Rich stone (onyx doré, Tinos marble, travertine) used as flat planes, luxurious and restrained at once."],
+    ["tectonics", "Cruciform columns clad in chrome carry the roof so the walls carry nothing."],
+    ["atmos", "Calm, cool, and endlessly moving: you never stand in a corner."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "barcelona", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Barcelona Pavilion", "alt_blind": "A low pavilion with a thin flat roof over glass and veined stone walls, beside a shallow reflecting pool on a pale stone plinth, at dusk.", "credit": {"author": "Ashley Pomeroy", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:The_Barcelona_Pavilion%2C_Barcelona%2C_2010.jpg"}, "ph": [["order", "The thin roof plate and the travertine plinth are two strong horizontals; everything between them is free-standing planes."], ["tectonics", "You can see that the walls stop short of the roof edge and that the roof oversails them. The walls are clearly not what holds it up."], ["light", "Dusk light reflects in the shallow pool, so the pavilion appears twice, and the water doubles the horizontals."], ["site", "The long travertine bench wall at left extends the building out into the site, blurring where building ends and terrace begins."]]}
+  ]
+}

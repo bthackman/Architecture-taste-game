@@ -1,0 +1,34 @@
+{
+  "id": "gando",
+  "name": "Gando Primary School",
+  "arch": "Diébédo Francis Kéré",
+  "year": 2001,
+  "yearNote": null,
+  "place": "Gando, Burkina Faso",
+  "country": "Burkina Faso",
+  "region": "africa",
+  "subregion": null,
+  "ca": false,
+  "type": "school",
+  "scale": "small",
+  "era": "2000-2019",
+  "mv": "Contemporary African, community-built",
+  "fame": 2,
+  "divisive": false,
+  "ax": [0, -1, -2, -2, 2],
+  "intent": "Kéré’s first building, for his home village: classrooms of compressed earth blocks built by the community, under a raised metal roof that shades and ventilates.",
+  "ask": "How much of your reaction is about the story rather than the building?",
+  "bf": [
+    ["tectonics", "A perforated clay ceiling under the raised roof lets hot air escape."],
+    ["use", "Villagers made the bricks and built the school; it won an Aga Khan Award in 2004."]
+  ],
+  "cv": ["Fogo Island Inn", "another building made by local hands for a remote community"],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "gando", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Gando Primary School", "alt_blind": "A row of brick classrooms under a raised, wide-overhanging corrugated metal roof, on dry red earth with trees.", "credit": {"author": "Schulbausteine", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Primary_School_Gando.jpg"}, "ph": [["tectonics", "Walls of earth blocks sit under a separate steel roof, held up by concrete columns well above them."], ["form", "A wide, low roof plane hovers over the classrooms and casts deep shade."], ["site", "Red earth, bright sun and scattered trees: you can feel the heat the roof is answering."]]}
+  ],
+  "tech": [
+    {"vid": "gando", "q": "A school in one of the hottest places on earth, with no air conditioning. How does the classroom stay cooler?", "a": "Thick walls of compressed earth blocks store heat and slow it down. Above the classrooms, a perforated ceiling of clay blocks sits well below a separate, raised metal roof. Hot air rises through the ceiling and is carried away by the breeze moving through the gap, while the big overhanging roof shades the walls."}
+  ]
+}

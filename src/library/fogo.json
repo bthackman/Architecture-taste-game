@@ -1,0 +1,37 @@
+{
+  "id": "fogo",
+  "name": "Fogo Island Inn",
+  "arch": "Saunders Architecture",
+  "year": 2013,
+  "yearNote": null,
+  "place": "Fogo Island, Newfoundland and Labrador",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "atlantic",
+  "ca": true,
+  "type": "hotel",
+  "scale": "medium",
+  "era": "2000-2019",
+  "mv": "Critical regionalism, Atlantic Canada",
+  "fame": 2,
+  "divisive": false,
+  "ax": [-1, 1, -1, 0, 1],
+  "intent": "A 29-room inn on stilts over the rocks, a modern relative of the island’s fishing stages, built and furnished largely by local hands.",
+  "ask": "Does it feel at home on the island, or like a visitor?",
+  "bf": [
+    ["site", "A 29-room inn built largely by local hands as part of a community economic project."]
+  ],
+  "cv": ["MacKay-Lyons Sweetapple (Nova Scotia)", "another Atlantic practice working from fishing sheds and stages"],
+  "notes": [
+    ["site", "The stilts let the building touch the rock lightly, as outport stages do, and every room faces the North Atlantic."],
+    ["form", "A cross-shaped volume whose wings cantilever and frame different views."],
+    ["tectonics", "Painted wood cladding in white, in the tradition of the island’s houses."],
+    ["atmos", "Exposed and sheltered at once: a lookout on the edge of the world."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "fogo", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Fogo Island Inn", "alt_blind": "A long white timber-clad block cantilevered over bare rock on thin dark stilts, with the sea beyond.", "credit": {"author": "Flickr user 72874821@N03", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Fogo_Island_Inn.jpg"}, "ph": [["form", "A long white box cantilevers out on thin stilts, with a heavier block holding the land."], ["site", "Bare granite rock and the sea: the stilts keep the building off the shore, touching the ground lightly."], ["order", "Narrow vertical windows of varied widths keep the long facade from feeling like an institution."], ["tectonics", "The stilts are slender and slightly irregular in spacing, like timber posts of a fishing stage."]]},
+    {"vid": "fogo_2", "type": "context", "hero": false, "photoQ": 2, "alt": "Fogo Island Inn: North side, from the ocean", "alt_blind": "A long white building on stilts seen from the water, on a low rocky shoreline under a wide sky.", "credit": {"author": "GregMcCollum", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Fogo_Island_Inn_-_North_Side%2C_viewed_from_ocean_-_June_4%2C_2026.jpg"}, "caption": "North side, from the ocean"}
+  ]
+}

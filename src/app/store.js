@@ -1,0 +1,173 @@
+// store.js: append-only event log in localStorage `dailycrit.v4`, the session in its own
+// small key, export (share sheet -> download -> clipboard), merge-import (v4 export,
+// raw v4 store, or a raw v2 dump), and automatic migration from `dailycrit.v2`.
+DC.KEY = 'dailycrit.v4';
+DC.SKEY = 'dailycrit.v4.session';
+DC.V2KEY = 'dailycrit.v2';
+
+DC.storageOK = (function(){
+  try{var k='__dc_test';localStorage.setItem(k,'1');var ok=localStorage.getItem(k)==='1';localStorage.removeItem(k);return ok}catch(e){return false}
+})();
+
+DC.emptyStore = function(){
+  return {v:4, device:DC.randId(4), created:DC.now().toISOString(),
+    settings:{theme:'auto', quiet:15}, meta:{}, events:[]};
+};
+
+DC.store = null;
+DC.saveError = null;
+DC.onSaveError = function(){};
+
+DC.load = function(){
+  var s=null;
+  try{s=JSON.parse(localStorage.getItem(DC.KEY)||'null')}catch(e){s=null}
+  if(!s||s.v!==4){
+    s=DC.emptyStore();
+    // Migrate from v2 in the same origin, once. v2 is never deleted.
+    try{
+      var v2=JSON.parse(localStorage.getItem(DC.V2KEY)||'null');
+      if(v2&&(v2.ratings||v2.pairs)){var ev=DC.fromV2(v2);s.events=ev;s.meta.migratedFrom=DC.V2KEY;s.meta.migratedAt=DC.now().toISOString()}
+    }catch(e){}
+  }
+  s.settings=Object.assign({theme:'auto',quiet:15},s.settings||{});
+  s.meta=s.meta||{};
+  s.events=(s.events||[]).filter(function(e){return e&&e.id&&e.k});
+  DC.store=s;
+  DC.reindex();
+  return s;
+};
+
+DC.save = function(){
+  if(!DC.store)return false;
+  try{
+    localStorage.setItem(DC.KEY, JSON.stringify(DC.store));
+    DC.saveError=null;return true;
+  }catch(e){
+    DC.saveError=e;DC.onSaveError(e);return false;
+  }
+};
+
+// Append an event. Persisted at the next DC.save() (called at step boundaries).
+DC.log = function(k, payload, day){
+  var e=Object.assign({id:DC.randId(10), t:DC.now().toISOString(), day:day||DC.gameDay(), k:k}, payload||{});
+  DC.store.events.push(e);
+  DC.indexEvent(e);
+  return e;
+};
+
+// In-memory indexes over the log, rebuilt on load/import.
+DC.ix = null;
+DC.reindex = function(){
+  DC.ix={byId:{}, byKind:{}};
+  DC.store.events.sort(function(a,b){return a.t<b.t?-1:a.t>b.t?1:0});
+  DC.store.events.forEach(DC.indexEvent);
+};
+DC.indexEvent = function(e){
+  DC.ix.byId[e.id]=e;
+  (DC.ix.byKind[e.k]=DC.ix.byKind[e.k]||[]).push(e);
+};
+DC.ev = function(k){return (DC.ix&&DC.ix.byKind[k])||[]};
+
+// --- session (small key, written at step boundaries)
+DC.loadSession = function(){try{return JSON.parse(localStorage.getItem(DC.SKEY)||'null')}catch(e){return null}};
+DC.saveSession = function(S){try{localStorage.setItem(DC.SKEY, JSON.stringify(S));return true}catch(e){DC.saveError=e;DC.onSaveError(e);return false}};
+DC.clearSession = function(){try{localStorage.removeItem(DC.SKEY)}catch(e){}};
+
+// --- persistence request
+DC.persist = function(){
+  try{if(navigator.storage&&navigator.storage.persist)return navigator.storage.persist().then(function(ok){DC.store.meta.persisted=!!ok;return ok})}catch(e){}
+  return Promise.resolve(false);
+};
+DC.standalone = function(){
+  try{return !!(navigator.standalone||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches))}catch(e){return false}
+};
+
+// --- export
+DC.exportObj = function(){
+  var st={v:4, device:DC.store.device, created:DC.store.created, settings:DC.store.settings, meta:DC.store.meta, events:DC.store.events};
+  return {format:'dailycrit-export', v:4, exported:DC.now().toISOString(), device:DC.store.device, store:st};
+};
+DC.exportText = function(){return JSON.stringify(DC.exportObj())};
+// Returns a promise resolving to 'shared' | 'downloaded' | 'copied' | 'shown'.
+DC.exportData = function(){
+  var txt=DC.exportText(), name='dailycrit-'+DC.gameDay()+'.json';
+  var mark=function(how){DC.store.meta.lastExport=DC.now().toISOString();DC.store.meta.lastExportN=DC.store.events.length;DC.save();return how};
+  var tryDownload=function(){
+    try{
+      var blob=new Blob([txt],{type:'application/json'});
+      if(DC.standalone())throw new Error('standalone: avoid blob viewer');
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.rel='noopener';
+      document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);
+      return Promise.resolve(mark('downloaded'));
+    }catch(e){return tryCopy()}
+  };
+  var tryCopy=function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      return navigator.clipboard.writeText(txt).then(function(){return mark('copied')},function(){return 'shown'});
+    return Promise.resolve('shown');
+  };
+  try{
+    var file=new File([txt],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[file]}))
+      return navigator.share({files:[file],title:'Daily crit backup'}).then(function(){return mark('shared')},function(err){
+        if(err&&err.name==='AbortError')return 'cancelled';return tryDownload()});
+  }catch(e){}
+  return tryDownload();
+};
+
+// --- import: merge by event id. Accepts a v4 export, a raw v4 store, or a raw v2 dump.
+DC.parseImport = function(text){
+  var o=JSON.parse(text);
+  if(o&&o.format==='dailycrit-export'&&o.store&&Array.isArray(o.store.events))return {events:o.store.events, from:o.device||o.store.device||'?', kind:'v4 export'};
+  if(o&&o.v===4&&Array.isArray(o.events))return {events:o.events, from:o.device||'?', kind:'v4 store'};
+  if(o&&(o.ratings||o.pairs||o.days))return {events:DC.fromV2(o), from:'v2', kind:'v2 dump'};
+  if(o&&o.store&&(o.store.ratings||o.store.pairs))return {events:DC.fromV2(o.store), from:'v2', kind:'v2 dump'};
+  throw new Error('This file is not a Daily crit backup.');
+};
+DC.mergeEvents = function(events){
+  var added=0,dup=0,bad=0;
+  events.forEach(function(e){
+    if(!e||typeof e.id!=='string'||typeof e.k!=='string'||!e.t){bad++;return}
+    if(DC.ix.byId[e.id]){dup++;return}
+    DC.store.events.push(e);DC.ix.byId[e.id]=e;added++;
+  });
+  if(added){DC.reindex()}
+  DC.store.meta.lastImport=DC.now().toISOString();
+  DC.save();
+  return {added:added, dup:dup, bad:bad};
+};
+DC.importText = function(text){var r=DC.parseImport(text);var m=DC.mergeEvents(r.events);m.from=r.from;m.kind=r.kind;return m};
+
+// --- v2 -> v4 events. Ids are content hashes, so importing the same dump twice adds nothing.
+DC.OLD_LENS = {principles:'order',hierarchy:'order',emotion:'atmos',technical:'tectonics',material:'tectonics',context:'site'};
+DC.fromV2 = function(v2){
+  var out=[],noon=function(day){return (day||'2026-01-01')+'T12:00:00.000Z'};
+  var mk=function(k,day,payload,key){var e=Object.assign({id:'v2'+DC.hash(k+'|'+key),t:noon(day),day:day||'2026-01-01',k:k,src:'v2'},payload);out.push(e)};
+  var lens=function(a){var s={};(a||[]).forEach(function(l){s[DC.OLD_LENS[l]||l]=1});return Object.keys(s)};
+  var scale=function(r){return Math.max(-3,Math.min(3,(r-3)*1.5))}; // v2 ratings were 1..5
+  Object.keys(v2.ratings||{}).forEach(function(id){
+    var v=v2.ratings[id],day=v.date;
+    if(typeof v.r==='number')mk('pulse',day,{view:id,p:scale(v.r),ctx:'blind'},id+'|b');
+    mk('why',day,{view:id,lenses:lens(v.lenses),text:v.text||''},id+'|w');
+    if(typeof v.r2==='number')mk('pulse',day,{view:id,p:scale(v.r2),ctx:'reveal'},id+'|r');
+    mk('reveal',day,{pid:id,view:id},id+'|rv');
+    if(v.ans)mk('study',day,{mode:'ask',pid:id,answer:v.ans},id+'|a');
+    (v.revisits||[]).forEach(function(r,i){
+      mk('pulse',r.date,{view:id,p:scale(r.r),ctx:'revisit'},id+'|rv'+i);
+      mk('revisit',r.date,{view:id,interval:14,change:null,text:r.text||''},id+'|rt'+i);
+    });
+  });
+  Object.keys(v2.notes||{}).forEach(function(id){if(v2.notes[id])mk('correct',null,{pid:id,text:v2.notes[id]},id+'|n')});
+  (v2.pairs||[]).forEach(function(p,i){mk('pair',p.date,{a:p.win,b:p.lose,win:p.win,margin:null,pick:null,q:'hour',lens:DC.OLD_LENS[p.lens]||p.lens||null,text:p.text||'',cls:'contrast',w:0.75},'p'+i+'|'+p.win+'|'+p.lose)});
+  Object.keys(v2.place||{}).forEach(function(id){var o=v2.place[id];Object.keys(o).forEach(function(ax){mk('axis',null,{pid:id,axis:+ax,v:o[ax]},id+'|ax'+ax)})});
+  Object.keys(v2.deep||{}).forEach(function(id){var d=v2.deep[id];mk('study',d.date,{mode:'deep',pid:id,ladder:d.ladder},id+'|deep')});
+  Object.keys(v2.tech||{}).forEach(function(id){var d=v2.tech[id];mk('study',d.date,{mode:'drawing',pid:id,answer:d.guess},id+'|tech')});
+  (v2.defend||[]).forEach(function(d,i){mk('steal',d.date,{view:d.id,over:d.over,text:d.text},'d'+i+'|'+d.id)});
+  Object.keys(v2.days||{}).forEach(function(day){if(v2.days[day])mk('day',day,{complete:true,secs:null},day)});
+  return out;
+};
+
+DC.resetAll = function(){
+  try{localStorage.removeItem(DC.KEY);localStorage.removeItem(DC.SKEY)}catch(e){}
+  DC.store=DC.emptyStore();DC.store.meta.resetAt=DC.now().toISOString();DC.reindex();DC.save();
+};

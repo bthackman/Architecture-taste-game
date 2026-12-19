@@ -1,0 +1,37 @@
+{
+  "id": "cmh",
+  "name": "Canadian Museum of History",
+  "arch": "Douglas Cardinal",
+  "year": 1989,
+  "yearNote": null,
+  "place": "Gatineau, Québec",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "central",
+  "ca": true,
+  "type": "museum",
+  "scale": "large",
+  "era": "1975-1999",
+  "mv": "Organic architecture, Indigenous-led design",
+  "fame": 2,
+  "divisive": true,
+  "ax": [2, 2, 2, 2, 1],
+  "intent": "Cardinal shaped the curving Tyndall limestone masses after a Canadian landscape carved by wind, water and glaciers, facing Parliament across the river.",
+  "ask": "Organic curves at this scale: grounded or overwrought for you?",
+  "bf": [
+    ["tectonics", "The stone is Tyndall limestone from Manitoba."],
+    ["atmos", "Cardinal describes the forms as a landscape shaped by wind, water and glaciers."]
+  ],
+  "cv": ["Fallingwater", "another building that wants to be read as landscape"],
+  "notes": [
+    ["form", "Flowing, layered curves with almost no straight lines, read as geological strata rather than as floors."],
+    ["tectonics", "Tyndall stone, a mottled Manitoba limestone, wraps the curves and gives them weight and texture."],
+    ["tectonics", "Curved forms of this size were an early test of computer-aided design in Canadian practice."],
+    ["atmos", "Earthy and continuous; the building seems to grow out of the riverbank."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "cmh", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Canadian Museum of History", "alt_blind": "At dusk, curving, layered stone masses with dark domed roofs and a tall glass wall lit from inside, approached by a curving drive.", "credit": {"author": "Wladyslaw", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Gatineau_-_QC_-_Museum_of_Civilisation.jpg"}, "ph": [["form", "Curved, layered masses with no straight corners: the roof domes and the stepped curves read as one flowing figure."], ["tectonics", "Rough-textured stone banding wraps the curves; tall glazed bays between thin piers show the interior lit up."], ["light", "At dusk, the building glows from inside, turning the glass wall into a lantern."], ["site", "A curving drive leads to it; landscape and building share the same rounded lines."]]}
+  ]
+}

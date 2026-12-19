@@ -1,24 +1,19 @@
-# Daily crit: architecture taste game
+# Daily crit: architecture taste game (v4)
 
-A personal browser game for developing architectural taste. Each short daily session (about 3 minutes) shows real precedents blind, asks for a reading through eight lenses (form, order, space, light, tectonics, site, use, atmosphere), then reveals the building, its "in this photo / beyond the frame" reading, and re-rating. It also has preference pairs with commentary, technical rounds (sections, structure, daylight), taste axes and a journal. Taste is treated as personal: there are no "correct" picks on preference rounds.
+A personal, phone-first daily game for finding and putting words to your own architectural taste. Each day (about three minutes) shows one real building **blind**. You say where you are on it at first sight, look quietly, say whether that held, say why through eight lenses, do one short "twist", guess when and where it was built (the only scored question), and then the building is revealed. A hidden repeat, an announced "Then & now" revisit and one blind pair follow when due, and the day ends with one observation about your own data.
 
-> Many images come from architects' websites and magazines and are used here for personal study. Each one is credited in [CREDITS.md](CREDITS.md).
+There are no grades on preference. Progress shows as descriptions of your own answers against your past self, each with a chance baseline.
 
-## Layout
+Readings are drafted by Claude; flag anything wrong in the game. Photos are credited in [CREDITS.md](CREDITS.md).
 
-| Path | What it is |
-|---|---|
-| `src/template.html` | Game UI, styles and logic; `/*DATA*/` is replaced at build time |
-| `src/precedents.js` | Precedent library (buildings, readings, axes) |
-| `src/photo3.js` | "In this photo" / "Beyond the frame" readings |
-| `src/tech.js` | Technical rounds |
-| `src/deep.js` | Multi-view deep-study sets |
-| `src/credits*.json` | Image credits (Commons file + author + licence; `creditsx.json` for non-Commons sources) |
-| `img/` | Processed photos (max 1200 px, JPEG q80) |
-| `build.py` | Builds `index.html` and `dist/daily-crit-phone.html` |
-| `index.html` | Built game, loads photos from `img/` |
-| `dist/daily-crit-phone.html` | Built single-file game with photos inlined; copy to a phone and open it offline |
-| `legacy/v1-prototype.html` | First prototype, kept for reference |
+## Play
+
+- **On a phone (main path):** open the GitHub Pages site in Safari and use Share → Add to Home Screen. It works offline after the first visit, and the Home Screen app's storage is safer than a Safari tab, which iOS may clear after 7 days without a visit.
+- **Single file (backup):** `dist/daily-crit-phone.html` holds every building's main photo inline (no service worker). Open it from Files. If the viewer can't keep data, the game says so.
+- **Desktop:** open `index.html` from a static server (`python3 -m http.server`) or from Pages. Keys: `1`–`7` Pulse, `K` "I know this", `Enter` next, `Space` ends the quiet look; in pairs `1`–`5`, `A`, `B`, `T` (toss-up).
+- **Backups:** Settings → Export backup (share sheet, download or clipboard). Import merges by event id, so you can combine devices; importing the same file twice adds nothing. A v2/v3 data dump also imports.
+
+Weekly shape: Saturday is a drawing (a blind plan or section with a free question) when the library has one; Sunday adds a look back at three of the week's whys. Hidden repeats come at about 7 and 60 days (the 60-day one uses a different photo when there is one), and Then & now at about 21 days (or 7 after "I can't say yet"). The day rolls over at 04:00.
 
 ## Build
 
@@ -26,11 +21,119 @@ Requires Python 3 and Pillow.
 
 ```sh
 pip install pillow
-python3 build.py
+python3 build.py                 # stops with a list if any library file is invalid
+python3 build.py --skip-invalid  # leaves invalid files out, still lists them, exits non-zero
 ```
 
-To add a precedent: add its entry to `src/precedents.js` (and `src/photo3.js`), add a credit to one of the `src/credits*.json` files, then either drop a ready image at `img/<key>.jpg` or put the original at `raw/<key>.jpg` (ignored by git) and the build will resize it. Images without a credit entry are left out of the game.
+The build:
 
-## Play
+1. Validates every `src/library/*.json` (files starting with `_`, such as `_pending/`, are ignored).
+2. Processes each view's original `raw/<vid>.jpg` (or `.jpeg`, `.png`, `.webp`) into `img/<content-hash>.jpg` (1400 px, q80), applying any `blur` boxes. `img/manifest.json` maps view ids to hashed files. A hashed name means long-press "Save image" doesn't leak the building's name, and a changed photo gets a new name, so caches never go stale. Images are only re-processed when the original or its blur boxes change. `raw/` is git-ignored, so on a fresh clone the build reuses the processed files.
+3. Writes `index.html`, `sw.js`, `manifest.webmanifest` and icons for Pages, and `dist/daily-crit-phone.html` (main photos only, 900 px q62, inlined).
+4. Regenerates `CREDITS.md` and prints a report (counts, Canadian and Prairie share, views by type, drawings, eras, regions, fame, drops, file sizes).
 
-Open `index.html` in a browser (from a local checkout, or any static server). Progress is saved in the browser's localStorage under `dailycrit.v2`. On a phone, use `dist/daily-crit-phone.html`.
+## Test
+
+```sh
+pip install playwright && python -m playwright install chromium   # or pass --chrome /path/to/chrome
+python3 build.py && python3 tools/test_app.py --shots /tmp/shots
+node tools/sim_schedule.js 365 1 0.25     # days, seed, skip rate
+```
+
+`tools/test_app.py` drives headless Chromium at 375×667, in light and dark. It covers the first-run taste sort, full sessions on days 1, 8 (flash) and 22 (Then & now), and every twist and the drawing flow. It also checks:
+
+- no name, architect or credit link appears in the DOM (text, alt, title, aria-label, href) before the reveal;
+- a reload mid-session resumes at the same step, and a finished day stays finished;
+- export, then import into an empty store, gives the same event set, and a second import adds 0;
+- a raw v2 dump imports;
+- the phone file opens from `file://`;
+- desktop keyboard works;
+- the 365-day schedule simulation passes.
+
+Screenshots of every step go to `--shots`.
+
+## Add a precedent
+
+1. Write `src/library/<id>.json` (schema below). Copy an existing file, such as `src/library/salk.json`, as a starting point.
+2. Put each view's original photo at `raw/<vid>.jpg`.
+3. Check the blind photo shows no legible name or signage. If it does, add a `blur` box to that view.
+4. Run `python3 build.py`. Validation errors name the file and field.
+
+Set `drop: "YYYY-MM"` to hold a precedent back until that month.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `src/template.html` | Markup and CSS (system fonts, no external requests); `/*DATA*/` and `/*APP*/` are filled by the build |
+| `src/app/*.js` | App logic, concatenated in this order: `util`, `store`, `model`, `schedule`, `insights_base`, `ui`, `session`, `tabs`, `main` |
+| `src/sw.js` | Service-worker template (network-first page with a 3 s timeout, cache-first hashed images, prefetch of the next 3 days) |
+| `src/library/<id>.json` | One precedent per file |
+| `src/glossary.json` | Paired opposites (`{pairs:[{id, lens, a:{id,term,def}, b:{id,term,def}, note, src, aliases:{a,b}}]}`); optional, with a built-in fallback |
+| `src/insights.js` | Extra insight templates; optional (see "Insights") |
+| `tools/migrate_v3.py` | One-off conversion of the v3 sources (now in `legacy/v3-src/`) into library files |
+| `tools/test_app.py`, `tools/sim_schedule.js` | Tests |
+| `legacy/` | v1 prototype and the v3 sources |
+
+## Content schema
+
+Precedent files follow spec §7.4 (`research/3-game-design.md`). Required: `id` (same as the file name), `name`, `arch`, `year` (integer), `place`, `region`, `ax`, and `views` (exactly one with `hero: true`).
+
+Every view needs:
+
+- `vid` (globally unique; the photo is `raw/<vid>.jpg`);
+- `type` (`exterior | interior | plan | section | detail | context | model | drawing`);
+- `credit {author, lic, page}`;
+- `alt_blind`, a neutral description that must not use the name or the architect;
+- `photoQ`.
+
+The hero needs at least 2 `ph` notes. Lens keys are `form, order, space, light, tectonics, site, use, atmos`. `region` is one of `canada, usa, latam, europe, africa, mideast, asia, oceania`; Canadian precedents also need `subregion` (`west, prairies, central, atlantic, north`). `fame` is 1–3.
+
+Fields added in v4.0 beyond the spec (all optional unless noted):
+
+| Field | Where | Meaning |
+|---|---|---|
+| `photoQ` | view, **required** | Photo quality 1–3 (1 snapshot, 3 professional). Pairs keep the two photos within 1 of each other. |
+| `blur` | view | `[[x0,y0,x1,y1], …]`, normalised boxes blurred at build time to hide signage that names the building. |
+| `caption` | view | Short caption for non-hero views (shown in Study). |
+| `q`, `a` | view (plan, section, drawing) | Saturday drawing question and the answer shown at the reveal. A `tech` entry with the same `vid` works too. |
+| `fragment` | view | `[x, y]` focus point for the Fragment filter (default centre). |
+| `notes` | precedent | Extra `[lens, text]` reading notes (from v3), shown in Study. |
+| `subtract` | precedent | `{moves:["…", …], text, src}`. `moves` (3–4 design moves) become the Subtract chips; `text` is shown at the reveal. Without `moves`, Subtract uses a ring on the photo. |
+| `tech` | precedent | `[{vid, q, a}]` technical reads, shown in Study. |
+| `drafted` | precedent | `"claude"` when the readings are Claude's drafts. |
+| `w`, `h` | view | Added by the build (image size); don't write them. |
+
+### Event log (`localStorage["dailycrit.v4"]`)
+
+An append-only list of `{id, t, day, k, …}` events, as in spec §7.1, with these differences:
+
+- Precedent references in payloads are `pid`, not `id`, because `id` is the event id.
+- Ids are 10 random characters. Session steps use `<8-char session salt>-<step>`, so a resumed step never logs twice.
+- Pulse `ctx` values:
+  - `blind`: first sight, with `lat` (seconds) and `known` ("I know this");
+  - `still`: after the quiet look;
+  - `reveal`;
+  - `flash`: with `orig` and `interval`;
+  - `revisit`;
+  - `sort`: from the first-run taste sort.
+- New event kinds:
+  - `reveal {pid, view}`;
+  - `twist {twist, skipped}`;
+  - `imagine {view, sound, temp, touch}`;
+  - `statement {text}`.
+- `pair` has `pick` (−2..2, negative = A, 0 = toss-up), `win` (view id or null), `margin` (0–2), and `lens` ("what tipped it").
+- `day` has `insight` and `insightText`.
+
+The session lives in `localStorage["dailycrit.v4.session"]`.
+
+### Insights
+
+The close card shows one observation a day, never repeating a template within 7 days. Templates come from two places:
+
+- **`src/app/insights_base.js`** (built in). These get `ctx = {day, m, today, events, L, fmt, lensName, name, revealed, topLens, topAxis}`, where:
+  - `m` is the model from `model.js` (pulses, canon, axes, placement, consistency, independence, blindness, slow, exposure, articulation, n);
+  - `today` holds today's `blind`, `still`, `reveal`, `latency`, `known`, `flash` and `ids`.
+- **`src/insights.js`** (optional). It is used through its own `buildInsightCtx`. The engine passes it the log translated to its conventions: first-sight is `ctx:"first"` with `ms` and `knew`, and the settled Pulse is `ctx:"blind"`.
+
+Each template is `{id, guard(ctx), text(ctx), refs(ctx) or why(ctx)}`, and `refs`/`why` return event ids for "Why does the app think this?".

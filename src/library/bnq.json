@@ -1,0 +1,37 @@
+{
+  "id": "bnq",
+  "name": "Grande Bibliothèque",
+  "arch": "Patkau Architects with Croft Pelletier and Menkès Shooner Dagenais",
+  "year": 2005,
+  "yearNote": null,
+  "place": "Montréal, Québec",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "central",
+  "ca": true,
+  "type": "library",
+  "scale": "large",
+  "era": "2000-2019",
+  "mv": "Contemporary Canadian institutional, early 2000s",
+  "fame": 1,
+  "divisive": false,
+  "ax": [-1, -1, -1, 0, 1],
+  "intent": "A public library wrapped in cast glass panels, with a warm yellow birch inner skin: a protective glass box outside, a wooden reading room inside.",
+  "ask": "Does the shift from glass to wood make you want to go in?",
+  "bf": [
+    ["tectonics", "Inside, the reading areas are lined in yellow birch, so the building warms as you move in."],
+    ["use", "Direct link to the metro; it works as a covered public route as much as a library."]
+  ],
+  "cv": ["Calgary Central Library", "another big Canadian library that tries to be a public living room"],
+  "notes": [
+    ["tectonics", "Green-tinted cast glass outside, yellow birch (Québec’s tree) inside, so the building warms as you move in."],
+    ["light", "The glass skin filters daylight softly across the reading areas without harsh glare."],
+    ["site", "Set on a dense downtown block with direct metro access; it acts as a covered public street."],
+    ["order", "A clear inside/outside idea: hard and cool outside, soft and warm within."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "bnq", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Grande Bibliothèque", "alt_blind": "A large building clad in horizontal bands of green-tinted glass, with an entrance canopy on a single round column, on a snowy street corner.", "credit": {"author": "Jeangagnon", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Grande_Bibliotheque_13.JPG"}, "blur": [[0.44, 0.33, 0.7, 0.48]], "ph": [["tectonics", "A rainscreen of green-tinted glass panels hangs in horizontal bands in front of the clear glazing; the layering is visible at the corner."], ["order", "Long horizontal bands and a projecting entrance canopy carried on a single round column mark the way in."], ["site", "A dense corner with snow and pedestrians: the building meets the sidewalk directly, with little setback."], ["atmos", "In winter light the green glass reads cool and crisp; the warmth is promised inside, not shown here."]]}
+  ]
+}

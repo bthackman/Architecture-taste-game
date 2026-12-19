@@ -1,0 +1,40 @@
+{
+  "id": "sfu",
+  "name": "Simon Fraser University",
+  "arch": "Erickson and Massey",
+  "year": 1965,
+  "yearNote": null,
+  "place": "Burnaby, British Columbia",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "west",
+  "ca": true,
+  "type": "academic",
+  "scale": "urban",
+  "era": "1945-1975",
+  "mv": "Brutalism, 1960s campus building",
+  "fame": 2,
+  "divisive": true,
+  "ax": [2, -1, -2, 2, 0],
+  "intent": "A whole university conceived as one linked building along the top of Burnaby Mountain, an acropolis organised by covered malls and courtyards rather than separate faculty buildings.",
+  "ask": "Serene or bleak to you? What tips it?",
+  "bf": [
+    ["site", "The campus is one linked building along the ridge of Burnaby Mountain."],
+    ["use", "Long covered routes shelter people from the coastal rain."]
+  ],
+  "cv": ["La Tourette (Le Corbusier)", "a concrete monastery that SFU’s quadrangle is often compared to"],
+  "notes": [
+    ["order", "Strong horizontals and a strict, repeated concrete frame tie a huge campus into one composition."],
+    ["site", "The building follows the ridge of the mountain and shelters people from the coastal rain with long covered routes."],
+    ["order", "The Academic Quadrangle and the covered central mall act as the campus’s rooms, with everything else threaded along them."],
+    ["atmos", "Austere and calm. Some find it monastic and serene, others find it bleak in grey weather."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "sfu", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Simon Fraser University", "alt_blind": "A long concrete colonnade under a deep overhang, with massive piers framing an opening onto a lawn.", "credit": {"author": "RestfulC401 (WinterforceMedia)", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Academic-Quadrangle-SFU-Burnaby-British-Columbia-Canada-06-A.jpg"}, "ph": [["tectonics", "Massive concrete piers with a rough exposed-aggregate finish carry a deep, smooth concrete beam; the contrast in finish is deliberate."], ["space", "A long covered colonnade frames an arch at the end that opens onto bright green lawn: compression, then release."], ["order", "The piers repeat at a steady rhythm down the colonnade, pulling your eye to the end."], ["light", "The arcade is in shade; the courtyard beyond is lit, so you are drawn out toward the light."]]},
+    {"vid": "sfu_2", "type": "exterior", "hero": false, "photoQ": 2, "alt": "Simon Fraser University: Across the quadrangle to the colonnade", "alt_blind": "From under a concrete soffit, a long building with a rhythm of vertical fins above an open ground-floor colonnade.", "credit": {"author": "RestfulC401 (WinterforceMedia)", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Courtyard-Academic-Quadrangle-SFU-Burnaby-British-Columbia-Canada-02-A.jpg"}, "caption": "Across the quadrangle to the colonnade"},
+    {"vid": "sfu_3", "type": "detail", "hero": false, "photoQ": 3, "alt": "Simon Fraser University: A framed opening onto the hedge", "alt_blind": "A wide concrete frame opening onto a tall clipped hedge.", "credit": {"author": "RestfulC401 (WinterforceMedia)", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Courtyard-Academic-Quadrangle-SFU-Burnaby-British-Columbia-Canada-01-A.jpg"}, "caption": "A framed opening onto the hedge"},
+    {"vid": "sfu_4", "type": "context", "hero": false, "photoQ": 2, "alt": "Simon Fraser University: Aerial view, 1967", "alt_blind": "A black-and-white aerial view of a large linked group of flat-roofed concrete buildings around a big courtyard on a cleared hilltop.", "credit": {"author": "see file page", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Simon_Fraser_University%2C_Burnaby_%281967%29.jpg"}, "caption": "Aerial view, 1967"}
+  ]
+}

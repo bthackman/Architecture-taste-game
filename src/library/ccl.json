@@ -1,0 +1,40 @@
+{
+  "id": "ccl",
+  "name": "Calgary Central Library",
+  "arch": "Snøhetta with DIALOG",
+  "year": 2018,
+  "yearNote": null,
+  "place": "Calgary, Alberta",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "prairies",
+  "ca": true,
+  "type": "library",
+  "scale": "large",
+  "era": "2000-2019",
+  "mv": "Contemporary civic, 2010s",
+  "fame": 2,
+  "divisive": false,
+  "ax": [-1, 1, 1, 1, 1],
+  "intent": "A library that bridges a curving light-rail line: the entrance is a cedar-lined arch, said to recall the chinook arch cloud, under a facade of hexagonal glazing.",
+  "ask": "You know this one in person. What do you feel walking in under the arch?",
+  "bf": [
+    ["site", "The building spans a curving LRT line; the entrance is a cedar-lined arch carved under it."],
+    ["light", "A central atrium brings daylight down through every level."]
+  ],
+  "cv": ["Grande Bibliothèque", "an earlier Canadian library that wraps a warm wood interior in a cool skin"],
+  "notes": [
+    ["form", "The building lifts over the LRT, and the entrance is carved from that constraint as a sweeping wooden arch."],
+    ["tectonics", "Western red cedar at the entry and in the atrium; a patterned skin of fritted glass and aluminium outside."],
+    ["site", "Ties East Village to downtown across a rail line that once divided them."],
+    ["light", "A central atrium brings daylight down through all levels to the entrance."]
+  ],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "ccl", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Calgary Central Library", "alt_blind": "A curved, lens-shaped building whose facade is a field of white and glazed hexagons, above a wide public stair with people and a skateboarder.", "credit": {"author": "Bernard Spragg. NZ", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Calgary_Central_Library%2C_Canada%3B_October_2019_%28cropped%29.jpg"}, "ph": [["form", "A rounded, lens-shaped volume lifted over a dark band at its base, with a stair rising to the entry."], ["tectonics", "The facade is a field of hexagons, some white and solid, some glazed, scattered like a pattern of light and snow."], ["use", "A skateboarder, people with bags and a public stair: the forecourt is clearly used by the city."], ["order", "The scattered hexagons deliberately avoid a regular rhythm, unlike the strict grid of most civic buildings."]]},
+    {"vid": "ccl_2", "type": "interior", "hero": false, "photoQ": 3, "alt": "Calgary Central Library: Looking across the atrium from an upper floor", "alt_blind": "Looking down across a tall atrium edged by curving timber balustrades, with reading areas and a stair below.", "credit": {"author": "Uzoma Ozurumba", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Central_Library_Calgary_-_Interior_sectional_view.jpg"}, "caption": "Looking across the atrium from an upper floor"},
+    {"vid": "ccl_3", "type": "interior", "hero": false, "photoQ": 3, "alt": "Calgary Central Library: Book stacks around the curved timber atrium", "alt_blind": "Book stacks along a curving floor edge wrapped in warm timber, under a skylit opening.", "credit": {"author": "Uzoma Ozurumba", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Central_Library_Calgary-_Atrium.jpg"}, "caption": "Book stacks around the curved timber atrium"},
+    {"vid": "ccl_4", "type": "interior", "hero": false, "photoQ": 2, "alt": "Calgary Central Library: Ground floor and the timber stair", "alt_blind": "A ground-floor hall with a pale wood floor and a timber stair rising into a curving wooden ceiling, with a large dark animal sculpture.", "credit": {"author": "Uzoma Ozurumba", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Central_Library_Calgary-_Interior_View_02.jpg"}, "caption": "Ground floor and the timber stair"}
+  ]
+}

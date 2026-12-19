@@ -1,32 +1,403 @@
-# Build Daily crit: index.html (artifact) and daily-crit-phone.html (single file).
-# Sources in src/; images in img/ (processed from raw/<key>.jpg if present).
-import json,urllib.parse,re,base64,io,os
-from PIL import Image
-G=os.path.dirname(os.path.abspath(__file__))+'/';S=G+'src/';RAW=G+'raw/'
-os.makedirs(G+'img',exist_ok=True)
-C={};[C.update(json.load(open(S+f))) for f in ('credits.json','credits2.json')]
-C.pop('savoye',None)
-out={k:{'author':a or 'see file page','lic':l,'page':'https://commons.wikimedia.org/wiki/File:'+urllib.parse.quote(f.replace(' ','_'))} for k,(f,a,l) in C.items()}
-out.update(json.load(open(S+'creditsx.json')))
-for k in out:
-    dst=G+f'img/{k}.jpg'
-    if not os.path.exists(dst) and os.path.exists(RAW+f'{k}.jpg'):
-        im=Image.open(RAW+f'{k}.jpg').convert('RGB');im.thumbnail((1200,1200));im.save(dst,quality=80,optimize=True,progressive=True)
-have={f[:-4] for f in os.listdir(G+'img')}
-out={k:v for k,v in out.items() if k in have}
-deep=open(S+'deep.js').read()+'\nconst DEEP=Object.fromEntries(Object.entries(DEEP_ALL).map(([k,v])=>[k,v.filter(x=>CREDITS[x[0]])]).filter(([k,v])=>v.length));'
-src='\n'.join(open(S+f).read() for f in ('precedents.js','photo3.js','tech.js'))+'\nconst CREDITS='+json.dumps(out,ensure_ascii=False)+';\n'+deep
-t=open(S+'template.html').read().replace('/*DATA*/',src)
-open(G+'index.html','w').write(t)
-root=re.search(r':root\{color-scheme:light dark;(.*?)\}\n',t,re.S)
-pairs=re.findall(r'(--[a-z]+):light-dark\((#[0-9a-f]+),(#[0-9a-f]+)\)',root.group(1))
-p=t.replace(root.group(0),':root{color-scheme:light dark;'+';'.join(f'{k}:{a}' for k,a,b in pairs)+'}\n@media(prefers-color-scheme:dark){:root{'+';'.join(f'{k}:{b}' for k,a,b in pairs)+'}}\n')
-p=re.sub(r':root\[data-theme=light\].*?\n','',p)
-def uri(k):
-    im=Image.open(G+f'img/{k}.jpg');im.thumbnail((760,760));b=io.BytesIO();im.save(b,'JPEG',quality=64,optimize=True,progressive=True)
-    return 'data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode()
-p=p.replace('const PRECEDENTS=','const IMGS={'+','.join(f'"{k}":"{uri(k)}"' for k in sorted(have))+'};\nconst PRECEDENTS=',1)
-p=p.replace('<img src="img/${id}.jpg"','<img src="${IMGS[id]}"')
-p=p.replace('window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});','start({});').replace('window.claude?.hot?.snapshot?.(()=>S);','')
-os.makedirs(G+'dist',exist_ok=True);open(G+'dist/daily-crit-phone.html','w').write(p)
-print('built',len(t)//1024,'KB;',len(p)//1024,'KB phone;',len(have),'images')
+#!/usr/bin/env python3
+"""Build Daily crit v4.
+
+  validate src/library/*.json  ->  process raw/<vid>.jpg into img/<hash>.jpg (1400 px, q80)
+  ->  index.html + sw.js + manifest.webmanifest + icons (GitHub Pages)
+  ->  dist/daily-crit-phone.html (single file, heroes only, 900 px q62, no service worker)
+  ->  report
+
+Usage:
+  python3 build.py                 # stop with a list if any library file is invalid
+  python3 build.py --skip-invalid  # leave invalid files out of the build, still list them
+Requires Python 3 and Pillow. Re-runnable: images are only re-processed when the
+original (or its blur boxes) change; img/manifest.json records what each hashed file is.
+"""
+import base64, collections, datetime, glob, hashlib, io, json, os, re, shutil, sys
+
+from PIL import Image, ImageFilter, ImageOps
+
+G = os.path.dirname(os.path.abspath(__file__)) + '/'
+S, LIB, RAW, IMG = G + 'src/', G + 'src/library/', G + 'raw/', G + 'img/'
+MAN = IMG + 'manifest.json'
+WEB_PX, WEB_Q, PHONE_PX, PHONE_Q = 1400, 80, 900, 62
+
+LENSES = {'form', 'order', 'space', 'light', 'tectonics', 'site', 'use', 'atmos'}
+REGIONS = {'canada', 'usa', 'latam', 'europe', 'africa', 'mideast', 'asia', 'oceania'}
+SUBREGIONS = {'west', 'prairies', 'central', 'atlantic', 'north'}
+VIEW_TYPES = {'exterior', 'interior', 'plan', 'section', 'detail', 'context', 'model', 'drawing'}
+REQUIRED = ('id', 'name', 'arch', 'year', 'place', 'region', 'ax', 'views')
+APP_ORDER = ['util.js', 'store.js', 'model.js', 'schedule.js', 'insights_base.js', 'ui.js', 'session.js',
+             'tabs.js', 'main.js']
+RAW_EXT = ('.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG')
+
+
+# ---------------------------------------------------------------- validation
+def validate(p, fname, seen_vids):
+    e = []
+    for k in REQUIRED:
+        if p.get(k) in (None, '', []):
+            e.append(f'missing "{k}"')
+    if e:
+        return e
+    if p['id'] != fname:
+        e.append(f'id "{p["id"]}" does not match file name')
+    if not isinstance(p['year'], int):
+        e.append('year must be an integer (use yearNote for ranges)')
+    if p['region'] not in REGIONS:
+        e.append(f'region "{p["region"]}" not one of {sorted(REGIONS)}')
+    if p.get('subregion') not in (None, *SUBREGIONS):
+        e.append(f'subregion "{p.get("subregion")}" not one of {sorted(SUBREGIONS)}')
+    if p['region'] == 'canada' and not p.get('subregion'):
+        e.append('Canadian precedent needs a subregion')
+    ax = p['ax']
+    if not (isinstance(ax, list) and len(ax) == 5 and all(isinstance(a, (int, float)) and -2 <= a <= 2 for a in ax)):
+        e.append('ax must be 5 numbers in -2..2')
+    if p.get('fame') not in (None, 1, 2, 3):
+        e.append('fame must be 1, 2 or 3')
+    if p.get('drop') and not re.fullmatch(r'\d{4}-\d{2}', str(p['drop'])):
+        e.append('drop must be "YYYY-MM"')
+    for k, t in (p.get('bf') or []):
+        if k not in LENSES and k not in ('moment', 'idea', 'context'):
+            e.append(f'bf lens "{k}" unknown')
+    views = p['views']
+    heroes = [v for v in views if v.get('hero')]
+    if len(heroes) != 1:
+        e.append(f'needs exactly one hero view (has {len(heroes)})')
+    for i, v in enumerate(views):
+        tag = f'view {v.get("vid", i)}'
+        if not v.get('vid'):
+            e.append(f'{tag}: missing vid')
+            continue
+        if v['vid'] in seen_vids:
+            e.append(f'{tag}: vid also used by {seen_vids[v["vid"]]}')
+        if v.get('type') not in VIEW_TYPES:
+            e.append(f'{tag}: type "{v.get("type")}" not one of {sorted(VIEW_TYPES)}')
+        c = v.get('credit')
+        if not (isinstance(c, dict) and c.get('lic') and c.get('page')):
+            e.append(f'{tag}: credit needs lic and page')
+        if not (v.get('alt_blind') or '').strip():
+            e.append(f'{tag}: missing alt_blind')
+        else:
+            for bad in name_tokens(p):
+                if re.search(r'\b' + re.escape(bad) + r'\b', v['alt_blind'], re.I):
+                    e.append(f'{tag}: alt_blind names "{bad}"')
+        if v.get('photoQ') not in (1, 2, 3):
+            e.append(f'{tag}: photoQ must be 1, 2 or 3')
+        for k, t in (v.get('ph') or []):
+            if k not in LENSES:
+                e.append(f'{tag}: ph lens "{k}" unknown')
+        for b in (v.get('blur') or []):
+            if not (len(b) == 4 and all(0 <= x <= 1 for x in b) and b[0] < b[2] and b[1] < b[3]):
+                e.append(f'{tag}: blur box {b} must be [x0,y0,x1,y1] in 0..1')
+    if heroes and len(heroes[0].get('ph') or []) < 2:
+        e.append('hero view needs at least 2 "ph" notes')
+    for t in p.get('tech') or []:
+        if not (t.get('q') and t.get('a')):
+            e.append('tech entries need q and a')
+    return e
+
+
+def name_tokens(p):
+    """Distinctive words of the name/architect that must not appear in alt_blind."""
+    stop = {'the', 'and', 'of', 'de', 'du', 'la', 'le', 'for', 'house', 'museum', 'church', 'library', 'art',
+            'centre', 'center', 'gallery', 'hall', 'school', 'building', 'institute', 'architects', 'architecture',
+            'studio', 'with', 'city', 'national', 'university', 'chapel', 'field', 'primary', 'pavilion',
+            'roman', 'under', 'partners', 'associates', 'canada', 'canadian', 'royal', 'new', 'st', 'saint',
+            'public', 'central', 'park', 'tower', 'inn', 'island', 'museum,', 'contemporary', 'history', 'sauna',
+            'learning', 'square', 'bath', 'baths', 'airport', 'theatre', 'opera', 'memorial', 'residence',
+            'arts', 'modern', 'station', 'court', 'courthouse', 'arena', 'office', 'house,', 'glass'}
+    words = re.findall(r"[A-Za-zÀ-ÿ’'-]{4,}", (p.get('name') or '') + ' ' + (p.get('arch') or ''))
+    return sorted({w for w in words if w.lower() not in stop})
+
+
+def load_library(skip_invalid):
+    files = sorted(glob.glob(LIB + '*.json'))
+    lib, problems, seen = [], {}, {}
+    for f in files:
+        fname = os.path.basename(f)[:-5]
+        if fname.startswith('_'):
+            continue
+        try:
+            p = json.load(open(f, encoding='utf-8'))
+        except Exception as ex:
+            problems[fname] = [f'not valid JSON: {ex}']
+            continue
+        errs = validate(p, fname, seen)
+        if errs:
+            problems[fname] = errs
+            continue
+        for v in p['views']:
+            seen[v['vid']] = p['id']
+        lib.append(p)
+    names = collections.defaultdict(list)
+    for p in lib:
+        names[re.sub(r'[^a-z0-9]', '', p['name'].lower())].append(p['id'])
+    dups = [ids for ids in names.values() if len(ids) > 1]
+    if dups:
+        print('WARNING: possible duplicate precedents (same name): ' + '; '.join(' = '.join(d) for d in dups))
+    if problems:
+        print('\n' + '!' * 70)
+        print(f'VALIDATION: {len(problems)} library file(s) have problems:')
+        for k, errs in problems.items():
+            print(f'  src/library/{k}.json')
+            for x in errs:
+                print(f'      - {x}')
+        print('!' * 70 + '\n')
+        if not skip_invalid:
+            print('Build stopped. Fix the files above, or run with --skip-invalid to leave them out.')
+            sys.exit(1)
+    return lib, problems
+
+
+# ---------------------------------------------------------------- images
+def raw_path(vid):
+    for ext in RAW_EXT:
+        if os.path.exists(RAW + vid + ext):
+            return RAW + vid + ext
+    return None
+
+
+def process(src, blur, px, q):
+    im = Image.open(src)
+    im = ImageOps.exif_transpose(im).convert('RGB')
+    for x0, y0, x1, y1 in blur or []:
+        w, h = im.size
+        box = (int(x0 * w), int(y0 * h), int(x1 * w + .999), int(y1 * h + .999))
+        region = im.crop(box)
+        rad = max(8, int(max(region.size) / 6))
+        region = region.filter(ImageFilter.GaussianBlur(rad)).filter(ImageFilter.GaussianBlur(rad))
+        im.paste(region, box)
+    im.thumbnail((px, px), Image.LANCZOS)
+    b = io.BytesIO()
+    im.save(b, 'JPEG', quality=q, optimize=True, progressive=True)
+    return b.getvalue(), im.size
+
+
+def images(lib):
+    os.makedirs(IMG, exist_ok=True)
+    man = json.load(open(MAN)) if os.path.exists(MAN) else {}
+    vids = {v['vid']: v for p in lib for v in p['views']}
+    # v3 left photos as img/<vid>.jpg: move them to raw/ so their names don't leak.
+    for f in os.listdir(IMG):
+        stem, ext = os.path.splitext(f)
+        if ext.lower() in ('.jpg', '.jpeg', '.png') and not re.fullmatch(r'[0-9a-f]{12}', stem):
+            os.makedirs(RAW, exist_ok=True)
+            if not raw_path(stem):
+                shutil.move(IMG + f, RAW + stem + ext.lower().replace('jpeg', 'jpg'))
+            else:
+                os.remove(IMG + f)
+    out, missing, made = {}, [], 0
+    for vid, v in vids.items():
+        src, m = raw_path(vid), man.get(vid)
+        blur = v.get('blur') or []
+        if src:
+            sig = hashlib.sha1(open(src, 'rb').read() + json.dumps(blur).encode()).hexdigest()[:16]
+            if m and m.get('sig') == sig and os.path.exists(IMG + m['f']):
+                out[vid] = m
+                continue
+            data, size = process(src, blur, WEB_PX, WEB_Q)
+            name = hashlib.sha1(data).hexdigest()[:12] + '.jpg'
+            open(IMG + name, 'wb').write(data)
+            out[vid] = {'f': name, 'sig': sig, 'w': size[0], 'h': size[1]}
+            made += 1
+        elif m and os.path.exists(IMG + m['f']):
+            if json.dumps(blur) != json.dumps(m.get('blur', [])) and blur:
+                print(f'  warning: {vid}: blur changed but raw/{vid}.jpg is missing, so it was not re-applied')
+            out[vid] = m
+        else:
+            missing.append(vid)
+        if vid in out:
+            out[vid]['blur'] = blur
+    keep = {m['f'] for m in out.values()}
+    # keep files of views that are temporarily invalid/missing from this build (other agents' work)
+    keep |= {m['f'] for k, m in man.items() if k not in out}
+    for f in os.listdir(IMG):
+        if re.fullmatch(r'[0-9a-f]{12}\.jpg', f) and f not in keep:
+            os.remove(IMG + f)
+    allman = {**{k: m for k, m in man.items() if k not in out}, **out}
+    json.dump(dict(sorted(allman.items())), open(MAN, 'w'), indent=0)
+    return out, missing, made
+
+
+def phone_uri(vid, man):
+    src = raw_path(vid)
+    blur = man[vid].get('blur')
+    data, _ = process(src, blur, PHONE_PX, PHONE_Q) if src else process(IMG + man[vid]['f'], None, PHONE_PX, PHONE_Q)
+    return 'data:image/jpeg;base64,' + base64.b64encode(data).decode()
+
+
+# ---------------------------------------------------------------- outputs
+def insights_js():
+    """Wrap src/insights.js (if present) so its globals can't clash with the app. Exposes
+    INSIGHTS_EXT (array of templates) and INSIGHTS_EXT_CTX (its own ctx builder, if it has one)."""
+    f = S + 'insights.js'
+    if not os.path.exists(f):
+        return 'var INSIGHTS_EXT=[],INSIGHTS_EXT_CTX=null;'
+    t = open(f, encoding='utf-8').read()
+    t = re.sub(r'^\s*export\s+default\s+', 'var INSIGHTS=', t, flags=re.M)
+    t = re.sub(r'^\s*export\s+(const|let|var|function)\s+', r'\1 ', t, flags=re.M)
+    return ('var INSIGHTS_EXT_ALL=(function(){try{var module={exports:null},exports={};\n' + t +
+            '\n;var r=(typeof INSIGHTS!=="undefined"&&INSIGHTS)||module.exports||[];'
+            'return {list:Array.isArray(r)?r:[],build:(typeof buildInsightCtx==="function")?buildInsightCtx:null}}'
+            'catch(e){console.warn("insights.js failed",e);return {list:[],build:null}}})();\n'
+            'var INSIGHTS_EXT=INSIGHTS_EXT_ALL.list,INSIGHTS_EXT_CTX=INSIGHTS_EXT_ALL.build;')
+
+
+def glossary():
+    f = S + 'glossary.json'
+    if not os.path.exists(f):
+        return None
+    try:
+        return json.load(open(f, encoding='utf-8'))
+    except Exception as ex:
+        print(f'  warning: src/glossary.json is not valid JSON ({ex}); building without it')
+        return None
+
+
+def data_js(lib, imgmap, gloss, build):
+    j = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
+    slim = []
+    for p in lib:
+        q = dict(p)
+        q['views'] = [dict(v, **({'w': imgmap[v['vid']][1], 'h': imgmap[v['vid']][2]} if v['vid'] in imgmap else {}))
+                      for v in p['views'] if v['vid'] in imgmap]
+        for v in q['views']:
+            v.pop('blur', None)
+        slim.append(q)
+    return ('const LIB=' + j(slim) + ';\nconst IMG=' + j({k: v[0] for k, v in imgmap.items()}) +
+            ';\nconst GLOSS=' + j(gloss) + ';\nconst BUILD=' + j(build) + ';\n' + insights_js())
+
+
+def app_js():
+    d = S + 'app/'
+    names = [n for n in APP_ORDER if os.path.exists(d + n)]
+    names += sorted(n for n in os.listdir(d) if n.endswith('.js') and n not in names)
+    return '\n'.join(f'// ---- {n}\n' + open(d + n, encoding='utf-8').read() for n in names)
+
+
+def light_dark_fallback(t):
+    """Rewrite any light-dark(a,b) tokens for older Safari (as v3 did). v4 CSS avoids them, so usually a no-op."""
+    pairs = re.findall(r'(--[\w-]+):\s*light-dark\(([^,]+),([^)]+)\)', t)
+    if not pairs:
+        return t
+    t = re.sub(r'(--[\w-]+):\s*light-dark\(([^,]+),([^)]+)\)', r'\1:\2', t)
+    dark = ';'.join(f'{k}:{b.strip()}' for k, a, b in pairs)
+    return t.replace('</style>', '@media(prefers-color-scheme:dark){:root:not([data-theme=light]){' + dark + '}}'
+                     ':root[data-theme=dark]{' + dark + '}</style>', 1)
+
+
+def icons():
+    for px in (180, 192, 512):
+        im = Image.new('RGB', (px, px), '#F6F4EF')
+        from PIL import ImageDraw
+        d = ImageDraw.Draw(im)
+        m = px * .22
+        d.rectangle([m, m, px - m, px - m], outline='#161614', width=max(2, px // 40))
+        d.rectangle([m, px * .58, px - m, px * .58 + max(2, px // 40)], fill='#2343D6')
+        d.ellipse([px * .5 - px * .05, px * .36 - px * .05, px * .5 + px * .05, px * .36 + px * .05], fill='#2343D6')
+        im.save(G + f'icon-{px}.png', optimize=True)
+
+
+def main():
+    skip = '--skip-invalid' in sys.argv
+    lib, problems = load_library(skip)
+    lib.sort(key=lambda p: p['id'])
+    man, missing, made = images(lib)
+    # drop views whose image is missing; drop precedents whose hero is missing
+    dropped = []
+    for p in list(lib):
+        hero = next(v for v in p['views'] if v.get('hero'))
+        if hero['vid'] not in man:
+            lib.remove(p)
+            dropped.append(p['id'])
+    gloss = glossary()
+    now = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
+    tpl = open(S + 'template.html', encoding='utf-8').read()
+    app = app_js()
+
+    # --- web
+    web_imgs = {vid: ('img/' + m['f'], m['w'], m['h']) for vid, m in man.items()}
+    build = {'v': '4.0', 'built': now, 'phone': False, 'n': len(lib)}
+    html = tpl.replace('/*DATA*/', data_js(lib, web_imgs, gloss, build)).replace('/*APP*/', app)
+    ver = hashlib.sha1(html.encode()).hexdigest()[:10]
+    html = html.replace('__BUILD_VERSION__', ver)
+    open(G + 'index.html', 'w', encoding='utf-8').write(html)
+    sw = open(S + 'sw.js', encoding='utf-8').read().replace('__BUILD_VERSION__', ver)
+    open(G + 'sw.js', 'w', encoding='utf-8').write(sw)
+    json.dump({'name': 'Daily crit', 'short_name': 'Daily crit', 'start_url': './', 'scope': './',
+               'display': 'standalone', 'background_color': '#F6F4EF', 'theme_color': '#F6F4EF',
+               'description': 'A few minutes a day to find out what your architectural taste is.',
+               'icons': [{'src': f'icon-{px}.png', 'sizes': f'{px}x{px}', 'type': 'image/png'} for px in (192, 512)]},
+              open(G + 'manifest.webmanifest', 'w'), indent=1)
+    icons()
+
+    # --- phone (heroes only, inlined)
+    heroes = [next(v for v in p['views'] if v.get('hero'))['vid'] for p in lib]
+    phone_imgs = {vid: (phone_uri(vid, man), man[vid]['w'], man[vid]['h']) for vid in heroes}
+    pbuild = dict(build, phone=True)
+    ph = tpl.replace('/*DATA*/', data_js(lib, phone_imgs, gloss, pbuild)).replace('/*APP*/', app)
+    ph = ph.replace('__BUILD_VERSION__', ver)
+    ph = re.sub(r'<link rel="manifest"[^>]*>\s*', '', ph)
+    ph = re.sub(r'<link rel="apple-touch-icon"[^>]*>\s*', '', ph)
+    ph = light_dark_fallback(ph)
+    os.makedirs(G + 'dist', exist_ok=True)
+    open(G + 'dist/daily-crit-phone.html', 'w', encoding='utf-8').write(ph)
+
+    write_credits(lib)
+    report(lib, man, problems, missing, dropped, made, html, ph, gloss)
+    if problems:
+        sys.exit(2 if skip else 1)
+
+
+def write_credits(lib):
+    rows = ['# Image credits', '',
+            'Generated by `build.py` from the `credit` of each view in `src/library/*.json`. Photos are credited to their authors and used for personal study.',
+            '', '| Building | View | Author | Licence | Source |', '|---|---|---|---|---|']
+    cell = lambda x: str(x or '').replace('|', '/').replace('\n', ' ')
+    for p in sorted(lib, key=lambda p: p['name']):
+        for v in p['views']:
+            c = v.get('credit') or {}
+            rows.append(f"| {cell(p['name'])} | {cell(v.get('caption') or v['type'])} | {cell(c.get('author'))} | {cell(c.get('lic'))} | [link]({c.get('page', '')}) |")
+    open(G + 'CREDITS.md', 'w', encoding='utf-8').write('\n'.join(rows) + '\n')
+
+
+def report(lib, man, problems, missing, dropped, made, html, ph, gloss):
+    n = len(lib)
+    ca = [p for p in lib if p['region'] == 'canada']
+    prairie = [p for p in ca if p.get('subregion') == 'prairies']
+    views = [v for p in lib for v in p['views'] if v['vid'] in man]
+    vt = collections.Counter(v['type'] for v in views)
+    drawings = [p for p in lib if any(v['type'] in ('plan', 'section', 'drawing') and v['vid'] in man for v in p['views'])]
+    multi = [p for p in lib if sum(v['vid'] in man for v in p['views']) >= 2]
+    era = collections.Counter(p.get('era') or '?' for p in lib)
+    reg = collections.Counter(p['region'] for p in lib)
+    drops = collections.Counter(p.get('drop') or 'launch' for p in lib)
+    fame = collections.Counter(p.get('fame') or '?' for p in lib)
+    divisive = sum(1 for p in lib if p.get('divisive'))
+    imgbytes = sum(os.path.getsize(IMG + man[v['vid']]['f']) for v in views)
+    print('=' * 60)
+    print(f'Daily crit v4 build report')
+    print(f'  precedents      {n}  (Canadian {len(ca)} = {100 * len(ca) // max(n, 1)}%, Prairie {len(prairie)}, divisive {divisive})')
+    print(f'  views           {len(views)}  ' + ', '.join(f'{k} {v}' for k, v in vt.most_common()))
+    print(f'  2+ views        {len(multi)}    plan/section/drawing: {len(drawings)}')
+    print(f'  eras            ' + ', '.join(f'{k}: {v}' for k, v in sorted(era.items())))
+    print(f'  regions         ' + ', '.join(f'{k}: {v}' for k, v in reg.most_common()))
+    print(f'  fame            ' + ', '.join(f'{k}: {v}' for k, v in sorted(fame.items(), key=str)))
+    print(f'  drops           ' + ', '.join(f'{k}: {v}' for k, v in sorted(drops.items())))
+    gl = gloss.get("pairs") if isinstance(gloss, dict) else gloss
+    print(f"  glossary        {(str(len(gl)) + ' entries') if isinstance(gl, list) else 'absent (built-in fallback pairs)'}")
+    print(f'  insights.js     {"present" if os.path.exists(S + "insights.js") else "absent (base templates only)"}')
+    print(f'  images          {made} processed this run, {imgbytes / 1e6:.1f} MB in img/ for this build')
+    print(f'  index.html      {len(html.encode()) / 1024:.0f} KB')
+    print(f'  phone file      {len(ph.encode()) / 1e6:.1f} MB  (dist/daily-crit-phone.html, {n} heroes)')
+    if missing:
+        print(f'  missing images  {len(missing)}: {", ".join(sorted(missing))}  (views dropped)')
+    if dropped:
+        print(f'  no hero image   {", ".join(dropped)}  (precedents dropped)')
+    if problems:
+        print(f'  INVALID FILES   {len(problems)} left out: {", ".join(sorted(problems))}')
+    print('=' * 60)
+
+
+if __name__ == '__main__':
+    main()

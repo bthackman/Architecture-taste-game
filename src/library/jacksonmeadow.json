@@ -1,0 +1,31 @@
+{
+  "id": "jacksonmeadow",
+  "name": "Jackson Meadow",
+  "arch": "Salmela Architect with Coen + Partners",
+  "year": 2000,
+  "yearNote": null,
+  "place": "Marine on St. Croix, Minnesota",
+  "country": "USA",
+  "region": "usa",
+  "subregion": null,
+  "ca": false,
+  "type": "housing",
+  "scale": "urban",
+  "era": "2000-2019",
+  "mv": "Midwestern modern regionalism",
+  "fame": 1,
+  "divisive": false,
+  "ax": [-1, -2, -2, -2, 1],
+  "intent": "A rural subdivision that clusters 64 houses so most of the land stays open prairie: narrow gabled houses no wider than 24 feet, with steep 12/12 roofs drawn from the nearby historic village.",
+  "ask": "Is this what you want suburbs to be?",
+  "bf": [
+    ["order", "Houses are capped at 24 feet wide and use 12/12 roofs drawn from the historic village nearby."],
+    ["site", "Landscape architects Shane Coen and Jon Stumpf co-planned the site."]
+  ],
+  "cv": ["Habitat 67", "another attempt to give each home a house-like identity in a dense group"],
+  "sources": [],
+  "drafted": "claude",
+  "views": [
+    {"vid": "jacksonmeadow", "type": "context", "hero": true, "photoQ": 2, "alt": "Jackson Meadow", "alt_blind": "A road through orange prairie grass toward a cluster of small white gabled houses, with a tall dark gabled tower in the foreground at dusk.", "credit": {"author": "© Peter Bastianelli-Kerze, via salmelaarchitect.com", "lic": "used for private study", "page": "https://www.salmelaarchitect.com/Jackson-Meadow"}, "ph": [["form", "A tall, narrow, dark timber tower with a steep gabled roof stands alone in the prairie."], ["site", "Open grassland in the foreground, houses clustered in the distance: the land is the main subject."], ["order", "The distant houses repeat one simple gabled shape, like a farmstead or village."]]}
+  ]
+}

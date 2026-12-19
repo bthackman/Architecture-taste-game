@@ -1,0 +1,41 @@
+{
+  "id": "calgarylib",
+  "name": "Calgary Central Library",
+  "arch": "Snøhetta with DIALOG",
+  "year": 2018,
+  "yearNote": null,
+  "place": "Calgary, Alberta",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "prairies",
+  "ca": true,
+  "type": "library",
+  "scale": "large",
+  "era": "2000-2019",
+  "mv": "Contemporary civic architecture; digital patterning and mass timber",
+  "fame": 2,
+  "divisive": false,
+  "ax": [0, 1, 1, 1, 0],
+  "intent": "A downtown library built over a curving light-rail line, entered under a timber arch that the architects relate to the Chinook arch, the band of clear sky that comes with Calgary’s warm winter winds. A patterned skin of hexagonal glass and panels wraps the whole block.",
+  "ask": "Is the timber arch an earned welcome, or a stunt for the photo?",
+  "bf": [
+    ["site", "The building straddles the CTrain line as it curves into a tunnel; the site problem shaped the lifted, lens-shaped plan."],
+    ["space", "Inside, a tall atrium lined in timber rises to an oculus skylight, and the floors step up around it."],
+    ["tectonics", "The facade is a repeating hexagonal module of clear and fritted glass with opaque panels, so the pattern controls daylight as well as the image."],
+    ["tectonics", "Only about 40 percent of the skin is glazing; opaque panels fill the rest of the pattern, though the building reads as glass."]
+  ],
+  "moment": "Opened in November 2018, among a wave of North American central libraries that redefined the library as a free indoor public square.",
+  "idea": "The library as civic weather: a local sky phenomenon becomes the doorway, and the skin is a single repeated pattern.",
+  "cv": ["Halifax Central Library", "a smaller national peer of the same decade that also treats the library as a public living room"],
+  "sources": [
+    {"label": "Canadian Architect: Cultivating connection at the Calgary Central Library", "url": "https://www.canadianarchitect.com/editorial-cultivating-connection-at-the-calgary-central-library/", "kind": "magazine"},
+    {"label": "Snøhetta: Calgary Central Library", "url": "https://snohetta.com/projects/calgary-central-library", "kind": "architect"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "calgarylib", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Calgary Central Library at dusk, with a light-rail train emerging beneath it", "alt_blind": "A curved building wrapped in a white hexagonal lattice glowing at dusk, lifted over a light-rail line where a train is passing beneath.", "credit": {"author": "Michael Grimm (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/13811-central-library-by-sn%C3%B8hetta-and-dialog"}, "ph": [["tectonics", "The skin is a repeating hexagonal pattern of opaque white panels and glass; at dusk the glazed cells glow."], ["site", "A train runs out of a cut directly under the building; the base is lifted and curved to clear the tracks."], ["form", "The long facade curves smoothly around the corner, following the line of the rail below."], ["light", "Warm interior light shows through the openings, turning the pattern into a lantern."]]},
+    {"vid": "calgarylib_2", "type": "interior", "hero": false, "photoQ": 2, "caption": "The timber-lined atrium", "alt": "Calgary Central Library: the atrium", "alt_blind": "A tall atrium lined in vertical timber slats, with curving balconies and stairs and a skylight at the top.", "credit": {"author": "Michael Grimm (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/13811-central-library-by-sn%C3%B8hetta-and-dialog"}, "ph": [["tectonics", "Thin vertical timber battens wrap the balcony edges and soffits in one continuous warm surface."], ["space", "Floors pull back around a tall void, so you see several levels at once and people moving between them."], ["light", "A skylight at the top washes the timber with daylight from above."]]},
+    {"vid": "calgarylib_s1", "type": "section", "hero": false, "photoQ": 1, "caption": "Section A-A", "alt": "Calgary Central Library: long section", "alt_blind": "A long building section: three upper floors around a central skylit atrium, over a ground floor with a curved archway at one end.", "credit": {"author": "Snøhetta (via Architectural Record)", "lic": "© all rights reserved; personal study use", "page": "https://www.architecturalrecord.com/articles/13811-central-library-by-sn%C3%B8hetta-and-dialog"}, "ph": [["space", "A central atrium runs up through all the upper floors, topped by a row of skylights."], ["form", "At the right end the underside of the building curves up into a tall archway over the entrance."], ["order", "Upper floors are long, continuous plates; the lowest level is broken into separate rooms and a void."]], "q": "What runs beneath this building, and how does the section make room for it?"}
+  ]
+}

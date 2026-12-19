@@ -1,0 +1,237 @@
+// tabs.js: Study, Taste, Notebook and Settings.
+DC.tab = 'today';
+DC.T = {study:{}, notebook:{seg:'journal', lens:null}, taste:{}, settings:{}};
+
+// ------------------------------------------------------------------ Study
+DC.renderStudy = function(app){
+  var st = DC.T.study, m = DC.M;
+  var met = DC.lib.all.filter(function(p){return m.revealed[p.id]});
+  if(!st.id){
+    var hidden = DC.lib.live.length - met.length;
+    app.innerHTML = '<div class="pad"><p class="label">Study</p><h1 class="display">Buildings you’ve met</h1>'+
+      '<p class="mute">Every view, the full reading and the technical reads. Buildings join this list once you’ve met them by name, so Study never spoils a blind look.'+(hidden>0?' '+hidden+' more are still to come.':'')+'</p>'+
+      (met.length?'<div class="cards" style="margin-top:16px">'+met.map(function(p){
+        return '<button class="card" data-act="study" data-v="'+p.id+'">'+DC.ui.img(p.hero.vid,{lazy:true})+'<div class="nm">'+esc(p.name)+'</div><div class="small mute">'+esc(p.arch)+' · '+(p.yearNote||p.year)+(p.views.length>1?' · '+p.views.length+' views':'')+(p.tech?' · '+p.tech.length+' read':'')+'</div></button>'}).join('')+'</div>'
+        :'<p class="mute" style="margin-top:16px">Nothing yet. Play today’s session first.</p>')+'</div>';
+    return;
+  }
+  var p = DC.lib.byId[st.id];
+  var all = [].concat(p.hero.ph||[]).map(function(n){return [n[0], n[1], 'In the main photo']})
+    .concat((p.notes||[]).map(function(n){return [n[0], n[1], '']}))
+    .concat((p.bf||[]).map(function(n){return [n[0], n[1], 'Beyond the frame']}));
+  var answered = {}; DC.ev('study').forEach(function(e){if(e.pid===p.id&&e.mode==='drawing'&&e.q!=null)answered[e.q]=e});
+  var tech = (p.tech||[]).filter(function(t){return DC.lib.view[t.vid]||t.vid===p.id}).map(function(t,i){
+    var open = st.open&&st.open[i], prev = answered[i];
+    return '<div class="sig"><p class="label">Technical read</p><p class="serif" style="font-size:18px;margin:4px 0 8px">'+esc(t.q)+'</p>'+
+      (t.vid!==p.hero.vid&&DC.lib.view[t.vid]?'<div class="stage short">'+DC.ui.img(t.vid,{lazy:true})+'</div>':'')+
+      (open?'<p class="prose" style="margin-top:8px">'+esc(t.a)+'</p><p class="drafted">Drafted by Claude.</p>'
+        :'<textarea class="field" data-in="tq'+i+'" placeholder="Your prediction">'+esc((st.ans&&st.ans[i])||(prev&&prev.answer)||'')+'</textarea><div class="row end"><span></span><button class="btn ghost" data-act="techshow" data-v="'+i+'">Compare</button></div>')+'</div>';
+  }).join('');
+  app.innerHTML = '<div class="pad"><button class="link" data-act="studyback">← All buildings</button>'+
+    '<h1 class="display">'+esc(p.name)+'</h1><p class="label who">'+esc(p.arch)+' · '+(p.yearNote||p.year)+' · '+esc(p.place)+(p.mv?' · '+esc(p.mv):'')+'</p>'+
+    '<div class="views">'+p.views.map(function(v){return '<figure>'+DC.ui.img(v.vid,{lazy:true})+'<figcaption>'+(v.caption?'<b>'+esc(v.caption)+'</b><br>':'')+DC.ui.credit(v.vid).replace('class="credit"','class=""')+'</figcaption></figure>'}).join('')+'</div>'+
+    (p.intent?'<p class="prose">'+esc(p.intent)+'</p>':'')+
+    '<ul class="notes prose">'+all.map(function(n){return '<li><span class="label">'+esc(DC.LENS_LONG[n[0]]||n[0])+(n[2]?' · '+n[2]:'')+'</span>'+esc(n[1])+'</li>'}).join('')+
+    (p.cv&&p.cv[0]?'<li><span class="label">In conversation with</span>'+esc(p.cv[0])+(p.cv[1]?': '+esc(p.cv[1]):'')+'</li>':'')+'</ul>'+
+    (p.ask?'<div class="sig"><p class="label">A question</p><p class="serif" style="font-size:18px">'+esc(p.ask)+'</p></div>':'')+
+    tech+
+    ((p.sources||[]).length?'<div class="sig"><p class="label">Sources</p>'+p.sources.map(function(s){return '<p class="small"><a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.label||s.url)+'</a></p>'}).join('')+'</div>':'')+
+    '<p class="drafted" style="margin-top:16px">Reading drafted by Claude. <button class="link" data-act="studyflag">Flag a fact</button></p>'+
+    (st.flag?'<textarea class="field" data-in="sflag" placeholder="What’s wrong or missing?"></textarea><div class="row end"><span></span><button class="btn ghost" data-act="studyflagsave">Save note</button></div>':'')+
+    '</div>';
+};
+DC.act.study = function(v){DC.T.study={id:v, open:{}, ans:{}};DC.render();window.scrollTo(0,0)};
+DC.act.studyback = function(){DC.T.study={};DC.render()};
+DC.act.techshow = function(v){
+  var st=DC.T.study, i=+v, ans=(st.ans&&st.ans[i])||'';
+  DC.log('study',{mode:'drawing', pid:st.id, q:i, answer:ans.trim()}); DC.save();
+  st.open[i]=true; DC.render();
+};
+DC.act.studyflag = function(){DC.T.study.flag=true;DC.render()};
+DC.act.studyflagsave = function(){var t=document.querySelector('[data-in=sflag]');if(t&&t.value.trim()){DC.log('correct',{pid:DC.T.study.id, text:t.value.trim()});DC.save()}DC.T.study.flag=false;DC.render()};
+
+// ------------------------------------------------------------------ Taste
+DC.renderTaste = function(app){
+  var m = DC.M, L = DC.lib, T = DC.T.taste;
+  var gate = function(n, need, what){return '<p class="why">'+n+' of '+need+' '+what+' so far.</p>'};
+  var sig = function(label, val, why){return '<div class="sig"><p class="label">'+label+'</p><div class="v">'+val+'</div>'+(why||'')+'</div>'};
+  var st = DC.ev('statement'), latest = DC.last(st), draft = DC.statementDraft(m, L);
+  var statement = '<div class="sig"><p class="label">Your statement'+(st.length?' · version '+st.length:'')+'</p>'+
+    (T.edit ? '<textarea class="field" data-in="stmt" style="min-height:140px">'+esc(T.text!=null?T.text:(latest?latest.text:''))+'</textarea>'+
+      '<div class="row end">'+(draft?'<button class="link" data-act="stmtdraft">Start from a draft</button>':'<span class="small mute">A draft from your data appears after 15 looks.</span>')+'<button class="btn" data-act="stmtsave">Save version</button></div>'
+     : (latest ? '<p class="insight" style="white-space:pre-line">'+esc(latest.text)+'</p>' : '<p class="mute">In your own words: what do you trust in a building, what do you distrust, and what do you keep coming back to? <i>I trust buildings that… I’m wary of… I keep coming back to…</i></p>')+
+       '<button class="link" data-act="stmtedit">'+(latest?'Edit':'Write it')+'</button>')+'</div>';
+  // canon
+  var canon = m.canon.filter(function(c){return m.revealed[c.pid]}).slice(0,12);
+  var unrevealed = m.canon.filter(function(c){return !m.revealed[c.pid]}).length;
+  var canonHtml = canon.length ? '<ol class="canon">'+canon.map(function(c){return '<li><span class="nm">'+esc(L.byId[c.pid].name)+'</span><span class="num small mute">'+DC.fmtPulse(c.mean)+' · n '+c.n+'</span></li>'}).join('')+'</ol>' : '<p class="mute">Your canon fills in as you meet buildings by name.</p>';
+  if(unrevealed) canonHtml += '<p class="small mute">'+unrevealed+' more you’ve only seen blind count toward the axes, not this list.</p>';
+  // axes
+  var axes = DC.AXES.map(function(a,i){var v=m.axes[i];
+    return '<div class="axis"><div class="ends"><span class="'+(v<-.1?'on':'')+'">'+a[0]+'</span><span class="'+(v>.1?'on':'')+'">'+a[1]+'</span></div><div class="track"><i style="left:'+(50+v*50)+'%"></i></div></div>'}).join('');
+  // signals
+  var pl = m.placement, cons = m.consistency, ind = m.independence, bl = m.blindness;
+  var signals =
+    sig('Placement · scored', pl.n>=pl.need ? '<span class="num">median miss '+Math.round(pl.medianErr)+' years · region '+pl.regionHits+' of '+pl.of+'</span>' : '—',
+      pl.n>=pl.need ? '<p class="why">Your last '+pl.of+' guesses on buildings you didn’t recognise. Chance would miss by about 40 years and name the region about 1 time in 8.</p>' : gate(pl.n, pl.need, 'unrecognised guesses'))+
+    sig('Consistency', cons.n>=cons.need ? '<span class="num">held within one step on '+cons.held+' of '+cons.n+' repeats</span>' : '—',
+      cons.n>=cons.need ? '<p class="why">Chance, given how you use the scale: about '+Math.round(cons.chance*cons.n)+' of '+cons.n+'. Not a grade: taste is allowed to move.</p>' : gate(cons.n, cons.need, 'hidden repeats'))+
+    sig('Independence', (ind.n3>=ind.need&&ind.n1>=ind.need) ? '<span class="num">names move famous work '+(ind.gap>=0?'+':'−')+Math.abs(ind.gap).toFixed(1)+' more than lesser-known work</span>' : '—',
+      (ind.n3>=ind.need&&ind.n1>=ind.need) ? '<p class="why">Change after the reveal, famous minus lesser-known, unrecognised buildings only. Zero means names don’t steer you.</p>' : '<p class="why">'+ind.n3+' of 8 famous and '+ind.n1+' of 8 lesser-known unrecognised buildings so far.</p>')+
+    sig('Blindness', bl.n ? '<span class="num">'+bl.unknown+' of '+bl.n+' unrecognised at first sight</span>' : '—', '<p class="why">“I know this” takes a building out of Placement and Independence.</p>');
+  // slow burn
+  var grew = m.slow.filter(function(s){return s.d>=1&&m.revealed[s.pid]}).sort(function(a,b){return b.d-a.d});
+  var faded = m.slow.filter(function(s){return s.d<=-1&&m.revealed[s.pid]}).sort(function(a,b){return a.d-b.d});
+  var sl = function(a){return a.slice(0,6).map(function(s){return '<li><span class="nm">'+esc(L.byId[s.pid].name)+'</span><span class="num small mute">'+DC.fmtPulse(s.blind)+' → '+DC.fmtPulse(s.still)+'</span></li>'}).join('')};
+  var slow = (grew.length||faded.length) ? (grew.length?'<p class="small mute" style="margin:8px 0 0">Grew on you in the quiet look</p><ul class="canon">'+sl(grew)+'</ul>':'')+(faded.length?'<p class="small mute" style="margin:8px 0 0">Cooled on a longer look</p><ul class="canon">'+sl(faded)+'</ul>':'')
+    : '<p class="mute">Buildings whose Pulse moves during the quiet look show up here.</p>';
+  // exposure
+  var ex = m.exposure, bars = function(obj, names){var keys=Object.keys(obj).sort(function(a,b){return obj[b]-obj[a]}),max=Math.max.apply(null,[1].concat(keys.map(function(k){return obj[k]})));
+    return '<div class="bars">'+keys.map(function(k){return '<span>'+esc((names&&names[k])||k)+'</span><div><i style="width:'+(obj[k]/max*100)+'%"></i></div><span class="num">'+obj[k]+'</span>'}).join('')+'</div>'};
+  var exposure = ex.n ? '<p class="small mute">'+ex.n+' buildings shown so far, '+ex.ca+' Canadian. Liking grows with exposure, so read your taste against this.</p>'+bars(ex.region, DC.REGION_NAME)+'<div style="height:12px"></div>'+bars(ex.era) : '<p class="mute">Nothing shown yet.</p>';
+  var lenses = Object.keys(DC.LENSES).filter(function(k){return m.lensCount[k]}).length ? bars(Object.keys(DC.LENSES).reduce(function(o,k){o[k]=m.lensCount[k]||0;return o},{}), DC.LENSES) : '<p class="mute">The lenses you name appear here.</p>';
+  var a = m.articulation;
+  app.innerHTML = '<div class="pad"><p class="label">Your taste · '+esc(DC.MONTHS[+DC.gameDay().slice(5,7)-1])+' '+DC.gameDay().slice(0,4)+'</p><h1 class="display">What you seem to like</h1>'+
+    '<p class="mute">Descriptions of your own answers, against your own past. No grades: only Placement has a right answer.</p>'+
+    statement+
+    '<div class="sig"><p class="label">Where you lean · from '+m.axesN+' looks and pairs</p>'+axes+'</div>'+
+    '<div class="sig"><p class="label">Your canon · shrunk mean Pulse, with n</p>'+canonHtml+'</div>'+
+    signals+
+    '<div class="sig"><p class="label">Slow burn</p>'+slow+'</div>'+
+    '<div class="sig"><p class="label">Lenses you name</p>'+lenses+'<p class="why">Words: '+a.chips+' opposites picked, '+a.own+' glossary words in your own writing, '+a.withText+' whys with words.</p></div>'+
+    '<div class="sig"><p class="label">What this game has shown you</p>'+exposure+'</div>'+
+    DC.observationsHtml()+
+    DC.backupLine()+
+    '</div>';
+};
+DC.observationsHtml = function(){
+  var obs = DC.allInsights(DC.gameDay()).filter(function(o){return o.kind!=='early'||DC.M.n.days<14}).slice(0,6);
+  if(!obs.length) return '';
+  return '<div class="sig"><p class="label">Observations</p><ul class="journal">'+obs.map(function(o){
+    var refs=(o.refs||[]).map(function(id){return DC.ix.byId[id]}).filter(Boolean).slice(-8);
+    return '<li><p class="t">'+esc(o.text)+'</p>'+(refs.length?'<details class="more small"><summary>Why does the app think this?</summary><ul class="journal">'+refs.map(DC.describeEvent).join('')+'</ul></details>':'')+'</li>'}).join('')+'</ul></div>';
+};
+DC.backupLine = function(){
+  var meta = DC.store.meta, n = DC.store.events.length, last = meta.lastExport;
+  var days = last ? Math.floor((DC.now()-new Date(last))/864e5) : null;
+  var newer = n - (meta.lastExportN||0);
+  var txt = last ? 'Last backup '+(days===0?'today':days+' day'+(days===1?'':'s')+' ago')+'.' : 'Not backed up yet.';
+  var nudge = (!last && n>50) || (days>14 && newer>50);
+  return '<div class="sig"><p class="label">Backup</p><p class="'+(nudge?'':'mute')+'">'+txt+' <button class="link" data-tab="settings">Back up</button></p></div>';
+};
+DC.act.stmtedit = function(){DC.T.taste={edit:true};DC.render()};
+DC.act.stmtdraft = function(){DC.T.taste.text=DC.statementDraft(DC.M, DC.lib);DC.render()};
+DC.act.stmtsave = function(){var t=document.querySelector('[data-in=stmt]');if(t&&t.value.trim()){DC.log('statement',{text:t.value.trim()});DC.save()}DC.T.taste={};DC.render()};
+
+// ------------------------------------------------------------------ Notebook
+DC.renderNotebook = function(app){
+  var nb = DC.T.notebook, m = DC.M;
+  var seg = '<div class="seg" role="group">'+[['journal','Journal'],['words','Words']].map(function(s){return '<button data-act="nbseg" data-v="'+s[0]+'" aria-pressed="'+(nb.seg===s[0])+'">'+s[1]+'</button>'}).join('')+'</div>';
+  var body = nb.seg==='words' ? DC.wordsHtml(m) : DC.journalHtml(m, nb.lens);
+  app.innerHTML = '<div class="pad"><p class="label">Notebook</p><h1 class="display" style="margin-bottom:14px">In your words</h1>'+seg+body+'</div>';
+};
+DC.journalHtml = function(m, lens){
+  var L = DC.lib, items = [];
+  var nm = function(e){var pid=e.pid||(e.view&&L.pidOf[e.view]);return pid?DC.ui.pname(pid, m):''};
+  DC.store.events.forEach(function(e){
+    var head = DC.fmtDay(e.day), body = '', lenses = [];
+    if(e.k==='why'){ if(!(e.text||(e.lenses&&e.lenses.length)||e.cantSay)) return; lenses=e.lenses||[];
+      var terms=(e.terms||[]).map(function(t){var g=DC.glossary().term[t];return g?g.t.term:null}).filter(Boolean);
+      body = (lenses.length?'<p class="small mute">'+lenses.map(function(l){return DC.LENSES[l]}).join(', ')+(terms.length?' · '+esc(terms.join(', ')):'')+'</p>':'')+(e.text?'<p class="t">“'+esc(e.text)+'”</p>':'')+(e.cantSay?'<p class="small mute">Couldn’t say yet.</p>':'');
+      var r=m.byPid[e.pid||L.pidOf[e.view]]; head += ' · '+esc(nm(e))+(r&&r.blind?' · '+DC.fmtPulse(r.blind.p)+(r.reveal?' → '+DC.fmtPulse(r.reveal.p):''):''); }
+    else if(e.k==='essence'&&e.text){ head+=' · six words · '+esc(nm(e)); body='<p class="t">'+esc(e.text)+'</p>'; }
+    else if(e.k==='revisit'){ head+=' · then & now · '+esc(nm(e)); body='<p class="small mute">'+esc(e.change||'')+'</p>'+(e.text?'<p class="t">'+esc(e.text)+'</p>':''); }
+    else if(e.k==='subtract'&&(e.text||e.move)){ head+=' · subtract · '+esc(nm(e)); body='<p class="t">'+esc(e.move||e.text)+'</p>'; }
+    else if(e.k==='steal'&&e.text){ head+=' · steal · '+esc(nm(e)); body='<p class="t">'+esc(e.text)+'</p>'; }
+    else if(e.k==='correct'){ head+=' · your correction · '+esc(e.pid?DC.ui.pname(e.pid,m):''); body='<p class="t">'+esc(e.text)+'</p>'; }
+    else if(e.k==='pair'&&(e.text||e.lens)&&e.cls!=='sort'){ lenses=e.lens?[e.lens]:[];
+      var w=e.win?(L.pidOf[e.win]||e.win):null, lo=e.win?(e.win===e.a?e.b:e.a):null;
+      head+=' · pair'+(w?' · '+esc(DC.ui.pname(w,m))+' over '+esc(DC.ui.pname(L.pidOf[lo]||lo,m)):'');
+      body=(e.lens?'<p class="small mute">tipped by '+DC.LENSES[e.lens]+'</p>':'')+(e.text?'<p class="t">“'+esc(e.text)+'”</p>':''); }
+    else if(e.k==='statement'){ head+=' · statement'; body='<p class="t" style="white-space:pre-line">'+esc(e.text)+'</p>'; }
+    else if(e.k==='study'&&e.answer){ head+=' · '+(e.mode==='drawing'?'drawing read':'study')+' · '+esc(e.pid?DC.ui.pname(e.pid,m):nm(e)); body='<p class="t">'+esc(e.answer)+'</p>'; }
+    else return;
+    if(lens && lenses.indexOf(lens)<0) return;
+    items.push('<li><p class="label">'+head+'</p>'+body+'</li>');
+  });
+  var filt = '<div class="chips" style="margin-bottom:8px">'+[['','All']].concat(Object.keys(DC.LENSES).map(function(k){return [k, DC.LENSES[k]]})).map(function(x){
+    return '<button class="chip sm'+((lens||'')===x[0]?' on':'')+'" data-act="nblens" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
+  return filt+(items.length?'<ul class="journal">'+items.reverse().join('')+'</ul>':'<p class="mute">Your whys, six-word essences and notes collect here.</p>')+
+    (items.length?'<div class="row end"><span></span><button class="btn ghost" data-act="copyjournal">Copy as text</button></div>':'');
+};
+DC.wordsHtml = function(m){
+  var g = DC.glossary(), used = m.termCount, own = {};
+  m.whys.forEach(function(e){(e.textTerms||[]).forEach(function(t){own[t]=(own[t]||0)+1})});
+  var byLens = {};
+  g.pairs.forEach(function(p){(byLens[p.lens]=byLens[p.lens]||[]).push(p)});
+  var out = g.builtIn ? '<p class="small mute">A starter set of opposites; the full glossary arrives with the next build.</p>' : '<p class="small mute">'+g.pairs.length+' pairs of opposites. Neither end is the good one. Counts: picked as a chip · used in your own words.</p>';
+  Object.keys(DC.LENSES).forEach(function(l){
+    if(!byLens[l]) return;
+    out += '<p class="label" style="margin-top:18px">'+DC.LENS_LONG[l]+'</p>'+byLens[l].map(function(p){
+      var cnt = function(t){var a=used[t.id]||0,b=own[t.id]||0;return a||b?' <span class="num small mute">'+a+' · '+b+'</span>':''};
+      var anchors = DC.anchors(p.a.id, m).concat(DC.anchors(p.b.id, m)).filter(function(v,i,arr){return arr.indexOf(v)===i}).slice(0,4);
+      return '<div class="term"><div class="pairline">'+esc(p.a.term)+cnt(p.a)+' <span class="mute">◂ ▸</span> '+esc(p.b.term)+cnt(p.b)+'</div>'+
+        '<div class="defs"><span>'+esc(p.a.def||'')+'</span><span>'+esc(p.b.def||'')+'</span></div>'+
+        (p.note?'<p class="small" style="margin:6px 0 0">'+esc(p.note)+'</p>':'')+
+        (anchors.length?'<div class="thumbs">'+anchors.map(function(v){return DC.ui.img(v,{lazy:true})}).join('')+'</div>':'')+
+        (p.src?'<p class="small mute" style="margin:4px 0 0">'+esc(p.src)+'</p>':'')+'</div>';
+    }).join('');
+  });
+  return out;
+};
+DC.act.nbseg = function(v){DC.T.notebook.seg=v;DC.render()};
+DC.act.nblens = function(v){DC.T.notebook.lens=v||null;DC.render()};
+DC.act.copyjournal = function(){
+  var el=document.querySelector('.journal');var t=el?el.innerText:'';
+  try{navigator.clipboard.writeText(t).then(function(){DC.toast('Copied.')},function(){DC.toast('Copy was blocked by the browser.')})}catch(e){DC.toast('Copy was blocked by the browser.')}
+};
+
+// ------------------------------------------------------------------ Settings
+DC.renderSettings = function(app){
+  var s = DC.store.settings, se = DC.T.settings, meta = DC.store.meta;
+  var where = BUILD.phone ? 'the single-file version' : (DC.standalone() ? 'the Home Screen app' : 'this browser tab');
+  app.innerHTML = '<div class="pad"><p class="label">Settings</p><h1 class="display" style="margin-bottom:6px">Settings</h1>'+
+    '<div class="sig"><p class="label">Theme</p>'+DC.ui.chips('theme',[['auto','Follow system'],['light','Light'],['dark','Dark']], s.theme)+'</div>'+
+    '<div class="sig"><p class="label">Quiet look</p>'+DC.ui.chips('quietlen',[['10','10 s'],['15','15 s'],['20','20 s'],['30','30 s']], String(s.quiet))+'<p class="why">You can tap to go on after 8 seconds.</p></div>'+
+    '<div class="sig"><p class="label">Backup and sync</p><p class="small">Your answers live only in '+where+' ('+DC.store.events.length+' events). Export a backup now and then; import merges backups from other devices without duplicates. A Daily crit v2/v3 dump also imports.</p>'+
+      '<div class="row" style="margin-top:8px"><button class="btn" data-act="export">Export backup</button><button class="btn ghost" data-act="importfile">Import a file</button><button class="btn ghost" data-act="importpaste">Paste</button></div>'+
+      '<input type="file" id="importfile" accept="application/json,.json,text/plain" class="sr" aria-hidden="true" tabindex="-1">'+
+      (se.paste?'<textarea class="field" data-in="paste" style="margin-top:10px" placeholder="Paste a backup here"></textarea><div class="row end"><span></span><button class="btn" data-act="importgo">Import</button></div>':'')+
+      (se.msg?'<p class="small" style="margin-top:8px">'+esc(se.msg)+'</p>':'')+
+      (se.exportText?'<textarea class="field small" readonly style="margin-top:10px;min-height:120px">'+esc(se.exportText)+'</textarea><p class="why">Select all and copy this text somewhere safe.</p>':'')+
+      '<p class="why">'+(meta.lastExport?'Last export '+esc(meta.lastExport.slice(0,10))+'. ':'')+(meta.persisted?'The browser has agreed to keep this data.':'')+'</p></div>'+
+    (!BUILD.phone&&!DC.standalone()?'<div class="sig"><p class="label">Install</p><p class="small">On iPhone: Share → Add to Home Screen. The Home Screen app keeps its own data, separate from Safari, and Safari may clear sites you haven’t visited for a week. Choose one place to play and use Export / Import to move between them.</p></div>':'')+
+    '<div class="sig"><p class="label">Start over</p><p class="small mute">Deletes every answer in '+where+'. Export first.</p>'+
+      (se.reset?'<p class="small">Type <b>reset</b> to confirm.</p><input class="field" data-in="reset" autocomplete="off"><div class="row end"><button class="link" data-act="resetcancel">Cancel</button><button class="btn" data-act="resetgo">Delete everything</button></div>':'<button class="btn ghost" data-act="reset">Reset…</button>')+'</div>'+
+    '<div class="sig"><p class="label">About</p><p class="small mute">Daily crit '+esc(BUILD.v)+', built '+esc(BUILD.built)+', '+DC.lib.all.length+' buildings. Readings are drafted by Claude; flag anything wrong.</p>'+
+      '<details class="more"><summary>Photo credits (names the buildings)</summary><ul class="journal small">'+DC.lib.all.map(function(p){return p.views.map(function(v){return '<li>'+esc(p.name)+(v.caption?': '+esc(v.caption):'')+DC.ui.credit(v.vid)+'</li>'}).join('')}).join('')+'</ul></details></div>'+
+    '</div>';
+  var f = document.getElementById('importfile');
+  if(f) f.onchange = function(){var file=f.files&&f.files[0];if(!file)return;var rd=new FileReader();rd.onload=function(){DC.doImport(String(rd.result))};rd.readAsText(file)};
+};
+DC.doImport = function(text){
+  var se = DC.T.settings;
+  try{var r = DC.importText(text); se.msg = 'Added '+r.added+' events from '+r.kind+' ('+r.from+'); '+r.dup+' already here'+(r.bad?', '+r.bad+' unreadable':'')+'.'; se.paste=false;}
+  catch(e){se.msg = 'Couldn’t import: '+(e.message||e);}
+  DC.M = DC.model(DC.store.events, DC.lib); DC.render();
+};
+DC.act.theme = function(v){DC.store.settings.theme=v;DC.save();DC.applyTheme();DC.render()};
+DC.act.quietlen = function(v){DC.store.settings.quiet=+v;DC.save();DC.render()};
+DC.act.export = function(){
+  DC.exportData().then(function(how){
+    var se=DC.T.settings;
+    se.msg = {shared:'Shared.', downloaded:'Downloaded.', copied:'Copied to the clipboard. Paste it somewhere safe.', cancelled:'Cancelled.'}[how] || 'Your browser blocked sharing, downloading and copying. Copy the text below.';
+    if(how==='shown') se.exportText = DC.exportText();
+    if(DC.tab!=='settings') DC.tab='settings';
+    DC.render();
+  });
+};
+DC.act.importfile = function(){var f=document.getElementById('importfile');if(f)f.click()};
+DC.act.importpaste = function(){DC.T.settings.paste=true;DC.render()};
+DC.act.importgo = function(){var t=document.querySelector('[data-in=paste]');if(t)DC.doImport(t.value)};
+DC.act.reset = function(){DC.T.settings.reset=true;DC.render()};
+DC.act.resetcancel = function(){DC.T.settings.reset=false;DC.render()};
+DC.act.resetgo = function(){
+  var t=document.querySelector('[data-in=reset]');if(!t||t.value.trim().toLowerCase()!=='reset')return;
+  DC.resetAll();DC.clearSession();DC.T.settings={msg:'Everything was deleted.'};DC.M=DC.model(DC.store.events,DC.lib);DC.S=null;DC.ensureSession();DC.render();
+};
