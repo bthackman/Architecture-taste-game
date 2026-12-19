@@ -1,6 +1,6 @@
 # Handoff: taste game redesign
 
-Updated: 2026-12-19 12:10 (America/Edmonton). Read this first if you are picking the work up.
+Updated: 2026-12-19 12:45 (America/Edmonton). Read this first if you are picking the work up.
 
 ## Goal
 Benjamin asked (2026-12-19) for a research-led redesign of the Daily crit game, with these agents:
@@ -23,9 +23,10 @@ Standing choices from Benjamin:
 |---|---|---|
 | Repo set up | done | this repo |
 | Research 1, 2, 4 | done | research/1-rubin.md, 2-library.md/.json (124 candidates), 4-academic.md |
-| Game design (3) | running | research/game-design.md |
-| Plan + review | not started | PLAN.md |
-| Build + review | not started | |
+| Game design (3) | done | research/3-game-design.md | research/game-design.md |
+| Spec review + plan | done | research/5-review.md (build with changes), PLAN.md (authoritative) |
+| Build (engine, library, vocabulary agents in parallel) | running | src/app, src/library, src/glossary.json |
+| Build review + fixes | not started | |
 
 ## Next step
-Game-design agent is reading research/ and writing research/3-game-design.md. Then the orchestrator writes PLAN.md and has it reviewed by an independent critic agent.
+Three build agents are running per PLAN.md 'Work split'. When they finish, run build.py, have an independent agent review the build, fix, push, and update README/HANDOFF.
