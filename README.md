@@ -2,7 +2,7 @@
 
 A personal browser game for developing architectural taste. Each short daily session (about 3 minutes) shows real precedents blind, asks for a reading through eight lenses (form, order, space, light, tectonics, site, use, atmosphere), then reveals the building, its "in this photo / beyond the frame" reading, and re-rating. It also has preference pairs with commentary, technical rounds (sections, structure, daylight), taste axes and a journal. Taste is treated as personal: there are no "correct" picks on preference rounds.
 
-> **Keep this repository private.** Many images come from architects' websites and magazines and are used for private study only. Do not make the repo public or turn on public GitHub Pages without removing those images first. See [CREDITS.md](CREDITS.md).
+> Many images come from architects' websites and magazines and are used here for personal study. Each one is credited in [CREDITS.md](CREDITS.md).
 
 ## Layout
 
