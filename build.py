@@ -20,7 +20,7 @@ G = os.path.dirname(os.path.abspath(__file__)) + '/'
 S, LIB, RAW, IMG = G + 'src/', G + 'src/library/', G + 'raw/', G + 'img/'
 MAN = IMG + 'manifest.json'
 WEB_PX, WEB_Q, PHONE_PX, PHONE_Q = 1400, 80, 900, 62
-PHONE_ALT_PX, PHONE_ALT_Q = 720, 55   # alternate views (the gallery, the sort and pairs)
+PHONE_ALT_PX, PHONE_ALT_Q = 600, 50   # alternate views (the gallery, the sort and pairs)
 PHONE_MAX_VIEWS = 4                   # per building, hero included
 PHONE_BUDGET = 14_000_000             # bytes; alternates are dropped (lowest priority first) to stay under
 # Which alternates a building's phone gallery keeps (lower first), and the order they are dropped
@@ -515,7 +515,7 @@ def phone_selection(lib, man):
             imgs[v['vid']] = (phone_uri(v['vid'], man, PHONE_ALT_PX, PHONE_ALT_Q), man[v['vid']]['w'], man[v['vid']]['h'])
             n_keep = len(keep)
             alts.append(dict(vid=v['vid'], pid=p['id'], type=v['type'],
-                             key=(v is guard, PHONE_DROP_TIER.get(v['type'], 0), v['vid'] in mv, -n_keep, v.get('photoQ') or 2, v['vid'])))
+                             key=(v is guard, v['vid'] in mv, PHONE_DROP_TIER.get(v['type'], 0), -n_keep, v.get('photoQ') or 2, v['vid'])))
     alts.sort(key=lambda a: a['key'])
     return imgs, alts, [dict(vid=v['vid'], type=v['type'], cap=True) for v in capped]
 
