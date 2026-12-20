@@ -120,3 +120,190 @@ DC.anchors = function(termId, m){
   });
   return out;
 };
+
+// ------------------------------------------------------------------ view gallery
+// A swipeable strip of a precedent's views (hero or read view first), used after the gut check
+// (Why, the twist, Place it, the Reveal) and in Study. Before the reveal it is blind: hashed image
+// names and alt_blind only, no captions and no credits (credits often name the architect, and their
+// links name the building). The HTML depends only on (key, vids, blind, options), never on which
+// slide is showing, so DC.paint keeps it (and its scroll position) across chip taps; the current
+// slide is restored after a full repaint by DC.ui.galInit, from DC.ui.galGet(key).
+DC.ui.galViews = function(p, first){
+  var out = [first].filter(function(v){return v && DC.lib.view[v]});
+  (p.views||[]).forEach(function(v){if(out.indexOf(v.vid)<0 && DC.lib.view[v.vid]) out.push(v.vid)});
+  return out;
+};
+// o: {key, blind, h ('short' | 'shorter' | 'tall'), cap (captions + credits, only when not blind),
+//     imgStyle(vid) -> {cls, style}, noopen, attrs}
+DC.ui.gallery = function(vids, o){
+  o = o || {};
+  var blind = !!o.blind, n = vids.length;
+  var slides = vids.map(function(vid, i){
+    var v = DC.lib.view[vid] || {}, st = o.imgStyle ? o.imgStyle(vid) || {} : {};
+    var cap = (!blind && o.cap) ? '<figcaption>'+(v.caption?'<b>'+esc(v.caption)+'</b> ':'')+DC.ui.credit(vid).replace(/^<div class="credit">|<\/div>$/g,'')+'</figcaption>' : '';
+    return '<figure class="gal-slide" data-vid="'+esc(vid)+'"><div class="gal-img'+(o.noopen?'':' pressable')+'"'+(o.noopen?'':' data-act="galopen" data-v="'+i+'" role="button" tabindex="0" aria-label="Photo '+(i+1)+' of '+n+', open full screen"')+'>'+
+      DC.ui.img(vid, {blind:blind, cls:st.cls, style:st.style, lazy:o.lazy&&i>0})+'</div>'+cap+'</figure>';
+  }).join('');
+  var dots = '';
+  for(var i=0;i<n;i++) dots += '<i'+(i===0?' class="on"':'')+'></i>';
+  var pill = n>1 ? '<div class="gal-pill" aria-hidden="true"><span class="gal-n">1/'+n+'</span><span class="gal-dots">'+dots+'</span></div>' : '';
+  return '<div class="gal gal-'+(o.h||'short')+'" data-gal="'+esc(o.key||'g')+'" data-blind="'+(blind?1:0)+'"'+(o.attrs||'')+'>'+
+    '<div class="gal-track" aria-label="'+(n>1?n+' photos, swipe for more':'Photo')+'">'+slides+'</div>'+pill+'</div>';
+};
+// Which view a gallery shows: the daily read keeps it in the session, Study in its tab state.
+DC.ui.galGet = function(key){
+  if(key==='read') return DC.S && DC.S.cur && DC.S.cur.gv;
+  if(key==='study') return DC.T && DC.T.study && DC.T.study.gv;
+  return (DC.tmp.gal||{})[key];
+};
+DC.ui.galSet = function(key, vid){
+  if(key==='read'){ if(DC.S && DC.S.cur) DC.S.cur.gv = vid; }
+  else if(key==='study'){ if(DC.T && DC.T.study) DC.T.study.gv = vid; }
+  else (DC.tmp.gal = DC.tmp.gal || {})[key] = vid;
+};
+DC.ui.galIndex = function(g){
+  var t = g.querySelector('.gal-track'); if(!t || !t.clientWidth) return 0;
+  return Math.max(0, Math.min(t.children.length-1, Math.round(t.scrollLeft / t.clientWidth)));
+};
+DC.ui.galPill = function(g, i){
+  var n = g.querySelector('.gal-n'), d = g.querySelectorAll('.gal-dots i'), t = g.querySelector('.gal-track');
+  if(n) n.textContent = (i+1)+'/'+t.children.length;
+  Array.prototype.forEach.call(d, function(x, j){x.className = j===i ? 'on' : ''});
+};
+// After a paint: show the remembered slide (instantly) and sync the counter.
+DC.ui.galInit = function(root){
+  Array.prototype.forEach.call((root||document).querySelectorAll('.gal'), function(g){
+    var t = g.querySelector('.gal-track'), vid = DC.ui.galGet(g.getAttribute('data-gal')), i = 0;
+    Array.prototype.forEach.call(t.children, function(s, j){if(s.getAttribute('data-vid')===vid) i = j});
+    if(DC.ui.galIndex(g)!==i) t.scrollLeft = i * t.clientWidth;
+    DC.ui.galPill(g, i);
+  });
+};
+// Jump a gallery to a view (e.g. the Subtract move just chosen).
+DC.ui.galGo = function(key, vid){
+  if(!vid) return;
+  DC.ui.galSet(key, vid);
+  var g = document.querySelector('.gal[data-gal="'+key+'"]'); if(!g) return;
+  var t = g.querySelector('.gal-track'), i = -1;
+  Array.prototype.forEach.call(t.children, function(s, j){if(s.getAttribute('data-vid')===vid) i = j});
+  if(i<0) return;
+  try{ t.scrollTo({left:i*t.clientWidth, behavior:DC.reducedMotion&&DC.reducedMotion()?'auto':'smooth'}) }catch(e){ t.scrollLeft = i*t.clientWidth }
+  DC.ui.galPill(g, i);
+};
+DC.ui.galStep = function(g, d){
+  var t = g.querySelector('.gal-track'), i = Math.max(0, Math.min(t.children.length-1, DC.ui.galIndex(g)+d));
+  DC.ui.galGo(g.getAttribute('data-gal'), t.children[i].getAttribute('data-vid'));
+};
+// Scroll handler (bound once in main.js, capture phase): counter now, state when the swipe settles.
+DC.ui.galScroll = function(ev){
+  var t = ev.target; if(!t || !t.classList || !t.classList.contains('gal-track')) return;
+  var g = t.parentNode, i = DC.ui.galIndex(g);
+  DC.ui.galPill(g, i);
+  clearTimeout(t.__settle);
+  t.__settle = setTimeout(function(){
+    var key = g.getAttribute('data-gal'), vid = t.children[DC.ui.galIndex(g)].getAttribute('data-vid');
+    if(DC.ui.galGet(key)===vid) return;
+    DC.ui.galSet(key, vid);
+    if(DC.onGalChange) DC.onGalChange(key, vid);
+  }, 140);
+};
+
+// Full-screen viewer: the gallery's own slides, with swipe, pinch and pan (double-tap toggles a
+// 2.5x zoom). It sits outside #app, so painting the screen never touches it.
+DC.ui.viewerOpen = function(g, start){
+  DC.ui.viewerClose(true);
+  var blind = g.getAttribute('data-blind')==='1', key = g.getAttribute('data-gal');
+  var slides = Array.prototype.map.call(g.querySelectorAll('.gal-slide'), function(s){
+    var im = s.querySelector('img'), c = im.cloneNode(false), fc = s.querySelector('figcaption');
+    c.removeAttribute('style'); c.className = '';
+    var d = document.createElement('div'); d.className = 'vw-slide'; d.setAttribute('data-vid', s.getAttribute('data-vid'));
+    d.appendChild(c);
+    if(!blind && fc){var cap = document.createElement('div'); cap.className = 'vw-cap'; cap.innerHTML = fc.innerHTML; d.appendChild(cap)}
+    return d;
+  });
+  var v = document.createElement('div');
+  v.className = 'viewer'; v.setAttribute('role','dialog'); v.setAttribute('aria-modal','true'); v.setAttribute('aria-label','Photos, full screen');
+  v.innerHTML = '<div class="vw-track"></div><div class="vw-top"><span class="vw-n"></span><button type="button" class="vw-x" aria-label="Close">&#x2715;&#xFE0E;</button></div>';
+  var tr = v.querySelector('.vw-track');
+  slides.forEach(function(s){tr.appendChild(s)});
+  document.body.appendChild(v);
+  document.documentElement.classList.add('vw-open');
+  var W = function(){return tr.clientWidth||1};
+  var idx = function(){return Math.max(0, Math.min(slides.length-1, Math.round(tr.scrollLeft/W())))};
+  var z = {s:1, x:0, y:0};
+  var cur = function(){return slides[idx()].querySelector('img')};
+  var apply = function(){
+    var im = cur(); if(!im) return;
+    if(z.s<=1.01){z.s=1; z.x=0; z.y=0}
+    var mx = Math.max(0, (im.offsetWidth*z.s - W())/2), my = Math.max(0, (im.offsetHeight*z.s - tr.clientHeight)/2);
+    z.x = Math.max(-mx, Math.min(mx, z.x)); z.y = Math.max(-my, Math.min(my, z.y));
+    im.style.transform = z.s===1 ? '' : 'translate('+z.x+'px,'+z.y+'px) scale('+z.s+')';
+    v.classList.toggle('zoomed', z.s>1);
+  };
+  var reset = function(){var im=cur(); if(im) im.style.transform=''; z={s:1,x:0,y:0}; v.classList.remove('zoomed')};
+  var count = function(){v.querySelector('.vw-n').textContent = slides.length>1 ? (idx()+1)+' / '+slides.length : ''};
+  tr.scrollLeft = start*W(); count();
+  var last = start;
+  tr.addEventListener('scroll', function(){var i=idx(); if(i!==last){Array.prototype.forEach.call(tr.querySelectorAll('img'), function(im){im.style.transform=''}); z={s:1,x:0,y:0}; v.classList.remove('zoomed'); last=i} count()});
+  var zoomAt = function(s, px, py){
+    var r = slides[idx()].getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height/2;
+    var k = s / z.s; z.x = (px - cx) - k*(px - cx - z.x); z.y = (py - cy) - k*(py - cy - z.y); z.s = s; apply();
+  };
+  // touch: pinch to zoom, one finger pans when zoomed, double-tap toggles
+  var P = null, lastTap = 0;
+  var dist = function(t){return Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY)};
+  var mid = function(t){return {x:(t[0].clientX+t[1].clientX)/2, y:(t[0].clientY+t[1].clientY)/2}};
+  tr.addEventListener('touchstart', function(e){
+    if(e.touches.length===2){P = {pinch:true, d0:dist(e.touches), s0:z.s, m0:mid(e.touches), x0:z.x, y0:z.y}; e.preventDefault()}
+    else if(e.touches.length===1 && z.s>1){P = {pan:true, sx:e.touches[0].clientX, sy:e.touches[0].clientY, x0:z.x, y0:z.y}}
+  }, {passive:false});
+  tr.addEventListener('touchmove', function(e){
+    if(!P) return;
+    if(P.pinch && e.touches.length===2){
+      e.preventDefault();
+      var s = Math.max(1, Math.min(5, P.s0 * dist(e.touches)/P.d0)), m = mid(e.touches);
+      var r = slides[idx()].getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height/2, k = s/P.s0;
+      z.s = s; z.x = (m.x - cx) - k*(P.m0.x - cx - P.x0); z.y = (m.y - cy) - k*(P.m0.y - cy - P.y0); apply();
+    } else if(P.pan && e.touches.length===1){
+      e.preventDefault(); z.x = P.x0 + e.touches[0].clientX - P.sx; z.y = P.y0 + e.touches[0].clientY - P.sy; apply();
+    }
+  }, {passive:false});
+  tr.addEventListener('touchend', function(e){
+    if(e.touches.length===0){
+      if(P && P.pinch && z.s<1.1) reset();
+      var t = e.changedTouches[0], now = Date.now();
+      if(!P || !P.pinch){
+        if(now-lastTap<300){ if(z.s>1) reset(); else zoomAt(2.5, t.clientX, t.clientY); lastTap = 0; e.preventDefault(); }
+        else lastTap = now;
+      }
+      P = null;
+    } else if(e.touches.length===1 && z.s>1) P = {pan:true, sx:e.touches[0].clientX, sy:e.touches[0].clientY, x0:z.x, y0:z.y};
+  });
+  v.addEventListener('gesturestart', function(e){e.preventDefault()});
+  // mouse / trackpad: double-click toggles, ctrl+wheel (trackpad pinch) zooms, drag pans
+  var touched = function(){return Date.now()-lastTap<600};
+  tr.addEventListener('dblclick', function(e){if(touched())return; if(z.s>1) reset(); else zoomAt(2.5, e.clientX, e.clientY)});
+  tr.addEventListener('wheel', function(e){if(!e.ctrlKey)return; e.preventDefault(); zoomAt(Math.max(1, Math.min(5, z.s*Math.exp(-e.deltaY/100))), e.clientX, e.clientY)}, {passive:false});
+  var drag = null;
+  tr.addEventListener('mousedown', function(e){if(z.s>1){drag={sx:e.clientX, sy:e.clientY, x0:z.x, y0:z.y}; e.preventDefault()}});
+  window.addEventListener('mousemove', DC.tmp.vwMove = function(e){if(drag){z.x=drag.x0+e.clientX-drag.sx; z.y=drag.y0+e.clientY-drag.sy; apply()}});
+  window.addEventListener('mouseup', DC.tmp.vwUp = function(){drag=null});
+  v.querySelector('.vw-x').addEventListener('click', function(){DC.ui.viewerClose()});
+  DC.tmp.viewer = {el:v, key:key, idx:idx, step:function(d){reset(); tr.scrollLeft = Math.max(0, Math.min(slides.length-1, idx()+d))*W(); count()}};
+  try{v.querySelector('.vw-x').focus({preventScroll:true})}catch(e){}
+};
+// Closing hands the slide being looked at back to the gallery.
+DC.ui.viewerClose = function(quiet){
+  var V = DC.tmp.viewer; if(!V) return;
+  var vid = null; try{ vid = V.el.querySelectorAll('.vw-slide')[V.idx()].getAttribute('data-vid') }catch(e){}
+  V.el.parentNode && V.el.parentNode.removeChild(V.el);
+  document.documentElement.classList.remove('vw-open');
+  window.removeEventListener('mousemove', DC.tmp.vwMove); window.removeEventListener('mouseup', DC.tmp.vwUp);
+  DC.tmp.viewer = null;
+  if(quiet || !vid) return;
+  var prev = DC.ui.galGet(V.key);
+  DC.ui.galGo(V.key, vid);
+  var g = document.querySelector('.gal[data-gal="'+V.key+'"]');
+  if(g){var t=g.querySelector('.gal-track'); t.scrollLeft = DC.ui.galIndex(g)*t.clientWidth; Array.prototype.forEach.call(t.children, function(s,j){if(s.getAttribute('data-vid')===vid) t.scrollLeft = j*t.clientWidth})}
+  if(prev!==vid && DC.onGalChange) DC.onGalChange(V.key, vid);
+};

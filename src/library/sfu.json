@@ -29,7 +29,7 @@
     ["order", "The Academic Quadrangle and the covered central mall act as the campus’s rooms, with everything else threaded along them."],
     ["atmos", "Austere and calm. Some find it monastic and serene, others find it bleak in grey weather."]
   ],
-  "subtract": {"moves": ["The covered central mall", "The glass space-frame roof", "The raised quadrangle", "The exposed-aggregate piers"]},
+  "subtract": {"moves": ["The covered central mall", "The glass space-frame roof", "The raised quadrangle", "The exposed-aggregate piers"], "moveViews": ["sfu", null, "sfu_4", "sfu"]},
   "sources": [
     {"label": "Wikipedia: Simon Fraser University", "url": "https://en.wikipedia.org/wiki/Simon_Fraser_University", "kind": "reference"}
   ],

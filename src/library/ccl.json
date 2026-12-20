@@ -34,7 +34,7 @@
     ["light", "A central atrium brings daylight down through all levels to the entrance."],
     ["site", "The CTrain line curves into a tunnel beneath the building; clearing it shaped the lifted, lens-shaped plan."]
   ],
-  "subtract": {"moves": ["The cedar arch entrance", "The hexagonal facade pattern", "The bridge over the rail", "The central skylit atrium"]},
+  "subtract": {"moves": ["The cedar arch entrance", "The hexagonal facade pattern", "The bridge over the rail", "The central skylit atrium"], "moveViews": ["ccl_4", "ccl", "ccl_5", "ccl_6"]},
   "sources": [
     {"label": "Canadian Architect: Cultivating connection at the Calgary Central Library", "url": "https://www.canadianarchitect.com/editorial-cultivating-connection-at-the-calgary-central-library/", "kind": "magazine"},
     {"label": "Snøhetta: Calgary Central Library", "url": "https://snohetta.com/projects/calgary-central-library", "kind": "architect"}

@@ -29,7 +29,7 @@
     ["light", "Over the ruins, the perforated brick turns daylight into a soft, speckled haze."],
     ["order", "Extreme restraint: one material, few openings, rooms of different heights and light."]
   ],
-  "subtract": {"moves": ["The perforated brick filter", "The walkway over the ruins", "The large picture windows", "The single grey brick"], "text": "The galleries carry no wall labels; visitors get a booklet instead, so objects and rooms are met without explanation.", "src": "https://www.kolumba.de/"},
+  "subtract": {"moves": ["The perforated brick filter", "The walkway over the ruins", "The large picture windows", "The single grey brick"], "text": "The galleries carry no wall labels; visitors get a booklet instead, so objects and rooms are met without explanation.", "src": "https://www.kolumba.de/", "moveViews": [null, null, "kolumba", "kolumba"]},
   "sources": [
     {"label": "Wikipedia: Kolumba", "url": "https://en.wikipedia.org/wiki/Kolumba", "kind": "reference"},
     {"label": "Kolumba (museum website)", "url": "https://www.kolumba.de/", "kind": "institution"}

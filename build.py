@@ -20,7 +20,15 @@ G = os.path.dirname(os.path.abspath(__file__)) + '/'
 S, LIB, RAW, IMG = G + 'src/', G + 'src/library/', G + 'raw/', G + 'img/'
 MAN = IMG + 'manifest.json'
 WEB_PX, WEB_Q, PHONE_PX, PHONE_Q = 1400, 80, 900, 62
-PHONE_ALT_PX, PHONE_ALT_Q = 640, 55   # one alternate photo per building, for the sort and pairs
+PHONE_ALT_PX, PHONE_ALT_Q = 720, 55   # alternate views (the gallery, the sort and pairs)
+PHONE_MAX_VIEWS = 4                   # per building, hero included
+PHONE_BUDGET = 14_000_000             # bytes; alternates are dropped (lowest priority first) to stay under
+# Which alternates a building's phone gallery keeps (lower first), and the order they are dropped
+# in when the file is over budget (lower dropped first): context, model, extra exteriors, drawings,
+# details, interiors.
+PHONE_KEEP_RANK = {'interior': 0, 'exterior': 1, 'detail': 1, 'plan': 2, 'section': 2, 'drawing': 2, 'model': 3, 'context': 4}
+PHONE_DROP_TIER = {'context': 0, 'model': 1, 'exterior': 2, 'plan': 3, 'section': 3, 'drawing': 3, 'detail': 4, 'interior': 5}
+PAIR_TYPES = {'exterior', 'interior', 'context'}
 
 LENSES = {'form', 'order', 'space', 'light', 'tectonics', 'site', 'use', 'atmos'}
 REGIONS = {'canada', 'usa', 'latam', 'europe', 'africa', 'mideast', 'asia', 'oceania'}
@@ -335,23 +343,28 @@ def main():
               open(G + 'manifest.webmanifest', 'w'), indent=1)
     icons()
 
-    # --- phone (heroes inlined, plus one small alternate photo per building so the first-run sort
-    # and pairs never spend a building's first-sight hero)
-    heroes = [next(v for v in p['views'] if v.get('hero'))['vid'] for p in lib]
-    phone_imgs = {vid: (phone_uri(vid, man), man[vid]['w'], man[vid]['h']) for vid in heroes}
-    for p in lib:
-        alts = [v for v in p['views'] if not v.get('hero') and v['vid'] in man and v['type'] in ('exterior', 'interior', 'context')
-                and (v.get('photoQ') or 2) >= 2]
-        alts.sort(key=lambda v: (-(v.get('photoQ') or 2), v['vid']))
-        if alts:
-            phone_imgs[alts[0]['vid']] = (phone_uri(alts[0]['vid'], man, PHONE_ALT_PX, PHONE_ALT_Q), man[alts[0]['vid']]['w'], man[alts[0]['vid']]['h'])
+    # --- phone: every hero, plus up to 3 smaller alternates per building for the gallery (and so
+    # the first-run sort and pairs never spend a building's first-sight hero), within PHONE_BUDGET
     pbuild = dict(build, phone=True)
-    ph = tpl.replace('/*DATA*/', data_js(lib, phone_imgs, gloss, pbuild)).replace('/*APP*/', app)
-    ph = ph.replace('__BUILD_VERSION__', ver).replace('__BUILD_TIME__', now)
-    ph = re.sub(r'<link rel="icon"[^>]*>\s*', '', ph)
-    ph = re.sub(r'<link rel="manifest"[^>]*>\s*', '', ph)
-    ph = re.sub(r'<link rel="apple-touch-icon"[^>]*>\s*', '', ph)
-    ph = light_dark_fallback(ph)
+
+    def phone_html(imgs):
+        h = tpl.replace('/*DATA*/', data_js(lib, imgs, gloss, pbuild)).replace('/*APP*/', app)
+        h = h.replace('__BUILD_VERSION__', ver).replace('__BUILD_TIME__', now)
+        h = re.sub(r'<link rel="icon"[^>]*>\s*', '', h)
+        h = re.sub(r'<link rel="manifest"[^>]*>\s*', '', h)
+        h = re.sub(r'<link rel="apple-touch-icon"[^>]*>\s*', '', h)
+        return light_dark_fallback(h)
+
+    phone_imgs, alts, dropped_phone = phone_selection(lib, man)
+    ph = phone_html(phone_imgs)
+    while len(ph.encode()) > PHONE_BUDGET and alts:
+        over = len(ph.encode()) - PHONE_BUDGET
+        while over > 0 and alts:
+            a = alts.pop(0)
+            over -= len(phone_imgs.pop(a['vid'])[0]) + 40
+            dropped_phone.append(a)
+        ph = phone_html(phone_imgs)
+    PHONE_STATS.update(views=len(phone_imgs), dropped=dropped_phone)
     os.makedirs(G + 'dist', exist_ok=True)
     open(G + 'dist/daily-crit-phone.html', 'w', encoding='utf-8').write(ph)
 
@@ -359,6 +372,39 @@ def main():
     report(lib, man, problems, missing, dropped, made, html, ph, gloss)
     if problems:
         sys.exit(2 if skip else 1)
+
+
+PHONE_STATS = {}
+
+
+def phone_selection(lib, man):
+    """Phone images: {vid: (data uri, w, h)}, the alternates in the order they'd be dropped, and the
+    alternates left out by the per-building cap."""
+    imgs, alts, capped = {}, [], []
+    for p in lib:
+        hero = next(v for v in p['views'] if v.get('hero'))
+        imgs[hero['vid']] = (phone_uri(hero['vid'], man), man[hero['vid']]['w'], man[hero['vid']]['h'])
+        sub = p.get('subtract') if isinstance(p.get('subtract'), dict) else {}
+        mv = {x for x in (sub.get('moveViews') or []) if x}
+        cand = [(i, v) for i, v in enumerate(p['views']) if not v.get('hero') and v['vid'] in man]
+        cand.sort(key=lambda iv: (iv[1]['vid'] not in mv, PHONE_KEEP_RANK.get(iv[1]['type'], 5), iv[0]))
+        keep = [v for i, v in cand[:PHONE_MAX_VIEWS - 1]]
+        # one photo the sort and pairs can use instead of the hero (as the schedule's altsOf wants)
+        pairable = lambda v: v['type'] in PAIR_TYPES and (v.get('photoQ') or 2) >= 2
+        if keep and not any(pairable(v) for v in keep):
+            spare = [v for i, v in cand[PHONE_MAX_VIEWS - 1:] if pairable(v)]
+            if spare:
+                capped.append(keep.pop())
+                keep.append(spare[0])
+        capped += [v for i, v in cand if v not in keep]
+        guard = next((v for v in keep if pairable(v)), None)
+        for v in keep:
+            imgs[v['vid']] = (phone_uri(v['vid'], man, PHONE_ALT_PX, PHONE_ALT_Q), man[v['vid']]['w'], man[v['vid']]['h'])
+            n_keep = len(keep)
+            alts.append(dict(vid=v['vid'], pid=p['id'], type=v['type'],
+                             key=(v is guard, PHONE_DROP_TIER.get(v['type'], 0), v['vid'] in mv, -n_keep, v.get('photoQ') or 2, v['vid'])))
+    alts.sort(key=lambda a: a['key'])
+    return imgs, alts, [dict(vid=v['vid'], type=v['type'], cap=True) for v in capped]
 
 
 def write_credits(lib):
@@ -401,7 +447,14 @@ def report(lib, man, problems, missing, dropped, made, html, ph, gloss):
     print(f'  insights.js     {"present" if os.path.exists(S + "insights.js") else "absent (base templates only)"}')
     print(f'  images          {made} processed this run, {imgbytes / 1e6:.1f} MB in img/ for this build')
     print(f'  index.html      {len(html.encode()) / 1024:.0f} KB')
-    print(f'  phone file      {len(ph.encode()) / 1e6:.1f} MB  (dist/daily-crit-phone.html, {n} heroes + alternates)')
+    pd = PHONE_STATS.get('dropped') or []
+    budget = [d for d in pd if not d.get('cap')]
+    print(f'  phone file      {len(ph.encode()) / 1e6:.1f} MB  (dist/daily-crit-phone.html, {n} heroes + {PHONE_STATS.get("views", n) - n} alternates, '
+          f'up to {PHONE_MAX_VIEWS} views each, budget {PHONE_BUDGET / 1e6:.0f} MB)')
+    if pd:
+        capn = collections.Counter(d['type'] for d in pd if d.get('cap'))
+        print(f'  phone left out  {len(pd) - len(budget)} over the {PHONE_MAX_VIEWS}-view cap (' + ', '.join(f'{k} {v}' for k, v in capn.most_common()) + ')'
+              + (f'; {len(budget)} for the size budget: ' + ', '.join(f"{d['vid']} ({d['type']})" for d in budget) if budget else '; none for the size budget'))
     if missing:
         print(f'  missing images  {len(missing)}: {", ".join(sorted(missing))}  (views dropped)')
     if dropped:

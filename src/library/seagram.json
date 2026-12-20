@@ -29,7 +29,7 @@
     ["tectonics", "The bronze I-beam mullions are not structural: they express the steel frame, which fire codes required to be encased."],
     ["site", "The plaza gave New York a public space and prompted the 1961 zoning rules that rewarded them."]
   ],
-  "subtract": {"moves": ["The open granite plaza", "The bronze I-beam mullions", "The twin plaza pools", "The glass ground-floor lobby"], "text": "Mies set the tower well back from Park Avenue behind an empty plaza, giving up floor area the site could legally hold, when most towers filled their lots.", "src": "https://en.wikipedia.org/wiki/Seagram_Building"},
+  "subtract": {"moves": ["The open granite plaza", "The bronze I-beam mullions", "The twin plaza pools", "The glass ground-floor lobby"], "text": "Mies set the tower well back from Park Avenue behind an empty plaza, giving up floor area the site could legally hold, when most towers filled their lots.", "src": "https://en.wikipedia.org/wiki/Seagram_Building", "moveViews": ["seagram", "seagram", null, null]},
   "sources": [
     {"label": "Wikipedia: Seagram Building", "url": "https://en.wikipedia.org/wiki/Seagram_Building", "kind": "reference"}
   ],

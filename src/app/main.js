@@ -103,6 +103,13 @@ DC.bind = function(){
   document.addEventListener('input', function(ev){if(ev.target.hasAttribute&&ev.target.hasAttribute('data-in'))DC.onInput(ev.target)});
   document.addEventListener('keydown', function(ev){
     var tag = (ev.target.tagName||'').toLowerCase();
+    var V = DC.tmp.viewer;
+    if(V){
+      if(ev.key==='Escape'){ev.preventDefault();DC.ui.viewerClose()}
+      else if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault();V.step(ev.key==='ArrowRight'?1:-1)}
+      return;
+    }
+    if((ev.key==='Enter'||ev.key===' ') && ev.target.getAttribute && ev.target.getAttribute('data-act')==='galopen'){ev.preventDefault();ev.target.click();return}
     if(ev.key==='Enter' && tag==='input' && ev.target.hasAttribute('data-in')){ev.target.blur();return}
     if(tag==='input'||tag==='textarea'||tag==='select'||ev.metaKey||ev.ctrlKey||ev.altKey) return;
     var q = function(s){return document.querySelector(s)};
@@ -114,16 +121,24 @@ DC.bind = function(){
     } else if(pulse && /^[1-7]$/.test(ev.key)){
       var bt = pulse.querySelectorAll('button')[+ev.key-1]; if(bt){bt.click();return}
     }
+    if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){var g=q('#app .gal');if(g){ev.preventDefault();DC.ui.galStep(g, ev.key==='ArrowRight'?1:-1);return}}
     if(ev.key==='k'){var kc=q('[data-act=known]');if(kc){kc.click();return}}
     if(ev.key==='Enter'){var nx=document.getElementById('next');if(nx&&!nx.disabled){ev.preventDefault();nx.click()}}
   });
-  // Filter twist: press and hold shows the original.
-  var hold = function(on){return function(ev){var h=ev.target.closest&&ev.target.closest('[data-hold]');if(!h)return;var im=h.querySelector('img');if(!im)return;
-    if(on){im.setAttribute('data-style', im.getAttribute('style')||'');im.setAttribute('data-cls', im.className);im.removeAttribute('style');im.className=''}
-    else if(im.hasAttribute('data-style')){im.setAttribute('style', im.getAttribute('data-style'));im.className=im.getAttribute('data-cls');im.removeAttribute('data-style')}}};
-  document.addEventListener('pointerdown', hold(true));
-  ['pointerup','pointercancel','pointerleave'].forEach(function(n){document.addEventListener(n, hold(false), true)});
-  document.addEventListener('contextmenu', function(ev){if(ev.target.closest&&ev.target.closest('.stage,.quiet,.pair'))ev.preventDefault()});
+  // Filter twist: press and hold shows the original(s). The short delay lets a swipe through the
+  // gallery (which cancels the pointer) go by without flashing the originals.
+  var holdOn = function(h){Array.prototype.forEach.call(h.querySelectorAll('img'), function(im){
+      if(im.hasAttribute('data-style')) return;
+      im.setAttribute('data-style', im.getAttribute('style')||''); im.setAttribute('data-cls', im.className); im.removeAttribute('style'); im.className=''})};
+  var holdOff = function(){clearTimeout(DC.tmp.holdT); Array.prototype.forEach.call(document.querySelectorAll('[data-hold] img[data-style]'), function(im){
+      im.setAttribute('style', im.getAttribute('data-style')); im.className=im.getAttribute('data-cls'); im.removeAttribute('data-style')})};
+  document.addEventListener('pointerdown', function(ev){var h=ev.target.closest&&ev.target.closest('[data-hold]');if(!h)return;
+    clearTimeout(DC.tmp.holdT); DC.tmp.holdT = setTimeout(function(){holdOn(h)}, 180)});
+  ['pointerup','pointercancel','pointerleave'].forEach(function(n){document.addEventListener(n, holdOff, true)});
+  // Gallery swipes (scroll events don't bubble, so listen in the capture phase).
+  document.addEventListener('scroll', DC.ui.galScroll, true);
+  window.addEventListener('resize', function(){clearTimeout(DC.tmp.rz); DC.tmp.rz = setTimeout(function(){DC.ui.galInit(document.getElementById('app'))}, 150)});
+  document.addEventListener('contextmenu', function(ev){if(ev.target.closest&&ev.target.closest('.stage,.quiet,.pair,.gal,.viewer'))ev.preventDefault()});
   document.addEventListener('visibilitychange', function(){if(!document.hidden&&DC.rollover())DC.render()});
   if(window.matchMedia) try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change', DC.applyTheme)}catch(e){}
 };

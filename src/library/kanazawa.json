@@ -28,7 +28,7 @@
     ["light", "Courtyards and skylights mix daylight throughout; the glass edge blurs inside and out."],
     ["atmos", "Airy, playful, and egalitarian."]
   ],
-  "subtract": {"moves": ["The circular glass wall", "The boxes rising through roof", "Entrances on every side", "The light-court gardens"], "text": "SANAA gave the museum no front or back: a circle with several entrances, approached from any side like a park.", "src": "https://en.wikipedia.org/wiki/21st_Century_Museum_of_Contemporary_Art,_Kanazawa"},
+  "subtract": {"moves": ["The circular glass wall", "The boxes rising through roof", "Entrances on every side", "The light-court gardens"], "text": "SANAA gave the museum no front or back: a circle with several entrances, approached from any side like a park.", "src": "https://en.wikipedia.org/wiki/21st_Century_Museum_of_Contemporary_Art,_Kanazawa", "moveViews": ["kanazawa", "kanazawa", "kanazawa", null]},
   "sources": [
     {"label": "Wikipedia: 21st Century Museum of Contemporary Art, Kanazawa", "url": "https://en.wikipedia.org/wiki/21st_Century_Museum_of_Contemporary_Art,_Kanazawa", "kind": "reference"}
   ],

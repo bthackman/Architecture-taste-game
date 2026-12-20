@@ -27,7 +27,7 @@
   "moment": "Completed in 2020, as European clients turned to reuse and timber to lower embodied carbon.",
   "idea": "The building inside the building: keep the old shed, put the climate envelope only where it is needed.",
   "cv": ["Bibliothèque Sainte-Geneviève", "the 19th-century iron arch inside a masonry box; here a 21st-century timber box sits inside the iron"],
-  "subtract": {"moves": ["The timber pavilions inside", "The restored steel roof", "The oak slat facades", "The interior streets and squares"], "text": "The architects did not insulate or heat the old hall itself; only the timber pavilions inside it are climate-controlled.", "src": "https://www.detail.de/de_en/gare-maritime-von-neutelings-riedijk"},
+  "subtract": {"moves": ["The timber pavilions inside", "The restored steel roof", "The oak slat facades", "The interior streets and squares"], "text": "The architects did not insulate or heat the old hall itself; only the timber pavilions inside it are climate-controlled.", "src": "https://www.detail.de/de_en/gare-maritime-von-neutelings-riedijk", "moveViews": ["garemaritime", "garemaritime_2", "garemaritime", "garemaritime_3"]},
   "sources": [
     {"label": "DETAIL: Gare Maritime by Neutelings Riedijk", "url": "https://www.detail.de/de_en/gare-maritime-von-neutelings-riedijk", "kind": "magazine"},
     {"label": "Wikipedia: Gare Maritime", "url": "https://en.wikipedia.org/wiki/Gare_Maritime", "kind": "reference"}

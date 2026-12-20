@@ -27,7 +27,7 @@
   "moment": "Built at the height of Kahn’s late career, alongside the Kimbell Art Museum and the National Assembly in Dhaka.",
   "idea": "Served by light: books in the dark core, readers at the bright edge, and a civic room in between.",
   "cv": ["Salk Institute", "Kahn’s concrete and timber again, laid out as an open court instead of a closed hall"],
-  "subtract": {"moves": ["The giant circular openings", "The X-shaped concrete beams", "The paired window carrels", "The thinning brick piers"], "text": "Kahn gave the library no grand front door: the entrance is tucked under a low arcade, so the building looks the same on all four sides.", "src": "https://en.wikipedia.org/wiki/Phillips_Exeter_Academy_Library"},
+  "subtract": {"moves": ["The giant circular openings", "The X-shaped concrete beams", "The paired window carrels", "The thinning brick piers"], "text": "Kahn gave the library no grand front door: the entrance is tucked under a low arcade, so the building looks the same on all four sides.", "src": "https://en.wikipedia.org/wiki/Phillips_Exeter_Academy_Library", "moveViews": ["exeter", null, null, null]},
   "sources": [
     {"label": "Wikipedia: Phillips Exeter Academy Library", "url": "https://en.wikipedia.org/wiki/Phillips_Exeter_Academy_Library", "kind": "reference"}
   ],

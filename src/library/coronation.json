@@ -27,7 +27,7 @@
   "moment": "Completed in 2026 beside Peter Hemingway’s 1967 leisure centre and Douglas Cardinal’s 1984 science centre, adding to one of the Prairies’ richest clusters of civic modernism.",
   "idea": "“From one angle it can seem like a background building, and from another it’s a foreground building,” says Michael Dub.",
   "cv": ["Studio Bell, National Music Centre", "another Alberta civic building wrapped in a shimmering metallic skin, sculptural where this one is calm"],
-  "subtract": {"moves": ["The earth berms", "The single oval roof", "The copper-tinted steel sides", "The running track overhead"]},
+  "subtract": {"moves": ["The earth berms", "The single oval roof", "The copper-tinted steel sides", "The running track overhead"], "moveViews": ["coronation", "coronation", "coronation", "coronation_2"]},
   "sources": [
     {"label": "Architectural Record: A combined velodrome and community recreation hub reinforces the character of an existing park in Edmonton", "url": "https://www.architecturalrecord.com/articles/18206-a-combined-velodrome-and-community-recreation-hub-reinforces-the-character-of-an-existing-park-in-edmonton", "kind": "magazine"}
   ],

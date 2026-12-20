@@ -29,7 +29,7 @@
     ["order", "Structure as the whole architecture: there is nothing else to look at."],
     ["atmos", "Weightless, optimistic, futuristic; now also a ruin-like skeleton."]
   ],
-  "subtract": {"moves": ["The acrylic skin", "The motorised sun shades", "The double-layer frame", "The monorail through it"], "text": "After the 1976 fire burned off the acrylic panels, the skin was never replaced: the bare steel frame became the building.", "src": "https://en.wikipedia.org/wiki/Montreal_Biosphere"},
+  "subtract": {"moves": ["The acrylic skin", "The motorised sun shades", "The double-layer frame", "The monorail through it"], "text": "After the 1976 fire burned off the acrylic panels, the skin was never replaced: the bare steel frame became the building.", "src": "https://en.wikipedia.org/wiki/Montreal_Biosphere", "moveViews": [null, null, "bio", null]},
   "sources": [
     {"label": "Wikipedia: Montreal Biosphere", "url": "https://en.wikipedia.org/wiki/Montreal_Biosphere", "kind": "reference"},
     {"label": "Espace pour la vie: History of the Biosphère", "url": "https://espacepourlavie.ca/en/history-biosphere", "kind": "institution"}

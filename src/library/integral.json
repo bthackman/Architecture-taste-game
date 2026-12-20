@@ -23,7 +23,7 @@
     ["use", "The main room is a performance space for chamber music."]
   ],
   "cv": ["Barcelona Pavilion", "another building where precious materials meet a strict frame"],
-  "subtract": {"moves": ["The curving glass walls", "The vertical oak fins", "The double-height performance room", "The frosted-glass upper volumes"]},
+  "subtract": {"moves": ["The curving glass walls", "The vertical oak fins", "The double-height performance room", "The frosted-glass upper volumes"], "moveViews": ["integral", "integral", null, "integral"]},
   "sources": [
     {"label": "Wikipedia: Integral House", "url": "https://en.wikipedia.org/wiki/Integral_House", "kind": "reference"},
     {"label": "Architectural Record: Integral House", "url": "https://www.architecturalrecord.com/articles/8226-integral-house", "kind": "magazine"}

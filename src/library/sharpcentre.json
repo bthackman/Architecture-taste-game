@@ -27,7 +27,7 @@
   "idea": "The tabletop: build above, not beside, and let the gesture be playful.",
   "cv": ["Royal Ontario Museum, Michael Lee-Chin Crystal", "another early-2000s Toronto icon that splits opinion over whether expression serves the city"],
   "reception": {"open": "contested", "now": "mixed", "note": "Won the first RIBA Worldwide Award in 2004, while local opinion divided over the pixelated box.", "src": "https://en.wikipedia.org/wiki/Sharp_Centre_for_Design"},
-  "subtract": {"moves": ["The coloured angled legs", "The pixel-pattern cladding", "The lifted tabletop box"], "text": "Rather than demolish the old college or crowd it, Alsop built in the air above it, leaving the ground and the park views open.", "src": "https://en.wikipedia.org/wiki/Sharp_Centre_for_Design"},
+  "subtract": {"moves": ["The coloured angled legs", "The pixel-pattern cladding", "The lifted tabletop box"], "text": "Rather than demolish the old college or crowd it, Alsop built in the air above it, leaving the ground and the park views open.", "src": "https://en.wikipedia.org/wiki/Sharp_Centre_for_Design", "moveViews": ["sharpcentre", "sharpcentre_2", "sharpcentre"]},
   "sources": [
     {"label": "Wikipedia: Sharp Centre for Design", "url": "https://en.wikipedia.org/wiki/Sharp_Centre_for_Design", "kind": "reference"}
   ],

@@ -27,7 +27,7 @@
   "moment": "Completed in 2017 as a demonstration of tall wood in British Columbia, ahead of building-code changes that later allowed taller encapsulated mass timber in Canada.",
   "idea": "Innovation in the section, not the silhouette: the radical part is invisible.",
   "cv": ["Gare Maritime", "mass timber made visible and celebrated, the opposite choice"],
-  "subtract": {"moves": ["The gypsum over the timber", "The two concrete cores", "The concrete ground floor", "The plain residential facade"], "text": "Most of the timber is hidden: fire rules required the CLT floors and glulam columns to be encased in gypsum board, so the innovation sits behind drywall.", "src": "https://en.wikipedia.org/wiki/Brock_Commons_Tallwood_House"},
+  "subtract": {"moves": ["The gypsum over the timber", "The two concrete cores", "The concrete ground floor", "The plain residential facade"], "text": "Most of the timber is hidden: fire rules required the CLT floors and glulam columns to be encased in gypsum board, so the innovation sits behind drywall.", "src": "https://en.wikipedia.org/wiki/Brock_Commons_Tallwood_House", "moveViews": [null, "brockcommons", null, "brockcommons"]},
   "sources": [
     {"label": "Wikipedia: Brock Commons Tallwood House", "url": "https://en.wikipedia.org/wiki/Brock_Commons_Tallwood_House", "kind": "reference"},
     {"label": "Acton Ostry Architects: Brock Commons Tallwood House", "url": "https://www.actonostry.ca/project/brock-commons-tallwood-house", "kind": "architect"}

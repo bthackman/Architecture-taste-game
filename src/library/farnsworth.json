@@ -28,7 +28,7 @@
   "idea": "Almost nothing: structure, glass and a floor, so that nature becomes the wall.",
   "cv": ["Barcelona Pavilion", "Mies’s earlier free plan on a plinth, here reduced to one lifted room"],
   "reception": {"open": "acclaimed by architects; disputed by its client", "now": "canonical", "note": "Celebrated in the architectural press while client and architect went to court over fees and costs.", "src": "https://en.wikipedia.org/wiki/Farnsworth_House"},
-  "subtract": {"moves": ["Welded columns to the beam faces", "Ground off the welds", "No solid walls except the core", "Lifted the floor above the floods"], "text": "Mies attached the columns to the sides of the beams and had the welds ground smooth, removing any visible joint so the planes seem to float.", "src": "https://en.wikipedia.org/wiki/Farnsworth_House"},
+  "subtract": {"moves": ["Welded columns to the beam faces", "Ground off the welds", "No solid walls except the core", "Lifted the floor above the floods"], "text": "Mies attached the columns to the sides of the beams and had the welds ground smooth, removing any visible joint so the planes seem to float.", "src": "https://en.wikipedia.org/wiki/Farnsworth_House", "moveViews": ["farnsworth_2", "farnsworth_2", "farnsworth", "farnsworth"]},
   "sources": [
     {"label": "Wikipedia: Farnsworth House", "url": "https://en.wikipedia.org/wiki/Farnsworth_House", "kind": "reference"},
     {"label": "Farnsworth House (National Trust for Historic Preservation)", "url": "https://edithfarnsworthhouse.org/", "kind": "institution"}

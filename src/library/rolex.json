@@ -29,7 +29,7 @@
     ["order", "Rooms are replaced by topography: you find your place by slope and view, not by walls."],
     ["atmos", "Light and dreamy to some; disorienting to others."]
   ],
-  "subtract": {"moves": ["The undulating floor slab", "The circular patios", "The walk-under arches", "The single open floor"]},
+  "subtract": {"moves": ["The undulating floor slab", "The circular patios", "The walk-under arches", "The single open floor"], "moveViews": ["rolex", null, "rolex", "rolex"]},
   "sources": [
     {"label": "Wikipedia: Rolex Learning Center", "url": "https://en.wikipedia.org/wiki/Rolex_Learning_Center", "kind": "reference"}
   ],

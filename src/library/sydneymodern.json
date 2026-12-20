@@ -27,7 +27,7 @@
   "moment": "Opened in 2022, the largest Australian cultural project in decades, by the firm whose Kanazawa museum had made scattered pavilions a museum type.",
   "idea": "The museum as a landscape of roofs: buildings scattered “like cards,” as executive architect Luke Johnson of Architectus put it.",
   "cv": ["21st Century Museum of Contemporary Art", "SANAA’s own earlier answer: boxes gathered into one pure circle, instead of loose pavilions on a hill"],
-  "subtract": {"moves": ["The overlapping thin roofs", "The rammed-earth wall", "The rotated pavilions", "The reused fuel bunker"]},
+  "subtract": {"moves": ["The overlapping thin roofs", "The rammed-earth wall", "The rotated pavilions", "The reused fuel bunker"], "moveViews": ["sydneymodern", null, "sydneymodern_p1", "sydneymodern_2"]},
   "sources": [
     {"label": "Architectural Record: SANAA’s new Sydney landmark at the Art Gallery of New South Wales", "url": "https://www.architecturalrecord.com/articles/15957-sanaas-new-sydney-landmark-at-the-art-gallery-of-new-south-wales", "kind": "magazine"}
   ],

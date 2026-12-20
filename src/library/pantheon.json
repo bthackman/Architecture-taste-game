@@ -29,7 +29,7 @@
     ["order", "Pure geometry, a sphere within a cylinder, makes the room instantly legible."],
     ["atmos", "Vast, still, and centred: the sky is part of the room."]
   ],
-  "subtract": {"moves": ["The open oculus", "The coffered ceiling", "The columned portico", "The block behind the portico"], "text": "The portico’s columns may have been planned taller and built shorter, which would explain the awkward second pediment on the block behind it; scholars still argue about it.", "src": "https://en.wikipedia.org/wiki/Pantheon,_Rome"},
+  "subtract": {"moves": ["The open oculus", "The coffered ceiling", "The columned portico", "The block behind the portico"], "text": "The portico’s columns may have been planned taller and built shorter, which would explain the awkward second pediment on the block behind it; scholars still argue about it.", "src": "https://en.wikipedia.org/wiki/Pantheon,_Rome", "moveViews": ["pantheon", "pantheon", "pantheon_2", "pantheon_3"]},
   "sources": [
     {"label": "Wikipedia: Pantheon, Rome", "url": "https://en.wikipedia.org/wiki/Pantheon,_Rome", "kind": "reference"}
   ],

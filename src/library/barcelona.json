@@ -29,7 +29,7 @@
     ["tectonics", "Cruciform columns clad in chrome carry the roof so the walls carry nothing."],
     ["atmos", "Calm, cool, and endlessly moving: you never stand in a corner."]
   ],
-  "subtract": {"moves": ["The reflecting pools", "The chrome column cladding", "The free-standing onyx wall", "The travertine plinth"], "text": "The pavilion held no exhibits. Mies and Reich left it nearly empty: the building, one bronze figure in the small pool and a few Barcelona chairs were the whole display.", "src": "https://en.wikipedia.org/wiki/Barcelona_Pavilion"},
+  "subtract": {"moves": ["The reflecting pools", "The chrome column cladding", "The free-standing onyx wall", "The travertine plinth"], "text": "The pavilion held no exhibits. Mies and Reich left it nearly empty: the building, one bronze figure in the small pool and a few Barcelona chairs were the whole display.", "src": "https://en.wikipedia.org/wiki/Barcelona_Pavilion", "moveViews": ["barcelona", null, "barcelona", "barcelona"]},
   "sources": [
     {"label": "Wikipedia: Barcelona Pavilion", "url": "https://en.wikipedia.org/wiki/Barcelona_Pavilion", "kind": "reference"},
     {"label": "Fundació Mies van der Rohe: the Pavilion", "url": "https://miesbcn.com/", "kind": "institution"}

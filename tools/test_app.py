@@ -106,6 +106,48 @@ TAP_JS = r"""() => {
 }"""
 FOLD = []
 TAPS = []
+GAL = []   # gallery problems: present where it shouldn't be, missing where it should, or leaking
+
+# The view gallery on a step: how many slides, whether it is blind, and anything that could name the
+# building in a blind gallery (src not a hashed/inlined image, alt not the view's alt_blind, any
+# caption or credit).
+GAL_JS = r"""() => {
+  const g = document.querySelector('#app .gal'); if (!g) return null;
+  const blind = g.getAttribute('data-blind') === '1', bad = [];
+  const slides = [...g.querySelectorAll('.gal-slide')];
+  slides.forEach(s => {
+    const vid = s.getAttribute('data-vid'), v = DC.lib.view[vid], im = s.querySelector('img');
+    if (!im) { bad.push(vid + ': no image'); return; }
+    if (blind) {
+      const src = im.getAttribute('src') || '';
+      if (!(src.startsWith('data:') || /^img\/[0-9a-f]{12}\.jpg$/.test(src))) bad.push(vid + ': src ' + src);
+      if (im.getAttribute('alt') !== v.alt_blind) bad.push(vid + ': alt is not alt_blind');
+      if (s.querySelector('figcaption, .credit, a')) bad.push(vid + ': caption or credit shown blind');
+    }
+  });
+  const r = g.querySelector('.gal-img').getBoundingClientRect();
+  return {n: slides.length, blind, bad, h: Math.round(r.height), vids: slides.map(s => s.getAttribute('data-vid')),
+          pid: DC.lib.pidOf[slides[0].getAttribute('data-vid')]};
+}"""
+
+
+def gal(page, tag, want):
+    """want: None = no gallery on this step; True = a gallery of all the read building's views."""
+    g = page.evaluate(GAL_JS)
+    if want is None:
+        if g is not None:
+            GAL.append(f'{tag}: gallery shown during the gut check')
+        return g
+    if g is None:
+        GAL.append(f'{tag}: no gallery'); return g
+    n = page.evaluate("(pid) => DC.lib.byId[pid].views.length", g['pid'])
+    if g['n'] != n:
+        GAL.append(f"{tag}: gallery has {g['n']} of {n} views")
+    if g['bad']:
+        GAL.append(f"{tag}: " + '; '.join(g['bad'])[:200])
+    if g['h'] < 120:
+        GAL.append(f"{tag}: gallery only {g['h']} px tall")
+    return g
 
 
 def fold(page, tag):
@@ -138,6 +180,7 @@ def play_read(page, tag, leak_list, reload_at_why=False):
     page.wait_for_selector('.pulse button')
     leak_list += leaks(page)
     shot(page, f'{tag}-01-first-sight')
+    gal(page, f'{tag} first-sight', None)
     k = page.locator('[data-act="known"]').first.bounding_box()
     if k and k['y'] + k['height'] > 667 - 56:
         FOLD.append(f'{tag} first-sight "I know this" below the fold')
@@ -146,9 +189,11 @@ def play_read(page, tag, leak_list, reload_at_why=False):
     page.locator('.pulse button').nth(5).click()
     page.wait_for_selector('.quiet', timeout=3000)
     shot(page, f'{tag}-02-quiet')
+    gal(page, f'{tag} quiet', None)
     page.wait_for_selector('[data-act="still"]', timeout=5000)
     leak_list += leaks(page)
     shot(page, f'{tag}-03-still')
+    gal(page, f'{tag} still', None)
     fold(page, f'{tag} still')
     page.locator('.pulse button').nth(6).click()
     click_act(page, 'still')
@@ -163,10 +208,12 @@ def play_read(page, tag, leak_list, reload_at_why=False):
     leak_list += leaks(page)
     shot(page, f'{tag}-04-why')
     fold(page, f'{tag} why')
+    drawing = page.evaluate("DC.S.plan.kind === 'drawing'")
+    gal(page, f'{tag} why', None if drawing else True)
     # a chip tap updates the sheet in place: the photo element is not re-created
-    page.evaluate("document.querySelector('.stage img').__keep = 1")
+    page.evaluate("document.querySelector('#app .gal img, #app .stage img').__keep = 1")
     click_act(page, 'lens', 'site'); click_act(page, 'lens', 'site')
-    if not page.evaluate("!!(document.querySelector('.stage img')||{}).__keep"):
+    if not page.evaluate("!!(document.querySelector('#app .gal img, #app .stage img')||{}).__keep"):
         FOLD.append(f'{tag} why: chip tap re-created the image')
     click_act(page, 'why')
     page.wait_for_timeout(150)
@@ -187,19 +234,26 @@ def play_read(page, tag, leak_list, reload_at_why=False):
     leak_list += leaks(page)
     shot(page, f'{tag}-05-twist-{twist}')
     fold(page, f'{tag} twist {twist}')
+    ring = page.locator('[data-act="ring"]').count() > 0
+    gal(page, f'{tag} twist {twist}', None if (drawing or ring) else True)
     click_act(page, 'twist')
     page.wait_for_selector('[data-act="dec"]')
-    page.evaluate("document.querySelector('.stage img').__keep = 1")
+    page.evaluate("document.querySelector('#app .gal img, #app .stage img').__keep = 1")
     page.locator('[data-act="dec"][data-v="1960"]').click()
     click_act(page, 'reg', 'canada')
-    if not page.evaluate("!!(document.querySelector('.stage img')||{}).__keep"):
+    if not page.evaluate("!!(document.querySelector('#app .gal img, #app .stage img')||{}).__keep"):
         FOLD.append(f'{tag} place: chip tap re-created the image')
     leak_list += leaks(page)
     shot(page, f'{tag}-06-place')
     fold(page, f'{tag} place')
+    gal(page, f'{tag} place', None if drawing else True)
     click_act(page, 'place')
     page.wait_for_selector('h1.display')
     shot(page, f'{tag}-07-reveal')
+    fold(page, f'{tag} reveal')
+    g = page.evaluate(GAL_JS)
+    if not g or g['blind']:
+        GAL.append(f'{tag} reveal: no named gallery')
     yn = page.evaluate("(() => { const p = DC.readP(); const who = document.querySelector('.who').innerText; return {note: p.yearNote||'', who, year: String(p.year)} })()")
     if (yn['note'] and yn['note'].upper() in yn['who'].upper()) or yn['year'] not in yn['who']:
         FOLD.append(f"{tag} reveal label shows yearNote / lacks year: {yn['who'][:80]}")
@@ -228,6 +282,7 @@ def play_rest(page, tag, leak_list):
             revealed = page.evaluate('Object.keys(DC.M.revealed)')
             leak_list += leaks(page, revealed)
             shot(page, f'{tag}-10-pair')
+            gal(page, f'{tag} pair', None)
             un = page.evaluate("(() => { const pr = DC.S.plan.pair; return [pr.a, pr.b].filter(v => !DC.M.revealed[DC.lib.pidOf[v]] && DC.lib.pidOf[v] !== DC.S.plan.read.pid && DC.lib.view[v].hero) })()")
             if un:
                 FOLD.append(f'{tag} pair shows the hero of an unmet building: {un}')
@@ -261,6 +316,8 @@ def tabs(page, tag):
     if page.locator('[data-act="study"]').count():
         page.locator('[data-act="study"]').first.click(); page.wait_for_timeout(200)
         shot(page, f'{tag}-tab-study-detail')
+        if not page.locator('#app .gal').count():
+            GAL.append(f'{tag} study: no gallery')
     page.locator('[data-tab="today"]:visible').first.click()
 
 
@@ -291,12 +348,14 @@ with sync_playwright() as pw:
         page.wait_for_selector('.pulse button')
         if i == 0:
             shot(page, 'light-sort-01-pulse')
+            gal(page, 'sort pulse', None)
         leak_list += leaks(page)
         page.locator('.pulse button').nth((i * 3) % 7).click()
     for i in range(n_pairs):
         page.wait_for_selector('.five button')
         if i == 0:
             shot(page, 'light-sort-02-pair')
+            gal(page, 'sort pair', None)
         leak_list += leaks(page)
         page.locator('.five button').nth((i * 2) % 5).click()
     page.wait_for_selector('[data-act="sortdone"]')
@@ -407,6 +466,69 @@ with sync_playwright() as pw:
     close = play_rest(page, 'sunday', lt)
     check('Sunday session completes and logs the look-back', 'Tomorrow:' in close and page.evaluate("DC.ev('look').length") >= 1)
 
+    # ---- view gallery: subtract.moveViews narrows the chips and turns the gallery; the full-screen
+    # viewer stays blind; the reveal's notes follow the view shown
+    page.evaluate("localStorage.setItem('__dc_now','2027-02-09T10:00:00')"); page.reload(); page.wait_for_selector('#app button')
+    gi = page.evaluate('''() => {
+      const p = DC.lib.all.find(p => p.views.length >= 3 && p.subtract && !Array.isArray(p.subtract) && (DC.subMoves(p)||[]).length >= 3
+        && p.views.some(v => !v.hero && v.ph && v.ph.length));
+      if (!p) return null;
+      const others = p.views.filter(v => !v.hero), target = others.find(v => v.ph && v.ph.length), other = others.find(v => v.vid !== target.vid);
+      const moves = DC.subMoves(p);
+      p.subtract.moveViews = [other.vid, null, target.vid];
+      const S = DC.newSession(DC.gameDay()); S.plan.twist = 'subtract'; S.plan.kind = 'read'; S.plan.read = {pid: p.id, view: p.hero.vid};
+      const used = {}; used[p.id] = 1; S.plan.pair = DC.pickPair(S.day, DC.lib.live, DC.M, DC.lib, used, p.id);
+      if (!S.plan.pair) S.steps = S.steps.filter(x => x !== 'pair');
+      S.i = 1; S.t0 = Date.now(); DC.S = S; DC.commit(); DC.render();
+      return {pid: p.id, target: target.vid, other: other.vid, moves, tph: target.ph[0][1], hph: p.hero.ph[0][1]};
+    }''')
+    lg = []
+    if check('gallery test: a precedent with 3+ views, 3+ moves and notes on a second view exists', gi is not None):
+        page.wait_for_selector('.pulse button'); page.locator('.pulse button').nth(4).click()
+        page.wait_for_selector('[data-act="still"]', timeout=5000); click_act(page, 'still')
+        page.wait_for_selector('[data-act="lens"]'); click_act(page, 'lens', 'form'); click_act(page, 'why')
+        page.wait_for_selector('[data-act="submove"]')
+        chips = page.locator('[data-act="submove"]').all_inner_texts()
+        check('subtract: with moveViews on 2+ moves, only those moves are offered', chips == [gi['moves'][0], gi['moves'][2]], json.dumps(chips))
+        page.locator('[data-act="submove"]').nth(1).click(); page.wait_for_timeout(900)
+        r = page.evaluate('''() => { const t = document.querySelector('#app .gal-track'), i = Math.round(t.scrollLeft / t.clientWidth);
+          return {gv: DC.S.cur.gv, shown: t.children[i].getAttribute('data-vid'), n: document.querySelector('#app .gal-n').textContent} }''')
+        check('subtract: choosing a move turns the gallery to the view that shows it', r['gv'] == gi['target'] and r['shown'] == gi['target'], json.dumps(r))
+        lg += leaks(page)
+        shot(page, 'gallery-01-subtract-jump')
+        fold(page, 'gallery subtract')
+        page.locator(f'#app .gal-slide[data-vid="{gi["target"]}"] .gal-img').click()
+        page.wait_for_selector('.viewer')
+        page.wait_for_timeout(250)
+        lg += leaks(page)
+        vw = page.evaluate('''() => ({alts: [...document.querySelectorAll('.viewer img')].map(i => i.alt), cap: !!document.querySelector('.viewer .vw-cap'),
+          n: document.querySelector('.vw-n').textContent})''')
+        shot(page, 'gallery-02-viewer-blind')
+        page.keyboard.press('Escape'); page.wait_for_timeout(150)
+        alts = page.evaluate("(pid) => DC.lib.byId[pid].views.map(v => v.alt_blind)", gi['pid'])
+        check('full-screen viewer opens on the tapped view, blind (alt_blind only, no captions), Escape closes',
+              sorted(vw['alts']) == sorted(alts) and not vw['cap'] and vw['n'].startswith(str(page.evaluate("(pid) => DC.lib.byId[pid].views.map(v=>v.vid)", gi['pid']).index(gi['target']) + 1))
+              and not page.locator('.viewer').count(), json.dumps(vw)[:200])
+        click_act(page, 'twist'); page.wait_for_selector('[data-act="dec"]')
+        page.locator('[data-act="dec"][data-v="1960"]').click(); click_act(page, 'reg', 'canada')
+        lg += leaks(page)
+        click_act(page, 'place'); page.wait_for_selector('h1.display'); page.wait_for_timeout(300)
+        notes = lambda: page.evaluate("document.querySelector('#app .sheet').textContent")
+        a = gi['tph'] in notes()
+        shot(page, 'gallery-03-reveal-second-view')
+        page.evaluate("(() => { const t = document.querySelector('#app .gal-track'); t.scrollLeft = 0; })()"); page.wait_for_timeout(600)
+        b = gi['hph'] in notes() and page.evaluate('DC.S.cur.gv') == page.evaluate("(pid) => DC.lib.byId[pid].hero.vid", gi['pid'])
+        shot(page, 'gallery-04-reveal-hero')
+        check('reveal: the notes follow the view the gallery shows', a and b, f'second view notes {a}, hero notes after swipe {b}')
+        credit = page.evaluate("!!document.querySelector('#app .gal figcaption .credit, #app .gal figcaption')")
+        check('reveal: gallery shows captions and credits once named', credit)
+        page.locator('.pulse button').nth(4).click(); click_act(page, 'reveal')
+        ev = page.evaluate("DC.ev('subtract').slice(-1)[0]")
+        check('subtract with moveViews logs the move by its text', ev and ev.get('move') == gi['moves'][2], json.dumps(ev)[:160])
+        play_rest(page, 'gallery', lg)
+        check('no name or architect before reveal (gallery, Subtract jump, full-screen viewer)', not lg, '; '.join(sorted(set(lg)))[:300])
+        page.evaluate("(pid) => { delete DC.lib.byId[pid].subtract.moveViews }", gi['pid'])
+
     # ---- Place it chance baseline comes from the library (about half Canadian), not 1 in 8
     b = page.evaluate("DC.placeBaseline(DC.lib.live, [])")
     check('Place it baseline: best constant region from the library', b['region'] == 'canada' and 0.4 < b['regionShare'] < 0.6 and b['decadeErr'] > 0, json.dumps(b))
@@ -471,8 +593,10 @@ with sync_playwright() as pw:
     pp.on('pageerror', lambda e: perr.append(str(e)))
     pp.goto('file://' + os.path.join(ROOT, 'dist/daily-crit-phone.html')); pp.wait_for_selector('#app button')
     click_act(pp, 'skipsort'); pp.wait_for_selector('.pulse button')
-    info = pp.evaluate("({phone:BUILD.phone, data:document.querySelector('.stage img').src.startsWith('data:image/jpeg'), sw:!!(navigator.serviceWorker&&navigator.serviceWorker.controller), leak:document.querySelector('.stage img').alt})")
+    info = pp.evaluate("({phone:BUILD.phone, data:document.querySelector('#app .gal img, #app .stage img').src.startsWith('data:image/jpeg'), sw:!!(navigator.serviceWorker&&navigator.serviceWorker.controller), leak:document.querySelector('#app .gal img, #app .stage img').alt})")
     shot(pp, 'phone-file-first-sight')
+    pv = pp.evaluate("({imgs: Object.keys(IMG).length, n: LIB.length, multi: LIB.filter(p => p.views.filter(v => IMG[v.vid]).length > 1).length, max: Math.max(...LIB.map(p => p.views.filter(v => IMG[v.vid]).length))})")
+    check('phone file: several views per building for the gallery (at most 4)', pv['multi'] >= pv['n'] // 3 and pv['max'] <= 4, json.dumps(pv))
     check('phone file: loads offline from file://, images inlined, no service worker, no errors', info['phone'] and info['data'] and not info['sw'] and not perr, json.dumps(info) + ' ' + '; '.join(perr)[:200])
     pctx.close()
 
@@ -501,6 +625,8 @@ with sync_playwright() as pw:
     dctx.close()
 
     check('primary action above the fold at 375x667 on every session step', not FOLD, '; '.join(FOLD)[:600])
+    check('view gallery: on Why, the twist, Place it and the reveal; not on first sight, the quiet look, Still there?, pairs or the sort; blind before the reveal; in Study',
+          not GAL, '; '.join(GAL)[:600])
     check('tap targets at least 44 px tall', not TAPS, '; '.join(sorted(set(TAPS)))[:600])
     check('no page errors', not errors, '; '.join(errors)[:400])
     browser.close()

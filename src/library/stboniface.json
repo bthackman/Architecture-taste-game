@@ -27,7 +27,7 @@
   "moment": "Built in the years after Vatican II, when Catholic churches across Canada were rethinking liturgy and simplifying form, and when Gaboury was becoming the leading architect of Franco-Manitoban Saint-Boniface.",
   "idea": "Ruin as architecture: what is missing becomes the most important space.",
   "cv": ["Kolumba Art Museum", "Zumthor also builds a new body over a ruined church and lets the old fragments show"],
-  "subtract": {"moves": ["Kept the burnt facade", "Left the old nave roofless", "Built smaller than before", "Did not restore the rose window"], "text": "Rather than rebuild the basilica, the new church was set inside the surviving walls, leaving the shell open to the sky as a forecourt.", "src": "https://canadianarchitect.com/in-memoriam-etienne-joseph-gaboury-1930-2022/"},
+  "subtract": {"moves": ["Kept the burnt facade", "Left the old nave roofless", "Built smaller than before", "Did not restore the rose window"], "text": "Rather than rebuild the basilica, the new church was set inside the surviving walls, leaving the shell open to the sky as a forecourt.", "src": "https://canadianarchitect.com/in-memoriam-etienne-joseph-gaboury-1930-2022/", "moveViews": ["stboniface", "stboniface_2", null, "stboniface"]},
   "sources": [
     {"label": "Canadian Architect: In memoriam, Étienne Gaboury", "url": "https://canadianarchitect.com/in-memoriam-etienne-joseph-gaboury-1930-2022/", "kind": "magazine"},
     {"label": "Wikipedia: Saint Boniface Cathedral", "url": "https://en.wikipedia.org/wiki/Saint_Boniface_Cathedral", "kind": "reference"}

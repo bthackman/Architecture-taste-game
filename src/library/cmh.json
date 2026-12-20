@@ -29,7 +29,7 @@
     ["tectonics", "Curved forms of this size were an early test of computer-aided design in Canadian practice."],
     ["atmos", "Earthy and continuous; the building seems to grow out of the riverbank."]
   ],
-  "subtract": {"moves": ["The curved stone strata", "The copper domed roofs", "The tall glass hall wall", "The split into two wings"]},
+  "subtract": {"moves": ["The curved stone strata", "The copper domed roofs", "The tall glass hall wall", "The split into two wings"], "moveViews": ["cmh", "cmh", "cmh", null]},
   "sources": [
     {"label": "Wikipedia: Canadian Museum of History", "url": "https://en.wikipedia.org/wiki/Canadian_Museum_of_History", "kind": "reference"}
   ],

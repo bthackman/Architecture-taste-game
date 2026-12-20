@@ -28,7 +28,7 @@
     ["tectonics", "Painted wood cladding in white, in the tradition of the island’s houses."],
     ["atmos", "Exposed and sheltered at once: a lookout on the edge of the world."]
   ],
-  "subtract": {"moves": ["The stilts over the rock", "The cross-shaped plan", "The cantilevered wings", "The all-white cladding"]},
+  "subtract": {"moves": ["The stilts over the rock", "The cross-shaped plan", "The cantilevered wings", "The all-white cladding"], "moveViews": ["fogo", null, "fogo", "fogo_2"]},
   "sources": [
     {"label": "Wikipedia: Fogo Island Inn", "url": "https://en.wikipedia.org/wiki/Fogo_Island_Inn", "kind": "reference"},
     {"label": "Architectural Record: On the edge of the world", "url": "https://architecturalrecord.com/articles/5826-on-the-edge-of-the-world", "kind": "magazine"}

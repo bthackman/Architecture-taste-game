@@ -23,7 +23,7 @@
     ["use", "The glazed ground floor stays open to the public waterfront."]
   ],
   "cv": ["Museum of Anthropology", "another Vancouver gallery shaped by its waterfront setting"],
-  "subtract": {"moves": ["The sawtooth roof", "The mirrored metal cladding", "The open glazed ground floor", "The lifted gallery floor"]},
+  "subtract": {"moves": ["The sawtooth roof", "The mirrored metal cladding", "The open glazed ground floor", "The lifted gallery floor"], "moveViews": ["polygon", "polygon", null, null]},
   "sources": [
     {"label": "Wikipedia: The Polygon Gallery", "url": "https://en.wikipedia.org/wiki/The_Polygon_Gallery", "kind": "reference"},
     {"label": "Azure: The Polygon Gallery by Patkau Architects", "url": "https://www.azuremagazine.com/article/polygon-gallery-patkau-architects/", "kind": "magazine"}

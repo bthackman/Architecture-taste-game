@@ -23,7 +23,7 @@
     ["site", "The rooms open to a private walled garden at the back."]
   ],
   "cv": ["Kolumba", "another blank, restrained exterior that protects an inner world"],
-  "subtract": {"moves": ["The blank street wall", "The high-walled roof terrace", "The saturated colour walls", "The rail-less cantilevered stair"], "text": "Barragán gave the house an almost blank face to the street and walled the roof terrace so only the sky shows; every view turns inward, to the garden.", "src": "https://whc.unesco.org/en/list/1136"},
+  "subtract": {"moves": ["The blank street wall", "The high-walled roof terrace", "The saturated colour walls", "The rail-less cantilevered stair"], "text": "Barragán gave the house an almost blank face to the street and walled the roof terrace so only the sky shows; every view turns inward, to the garden.", "src": "https://whc.unesco.org/en/list/1136", "moveViews": ["barragan", null, null, null]},
   "sources": [
     {"label": "Wikipedia: Luis Barragán House and Studio", "url": "https://en.wikipedia.org/wiki/Luis_Barragán_House_and_Studio", "kind": "reference"},
     {"label": "UNESCO World Heritage: Luis Barragán House and Studio", "url": "https://whc.unesco.org/en/list/1136", "kind": "institution"}

@@ -205,12 +205,26 @@ DC.tomorrowLine = function(day, events, L){
 };
 
 // Helpers shared with the session (defined here so the node simulation can use them).
-DC.subMoves = function(p){
+// The Subtract chips: the precedent's design moves (at most 4), each with the view that shows it
+// (subtract.moveViews, parallel to moves; a vid or null). When at least 2 moves have a view on
+// hand, only those are offered, so every chip can show what it names; otherwise all moves are.
+DC.subMoveData = function(p){
   var s = p && p.subtract; if(!s) return null;
   var a = Array.isArray(s) ? s : (s.moves || s.chips || null);
-  a = (a||[]).map(function(x){return typeof x==='string'?x:(x&&(x.label||x.text))}).filter(Boolean);
-  return a.length ? a.slice(0,4) : null;
+  var mv = (!Array.isArray(s) && Array.isArray(s.moveViews)) ? s.moveViews : [];
+  var L = DC.lib || {};
+  var items = (a||[]).map(function(x, i){
+    var txt = typeof x==='string' ? x : (x && (x.label||x.text));
+    var vid = mv[i] || (x && typeof x==='object' && x.view) || null;
+    if(vid && !(L.view && L.view[vid] && (!L.pidOf || L.pidOf[vid]===p.id))) vid = null;
+    return txt ? {text:txt, vid:vid} : null;
+  }).filter(Boolean);
+  var shown = items.filter(function(x){return x.vid});
+  if(shown.length>=2) items = shown;
+  items = items.slice(0,4);
+  return items.length ? items : null;
 };
+DC.subMoves = function(p){var d = DC.subMoveData(p); return d ? d.map(function(x){return x.text}) : null};
 // A drawing's question and answer: on the view itself (q/a), or in the precedent's tech list.
 DC.drawingQA = function(p, vid){
   var v = (DC.lib.view&&DC.lib.view[vid]) || (p.views||[]).filter(function(x){return x.vid===vid})[0] || {};

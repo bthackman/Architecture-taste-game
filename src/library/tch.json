@@ -28,7 +28,7 @@
     ["site", "The square in front, with its pool and arches, matters as much as the building; together they made a civic centre."],
     ["order", "Strong symmetry broken by the different heights of the towers."]
   ],
-  "subtract": {"moves": ["The unequal tower heights", "The saucer council chamber", "The raised podium walkway", "The pool and arches"]},
+  "subtract": {"moves": ["The unequal tower heights", "The saucer council chamber", "The raised podium walkway", "The pool and arches"], "moveViews": ["tch", "tch_2", "tch", null]},
   "sources": [
     {"label": "Wikipedia: Toronto City Hall", "url": "https://en.wikipedia.org/wiki/Toronto_City_Hall", "kind": "reference"}
   ],

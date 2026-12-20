@@ -29,7 +29,7 @@
     ["form", "A single, knife-like form, mostly buried, emerging only at its ends."],
     ["atmos", "Compression, grief, and then release into the view."]
   ],
-  "subtract": {"moves": ["The zigzag route", "The ridge skylight", "The trenches blocking the path", "The cantilevered end"], "text": "Safdie buried nearly all of the museum in the hill so only the ends of the prism emerge, and cut trenches in the floor so visitors cannot walk straight down the hall.", "src": "https://www.safdiearchitects.com/projects/yad-vashem-holocaust-history-museum"},
+  "subtract": {"moves": ["The zigzag route", "The ridge skylight", "The trenches blocking the path", "The cantilevered end"], "text": "Safdie buried nearly all of the museum in the hill so only the ends of the prism emerge, and cut trenches in the floor so visitors cannot walk straight down the hall.", "src": "https://www.safdiearchitects.com/projects/yad-vashem-holocaust-history-museum", "moveViews": [null, "yadvashem", null, null]},
   "sources": [
     {"label": "Safdie Architects: Yad Vashem Holocaust History Museum", "url": "https://www.safdiearchitects.com/projects/yad-vashem-holocaust-history-museum", "kind": "architect"},
     {"label": "Yad Vashem: Museum architecture", "url": "https://yadvashem.org/museum/holocaust-history-museum/architecture.html", "kind": "institution"}

@@ -27,7 +27,7 @@
   "moment": "Built in the generation after Bernard of Clairvaux, whose reforms rejected the ornament of Cluny in favour of plain, well-made buildings.",
   "idea": "Ornament subtracted until only proportion, material and light remain; often cited as a root of modern minimalism.",
   "cv": ["Couvent Sainte-Marie de La Tourette", "Le Corbusier visited Le Thoronet before designing La Tourette, and its austere light informs the later monastery"],
-  "subtract": {"moves": ["No sculpture or figurative carving", "No coloured glass", "No paint or colour", "Few, small windows"], "text": "The Cistercian rule forbade figurative sculpture and coloured glass, so the builders worked with proportion, stone and light alone.", "src": "https://en.wikipedia.org/wiki/Le_Thoronet_Abbey"},
+  "subtract": {"moves": ["No sculpture or figurative carving", "No coloured glass", "No paint or colour", "Few, small windows"], "text": "The Cistercian rule forbade figurative sculpture and coloured glass, so the builders worked with proportion, stone and light alone.", "src": "https://en.wikipedia.org/wiki/Le_Thoronet_Abbey", "moveViews": ["thoronet_2", "thoronet", "thoronet_2", "thoronet"]},
   "sources": [
     {"label": "Wikipedia: Le Thoronet Abbey", "url": "https://en.wikipedia.org/wiki/Le_Thoronet_Abbey", "kind": "reference"},
     {"label": "Centre des monuments nationaux: Abbaye du Thoronet", "url": "https://www.le-thoronet.fr/", "kind": "institution"}

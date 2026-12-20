@@ -23,7 +23,7 @@
     ["use", "Villagers made the bricks and built the school; it won an Aga Khan Award in 2004."]
   ],
   "cv": ["Fogo Island Inn", "another building made by local hands for a remote community"],
-  "subtract": {"moves": ["The raised metal roof", "The perforated clay ceiling", "The wide roof overhang", "The hand-made earth blocks"], "text": "Kéré left out mechanical cooling entirely: compressed earth walls made by villagers and a vented ceiling under a separate raised roof do the work.", "src": "https://the.akdn/en/architecture/project/primary-school"},
+  "subtract": {"moves": ["The raised metal roof", "The perforated clay ceiling", "The wide roof overhang", "The hand-made earth blocks"], "text": "Kéré left out mechanical cooling entirely: compressed earth walls made by villagers and a vented ceiling under a separate raised roof do the work.", "src": "https://the.akdn/en/architecture/project/primary-school", "moveViews": ["gando", null, "gando", "gando"]},
   "sources": [
     {"label": "Aga Khan Award for Architecture: Primary School, Gando", "url": "https://the.akdn/en/architecture/project/primary-school", "kind": "institution"},
     {"label": "Archnet: Primary School at Gando", "url": "https://archnet.org/sites/4363", "kind": "reference"}

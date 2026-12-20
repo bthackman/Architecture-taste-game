@@ -27,7 +27,7 @@
   "moment": "Borromini’s first independent commission, built while Bernini dominated Roman patronage; the two became rivals and the defining pair of the Roman Baroque.",
   "idea": "Geometry as motion: a few pure figures overlapped until the wall itself seems to breathe.",
   "cv": ["Pantheon", "the Roman dome Borromini’s generation measured itself against; one pure static circle versus a pulsing oval"],
-  "subtract": {"moves": ["The rippling facade", "The coffered oval dome", "The tightly packed columns", "The tiny cloister"]},
+  "subtract": {"moves": ["The rippling facade", "The coffered oval dome", "The tightly packed columns", "The tiny cloister"], "moveViews": ["sancarlino", null, "sancarlino", null]},
   "sources": [
     {"label": "Wikipedia: San Carlo alle Quattro Fontane", "url": "https://en.wikipedia.org/wiki/San_Carlo_alle_Quattro_Fontane", "kind": "reference"}
   ],

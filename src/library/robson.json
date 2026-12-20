@@ -29,7 +29,7 @@
     ["site", "Planting by landscape architect Cornelia Hahn Oberlander softens the concrete and makes the terraces a park."],
     ["order", "The procession builds toward the Law Courts’ great sloping glass roof."]
   ],
-  "subtract": {"moves": ["The woven stair-ramps", "The cascading waterfalls", "The sloping glass roof", "The sunken skating rink"], "text": "Erickson replaced a planned 55-storey government tower with the same programme laid on its side: three blocks of low buildings, gardens and water.", "src": "https://en.wikipedia.org/wiki/Robson_Square"},
+  "subtract": {"moves": ["The woven stair-ramps", "The cascading waterfalls", "The sloping glass roof", "The sunken skating rink"], "text": "Erickson replaced a planned 55-storey government tower with the same programme laid on its side: three blocks of low buildings, gardens and water.", "src": "https://en.wikipedia.org/wiki/Robson_Square", "moveViews": ["robson", null, null, null]},
   "sources": [
     {"label": "Wikipedia: Robson Square", "url": "https://en.wikipedia.org/wiki/Robson_Square", "kind": "reference"}
   ],

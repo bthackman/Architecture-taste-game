@@ -30,7 +30,7 @@ DC.renderStudy = function(app){
   app.innerHTML = '<div class="pad"><button class="link" data-act="studyback">← All buildings</button>'+
     '<h1 class="display">'+esc(p.name)+'</h1><p class="label who">'+esc(p.arch)+' · '+p.year+' · '+esc(p.place)+(p.mv?' · '+esc(p.mv):'')+'</p>'+
     (p.yearNote?'<p class="small mute yearnote">'+esc(p.yearNote)+'</p>':'')+
-    '<div class="views">'+p.views.map(function(v){return '<figure>'+DC.ui.img(v.vid,{lazy:true})+'<figcaption>'+(v.caption?'<b>'+esc(v.caption)+'</b><br>':'')+DC.ui.credit(v.vid).replace('class="credit"','class=""')+'</figcaption></figure>'}).join('')+'</div>'+
+    DC.ui.gallery(DC.ui.galViews(p, p.hero.vid), {key:'study', blind:false, h:'study', cap:true, lazy:true})+
     (p.intent?'<p class="prose">'+esc(p.intent)+'</p>':'')+
     '<ul class="notes prose">'+all.map(function(n){return '<li><span class="label">'+esc(DC.LENS_LONG[n[0]]||n[0])+(n[2]?' · '+n[2]:'')+'</span>'+esc(n[1])+'</li>'}).join('')+
     (p.cv&&p.cv[0]?'<li><span class="label">In conversation with</span>'+esc(p.cv[0])+(p.cv[1]?': '+esc(p.cv[1]):'')+'</li>':'')+'</ul>'+
@@ -40,6 +40,7 @@ DC.renderStudy = function(app){
     '<p class="drafted" style="margin-top:16px">Reading drafted by Claude. <button class="link" data-act="studyflag">Flag a fact</button></p>'+
     (st.flag?'<textarea class="field" data-in="sflag" placeholder="What’s wrong or missing?"></textarea><div class="row end"><span></span><button class="btn ghost" data-act="studyflagsave">Save note</button></div>':'')+
     '</div>';
+  DC.ui.galInit(app);
 };
 DC.act.study = function(v){DC.T.study={id:v, open:{}, ans:{}};DC.render();window.scrollTo(0,0)};
 DC.act.studyback = function(){DC.T.study={};DC.render()};

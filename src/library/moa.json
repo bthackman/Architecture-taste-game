@@ -28,7 +28,7 @@
     ["form", "Simple repeated frames that step up in height toward the Great Hall, like a procession of gateways."],
     ["atmos", "The scale shift from low entry to the tall, glassy hall is a deliberate moment of awe."]
   ],
-  "subtract": {"moves": ["The giant glass wall", "The stepped concrete frames", "The outdoor houses and poles", "The cliff-edge siting"]},
+  "subtract": {"moves": ["The giant glass wall", "The stepped concrete frames", "The outdoor houses and poles", "The cliff-edge siting"], "moveViews": ["moa_2", "moa_4", "moa", null]},
   "sources": [
     {"label": "Wikipedia: Museum of Anthropology at UBC", "url": "https://en.wikipedia.org/wiki/Museum_of_Anthropology_at_UBC", "kind": "reference"}
   ],

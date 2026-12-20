@@ -44,6 +44,7 @@ DC.renderToday = function(app){
   var st = DC.step();
   var f = DC.renderStep[st];
   DC.paint(app, f ? f(S) : '');
+  DC.ui.galInit(app);
   if(DC.after) {var a = DC.after; DC.after = null; a(app);}
 };
 // Put new HTML into #app. If everything outside the .sheet panels is unchanged (same image, same
@@ -112,6 +113,13 @@ DC.renderStep.read = function(S){
   var blindImg = function(o){return DC.ui.stage(DC.ui.img(vid,{blind:true, cls:o&&o.cls, style:o&&o.style}), o)};
   var wrap = function(stage, sheet){return '<div class="split">'+stage+'<div class="sheet">'+sheet+'</div></div>'};
   var isDrawing = S.plan.kind==='drawing';
+  // After the gut check (first sight, quiet look, "Still there?" stay on the one photo), the deeper
+  // steps show all of the building's views, blind. A Saturday drawing stays on the drawing until
+  // the reveal, so the photos don't answer its question.
+  var gal = function(h, o){
+    if(isDrawing) return blindImg(h==='shorter'?{short:true, cls2:'shorter'}:{short:true});
+    return DC.ui.gallery(DC.ui.galViews(p, vid), Object.assign({key:'read', blind:true, h:h}, o||{}));
+  };
   if(ph==='first'){
     // Latency runs from the moment the image is first on screen; re-renders (e.g. tapping
     // "I know this") don't restart it.
@@ -145,15 +153,15 @@ DC.renderStep.read = function(S){
           '<button type="button" class="chip'+(pick==='b'?' on':'')+'" data-act="opp" data-v="'+pr.id+':b" title="'+esc(pr.b.def)+'">'+esc(pr.b.term)+'</button></div>'+
           '<p class="small mute" style="margin:6px 0 0">'+esc((pick?pr[pick]:pr.a).def)+(pick?'':' · or: '+esc(pr.b.def))+'</p>';}
     }
-    return wrap(blindImg({short:true}), '<p class="q">'+esc(DC.ui.leanPhrase(c.still!=null?c.still:c.blind))+' What did it?</p>'+
+    return wrap(gal('short'), '<p class="q">'+esc(DC.ui.leanPhrase(c.still!=null?c.still:c.blind))+' What did it?</p>'+
       DC.ui.chips('lens', Object.keys(DC.LENSES).map(function(k){return [k, DC.LENSES[k]]}), lenses)+oppRow+
       '<p class="small mute" style="margin:12px 0 6px">Up to three. Words are optional.</p>'+
       '<input class="field" data-in="text" enterkeyhint="done" autocomplete="off" placeholder="The thing I keep looking at is…" value="'+esc(c.text||'')+'">'+
       '<div class="row end"><button class="link" data-act="cantsay">I can’t say yet</button>'+DC.ui.next('Next', !!(lenses.length||(c.text||'').trim()), 'why')+'</div>');
   }
-  if(ph==='twist') return DC.renderTwist(S, vid, p, wrap, blindImg);
+  if(ph==='twist') return DC.renderTwist(S, vid, p, wrap, blindImg, gal);
   if(ph==='place'){
-    return wrap(blindImg({short:true, cls2:'shorter'}), '<p class="label">Place it · the one scored question</p><p class="q">When and where?</p>'+
+    return wrap(gal('shorter'), '<p class="label">Place it · the one scored question</p><p class="q">When and where?</p>'+
       DC.ui.chips('dec', DC.DECADES.map(function(d){return [String(d[0]), d[1]]}), c.dec!=null?String(c.dec):null, {scroll:true, sm:true, label:'Decade'}).replace('data-v="1950"', 'data-v="1950" data-start="1"')+
       '<div style="height:6px"></div>'+DC.ui.chips('reg', DC.REGIONS, c.reg, {sm:true, grid:true, label:'Region'})+
       '<div class="row end"><span class="small mute">'+(c.known?'You said you know it, so this won’t count.':'')+'</span>'+DC.ui.next('Reveal', c.dec!=null&&!!c.reg, 'place')+'</div>');
@@ -184,7 +192,7 @@ DC.oppFor = function(lens){
   return sorted[0];
 };
 
-DC.renderTwist = function(S, vid, p, wrap, blindImg){
+DC.renderTwist = function(S, vid, p, wrap, blindImg, gal){
   var c = S.cur, t = S.plan.twist;
   if(t==='drawing'){
     var dq = DC.drawingQA(p, vid);
@@ -197,7 +205,8 @@ DC.renderTwist = function(S, vid, p, wrap, blindImg){
     if(moves){
       // The building's own design moves. "Nothing" and the ring on the photo are only the fallback
       // for a precedent without moves.
-      return wrap(blindImg({short:true}), '<p class="label">Subtract</p><p class="q">If you had to take away one of these moves, which?</p>'+
+      // Each chip carries the view that shows the move; choosing it turns the gallery to that view.
+      return wrap(gal('short'), '<p class="label">Subtract</p><p class="q">If you had to take away one of these moves, which?</p>'+
         DC.ui.chips('submove', moves.map(function(x,i){return [String(i), x]}), c.subMove!=null?String(c.subMove):null)+
         '<div class="row end"><button class="link" data-act="twistskip">Skip</button>'+DC.ui.next('Next', c.subMove!=null, 'twist')+'</div>');
     }
@@ -210,7 +219,7 @@ DC.renderTwist = function(S, vid, p, wrap, blindImg){
   }
   if(t==='essence'){
     var n = DC.words(c.ess);
-    return wrap(blindImg({short:true}), '<p class="label">Essence in six</p><p class="q">The idea of this building in six words.</p>'+
+    return wrap(gal('short'), '<p class="label">Essence in six</p><p class="q">The idea of this building in six words.</p>'+
       '<input class="field" data-in="ess" enterkeyhint="done" autocomplete="off" placeholder="Six words" value="'+esc(c.ess||'')+'">'+
       '<p class="small" id="wc" style="color:'+(n>6?'var(--warn)':'var(--mute)')+'">'+n+' of 6</p>'+
       '<div class="row end"><button class="link" data-act="twistskip">Skip</button>'+DC.ui.next('Next', n>0, 'twist')+'</div>');
@@ -218,20 +227,26 @@ DC.renderTwist = function(S, vid, p, wrap, blindImg){
   if(t==='filter'){
     var f = c.filter || DC.pickFilter(S, vid), F = DC.FILTERS[f], v2 = DC.lib.view[vid];
     c.filter = f;
-    var style = '', cls = '';
-    if(f==='fragment'){var fr=v2.fragment||[0.5,0.5];style='transform:scale(2.5);transform-origin:'+(fr[0]*100)+'% '+(fr[1]*100)+'%'}
-    else if(f==='flip') cls='f-flip';
-    else style='filter:'+F.css+';-webkit-filter:'+F.css;
-    return '<div class="split">'+DC.ui.stage(DC.ui.img(vid,{blind:true, cls:cls, style:style}), {fit:340, cls2:'pressable', attrs:' data-hold="1"'})+'<div class="sheet">'+
+    // The filter applies to every view in the gallery; press and hold shows the originals.
+    var fstyle = function(fv){
+      var vv = DC.lib.view[fv] || v2;
+      if(f==='fragment'){var fr=vv.fragment||[0.5,0.5];return {style:'transform:scale(2.5);transform-origin:'+(fr[0]*100)+'% '+(fr[1]*100)+'%'}}
+      if(f==='flip') return {cls:'f-flip'};
+      return {style:'filter:'+F.css+';-webkit-filter:'+F.css};
+    };
+    var fstage = S.plan.kind==='drawing'
+      ? DC.ui.stage(DC.ui.img(vid,{blind:true, cls:fstyle(vid).cls, style:fstyle(vid).style}), {fit:340, cls2:'pressable', attrs:' data-hold="1"'})
+      : DC.ui.gallery(DC.ui.galViews(p, vid), {key:'read', blind:true, h:'short', imgStyle:fstyle, noopen:true, attrs:' data-hold="1"'});
+    return '<div class="split">'+fstage+'<div class="sheet">'+
       '<p class="label">Filter</p><p class="q">'+esc(F.line)+' Does your lean hold?</p>'+
       DC.ui.chips('fresp',[['grows','grows'],['holds','holds'],['weakens','weakens']], c.fresp)+
-      '<p class="small mute">Press and hold the image to see the original.</p>'+
+      '<p class="small mute">Press and hold a photo to see the original. Swipe for other views.</p>'+
       '<div class="row end"><span></span>'+DC.ui.next('Next', !!c.fresp, 'twist')+'</div></div></div>';
   }
   if(t==='imagine'){
     var im = c.im || {};
     var row = function(k, label){return '<p class="label" style="margin:12px 0 6px">'+label+'</p>'+DC.ui.chips('im', DC.IMAGINE[k].map(function(x){return [k+':'+x, x]}), im[k]?k+':'+im[k]:null, {sm:true})};
-    return wrap(blindImg({short:true}), '<p class="label">Imagine being there</p><p class="q">Step inside the photo. What do you notice?</p>'+
+    return wrap(gal('short'), '<p class="label">Imagine being there</p><p class="q">Step inside the photo. What do you notice?</p>'+
       row('sound','Sound')+row('temp','Temperature')+row('touch','Touch')+
       '<div class="row end"><button class="link" data-act="twistskip">Skip</button>'+DC.ui.next('Next', Object.keys(im).length>0, 'twist')+'</div>');
   }
@@ -245,9 +260,14 @@ DC.pickFilter = function(S, vid){
 DC.renderReveal = function(S, vid, p){
   var c = S.cur, v = DC.lib.view[vid], m = DC.M;
   var mine = c.lenses||[];
-  var notes = (v.ph && v.ph.length ? v.ph : p.hero.ph||[]).slice();
+  // "In this photo" follows the view the gallery shows: its own notes if it has any, otherwise the
+  // first photo's, labelled as such.
+  var gv = (c.gv && DC.lib.view[c.gv] && DC.lib.pidOf[c.gv]===p.id) ? c.gv : vid, gvv = DC.lib.view[gv];
+  var own = !!(gvv.ph && gvv.ph.length);
+  var notes = (own ? gvv.ph : (v.ph && v.ph.length ? v.ph : p.hero.ph||[])).slice();
+  var where = (own || gv===vid) ? '' : ' · first photo';
   notes.sort(function(a,b){return (mine.indexOf(b[0])>=0)-(mine.indexOf(a[0])>=0)});
-  var blocks = notes.map(function(n){return {label:DC.LENS_LONG[n[0]]||n[0], text:n[1], mine:mine.indexOf(n[0])>=0}});
+  var blocks = notes.map(function(n){return {label:(DC.LENS_LONG[n[0]]||n[0])+where, text:n[1], mine:mine.indexOf(n[0])>=0}});
   var dqa = S.plan.kind==='drawing' ? DC.drawingQA(p, vid) : {};
   if(dqa.a) blocks.unshift({label:'The drawing', text:dqa.a});
   if(S.plan.twist==='essence' && c.ess) blocks.push({label:'Your six', text:c.ess, mine:true});
@@ -263,7 +283,7 @@ DC.renderReveal = function(S, vid, p){
     placeLine = '<p class="placeline">'+p.year+' — you said '+esc(DC.decadeLabel(c.dec))+' · '+(pl.errYears===0?'right decade':'off by '+pl.errYears+' years')+' · region '+(pl.regionHit?'✓':'✗ ('+esc(DC.REGION_NAME[p.region])+')')+(c.known?' · <span class="mute">recognised, not counted</span>':'')+'</p>';
   }
   var blindP = c.still!=null?c.still:c.blind;
-  return '<div class="split"><div><div class="stage">'+DC.ui.img(vid,{})+'</div>'+DC.ui.credit(vid)+'</div><div class="sheet">'+
+  return '<div class="split">'+DC.ui.gallery(DC.ui.galViews(p, vid), {key:'read', blind:false, h:'tall', cap:true})+'<div class="sheet">'+
     '<h1 class="display">'+esc(p.name)+'</h1>'+
     '<p class="label who">'+esc(p.arch)+' · '+p.year+' · '+esc(p.place)+'</p>'+placeLine+
     (p.yearNote?'<p class="small mute yearnote">'+esc(p.yearNote)+'</p>':'')+
@@ -405,6 +425,8 @@ DC.prefetch = function(day){
     if(!navigator.serviceWorker||!navigator.serviceWorker.controller) return;
     var urls = {};
     for(var i=1;i<=3;i++){var p = DC.plan(DC.addDays(day,i), DC.store.events, DC.lib);
+      var rp = p.read && DC.lib.byId[p.read.pid];
+      if(rp) rp.views.forEach(function(v){if(IMG[v.vid])urls[new URL(IMG[v.vid], location.href).href]=1});
       [p.read&&p.read.view, p.flash&&p.flash.view, p.thennow&&p.thennow.view, p.pair&&p.pair.a, p.pair&&p.pair.b].forEach(function(v){if(v&&IMG[v])urls[new URL(IMG[v], location.href).href]=1})}
     navigator.serviceWorker.controller.postMessage({type:'prefetch', urls:Object.keys(urls)});
   }catch(e){}
@@ -484,7 +506,19 @@ DC.act.ring = function(v, el, ev){
   DC.S.cur.sub={x:Math.round(x*1000)/1000, y:Math.round(y*1000)/1000}; DC.S.cur.subNone=false; DC.render();
 };
 DC.act.subnone = function(){var c=DC.S.cur;c.subNone=!c.subNone;if(c.subNone)c.sub=null;DC.render()};
-DC.act.submove = function(v){DC.S.cur.subMove = v==='none'?'none':+v;DC.render()};
+DC.act.submove = function(v){
+  var c = DC.S.cur; c.subMove = v==='none'?'none':+v; DC.render();
+  var d = DC.subMoveData(DC.readP()), it = d && d[c.subMove];
+  if(it && it.vid) DC.ui.galGo('read', it.vid);
+};
+DC.act.galopen = function(v, el){var g = el.closest('.gal'); if(g) DC.ui.viewerOpen(g, +v||0)};
+// A swipe that settles on another view: the reveal's notes follow it.
+DC.onGalChange = function(key){
+  if(key==='read' && DC.tab==='today' && DC.S && DC.S.mode==='daily' && DC.step()==='read'){
+    DC.saveSession(DC.S);
+    if(DC.S.phase==='reveal') DC.render();
+  }
+};
 DC.act.fresp = function(v){DC.S.cur.fresp=v;DC.render()};
 DC.act.im = function(v){var c=DC.S.cur,s=v.split(':');c.im=c.im||{};c.im[s[0]]=c.im[s[0]]===s[1]?undefined:s[1];if(!c.im[s[0]])delete c.im[s[0]];DC.render()};
 DC.act.look = function(v){var c=DC.S.cur,s=v.split(':');c.look=c.look||{};c.look[s[0]]=s[1];DC.render()};

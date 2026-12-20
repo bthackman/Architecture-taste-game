@@ -29,7 +29,7 @@
     ["tectonics", "The cantilevers deflected for decades and were post-tensioned in 2002 to stop the sag."],
     ["atmos", "Low ceilings, then views that open out; compression and release."]
   ],
-  "subtract": {"moves": ["The cantilevered terraces", "The hanging stair to stream", "The boulder left as hearth", "The mullion-free glass corners"], "text": "Wright set the house on top of the falls rather than facing them, so the waterfall is heard more than seen, and left a boulder of the site rising through the living-room floor as the hearth.", "src": "https://en.wikipedia.org/wiki/Fallingwater"},
+  "subtract": {"moves": ["The cantilevered terraces", "The hanging stair to stream", "The boulder left as hearth", "The mullion-free glass corners"], "text": "Wright set the house on top of the falls rather than facing them, so the waterfall is heard more than seen, and left a boulder of the site rising through the living-room floor as the hearth.", "src": "https://en.wikipedia.org/wiki/Fallingwater", "moveViews": ["falling", null, null, null]},
   "sources": [
     {"label": "Wikipedia: Fallingwater", "url": "https://en.wikipedia.org/wiki/Fallingwater", "kind": "reference"},
     {"label": "Fallingwater (Western Pennsylvania Conservancy)", "url": "https://fallingwater.org/", "kind": "institution"}

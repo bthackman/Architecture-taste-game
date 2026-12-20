@@ -23,7 +23,7 @@
     ["atmos", "Reviewers compared it to Finnish farmsteads."]
   ],
   "cv": ["Bruder Klaus Field Chapel", "another tiny building that feels monumental"],
-  "subtract": {"moves": ["The sod roof", "The exaggerated pitched roof", "The shower under the bedroom", "The diagonal split of masses"]},
+  "subtract": {"moves": ["The sod roof", "The exaggerated pitched roof", "The shower under the bedroom", "The diagonal split of masses"], "moveViews": [null, "emerson", null, "emerson"]},
   "sources": [
     {"label": "Archidose: Emerson Sauna", "url": "https://archidose.blogspot.com/2004/05/emerson-sauna.html", "kind": "magazine"}
   ],

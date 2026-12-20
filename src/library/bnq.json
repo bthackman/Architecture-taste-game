@@ -29,7 +29,7 @@
     ["site", "Set on a dense downtown block with direct metro access; it acts as a covered public street."],
     ["order", "A clear inside/outside idea: hard and cool outside, soft and warm within."]
   ],
-  "subtract": {"moves": ["The cast-glass outer skin", "The birch-lined reading areas", "The direct metro link", "The one-column entrance canopy"]},
+  "subtract": {"moves": ["The cast-glass outer skin", "The birch-lined reading areas", "The direct metro link", "The one-column entrance canopy"], "moveViews": ["bnq", null, null, "bnq"]},
   "sources": [
     {"label": "Wikipedia: Grande Bibliothèque", "url": "https://en.wikipedia.org/wiki/Grande_Bibliothèque", "kind": "reference"},
     {"label": "RAIC: Governor General’s Medal 2010, Grande Bibliothèque du Québec", "url": "https://raic.org/node/101677", "kind": "institution"}

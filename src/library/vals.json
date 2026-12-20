@@ -29,7 +29,7 @@
     ["atmos", "Slow, quiet, bodily; Zumthor speaks of the building’s atmosphere before its form."],
     ["tectonics", "Each stone table is a cantilevered slab on a hollow stone-faced block, with joints in the roof that let in the light."]
   ],
-  "subtract": {"moves": ["The glazed roof slots", "The grass-covered roof", "The thin quartzite courses", "The large framed windows"]},
+  "subtract": {"moves": ["The glazed roof slots", "The grass-covered roof", "The thin quartzite courses", "The large framed windows"], "moveViews": [null, null, "vals", "vals"]},
   "sources": [
     {"label": "Wikipedia: Therme Vals", "url": "https://en.wikipedia.org/wiki/Therme_Vals", "kind": "reference"}
   ],

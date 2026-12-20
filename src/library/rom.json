@@ -28,7 +28,7 @@
     ["tectonics", "A steel frame of irregular geometry; the sloped walls made gallery display and weatherproofing harder."],
     ["atmos", "Dramatic and restless, divisive since it opened."]
   ],
-  "subtract": {"moves": ["The leaning prisms", "The aluminium strip cladding", "The slot windows", "The overhang over the sidewalk"]},
+  "subtract": {"moves": ["The leaning prisms", "The aluminium strip cladding", "The slot windows", "The overhang over the sidewalk"], "moveViews": ["rom", "rom", "rom", "rom"]},
   "sources": [
     {"label": "Wikipedia: Royal Ontario Museum", "url": "https://en.wikipedia.org/wiki/Royal_Ontario_Museum", "kind": "reference"}
   ],

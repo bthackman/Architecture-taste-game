@@ -23,7 +23,7 @@
     ["site", "A reflecting pool runs along the north facade."]
   ],
   "cv": ["Salk Institute", "another research institute that designs for thinking together"],
-  "subtract": {"moves": ["The reflecting pool", "The shifting glass boxes", "The bridges across the atrium", "Blackboards in every lounge"]},
+  "subtract": {"moves": ["The reflecting pool", "The shifting glass boxes", "The bridges across the atrium", "Blackboards in every lounge"], "moveViews": [null, "perimeter", null, null]},
   "sources": [
     {"label": "Wikipedia: Perimeter Institute for Theoretical Physics", "url": "https://en.wikipedia.org/wiki/Perimeter_Institute_for_Theoretical_Physics", "kind": "reference"},
     {"label": "Terri Meyer Boake: Perimeter Institute", "url": "https://tboake.com/perimeter.html", "kind": "reference"}

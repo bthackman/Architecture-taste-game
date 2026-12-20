@@ -28,7 +28,7 @@
   "moment": "Completed in 2025, as Prairie downtowns turned old warehouse districts into housing, and as 5468796’s long collaboration with a local developer matured.",
   "idea": "“We have always been more interested in the spaces between buildings than in buildings themselves,” says partner Sasa Radulovic.",
   "cv": ["Gare Maritime", "another new body set alongside an industrial shell; Brussels puts the new inside the old, Winnipeg wraps the old from outside"],
-  "subtract": {"moves": ["The exterior bridge stair", "The canted concrete columns", "The checkerboard metal strips", "The S-shaped plan"], "text": "The new block never touches the 1905 warehouse except at one open steel stair, so public lanes run between old and new.", "src": "https://www.architecturalrecord.com/articles/18289-the-bend-wraps-an-adapted-winnipeg-warehouse-adding-apartments-and-defining-public-space"},
+  "subtract": {"moves": ["The exterior bridge stair", "The canted concrete columns", "The checkerboard metal strips", "The S-shaped plan"], "text": "The new block never touches the 1905 warehouse except at one open steel stair, so public lanes run between old and new.", "src": "https://www.architecturalrecord.com/articles/18289-the-bend-wraps-an-adapted-winnipeg-warehouse-adding-apartments-and-defining-public-space", "moveViews": ["thebend_3", null, "thebend", "thebend_p1"]},
   "sources": [
     {"label": "Architectural Record: The Bend wraps an adapted Winnipeg warehouse, adding apartments and defining public space", "url": "https://www.architecturalrecord.com/articles/18289-the-bend-wraps-an-adapted-winnipeg-warehouse-adding-apartments-and-defining-public-space", "kind": "magazine"}
   ],

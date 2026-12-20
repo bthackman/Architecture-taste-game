@@ -63,6 +63,40 @@ main{max-width:1180px;margin:0 auto}
 .credit{font-size:12.5px;color:var(--mute);padding:6px 16px 0}
 .credit a{color:inherit;display:inline-block;padding:12px 0;margin:-12px 0}
 .pressable{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* view gallery: swipeable strip of a precedent's views (after the gut check, and in Study) */
+.gal{position:relative}
+.gal-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
+.gal-track::-webkit-scrollbar{display:none}
+.gal-slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column}
+.gal-img{height:30vh;background:var(--stage);flex:0 0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.gal-shorter .gal-img{height:26vh}
+.gal-tall .gal-img{height:40vh}
+.gal-study .gal-img{height:46vh}
+.pad .gal{margin:12px -16px}
+.gal-img img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.gal-img img.f-flip{transform:rotate(180deg)}
+.gal-slide figcaption{flex:1 1 auto;background:var(--bg);color:var(--mute);font-size:12.5px;line-height:1.35;padding:6px 16px 0;min-height:24px}
+.gal-slide figcaption b{color:var(--ink);font-weight:500}
+.gal-slide figcaption a{color:inherit}
+.gal-pill{position:absolute;top:8px;right:8px;display:flex;align-items:center;gap:6px;padding:3px 8px;border-radius:12px;background:rgba(13,13,12,.62);color:#ECEAE4;font:600 11.5px/1.4 var(--sans);pointer-events:none;font-variant-numeric:tabular-nums}
+.gal-dots{display:flex;gap:4px}
+.gal-dots i{width:5px;height:5px;border-radius:50%;background:rgba(236,234,228,.4)}
+.gal-dots i.on{background:#ECEAE4}
+/* full-screen viewer */
+.vw-open,.vw-open body{overflow:hidden}
+.viewer{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;z-index:70;background:#0D0D0C;animation:fade .18s ease-out}
+.vw-track{position:absolute;inset:0;top:0;left:0;right:0;bottom:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x;overscroll-behavior:contain}
+.vw-track::-webkit-scrollbar{display:none}
+.viewer.zoomed .vw-track{overflow-x:hidden;touch-action:none}
+.vw-slide{flex:0 0 100%;height:100%;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;scroll-snap-align:center;scroll-snap-stop:always}
+.vw-slide img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transform-origin:center center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;will-change:transform}
+.vw-cap{position:absolute;left:0;right:0;bottom:0;padding:10px 16px calc(12px + var(--safeb));font-size:12.5px;line-height:1.35;color:#A19F98;background:linear-gradient(transparent,rgba(13,13,12,.85) 40%)}
+.vw-cap b{color:#ECEAE4;font-weight:500}
+.vw-cap a{color:inherit}
+.viewer.zoomed .vw-cap{display:none}
+.vw-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:calc(4px + env(safe-area-inset-top,0px)) 4px 0 16px;color:#ECEAE4;font:600 12px/1 var(--sans);pointer-events:none}
+.vw-top .vw-n{font-variant-numeric:tabular-nums;opacity:.85}
+.vw-x{pointer-events:auto;min-width:44px;min-height:44px;background:rgba(13,13,12,.5);border:0;border-radius:22px;color:#ECEAE4;font-size:18px;cursor:pointer}
 /* quiet look */
 .quiet{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;z-index:50;background:var(--stage);display:flex;align-items:center;justify-content:center;animation:fade .18s ease-out}
 .quiet img{max-width:100vw;max-height:100vh;width:auto;height:auto;object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -205,6 +239,10 @@ textarea.field{min-height:84px;resize:vertical;line-height:1.4}
   .split .stage img,.split .stage.fit img,.split .stage.short img,.split .stage.shorter img{max-height:calc(100vh - var(--toph))}
   .sheet .row.end{bottom:0}
   .split .sheet{padding:28px 32px}
+  .split .gal{position:sticky;top:0;align-self:start}
+  .split .gal-img,.split .gal-shorter .gal-img,.split .gal-tall .gal-img{height:calc(100vh - var(--toph) - 40px)}
+  .gal-study .gal-img{height:60vh}
+  .pad .gal{margin:12px -32px}
   .pad{padding:32px}
   .display{font-size:44px;line-height:48px}
   .pair img{aspect-ratio:4/3}

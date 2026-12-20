@@ -9,9 +9,11 @@ Readings are drafted by Claude; flag anything wrong in the game. Photos are cred
 ## Play
 
 - **On a phone (main path):** open the GitHub Pages site in Safari and use Share → Add to Home Screen. It works offline after the first visit, and the Home Screen app's storage is safer than a Safari tab, which iOS may clear after 7 days without a visit.
-- **Single file (backup):** `dist/daily-crit-phone.html` holds every building's main photo inline (no service worker). Open it from Files. If the viewer can't keep data, the game says so.
+- **Single file (backup):** `dist/daily-crit-phone.html` holds every building's main photo and up to 3 more views inline (no service worker). Open it from Files. If the viewer can't keep data, the game says so.
 - **Desktop:** open `index.html` from a static server (`python3 -m http.server`) or from Pages. Keys: `1`–`7` Pulse, `K` "I know this", `Enter` next, `Space` ends the quiet look; in pairs `1`–`5`, `A`, `B`, `T` (toss-up).
 - **Backups:** Settings → Export backup (share sheet, download or clipboard). Import merges by event id, so you can combine devices; importing the same file twice adds nothing. A v2/v3 data dump also imports.
+
+Photos: first sight, the quiet look and "Still there?" use one photo, so the gut check stays a gut check. From the Why step on (and in Study), a strip of all the building's views appears: swipe it, or tap a photo for full screen (pinch or double-tap to zoom, swipe between views, Escape or ✕ to close). Before the reveal it shows no captions or credits. At the reveal the notes follow the view on screen. A Saturday drawing stays on the drawing until the reveal.
 
 Weekly shape: Saturday is a drawing (a blind plan or section with a free question) when the library has one; Sunday adds a look back at three of the week's whys. Hidden repeats come at about 7 and 60 days (the 60-day one uses a different photo when there is one), and Then & now at about 21 days (or 7 after "I can't say yet"). The day rolls over at 04:00.
 
@@ -29,7 +31,7 @@ The build:
 
 1. Validates every `src/library/*.json` (files starting with `_`, such as `_pending/`, are ignored).
 2. Processes each view's original `raw/<vid>.jpg` (or `.jpeg`, `.png`, `.webp`) into `img/<content-hash>.jpg` (1400 px, q80), applying any `blur` boxes. `img/manifest.json` maps view ids to hashed files. A hashed name means long-press "Save image" doesn't leak the building's name, and a changed photo gets a new name, so caches never go stale. Images are only re-processed when the original or its blur boxes change. `raw/` is git-ignored, so on a fresh clone the build reuses the processed files.
-3. Writes `index.html`, `sw.js`, `manifest.webmanifest` and icons for Pages, and `dist/daily-crit-phone.html` (main photos only, 900 px q62, inlined).
+3. Writes `index.html`, `sw.js`, `manifest.webmanifest` and icons for Pages, and `dist/daily-crit-phone.html` (inlined: main photos at 900 px q62, plus up to 3 alternates per building at 720 px q55, chosen moveViews first, then interior, exterior and detail, drawings, model, context). If the file would pass 14 MB, alternates are dropped in this order until it fits: context, model, extra exteriors, drawings, details, interiors, keeping one photo per building that the sort and pairs can use. The report prints the size and what was left out.
 4. Regenerates `CREDITS.md` and prints a report (counts, Canadian and Prairie share, views by type, drawings, eras, regions, fame, drops, file sizes).
 
 ## Test
@@ -95,11 +97,12 @@ Fields added in v4.0 beyond the spec (all optional unless noted):
 |---|---|---|
 | `photoQ` | view, **required** | Photo quality 1–3 (1 snapshot, 3 professional). Pairs keep the two photos within 1 of each other. |
 | `blur` | view | `[[x0,y0,x1,y1], …]`, normalised boxes blurred at build time to hide signage that names the building. |
-| `caption` | view | Short caption for non-hero views (shown in Study). |
+| `caption` | view | Short caption for non-hero views (shown in the gallery after the reveal, and in Study). Never shown blind. |
 | `q`, `a` | view (plan, section, drawing) | Saturday drawing question and the answer shown at the reveal. A `tech` entry with the same `vid` works too. |
 | `fragment` | view | `[x, y]` focus point for the Fragment filter (default centre). |
 | `notes` | precedent | Extra `[lens, text]` reading notes (from v3), shown in Study. |
-| `subtract` | precedent | `{moves:["…", …], text, src}`. `moves` (3–4 design moves) become the Subtract chips; `text` is shown at the reveal. Without `moves`, Subtract uses a ring on the photo. |
+| `subtract` | precedent | `{moves:["…", …], moveViews:[…], text, src}`. `moves` (3–4 design moves) become the Subtract chips; `text` is shown at the reveal. Without `moves`, Subtract uses a ring on the photo. |
+| `subtract.moveViews` | precedent | Optional, parallel to `moves`: for each move, the `vid` of the view that shows it best, or `null`. Choosing a chip turns the view gallery to that view. When at least 2 moves have a view that is in the build, only those moves are offered (so every chip can be seen); otherwise all moves are. Give the moves you can show a view, e.g. `"moveViews": ["ngc_3", null, "ngc_2", "ngc_4"]`. |
 | `tech` | precedent | `[{vid, q, a}]` technical reads, shown in Study. |
 | `drafted` | precedent | `"claude"` when the readings are Claude's drafts. |
 | `w`, `h` | view | Added by the build (image size); don't write them. |

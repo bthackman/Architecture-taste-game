@@ -29,7 +29,7 @@
     ["tectonics", "Modules were cast in a factory on site, finished, then craned into place and tied together. Each weighs roughly 70 to 90 tonnes, so the structure is the stack itself."],
     ["atmos", "From the river it feels like a village; up close, the open-air streets and terraces feel private and sheltered."]
   ],
-  "subtract": {"moves": ["The offset box stacking", "The roof gardens on neighbours", "The open-air upper streets", "The cantilevered boxes"], "text": "Safdie’s plan was for a much larger hill-town of about a thousand homes with shops and a school; it was cut to 158 homes, so the prefabrication never reached the scale that would have made it cheap.", "src": "https://en.wikipedia.org/wiki/Habitat_67"},
+  "subtract": {"moves": ["The offset box stacking", "The roof gardens on neighbours", "The open-air upper streets", "The cantilevered boxes"], "text": "Safdie’s plan was for a much larger hill-town of about a thousand homes with shops and a school; it was cut to 158 homes, so the prefabrication never reached the scale that would have made it cheap.", "src": "https://en.wikipedia.org/wiki/Habitat_67", "moveViews": ["habitat", "habitat", null, "habitat"]},
   "sources": [
     {"label": "Wikipedia: Habitat 67", "url": "https://en.wikipedia.org/wiki/Habitat_67", "kind": "reference"}
   ],
