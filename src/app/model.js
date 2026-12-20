@@ -5,10 +5,22 @@ DC.CANON_CTX = {blind:1, sort:1, flash:1, revisit:1};
 DC.model = function(events, L){
   L = L || DC.lib;
   var m = {pulses:[], byPid:{}, revealed:{}, read:{}, seen:{}, whys:[], pairs:[], places:[], flashes:[], revisits:[],
-    days:{}, twists:[], feels:[], feelCount:{}, lensCount:{}, termCount:{}, textTerms:{}, n:{}};
+    days:{}, twists:[], feels:[], feelCount:{}, lensCount:{}, termCount:{}, textTerms:{}, n:{},
+    finds:{}, moves:[], edits:[], pins:[]};
+  // His finds ('f_' pids) are kept apart: they never feed canon, consistency, blindness, slow burn,
+  // independence, exposure, flash, Then & now, lens counts or insights.
+  var F = function(pid){return m.finds[pid]||(m.finds[pid]={pid:pid, blind:null, still:null, reveal:null, revealed:false, why:null, feel:null})};
   var P = function(pid){return m.byPid[pid]||(m.byPid[pid]={pid:pid, blind:null, still:null, reveal:null, sort:[], flash:[], revisit:[], all:[]})};
   events.forEach(function(e){
     var pid = e.pid || (e.view && (L.pidOf[e.view] || (L.byId[e.view] && e.view)));
+    if(DC.isFind(pid)){
+      var f = F(pid);
+      if(e.k==='pulse'){ if(e.ctx==='find'){if(!f.blind)f.blind=e} else if(e.ctx==='find-still'){if(!f.still)f.still=e} else if(e.ctx==='find-reveal')f.reveal=e; }
+      else if(e.k==='reveal') f.revealed = true;
+      else if(e.k==='why') f.why = e;
+      else if(e.k==='feel' && !f.feel) f.feel = e;
+      return;
+    }
     switch(e.k){
       case 'pulse':
         if(!pid||!L.byId[pid])return;
@@ -21,7 +33,9 @@ DC.model = function(events, L){
         else if(e.ctx==='revisit')r.revisit.push(e);
         break;
       case 'reveal': if(pid&&L.byId[pid]){m.revealed[pid]=1;m.seen[pid]=1} break;
-      case 'why': m.whys.push(e);(e.lenses||[]).forEach(function(l){m.lensCount[l]=(m.lensCount[l]||0)+1});
+      case 'move': if(pid&&L.byId[pid]) m.moves.push(e); break;
+      case 'edit': if(pid&&L.byId[pid]) m.edits.push(e); break;
+      case 'why': m.whys.push(e);(e.pins||[]).forEach(function(q){var v=L.view[q.vid];m.pins.push({lens:q.lens, vid:q.vid, type:v?v.type:null, day:e.day, id:e.id})});(e.lenses||[]).forEach(function(l){m.lensCount[l]=(m.lensCount[l]||0)+1});
         (e.terms||[]).forEach(function(t){m.termCount[t]=(m.termCount[t]||0)+1}); break;
       case 'pair': m.pairs.push(e); if(e.lens)m.lensCount[e.lens]=(m.lensCount[e.lens]||0)+1; break;
       case 'place': m.places.push(e); break;

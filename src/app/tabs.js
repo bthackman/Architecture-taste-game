@@ -6,13 +6,22 @@ DC.T = {study:{}, notebook:{seg:'journal', lens:null}, taste:{}, settings:{}};
 DC.renderStudy = function(app){
   var st = DC.T.study, m = DC.M;
   var met = DC.lib.all.filter(function(p){return m.revealed[p.id]});
+  if(st.find) return DC.renderFind(app, st);
+  if(st.id && st.dr && DC.lib.byId[st.id] && DC.elevFor(st.id)) return DC.renderStudyDrill(app, DC.lib.byId[st.id], st);
   if(!st.id){
+    var drills = met.filter(function(p){return DC.elevFor(p.id)});
     var hidden = DC.lib.live.length - met.length;
     app.innerHTML = '<div class="pad"><p class="label">Study</p><h1 class="display">Buildings you’ve met</h1>'+
       '<p class="mute">Every view, the full reading and the technical reads. Buildings join this list once you’ve met them by name, so Study never spoils a blind look.'+(hidden>0?' '+hidden+' more are still to come.':'')+'</p>'+
       (met.length?'<div class="cards" style="margin-top:16px">'+met.map(function(p){
         return '<button class="card" data-act="study" data-v="'+p.id+'">'+DC.ui.img(p.hero.vid,{lazy:true})+'<div class="nm">'+esc(p.name)+'</div><div class="small mute">'+esc(p.arch)+' · '+p.year+(p.views.length>1?' · '+p.views.length+' views':'')+(p.tech?' · '+p.tech.length+' read':'')+'</div></button>'}).join('')+'</div>'
-        :'<p class="mute" style="margin-top:16px">Nothing yet. Play today’s session first.</p>')+'</div>';
+        :'<p class="mute" style="margin-top:16px">Nothing yet. Play today’s session first.</p>')+
+      (drills.length?'<div class="sig" style="margin-top:18px"><p class="label">Drills</p><p class="small mute">Your move and Spot the edit, on simple elevations of buildings you’ve met.</p><div class="chips">'+
+        drills.map(function(p){return '<button class="chip sm" data-act="study" data-v="'+p.id+'" data-drill="1">'+esc(p.name)+'</button>'}).join('')+'</div></div>':'')+
+      DC.findsHtml(st)+'</div>';
+    var ff = document.getElementById('findfile');
+    if(ff) ff.onchange = function(){DC.findFileChosen(ff.files && ff.files[0])};
+    DC.ui.galInit(app);
     return;
   }
   var p = DC.lib.byId[st.id];
@@ -32,6 +41,8 @@ DC.renderStudy = function(app){
     (p.yearNote?'<p class="small mute yearnote">'+esc(p.yearNote)+'</p>':'')+
     DC.ui.gallery(DC.ui.galViews(p, p.hero.vid), {key:'study', blind:false, h:'study', cap:true, lazy:true})+
     DC.studyFeelHtml(p, st)+
+    DC.studyPinsNote(p)+
+    DC.studyDrillHtml(p, st)+
     (p.intent?'<p class="prose">'+esc(p.intent)+'</p>':'')+
     '<ul class="notes prose">'+all.map(function(n){return '<li><span class="label">'+esc(DC.LENS_LONG[n[0]]||n[0])+(n[2]?' · '+n[2]:'')+'</span>'+esc(n[1])+'</li>'}).join('')+
     (p.cv&&p.cv[0]?'<li><span class="label">In conversation with</span>'+esc(p.cv[0])+(p.cv[1]?': '+esc(p.cv[1]):'')+'</li>':'')+'</ul>'+
@@ -43,6 +54,17 @@ DC.renderStudy = function(app){
     (st.flag?'<textarea class="field" data-in="sflag" placeholder="What’s wrong or missing?"></textarea><div class="row end"><span></span><button class="btn ghost" data-act="studyflagsave">Save note</button></div>':'')+
     '</div>';
   DC.ui.galInit(app);
+  DC.ui.pinsDraw(app, DC.studyPins(p));
+};
+// His pins on this building, from the latest Why that has any.
+DC.studyPins = function(p){
+  var w = DC.ev('why').filter(function(e){return (e.pid||DC.lib.pidOf[e.view])===p.id && e.pins && e.pins.length});
+  return w.length ? DC.last(w).pins : [];
+};
+DC.studyPinsNote = function(p){
+  var pins = DC.studyPins(p); if(!pins.length) return '';
+  var w = DC.last(DC.ev('why').filter(function(e){return (e.pid||DC.lib.pidOf[e.view])===p.id && e.pins && e.pins.length}));
+  return '<p class="small mute">Your pins from '+esc(DC.fmtDay(w.day))+': '+esc(pins.map(function(q){return DC.LENSES[q.lens]}).join(', '))+' (swipe the photos to find them).</p>';
 };
 // Feel in Study: what he felt before (first look, revisits, earlier studies), and a fresh answer now.
 DC.studyFeelHtml = function(p, st){
@@ -65,7 +87,11 @@ DC.act.sfeelsave = function(none){
   st.feelSaved = DC.feelWords(pay); st.feels=[]; st.feelText='';
   DC.render();
 };
-DC.act.study = function(v){DC.T.study={id:v, open:{}, ans:{}};DC.render();window.scrollTo(0,0)};
+DC.act.study = function(v, el){
+  DC.T.study={id:v, open:{}, ans:{}};
+  if(el && el.getAttribute && el.getAttribute('data-drill')) DC.T.study.dr = {kind:'move', built:Math.random()<0.5?'a':'b'};
+  DC.render();window.scrollTo(0,0);
+};
 DC.act.studyback = function(){DC.T.study={};DC.render()};
 DC.act.techshow = function(v){
   var st=DC.T.study, i=+v, ans=(st.ans&&st.ans[i])||'';
@@ -124,11 +150,49 @@ DC.renderTaste = function(app){
     signals+
     '<div class="sig"><p class="label">Slow burn</p>'+slow+'</div>'+
     '<div class="sig"><p class="label">Feelings</p>'+DC.feelingsHtml(m, bars)+'</div>'+
+    '<div class="sig"><p class="label">Where your eye goes</p>'+DC.eyeHtml(m, bars)+'</div>'+
+    '<div class="sig"><p class="label">Your moves</p>'+DC.movesHtml(m)+'</div>'+
     '<div class="sig"><p class="label">Lenses you name</p>'+lenses+'<p class="why">Words: '+a.chips+' opposites picked, '+a.own+' glossary words in your own writing, '+a.withText+' whys with words.</p></div>'+
     '<div class="sig"><p class="label">What this game has shown you</p>'+exposure+'</div>'+
     DC.observationsHtml()+
+    '<div class="sig timing"><p class="label">Session length</p>'+DC.timingHtml()+'</div>'+
     DC.backupLine()+
     '</div>';
+};
+// "Where your eye goes": his evidence pins by kind of view and by lens.
+DC.EYE_KIND = {exterior:'wide', context:'wide', interior:'interior', detail:'detail', plan:'drawing', section:'drawing', drawing:'drawing', model:'drawing'};
+DC.eyeHtml = function(m, bars){
+  var pins = m.pins;
+  if(!pins.length) return '<p class="mute">On the Why step, tap the photo to pin what makes you say it. Your pins collect here.</p>';
+  var kind = {wide:0, interior:0, detail:0, drawing:0}, lens = {};
+  pins.forEach(function(q){var k = DC.EYE_KIND[q.type]; if(k) kind[k]++; lens[q.lens] = (lens[q.lens]||0)+1});
+  var whys = {}; pins.forEach(function(q){whys[q.id] = 1});
+  var top = Object.keys(kind).sort(function(a,b){return kind[b]-kind[a]})[0];
+  return '<p class="small">'+pins.length+' pin'+(pins.length===1?'':'s')+' on '+Object.keys(whys).length+' look'+(Object.keys(whys).length===1?'':'s')+'. By kind of photo:</p>'+bars(kind)+
+    '<div style="height:12px"></div><p class="small">By lens:</p>'+bars(lens, DC.LENSES)+
+    (pins.length>=5&&kind[top]?'<p class="why">So far your evidence is mostly in '+(top==='wide'?'wide views':top==='drawing'?'drawings':top+' photos')+'. That partly reflects which photos each building has.</p>':'');
+};
+// Session length: median and 90th percentile of visible time, and the step that takes longest on average.
+DC.PHASE_NAMES = {first:'First sight', quiet:'Quiet look', still:'Still there?', feel:'Feel', why:'Why', twist:'Twist', place:'Place it', reveal:'Reveal',
+  move:'Your move', edit:'Spot the edit', thennow:'Then & now', flash:'Flash', pair:'Pair', look:'Look back'};
+DC.fmtSecs = function(s){s = Math.round(s); return Math.floor(s/60)+':'+DC.pad(s%60)};
+DC.timingStats = function(){
+  var ds = DC.ev('day').filter(function(e){return e.complete && e.phases && typeof e.phases==='object'});
+  var tots = ds.map(function(e){var t=0;Object.keys(e.phases).forEach(function(k){t+=+e.phases[k]||0});return t}).filter(function(t){return t>0});
+  if(!tots.length) return null;
+  var srt = tots.slice().sort(function(a,b){return a-b});
+  var p90 = srt[Math.min(srt.length-1, Math.ceil(0.9*srt.length)-1)];
+  var sum = {}, cnt = {};
+  ds.forEach(function(e){Object.keys(e.phases).forEach(function(k){sum[k]=(sum[k]||0)+(+e.phases[k]||0);cnt[k]=(cnt[k]||0)+1})});
+  var slow = Object.keys(sum).filter(function(k){return k!=='quiet'}).sort(function(a,b){return sum[b]/cnt[b]-sum[a]/cnt[a]})[0];
+  return {n:tots.length, median:DC.median(tots), p90:p90, slow:slow, slowMean:slow?sum[slow]/cnt[slow]:0};
+};
+DC.timingHtml = function(){
+  var t = DC.timingStats();
+  if(!t) return '<p class="mute">Time on screen per step is measured as you play (paused when you switch away). It shows here after your first full session.</p>';
+  return '<p class="v num">median '+DC.fmtSecs(t.median)+' · 90th percentile '+DC.fmtSecs(t.p90)+'</p>'+
+    (t.slow?'<p class="small">Slowest step on average: <b>'+esc(DC.PHASE_NAMES[t.slow]||t.slow)+'</b> ('+DC.fmtSecs(t.slowMean)+'), not counting the timed quiet look.</p>':'')+
+    '<p class="why">From '+t.n+' session'+(t.n===1?'':'s')+', counting only time the game was on screen. No target: it’s here to help shape the game.</p>';
 };
 // Feelings: most frequent, and for the top three the Pulse, lenses and buildings that go with them.
 DC.FEEL_NEED = 5;
@@ -253,7 +317,8 @@ DC.renderSettings = function(app){
     '<div class="sig"><p class="label">Theme</p>'+DC.ui.chips('theme',[['auto','Follow system'],['light','Light'],['dark','Dark']], s.theme)+'</div>'+
     '<div class="sig"><p class="label">Quiet look</p>'+DC.ui.chips('quietlen',[['10','10 s'],['15','15 s'],['20','20 s'],['30','30 s']], String(s.quiet))+'<p class="why">You can tap to go on after 8 seconds.</p></div>'+
     '<div class="sig"><p class="label">Backup and sync</p><p class="small">Your answers live only in '+where+' ('+DC.store.events.length+' events). Export a backup now and then; import merges backups from other devices without duplicates. A Daily crit v2/v3 dump also imports.</p>'+
-      '<div class="row" style="margin-top:8px"><button class="btn" data-act="export">Export backup</button><button class="btn ghost" data-act="importfile">Import a file</button><button class="btn ghost" data-act="importpaste">Paste</button></div>'+
+      '<div class="row" style="margin-top:8px"><button class="btn" data-act="export">Back up progress</button>'+(DC.findList().length&&DC.findsOK!==false?'<button class="btn ghost" data-act="exportphotos">Back up with photos</button>':'')+'<button class="btn ghost" data-act="importfile">Import a file</button><button class="btn ghost" data-act="importpaste">Paste</button></div>'+
+      (DC.findList().length?'<p class="why">“Back up progress” keeps your answers and your finds’ notes. “Back up with photos” adds your finds’ photos too (a bigger file).</p>':'')+
       '<input type="file" id="importfile" accept="application/json,.json,text/plain" class="sr" aria-hidden="true" tabindex="-1">'+
       (se.paste?'<textarea class="field" data-in="paste" style="margin-top:10px" placeholder="Paste a backup here"></textarea><div class="row end"><span></span><button class="btn" data-act="importgo">Import</button></div>':'')+
       (se.msg?'<p class="small" style="margin-top:8px">'+esc(se.msg)+'</p>':'')+
@@ -276,14 +341,16 @@ DC.creditsHtml = function(){
 };
 DC.doImport = function(text){
   var se = DC.T.settings;
-  try{var r = DC.importText(text); se.msg = 'Added '+r.added+' events from '+r.kind+' ('+r.from+'); '+r.dup+' already here'+(r.bad?', '+r.bad+' unreadable':'')+'.'; se.paste=false;}
+  try{var r = DC.importText(text); se.msg = 'Added '+r.added+' events from '+r.kind+' ('+r.from+'); '+r.dup+' already here'+(r.bad?', '+r.bad+' unreadable':'')+'.'; se.paste=false;
+    if(r.photos) r.photos.then(function(n){se.msg += ' Restored '+n+' find photo'+(n===1?'':'s')+'.'; DC.M = DC.model(DC.store.events, DC.lib); DC.render()});}
   catch(e){se.msg = 'Couldn’t import: '+(e.message||e);}
   DC.M = DC.model(DC.store.events, DC.lib); DC.render();
 };
 DC.act.theme = function(v){DC.store.settings.theme=v;DC.save();DC.applyTheme();DC.render()};
 DC.act.quietlen = function(v){DC.store.settings.quiet=+v;DC.save();DC.render()};
-DC.act.export = function(){
-  DC.exportData().then(function(how){
+DC.act.exportphotos = function(){DC.T.settings.msg='Preparing photos…';DC.render();DC.act.export(true)};
+DC.act.export = function(withPhotos){
+  DC.exportData(withPhotos===true).then(function(how){
     var se=DC.T.settings;
     se.msg = {shared:'Shared.', downloaded:'Downloaded.', copied:'Copied to the clipboard. Paste it somewhere safe.', cancelled:'Cancelled.'}[how] || 'Your browser blocked sharing, downloading and copying. Copy the text below.';
     if(how==='shown') se.exportText = DC.exportText();

@@ -36,7 +36,7 @@ SUBREGIONS = {'west', 'prairies', 'central', 'atlantic', 'north'}
 VIEW_TYPES = {'exterior', 'interior', 'plan', 'section', 'detail', 'context', 'model', 'drawing'}
 REQUIRED = ('id', 'name', 'arch', 'year', 'place', 'region', 'ax', 'views')
 APP_ORDER = ['util.js', 'store.js', 'model.js', 'schedule.js', 'insights_base.js', 'ui.js', 'session.js',
-             'tabs.js', 'main.js']
+             'drills.js', 'finds.js', 'tabs.js', 'main.js']
 RAW_EXT = ('.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG')
 
 
@@ -266,7 +266,109 @@ def glossary():
         return None
 
 
-def data_js(lib, imgmap, gloss, build):
+ELEV_TYPES = {'ground', 'rect', 'line', 'poly', 'arc', 'rep'}
+ELEV_CLASSES = {'solid', 'mass', 'glass', 'column', 'roof', 'thin', 'thick', 'void', 'water', 'earth'}
+ELEV_EXPR = re.compile(r'^[0-9.+\-*/() v]+$')
+
+
+def elev_num(x, where, errs):
+    """A coordinate: a number, or an expression in v using only digits . + - * / ( ) and spaces."""
+    if isinstance(x, bool):
+        errs.append(f'{where}: not a number')
+    elif isinstance(x, (int, float)):
+        return
+    elif isinstance(x, str) and ELEV_EXPR.match(x):
+        try:
+            for v in (0.5, 1.0, 7.0):
+                float(eval(x, {'__builtins__': {}}, {'v': v}))
+        except Exception as ex:
+            errs.append(f'{where}: expression "{x}" does not evaluate ({ex})')
+    else:
+        errs.append(f'{where}: "{x}" is neither a number nor a plain expression in v')
+
+
+def elev_el(e, where, errs):
+    t = e.get('t') if isinstance(e, dict) else None
+    if t not in ELEV_TYPES:
+        errs.append(f'{where}: element type "{t}" not one of {sorted(ELEV_TYPES)}')
+        return
+    if e.get('c') is not None and e['c'] not in ELEV_CLASSES:
+        errs.append(f'{where}: class "{e["c"]}" not one of {sorted(ELEV_CLASSES)}')
+    keys = {'ground': (), 'rect': ('x', 'y', 'w', 'h'), 'line': ('x1', 'y1', 'x2', 'y2'), 'arc': ('cx', 'cy', 'r', 'a0', 'a1'),
+            'rep': ('n', 'x', 'dx'), 'poly': ()}[t]
+    for k in keys:
+        if k not in e:
+            errs.append(f'{where}: {t} needs "{k}"')
+        else:
+            elev_num(e[k], f'{where}.{k}', errs)
+    if t == 'ground' and 'y' in e:
+        elev_num(e['y'], f'{where}.y', errs)
+    if t == 'poly':
+        pts = e.get('pts')
+        if not (isinstance(pts, list) and len(pts) >= 2 and all(isinstance(q, list) and len(q) == 2 for q in pts)):
+            errs.append(f'{where}: poly needs pts [[x, y], ...]')
+        else:
+            for i, q in enumerate(pts):
+                elev_num(q[0], f'{where}.pts[{i}].x', errs)
+                elev_num(q[1], f'{where}.pts[{i}].y', errs)
+    if t == 'rep':
+        if 'dy' in e:
+            elev_num(e['dy'], f'{where}.dy', errs)
+        elev_el(e.get('el'), f'{where}.el', errs)
+
+
+def elevations(lib):
+    """src/elevations.json: simple vector elevations for the "Your move" and "Spot the edit" drills.
+    Validated here; items for precedents not in this build are left out. Returns (data or None, problems)."""
+    f = S + 'elevations.json'
+    if not os.path.exists(f):
+        return None, []
+    try:
+        d = json.load(open(f, encoding='utf-8'))
+    except Exception as ex:
+        return None, [f'elevations.json is not valid JSON ({ex})']
+    ids = {p['id'] for p in lib}
+    out, probs, seen = [], [], set()
+    for i, it in enumerate(d.get('items') or []):
+        errs, tag = [], f'elevations[{i}] {it.get("pid")}'
+        if it.get('pid') in seen:
+            errs.append('pid appears twice')
+        for k in ('w', 'h'):
+            if not (isinstance(it.get(k), (int, float)) and it[k] > 0):
+                errs.append(f'"{k}" must be a positive number')
+        els = it.get('els')
+        if not (isinstance(els, list) and els):
+            errs.append('"els" must be a non-empty list')
+        else:
+            for j, e in enumerate(els):
+                elev_el(e, f'els[{j}]', errs)
+        mv = it.get('move') or {}
+        for k in ('v0', 'min', 'max', 'step', 'actual'):
+            if not isinstance(mv.get(k), (int, float)) or isinstance(mv.get(k), bool):
+                errs.append(f'move.{k} must be a number')
+        for k in ('q', 'label', 'why', 'unit'):
+            if not (isinstance(mv.get(k), str) and mv[k].strip()):
+                errs.append(f'move.{k} must be text')
+        if not errs:
+            if not (mv['min'] < mv['max'] and mv['step'] > 0):
+                errs.append('move needs min < max and step > 0')
+            elif not (mv['min'] <= mv['actual'] <= mv['max'] and mv['min'] <= mv['v0'] <= mv['max']):
+                errs.append('move.actual and move.v0 must lie within min..max')
+        dl = (it.get('edit') or {}).get('delta')
+        if not (isinstance(dl, (int, float)) and dl > 0):
+            errs.append('edit.delta must be a positive number')
+        elif not errs and not (mv['actual'] + dl <= mv['max'] or mv['actual'] - dl >= mv['min']):
+            errs.append('edit.delta moves the built value outside min..max both ways')
+        if errs:
+            probs.append(tag + ': ' + '; '.join(errs))
+            continue
+        seen.add(it['pid'])
+        if it['pid'] in ids:
+            out.append(it)
+    return {'v': d.get('v', 1), 'items': out}, probs
+
+
+def data_js(lib, imgmap, gloss, build, elev=None):
     j = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
     slim = []
     for p in lib:
@@ -277,7 +379,7 @@ def data_js(lib, imgmap, gloss, build):
             v.pop('blur', None)
         slim.append(q)
     return ('const LIB=' + j(slim) + ';\nconst IMG=' + j({k: v[0] for k, v in imgmap.items()}) +
-            ';\nconst GLOSS=' + j(gloss) + ';\nconst BUILD=' + j(build) + ';\n' + insights_js())
+            ';\nconst GLOSS=' + j(gloss) + ';\nconst ELEV=' + j(elev) + ';\nconst BUILD=' + j(build) + ';\n' + insights_js())
 
 
 def app_js():
@@ -323,6 +425,13 @@ def main():
             lib.remove(p)
             dropped.append(p['id'])
     gloss = glossary()
+    elev, elev_problems = elevations(lib)
+    ELEV_STATS.update(n=len(elev['items']) if elev else 0, problems=elev_problems)
+    if elev_problems:
+        print('VALIDATION: src/elevations.json has problems (those drills are left out):')
+        for x in elev_problems:
+            print('  ' + x)
+        problems['elevations.json'] = elev_problems
     now = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
     tpl = open(S + 'template.html', encoding='utf-8').read()
     app = app_js()
@@ -331,8 +440,8 @@ def main():
     web_imgs = {vid: ('img/' + m['f'], m['w'], m['h']) for vid, m in man.items()}
     # The version hashes the page without the build time, so an unchanged build keeps its
     # version (and the service worker keeps its page cache).
-    build = {'v': '4.0', 'built': '__BUILD_TIME__', 'phone': False, 'n': len(lib)}
-    html = tpl.replace('/*DATA*/', data_js(lib, web_imgs, gloss, build)).replace('/*APP*/', app)
+    build = {'v': '4.2', 'built': '__BUILD_TIME__', 'phone': False, 'n': len(lib)}
+    html = tpl.replace('/*DATA*/', data_js(lib, web_imgs, gloss, build, elev)).replace('/*APP*/', app)
     ver = hashlib.sha1(html.encode()).hexdigest()[:10]
     html = html.replace('__BUILD_VERSION__', ver).replace('__BUILD_TIME__', now)
     open(G + 'index.html', 'w', encoding='utf-8').write(html)
@@ -351,7 +460,7 @@ def main():
     pbuild = dict(build, phone=True)
 
     def phone_html(imgs):
-        h = tpl.replace('/*DATA*/', data_js(lib, imgs, gloss, pbuild)).replace('/*APP*/', app)
+        h = tpl.replace('/*DATA*/', data_js(lib, imgs, gloss, pbuild, elev)).replace('/*APP*/', app)
         h = h.replace('__BUILD_VERSION__', ver).replace('__BUILD_TIME__', now)
         h = re.sub(r'<link rel="icon"[^>]*>\s*', '', h)
         h = re.sub(r'<link rel="manifest"[^>]*>\s*', '', h)
@@ -378,6 +487,7 @@ def main():
 
 
 PHONE_STATS = {}
+ELEV_STATS = {}
 
 
 def phone_selection(lib, man):
@@ -447,6 +557,7 @@ def report(lib, man, problems, missing, dropped, made, html, ph, gloss):
     print(f'  drops           ' + ', '.join(f'{k}: {v}' for k, v in sorted(drops.items())))
     gl = gloss.get("pairs") if isinstance(gloss, dict) else gloss
     print(f"  glossary        {(str(len(gl)) + ' entries') if isinstance(gl, list) else 'absent (built-in fallback pairs)'}")
+    print(f"  elevations      {ELEV_STATS.get('n', 0)} drills (src/elevations.json)" + (f", {len(ELEV_STATS['problems'])} invalid" if ELEV_STATS.get('problems') else ''))
     print(f'  insights.js     {"present" if os.path.exists(S + "insights.js") else "absent (base templates only)"}')
     print(f'  images          {made} processed this run, {imgbytes / 1e6:.1f} MB in img/ for this build')
     print(f'  index.html      {len(html.encode()) / 1024:.0f} KB')

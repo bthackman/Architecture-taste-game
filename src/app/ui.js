@@ -91,7 +91,8 @@ DC.ui.monthDots = function(day){
   return '<div class="month" aria-label="Days played this month">'+out+'</div>';
 };
 DC.ui.pname = function(pid, m){
-  var p = DC.lib.byId[pid]; if(!p) return 'a building';
+  var p = DC.lib.byId[pid]; if(!p) return DC.isFind(pid) ? 'one of your finds' : 'a building';
+  if(p.find){ var r = (m||DC.M).finds[pid]; return r && r.revealed && p.name ? 'your find, '+p.name : 'one of your finds'; }
   return (m||DC.M).revealed[pid] ? p.name : 'a building you haven’t met by name yet';
 };
 DC.ui.notice = function(){
@@ -172,7 +173,8 @@ DC.ui.gallery = function(vids, o){
   var slides = vids.map(function(vid, i){
     var v = DC.lib.view[vid] || {}, st = o.imgStyle ? o.imgStyle(vid) || {} : {};
     var cap = (!blind && o.cap) ? '<figcaption>'+(v.caption?'<b>'+esc(v.caption)+'</b> ':'')+DC.ui.credit(vid).replace(/^<div class="credit">|<\/div>$/g,'')+'</figcaption>' : '';
-    return '<figure class="gal-slide" data-vid="'+esc(vid)+'"><div class="gal-img'+(o.noopen?'':' pressable')+'"'+(o.noopen?'':' data-act="galopen" data-v="'+i+'" role="button" tabindex="0" aria-label="Photo '+(i+1)+' of '+n+', open full screen"')+'>'+
+    var acts = o.pin ? ' data-act="pin" data-v="'+esc(vid)+'"' : o.noopen ? '' : ' data-act="galopen" data-v="'+i+'" role="button" tabindex="0" aria-label="Photo '+(i+1)+' of '+n+', open full screen"';
+    return '<figure class="gal-slide" data-vid="'+esc(vid)+'"><div class="gal-img'+(o.pin?' pinnable':o.noopen?'':' pressable')+'"'+acts+'>'+
       DC.ui.img(vid, {blind:blind, cls:st.cls, style:st.style, lazy:o.lazy&&i>0})+'</div>'+cap+'</figure>';
   }).join('');
   var dots = '';
@@ -180,6 +182,33 @@ DC.ui.gallery = function(vids, o){
   var pill = n>1 ? '<div class="gal-pill" aria-hidden="true"><span class="gal-n">1/'+n+'</span><span class="gal-dots">'+dots+'</span></div>' : '';
   return '<div class="gal gal-'+(o.h||'short')+'" data-gal="'+esc(o.key||'g')+'" data-blind="'+(blind?1:0)+'"'+(o.attrs||'')+'>'+
     '<div class="gal-track" aria-label="'+(n>1?n+' photos, swipe for more':'Photo')+'">'+slides+'</div>'+pill+'</div>';
+};
+// Evidence pins over gallery photos, drawn after a paint so the gallery's HTML (and its scroll
+// position) never changes when a pin moves. Positions are fractions of the photo itself, placed
+// from the <img> box (the photo is letterboxed inside .gal-img).
+DC.ui.pinsDraw = function(root, pins){
+  root = root || document;
+  Array.prototype.forEach.call(root.querySelectorAll('.gal .pin'), function(x){x.parentNode.removeChild(x)});
+  (pins||[]).forEach(function(q){
+    var box = null;
+    Array.prototype.forEach.call(root.querySelectorAll('.gal-slide'), function(s){if(!box && s.getAttribute('data-vid')===q.vid) box = s.querySelector('.gal-img')});
+    if(!box) return;
+    var sp = document.createElement('span'); sp.className = 'pin'; sp.setAttribute('data-x', q.x); sp.setAttribute('data-y', q.y);
+    sp.innerHTML = '<i></i><b>'+esc(DC.LENSES[q.lens]||q.lens)+'</b>';
+    box.appendChild(sp);
+  });
+  DC.ui.pinsLayout(root);
+};
+DC.ui.pinsLayout = function(root){
+  Array.prototype.forEach.call((root||document).querySelectorAll('.gal .pin'), function(sp){
+    var box = sp.parentNode, im = box.querySelector('img'); if(!im) return;
+    var place = function(){
+      sp.style.left = (im.offsetLeft + (+sp.getAttribute('data-x'))*im.offsetWidth)+'px';
+      sp.style.top = (im.offsetTop + (+sp.getAttribute('data-y'))*im.offsetHeight)+'px';
+      sp.classList.toggle('flip', (+sp.getAttribute('data-x')) > 0.7);
+    };
+    if(im.complete && im.offsetWidth) place(); else im.addEventListener('load', place, {once:true});
+  });
 };
 // Which view a gallery shows: the daily read keeps it in the session, Study in its tab state.
 DC.ui.galGet = function(key){
@@ -209,6 +238,7 @@ DC.ui.galInit = function(root){
     if(DC.ui.galIndex(g)!==i) t.scrollLeft = i * t.clientWidth;
     DC.ui.galPill(g, i);
   });
+  DC.ui.pinsLayout(root);
 };
 // Jump a gallery to a view (e.g. the Subtract move just chosen).
 DC.ui.galGo = function(key, vid){
@@ -229,6 +259,7 @@ DC.ui.galStep = function(g, d){
 DC.ui.galScroll = function(ev){
   var t = ev.target; if(!t || !t.classList || !t.classList.contains('gal-track')) return;
   var g = t.parentNode, i = DC.ui.galIndex(g);
+  t.__scrollT = Date.now();
   DC.ui.galPill(g, i);
   clearTimeout(t.__settle);
   t.__settle = setTimeout(function(){

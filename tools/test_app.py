@@ -25,6 +25,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--shots', default='/tmp/shots')
 ap.add_argument('--chrome', default=os.environ.get('CHROME'))
 ap.add_argument('--file', default='index.html')
+ap.add_argument('--only', default=None, help='v42: run only the v4.2 checks (pins, finds, drills, timing)')
 args = ap.parse_args()
 os.makedirs(args.shots, exist_ok=True)
 
@@ -343,6 +344,10 @@ def play_rest(page, tag, leak_list):
             page.wait_for_selector('[data-act="pairnext"]')
             shot(page, f'{tag}-11-pair-reveal')
             click_act(page, 'pairnext')
+        elif ':drill:' in st:
+            shot(page, f'{tag}-105-drill')
+            fold(page, f'{tag} drill')
+            click_act(page, 'drillskip')
         elif ':look:' in st:
             shot(page, f'{tag}-115-look')
             fold(page, f'{tag} look')
@@ -378,6 +383,327 @@ def tabs(page, tag):
     page.locator('[data-tab="today"]:visible').first.click()
 
 
+# ------------------------------------------------------------------ v4.2: pins, finds, drills, timing
+def to_why(page):
+    """From first sight to the Why step of the day's read (any kind)."""
+    page.wait_for_selector('.pulse button'); page.locator('.pulse button').nth(5).click()
+    page.wait_for_selector('[data-act="still"]', timeout=6000); click_act(page, 'still')
+    page.wait_for_selector('[data-act="feel"]'); click_act(page, 'feel', 'calm'); click_act(page, 'feelnext')
+    page.wait_for_selector('[data-act="lens"]')
+
+
+def do_twist(page):
+    page.wait_for_timeout(150)
+    if page.locator('[data-act="ring"]').count():
+        page.locator('[data-act="ring"]').click(position={'x': 120, 'y': 80})
+    elif page.locator('[data-act="submove"]').count():
+        page.locator('[data-act="submove"]').first.click()
+    elif page.locator('[data-in="ess"]').count():
+        page.fill('[data-in="ess"]', 'stone light water silence')
+    elif page.locator('[data-act="fresp"]').count():
+        click_act(page, 'fresp', 'holds')
+    elif page.locator('[data-act="im"]').count():
+        page.locator('[data-act="im"]').first.click()
+    click_act(page, 'twist')
+
+
+def pin_at(page, fx, fy):
+    """Tap the visible photo of the Why gallery at a fraction of the photo itself."""
+    page.wait_for_timeout(350)
+    b = page.evaluate('''() => { const t = document.querySelector('#app .gal-track'), i = Math.round(t.scrollLeft / t.clientWidth);
+      const im = t.children[i].querySelector('img'), r = im.getBoundingClientRect(); return {x: r.left, y: r.top, w: r.width, h: r.height} }''')
+    page.mouse.click(b['x'] + fx * b['w'], b['y'] + fy * b['h'])
+    page.wait_for_timeout(120)
+
+
+FORCE_JS = '''(o) => { const p = DC.lib.byId[o.pid]; const S = DC.newSession(DC.gameDay());
+  S.plan.kind = 'read'; S.plan.read = {pid: p.id, view: p.hero.vid}; S.plan.twist = o.twist || 'essence'; S.plan.drill = o.drill || null;
+  const used = {}; used[p.id] = 1; S.plan.flash = null; S.plan.thennow = null; S.plan.look = null;
+  S.plan.pair = DC.pickPair(S.day, DC.lib.live, DC.M, DC.lib, used, p.id);
+  S.steps = DC.sessionSteps(S.plan); S.i = 1; S.t0 = Date.now(); DC.S = S; DC.commit(); DC.render(); }'''
+
+
+def finish_read(page):
+    """From the Why step to the end of the reveal (lens light, any twist, place, re-Pulse)."""
+    if not page.locator('[data-act="lens"].on').count():
+        click_act(page, 'lens', 'light')
+    click_act(page, 'why'); do_twist(page)
+    if page.locator('[data-act="dec"]').count() or page.wait_for_selector('[data-act="dec"], h1.display', timeout=4000):
+        if page.locator('[data-act="dec"]').count():
+            page.locator('[data-act="dec"][data-v="1960"]').click(); click_act(page, 'reg', 'canada'); click_act(page, 'place')
+    page.wait_for_selector('h1.display')
+    page.locator('.pulse button').nth(4).click(); page.wait_for_timeout(80)
+
+
+def v42(browser, new_page, errors):
+    # ---- 1. evidence pins on Why, logged, shown at the reveal and in Study; Taste "Where your eye goes"
+    for scheme in ('light', 'dark'):
+        ctx, page = new_page(scheme)
+        click_act(page, 'skipsort'); to_why(page)
+        check(f'pins {scheme}: no pin row before a lens is chosen', not page.locator('[data-act="pinlens"]').count())
+        click_act(page, 'lens', 'light'); click_act(page, 'lens', 'form')
+        page.evaluate("document.querySelector('#app .gal img').__keep = 1")
+        q = page.inner_text('#app .sheet')
+        check(f'pins {scheme}: Why asks "What do you see that makes you say that?" once a lens is chosen', 'What do you see that makes you say that?' in q)
+        pin_at(page, 0.3, 0.4)
+        pin_at(page, 0.7, 0.6)
+        pins = page.evaluate('DC.S.cur.pins')
+        check(f'pins {scheme}: a tap drops a pin for the active lens, the next tap the next lens', len(pins) == 2 and {x['lens'] for x in pins} == {'light', 'form'}
+              and all(0 <= x['x'] <= 1 and 0 <= x['y'] <= 1 for x in pins) and abs(pins[0]['x'] - 0.3) < 0.03, json.dumps(pins))
+        click_act(page, 'pinlens', 'light'); pin_at(page, 0.5, 0.5)
+        pins = page.evaluate('DC.S.cur.pins')
+        lp = [x for x in pins if x['lens'] == 'light']
+        check(f'pins {scheme}: tapping again with a lens chosen moves its pin (one per lens)', len(pins) == 2 and len(lp) == 1 and abs(lp[0]['x'] - 0.5) < 0.03, json.dumps(pins))
+        check(f'pins {scheme}: placing pins keeps the photo element (gallery not re-created)', page.evaluate("!!document.querySelector('#app .gal img').__keep"))
+        check(f'pins {scheme}: pins are drawn on the photo', page.locator('#app .gal .pin').count() == 2)
+        shot(page, f'v42-{scheme}-01-why-pins'); fold(page, f'v42 {scheme} why pins')
+        TAPS.extend(f'pins {x}' for x in page.evaluate(TAP_JS))
+        click_act(page, 'why')
+        w = page.evaluate("DC.ix.byId[DC.S.salt + '-why']")
+        check(f'pins {scheme}: why event logs pins [{{lens, vid, x, y}}]', w and len(w.get('pins') or []) == 2 and all(set(x) == {'lens', 'vid', 'x', 'y'} for x in w['pins']), json.dumps(w)[:300])
+        do_twist(page)
+        if page.locator('[data-act="dec"]').count() or True:
+            page.wait_for_selector('[data-act="dec"]'); page.locator('[data-act="dec"][data-v="1960"]').click(); click_act(page, 'reg', 'canada'); click_act(page, 'place')
+        page.wait_for_selector('h1.display'); page.wait_for_timeout(300)
+        vids = page.evaluate("DC.S.cur.pins.map(p => p.vid)")
+        page.evaluate("(v) => DC.ui.galGo('read', v)", vids[0]); page.wait_for_timeout(500)
+        check(f'pins {scheme}: the reveal gallery shows his pins', page.locator('#app .gal .pin').count() == 2)
+        shot(page, f'v42-{scheme}-02-reveal-pins')
+        page.locator('.pulse button').nth(4).click(); click_act(page, 'reveal')
+        play_rest(page, f'v42-{scheme}', [])
+        day = page.evaluate("DC.ev('day').filter(e => e.complete).slice(-1)[0]")
+        ph = day.get('phases') or {}
+        need = ['first', 'quiet', 'still', 'feel', 'why', 'twist', 'place', 'reveal']
+        check(f'timing {scheme}: the day event records visible seconds per phase', all(k in ph and ph[k] > 0 for k in need)
+              and all(v <= 600 for v in ph.values()), json.dumps(ph))
+        pid = page.evaluate('DC.S.plan.read.pid')
+        page.locator('[data-tab="study"]:visible').first.click(); page.wait_for_timeout(150)
+        page.locator(f'[data-act="study"][data-v="{pid}"]').first.click(); page.wait_for_timeout(600)
+        page.evaluate("(v) => DC.ui.galGo('study', v)", vids[0]); page.wait_for_timeout(500)
+        check(f'pins {scheme}: Study shows his pins on the building', page.locator('#app .gal .pin').count() >= 1 and 'Your pins from' in page.inner_text('#app'))
+        shot(page, f'v42-{scheme}-03-study-pins')
+        page.locator('[data-tab="taste"]:visible').first.click(); page.wait_for_timeout(200)
+        eye = page.evaluate("(() => { const s = [...document.querySelectorAll('#app .sig')].find(x => x.querySelector('.label').textContent === 'Where your eye goes'); return s ? s.innerText : '' })()")
+        check(f'pins {scheme}: Taste tab "Where your eye goes" counts pins by kind of photo and lens', '2 pins' in eye and 'Light' in eye, eye[:160])
+        tm = page.evaluate("(() => { const s = document.querySelector('#app .sig.timing'); s.scrollIntoView({block:'center'}); return s.innerText })()")
+        check(f'timing {scheme}: Taste tab shows median and 90th percentile session length and the slowest step', 'median' in tm and '90th percentile' in tm and 'Slowest step' in tm, tm[:200])
+        shot(page, f'v42-{scheme}-04-taste-timing')
+        page.evaluate("[...document.querySelectorAll('#app .sig')].find(x => x.querySelector('.label').textContent === 'Where your eye goes').scrollIntoView()")
+        shot(page, f'v42-{scheme}-05-taste-eye')
+        ctx.close()
+
+    # import validation: pins are filtered, finds / moves / edits / phases checked
+    ctx, page = new_page('light')
+    r = page.evaluate('''() => DC.importText(JSON.stringify({v: 4, events: [
+      {id: 'pinmix0001', k: 'why', t: '2027-01-02T18:00:00Z', day: '2027-01-02', lenses: ['light'], pins: [{lens: 'light', vid: 'salk_1', x: 0.2, y: 0.3}, {lens: 'nope', vid: 'x', x: 0.1, y: 0.1}, {lens: 'form', vid: 'y', x: 2, y: 0}]},
+      {id: 'findgood01', k: 'find', t: '2027-01-02T18:00:00Z', day: '2027-01-02', fid: 'abcdefgh23', name: 'A', arch: '', year: '1990', place: '', caught: 'x'},
+      {id: 'findbad001', k: 'find', t: '2027-01-02T18:00:00Z', day: '2027-01-02', fid: '<b>', name: 'A'},
+      {id: 'movegood01', k: 'move', t: '2027-01-02T18:00:00Z', day: '2027-01-02', pid: 'farnsworth', v: 1.2, actual: 1.6, choice: 'mine'},
+      {id: 'movebad001', k: 'move', t: '2027-01-02T18:00:00Z', day: '2027-01-02', pid: 'farnsworth', v: 'high'},
+      {id: 'editgood01', k: 'edit', t: '2027-01-02T18:00:00Z', day: '2027-01-02', pid: 'farnsworth', built: 'b', pick: -1, changed: 'no'},
+      {id: 'daybadph01', k: 'day', t: '2027-01-02T18:00:00Z', day: '2027-01-02', complete: true, phases: {why: 'long'}}]}))''')
+    pm = page.evaluate("DC.ix.byId['pinmix0001'].pins")
+    check('import: bad pins are dropped, bad find/move events rejected, malformed phases cleared',
+          r['added'] == 5 and r['bad'] == 2 and len(pm) == 1 and page.evaluate("DC.ix.byId['daybadph01'].phases") is None, json.dumps(r) + json.dumps(pm))
+    ctx.close()
+
+    # ---- 2. "Your move" after the reveal (daily), and in Study
+    for scheme in ('light', 'dark'):
+        ctx, page = new_page(scheme)
+        click_act(page, 'skipsort'); page.wait_for_selector('.pulse button')
+        page.evaluate(FORCE_JS, {'pid': 'farnsworth', 'drill': 'move'})
+        steps = page.evaluate('DC.S.steps')
+        check(f'move {scheme}: the drill step comes right after the read (after the reveal)', steps[steps.index('read') + 1] == 'drill', json.dumps(steps))
+        to_why(page)
+        check(f'move {scheme}: no elevation or slider before the reveal', not page.locator('#app svg.elev, #app [data-range]').count())
+        finish_read(page)
+        check(f'move {scheme}: no elevation on the reveal screen', not page.locator('#app svg.elev').count())
+        click_act(page, 'reveal'); page.wait_for_selector('[data-range="move"]')
+        it = page.evaluate("DC.elevFor('farnsworth').move")
+        shot(page, f'v42-{scheme}-06-move-before'); fold(page, f'v42 {scheme} move')
+        TAPS.extend(f'move {x}' for x in page.evaluate(TAP_JS))
+        sl = page.locator('[data-range="move"]')
+        aria = sl.get_attribute('aria-label')
+        sl.focus(); page.keyboard.press('ArrowRight'); page.keyboard.press('ArrowRight'); page.keyboard.press('ArrowRight')
+        page.wait_for_timeout(100)
+        v = page.evaluate('DC.S.cur.v'); shown = page.inner_text('#elevval')
+        check(f'move {scheme}: the slider is a labelled range input; arrow keys move it and the drawing redraws live',
+              aria and abs(v - (it['v0'] + 3 * it['step'])) < 1e-6 and shown.startswith('0.8') and page.locator('#elevbox svg.elev rect').count() > 3, f'v={v} shown={shown} aria={aria}')
+        check(f'move {scheme}: no ghost before Set', not page.locator('#app .e-ghost').count())
+        click_act(page, 'moveset'); page.wait_for_selector('[data-act="movechoice"]')
+        txt = page.inner_text('#app')
+        check(f'move {scheme}: Set shows the built value as a dashed ghost, the why, and the plain direction', page.locator('#app .e-ghost').count() > 0
+              and 'lower than built' in txt and '0.8 m lower' in txt and 'Mies set the floor' in txt and 'approx' in txt, txt[:300])
+        check(f'move {scheme}: no score or match tally', not re.search(r'score|correct|match|points|right answer', txt, re.I), txt[:200])
+        shot(page, f'v42-{scheme}-07-move-after'); fold(page, f'v42 {scheme} move set')
+        TAPS.extend(f'moveset {x}' for x in page.evaluate(TAP_JS))
+        click_act(page, 'movechoice', 'mine'); click_act(page, 'movedone')
+        e = page.evaluate("DC.ev('move').slice(-1)[0]")
+        check(f'move {scheme}: logs a move event (value, built value, choice)', e and e['pid'] == 'farnsworth' and abs(e['v'] - 0.8) < 1e-6 and e['actual'] == 1.6 and e['choice'] == 'mine' and e['ctx'] == 'daily', json.dumps(e)[:200])
+        play_rest(page, f'v42-move-{scheme}', [])
+        day = page.evaluate("DC.ev('day').filter(e => e.complete).slice(-1)[0]")
+        check(f'timing {scheme}: the drill step is timed too', (day.get('phases') or {}).get('move', 0) > 0, json.dumps(day.get('phases')))
+        if scheme == 'light':
+            # Study drill on a revealed building
+            page.locator('[data-tab="study"]:visible').first.click(); page.wait_for_timeout(150)
+            check('Study: a Drills row lists revealed buildings with an elevation', page.locator('[data-act="study"][data-drill="1"][data-v="farnsworth"]').count() == 1)
+            page.locator('[data-act="study"][data-v="farnsworth"]').first.click(); page.wait_for_timeout(200)
+            click_act(page, 'sdrill', 'move'); page.wait_for_selector('[data-range="move"]')
+            page.locator('[data-range="move"]').fill('2.5'); page.wait_for_timeout(80)
+            click_act(page, 'moveset'); page.wait_for_selector('[data-act="movechoice"]')
+            check('Study Your move: higher than built is said plainly', '0.9 m higher than built' in page.inner_text('#app'), page.inner_text('#app')[:200])
+            click_act(page, 'movechoice', 'theirs'); click_act(page, 'movedone'); page.wait_for_timeout(150)
+            e = page.evaluate("DC.ev('move').slice(-1)[0]")
+            check('Study Your move logs a move event with ctx study', e['ctx'] == 'study' and e['choice'] == 'theirs' and abs(e['v'] - 2.5) < 1e-6, json.dumps(e)[:200])
+            click_act(page, 'sdrill', 'edit'); page.wait_for_selector('[data-act="editpick"]')
+            click_act(page, 'editpick', '2'); click_act(page, 'editshow'); page.wait_for_selector('[data-act="editchange"]')
+            click_act(page, 'editchange', 'little'); click_act(page, 'editdone'); page.wait_for_timeout(150)
+            e = page.evaluate("DC.ev('edit').slice(-1)[0]")
+            check('Study Spot the edit logs an edit event', e and e['ctx'] == 'study' and e['pick'] == 2 and e['built'] in ('a', 'b') and e['changed'] == 'little', json.dumps(e)[:200])
+            page.locator('[data-tab="taste"]:visible').first.click(); page.wait_for_timeout(150)
+            mvt = page.evaluate("(() => { const s = [...document.querySelectorAll('#app .sig')].find(x => x.querySelector('.label').textContent === 'Your moves'); return s ? s.innerText : '' })()")
+            check('Taste: "Your moves" describes direction and yours/theirs, without a match tally', 'mine 1' in mvt and 'theirs 1' in mvt and not re.search(r'match|correct|score', mvt, re.I), mvt[:200])
+        ctx.close()
+
+    # ---- 3. Spot the edit after the reveal (daily); every elevation draws
+    for scheme in ('light', 'dark'):
+        ctx, page = new_page(scheme)
+        click_act(page, 'skipsort'); page.wait_for_selector('.pulse button')
+        page.evaluate(FORCE_JS, {'pid': 'bio' if scheme == 'light' else 'seagram', 'drill': 'edit'})
+        to_why(page); finish_read(page); click_act(page, 'reveal')
+        page.wait_for_selector('[data-act="editpick"]')
+        check(f'edit {scheme}: A and B elevations and a 5-point preference', page.locator('#app svg.elev').count() == 2 and page.locator('[data-act="editpick"]').count() == 5)
+        shot(page, f'v42-{scheme}-08-edit'); fold(page, f'v42 {scheme} edit')
+        TAPS.extend(f'edit {x}' for x in page.evaluate(TAP_JS))
+        click_act(page, 'editpick', '-1'); click_act(page, 'editshow'); page.wait_for_selector('[data-act="editchange"]')
+        txt = page.inner_text('#app .sheet')
+        check(f'edit {scheme}: then says which is as built, and asks "Did knowing change it?"', 'is as built' in txt and 'Did knowing change it?' in txt, txt[:200])
+        shot(page, f'v42-{scheme}-09-edit-shown'); fold(page, f'v42 {scheme} edit shown')
+        click_act(page, 'editchange', 'no'); click_act(page, 'editdone')
+        e = page.evaluate("DC.ev('edit').slice(-1)[0]")
+        check(f'edit {scheme}: logs an edit event (pick, as-built side, changed)', e and e['pick'] == -1 and e['built'] in ('a', 'b') and e['changed'] == 'no' and e['ctx'] == 'daily', json.dumps(e)[:200])
+        if scheme == 'light':
+            el = page.evaluate('''() => Object.keys(DC.ELEV).map(pid => { const it = DC.ELEV[pid], d = document.createElement('div');
+              d.innerHTML = DC.elevSvg(it, it.move.min, {ghost: it.move.actual}) + DC.elevSvg(it, it.move.max); document.body.appendChild(d);
+              const bad = [...d.querySelectorAll('*')].some(x => ['x','y','width','height','cx','cy','r','points','d','x1','y1','x2','y2'].some(a => /NaN|undefined/.test(x.getAttribute(a) || '')));
+              const n = d.querySelectorAll('rect,line,polygon,circle,path').length, g = d.querySelectorAll('.e-ghost').length; d.remove();
+              return {pid, bad, n, g}; })''')
+            check('every elevation draws at min and max, with a ghost, and no NaN', len(el) == 12 and all(not x['bad'] and x['n'] > 4 and x['g'] > 0 for x in el), json.dumps(el)[:400])
+            ev = page.evaluate("DC.elevNum('v*2+1', 3) === 7 && DC.elevNum('alert(1)', 3) === 0 && DC.elevNum('constructor', 1) === 0")
+            check('elevation expressions only allow digits, v and arithmetic', ev)
+        ctx.close()
+
+    # ---- 4. Finds: add from Study, back blind after 21 days, reveal with his note, export with photos, delete
+    ctx, page = new_page('light')
+    click_act(page, 'skipsort'); page.wait_for_selector('.pulse button')
+    page.locator('[data-tab="study"]:visible').first.click(); page.wait_for_timeout(200)
+    click_act(page, 'findadd'); page.wait_for_selector('#findfile', state='attached')
+    jpg = sorted(f for f in os.listdir(os.path.join(ROOT, 'img')) if f.endswith('.jpg'))[0]
+    page.set_input_files('#findfile', os.path.join(ROOT, 'img', jpg)); page.wait_for_selector('.findprev img')
+    NAME, ARCH, NOTE = 'Zebra Pavilion', 'Quentin Testarch', 'the red stair against the snow'
+    page.fill('[data-in="ff-caught"]', NOTE); page.fill('[data-in="ff-name"]', NAME); page.fill('[data-in="ff-arch"]', ARCH)
+    page.fill('[data-in="ff-year"]', '1999'); page.fill('[data-in="ff-place"]', 'Lethbridge')
+    shot(page, 'v42-light-10-finds-form'); TAPS.extend(f'finds form {x}' for x in page.evaluate(TAP_JS))
+    click_act(page, 'findsave'); page.wait_for_function("DC.ev('find').length === 1", timeout=5000); page.wait_for_timeout(200)
+    fe = page.evaluate("DC.ev('find')[0]")
+    stored = page.evaluate("(fid) => DC.idbGet(fid).then(u => typeof u === 'string' && u.startsWith('data:image/jpeg'))", fe['fid'])
+    check('finds: Add a find saves a find event (with his note) and the photo in IndexedDB', fe['name'] == NAME and fe['caught'] == NOTE and fe['year'] == '1999' and stored, json.dumps(fe)[:200])
+    st = page.inner_text('#app')
+    check('finds: a waiting find shows neither its photo nor its name in Study', NAME not in st and 'waiting to come back' in st and not page.locator('#app .finds img').count(), st[-200:])
+    shot(page, 'v42-light-11-finds-waiting')
+    check('finds: kept out of the library, pairs and model', page.evaluate("(pid) => !DC.lib.all.some(p => p.id === pid) && !DC.lib.live.some(p => p.id === pid) && !!DC.lib.byId[pid]", 'f_' + fe['fid']))
+    # a second find via the test hook (canvas image), saved later; due later
+    page.evaluate("localStorage.setItem('__dc_now','2027-01-06T10:00:00')"); page.reload(); page.wait_for_selector('#app button')
+    fid2 = page.evaluate('''() => { const c = document.createElement('canvas'); c.width = 640; c.height = 480; const g = c.getContext('2d');
+      g.fillStyle = '#c33'; g.fillRect(0, 0, 640, 480); g.fillStyle = '#eee'; g.fillRect(120, 90, 400, 300);
+      return DC.addFind({name: 'Second Thing', caught: 'blue door'}, {url: c.toDataURL('image/jpeg', 0.8), w: 640, h: 480}).then(e => e.fid) }''')
+    # 21 days later (Monday 25 Jan): the first find is today's read
+    page.evaluate("localStorage.setItem('__dc_now','2027-01-25T10:00:00')"); page.reload(); page.wait_for_selector('#app button')
+    plan = page.evaluate('({kind: DC.S.plan.kind, pid: DC.S.plan.read.pid, twist: DC.S.plan.twist, drill: DC.S.plan.drill || null})')
+    check('finds: 21 days after saving, a find is the day\'s read (oldest first), with an essence/imagine/filter twist', plan['kind'] == 'find' and plan['pid'] == 'f_' + fe['fid']
+          and plan['twist'] in ('essence', 'imagine', 'filter') and not plan['drill'], json.dumps(plan))
+    forb = [NAME, ARCH, NOTE, 'Lethbridge', 'Second Thing', 'blue door']
+    LEAKF = '''(forb) => { const blobs = [document.body.innerText];
+      document.querySelectorAll('*').forEach(el => ['alt', 'title', 'aria-label', 'href'].forEach(a => { const v = el.getAttribute(a); if (v) blobs.push(v); }));
+      const hay = blobs.join('\\n').toLowerCase(); return forb.filter(s => hay.includes(s.toLowerCase())); }'''
+    fl = []
+    if page.locator('[data-act="begin"]').count():
+        fl += page.evaluate(LEAKF, forb); click_act(page, 'begin')
+    page.wait_for_selector('.pulse button')
+    fl += page.evaluate(LEAKF, forb)
+    check('finds: first sight shows his photo, blind, without "I know this"', 'One of your finds' in page.inner_text('#app') and not page.locator('[data-act="known"]').count()
+          and page.evaluate("document.querySelector('#app .stage img').getAttribute('src').startsWith('data:image/jpeg')"))
+    shot(page, 'v42-light-12-find-first-sight')
+    to_why(page); fl += page.evaluate(LEAKF, forb)
+    click_act(page, 'lens', 'site'); pin_at(page, 0.5, 0.3)
+    shot(page, 'v42-light-13-find-why')
+    page.locator('[data-tab="study"]:visible').first.click(); page.wait_for_timeout(150)
+    fl += page.evaluate(LEAKF, forb)
+    page.locator('[data-tab="today"]:visible').first.click(); page.wait_for_selector('[data-act="lens"]')
+    click_act(page, 'why'); do_twist(page)
+    fl += page.evaluate(LEAKF, forb)
+    page.wait_for_selector('h1.display')
+    check('finds: no name, architect, place or note of his before the reveal (and no Place it)', not fl, json.dumps(sorted(set(fl))))
+    rv = page.inner_text('#app .sheet')
+    check('finds: the reveal shows his name, details and the note he saved, with no Claude take and no undefined',
+          NAME in rv and ARCH in rv and NOTE in rv and 'When you saved it' in rv and not page.evaluate(TAKE_JS) and not re.search(r'undefined|null|NaN', rv), rv[:300])
+    check('finds: pins show on the find\'s reveal', page.locator('#app .gal .pin').count() == 1)
+    shot(page, 'v42-light-14-find-reveal'); fold(page, 'v42 find reveal')
+    page.locator('.pulse button').nth(6).click(); click_act(page, 'reveal')
+    play_rest(page, 'v42-find', [])
+    mm = page.evaluate('''(pid) => ({ctxs: DC.ev('pulse').filter(e => e.pid === pid).map(e => e.ctx), inModel: DC.M.pulses.some(e => e.pid === pid),
+      canon: DC.M.canon.some(c => c.pid === pid), whys: DC.M.whys.some(e => e.pid === pid), feels: DC.M.feelReads.some(r => r.pid === pid),
+      finds: !!(DC.M.finds[pid] && DC.M.finds[pid].revealed), seen: !!DC.M.seen[pid]})''', 'f_' + fe['fid'])
+    check('finds: Pulses use find / find-still / find-reveal and stay out of the model', mm['ctxs'] == ['find', 'find-still', 'find-reveal'] and not mm['inModel'] and not mm['canon']
+          and not mm['whys'] and not mm['feels'] and not mm['seen'] and mm['finds'], json.dumps(mm))
+    ins = page.evaluate("DC.ev('day').slice(-1)[0].insightText")
+    check('finds: the day\'s insight never names the find', NAME not in ins, ins)
+    # the next day is not a find (at most one every 3 days), even though the second one is due soon
+    page.evaluate("localStorage.setItem('__dc_now','2027-01-27T10:00:00')"); page.reload(); page.wait_for_selector('#app button')
+    k1 = page.evaluate('DC.S.plan.kind')
+    page.evaluate("localStorage.setItem('__dc_now','2027-01-28T10:00:00')"); page.reload(); page.wait_for_selector('#app button')
+    k2 = page.evaluate('({kind: DC.S.plan.kind, pid: DC.S.plan.read.pid})')
+    check('finds: at most one find every 3 days; the next due find comes back after the gap', k1 != 'find' and k2['kind'] == 'find' and k2['pid'] == 'f_' + fid2, f'{k1} {k2}')
+    # Study: the returned find shows with his notes; export with photos round-trips
+    page.locator('[data-tab="study"]:visible').first.click(); page.wait_for_timeout(200)
+    check('finds: a returned find appears in Study with its name', page.locator(f'[data-act="findopen"][data-v="{fe["fid"]}"]').count() == 1)
+    page.locator(f'[data-act="findopen"][data-v="{fe["fid"]}"]').click(); page.wait_for_timeout(400)
+    ft = page.inner_text('#app')
+    check('finds: the find page shows what he saved and what he said when it came back', NOTE in ft and 'When it came back' in ft and page.locator('#app .gal .pin').count() == 1, ft[:200])
+    shot(page, 'v42-light-15-find-study')
+    full = page.evaluate('DC.exportFullText()')
+    plain = page.evaluate('DC.exportText()')
+    fo = json.loads(full)
+    check('export: "Back up progress" stays events-only; "with photos" adds finds:{fid: dataURL}', 'finds' not in json.loads(plain) and set(fo.get('finds', {})) == {fe['fid'], fid2}
+          and all(v.startswith('data:image/jpeg') for v in fo['finds'].values()), str(list(fo.get('finds', {}).keys())))
+    page.locator('[data-tab="settings"]:visible').first.click(); page.wait_for_timeout(150)
+    check('Settings offers "Back up with photos" when there are finds', page.locator('[data-act="exportphotos"]').count() == 1)
+    ctx2, p2 = new_page('dark')
+    n = p2.evaluate('(t) => { const r = DC.importText(t); return r.photos.then(n => ({n, added: r.added})) }', full)
+    got = p2.evaluate("(fid) => DC.idbGet(fid).then(u => typeof u === 'string')", fe['fid'])
+    check('import with photos restores the find photos into IndexedDB', n['n'] == 2 and got and p2.evaluate("(pid) => !!DC.lib.byId[pid]", 'f_' + fe['fid']), json.dumps(n))
+    p2.reload(); p2.wait_for_selector('#app button'); p2.locator('[data-tab="study"]:visible').first.click(); p2.wait_for_timeout(500)
+    shot(p2, 'v42-dark-16-finds-study')
+    ctx2.close()
+    # delete
+    page.locator('[data-tab="study"]:visible').first.click(); page.wait_for_timeout(150)
+    page.locator(f'[data-act="findopen"][data-v="{fe["fid"]}"]').click(); page.wait_for_timeout(200)
+    click_act(page, 'finddel'); click_act(page, 'finddelyes', fe['fid']); page.wait_for_timeout(400)
+    gone = page.evaluate("(fid) => DC.idbGet(fid).then(u => u === undefined)", fe['fid'])
+    check('finds: delete logs find-del, drops the photo and the registration', gone and page.evaluate("(fid) => DC.ev('find-del').some(e => e.fid === fid) && !DC.lib.byId['f_' + fid]", fe['fid']))
+    ctx.close()
+
+    # without IndexedDB (e.g. the single file opened from Files) Finds says photos can't be kept
+    nctx = browser.new_context(viewport={'width': 375, 'height': 667}, timezone_id='America/Edmonton', service_workers='block')
+    nctx.add_init_script("Object.defineProperty(window, 'indexedDB', {value: undefined, configurable: true});" + INIT % NOW)
+    npg = nctx.new_page(); npg.on('pageerror', lambda e: errors.append(f'no-idb: {e}'))
+    npg.goto(URL); npg.wait_for_selector('#app button'); npg.wait_for_timeout(200)
+    npg.locator('[data-tab="study"]:visible').first.click(); npg.wait_for_timeout(200)
+    check('finds: without IndexedDB, Study says photos can\'t be kept here and suggests the Home Screen app', 'can’t be kept' in npg.inner_text('#app') and 'Home Screen' in npg.inner_text('#app')
+          and not npg.locator('[data-act="findadd"]').count())
+    nctx.close()
+
+
 with sync_playwright() as pw:
     exe = find_chrome(pw)
     print('browser:', exe or 'playwright bundled chromium')
@@ -393,6 +719,16 @@ with sync_playwright() as pw:
         pg.on('console', lambda m: errors.append(f'{scheme} console: {m.text}') if m.type == 'error' and 'favicon' not in m.text and '404' not in m.text else None)
         pg.goto(URL); pg.wait_for_selector('#app button')
         return ctx, pg
+
+    if args.only == 'v42':
+        v42(browser, new_page, errors)
+        check('tap targets at least 44 px tall', not TAPS, '; '.join(sorted(set(TAPS)))[:600])
+        check('primary action above the fold at 375x667', not FOLD, '; '.join(FOLD)[:600])
+        check('no page errors', not errors, '; '.join(errors)[:400])
+        browser.close(); srv.shutdown()
+        passed = sum(1 for r in RESULTS if r[1])
+        print(f'\n{passed}/{len(RESULTS)} checks passed (v4.2 only). Screenshots in {args.shots}')
+        sys.exit(0 if passed == len(RESULTS) else 1)
 
     # ---- light: first-run sort, then the day's session
     ctx, page = new_page('light')
@@ -707,6 +1043,9 @@ with sync_playwright() as pw:
     secs = page.evaluate("DC.ev('day')[0].secs")
     tabs(page, 'dark')
     ctx.close()
+
+    # ---- v4.2: evidence pins, finds, Your move, Spot the edit, phase timing
+    v42(browser, new_page, errors)
 
     # ---- desktop layout snapshot
     dctx = browser.new_context(viewport={'width': 1280, 'height': 800}, timezone_id='America/Edmonton', service_workers='block')
