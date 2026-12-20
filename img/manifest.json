@@ -384,6 +384,13 @@
 "h": 1024,
 "blur": []
 },
+"bregenz_p1": {
+"f": "c7c3da643a1c.jpg",
+"sig": "b788c5b79cae718a",
+"w": 1400,
+"h": 744,
+"blur": []
+},
 "brion": {
 "f": "1ec703b8f0d5.jpg",
 "sig": "df84fa54b388a169",
@@ -417,6 +424,13 @@
 "sig": "ed42a2eafef4ac6c",
 "w": 1400,
 "h": 934,
+"blur": []
+},
+"brion_p1": {
+"f": "6ccead62ac26.jpg",
+"sig": "b65affe20bdc6536",
+"w": 785,
+"h": 845,
 "blur": []
 },
 "brockcommons": {
@@ -1504,6 +1518,13 @@
 "h": 1400,
 "blur": []
 },
+"moriyamahouse_p1": {
+"f": "f2ab34a9ea3f.jpg",
+"sig": "b92779d0f82bd5ef",
+"w": 1400,
+"h": 1044,
+"blur": []
+},
 "ngc": {
 "f": "5e3aafc6aca6.jpg",
 "sig": "856d996b613b4447",
@@ -1753,6 +1774,13 @@
 0.505
 ]
 ]
+},
+"qaumajuq_p1": {
+"f": "3dc96ea76153.jpg",
+"sig": "a8ba5c812c30cf60",
+"w": 1400,
+"h": 996,
+"blur": []
 },
 "remai": {
 "f": "b4a49bc4b905.jpg",
@@ -2066,6 +2094,13 @@
 "sig": "07ba14879774b3bd",
 "w": 843,
 "h": 1400,
+"blur": []
+},
+"savoye_p1": {
+"f": "eb9e414f4c53.jpg",
+"sig": "5aae5db42cc55153",
+"w": 1400,
+"h": 498,
 "blur": []
 },
 "saynatsalo": {
