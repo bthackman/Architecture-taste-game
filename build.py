@@ -20,6 +20,7 @@ G = os.path.dirname(os.path.abspath(__file__)) + '/'
 S, LIB, RAW, IMG = G + 'src/', G + 'src/library/', G + 'raw/', G + 'img/'
 MAN = IMG + 'manifest.json'
 WEB_PX, WEB_Q, PHONE_PX, PHONE_Q = 1400, 80, 900, 62
+PHONE_ALT_PX, PHONE_ALT_Q = 640, 55   # one alternate photo per building, for the sort and pairs
 
 LENSES = {'form', 'order', 'space', 'light', 'tectonics', 'site', 'use', 'atmos'}
 REGIONS = {'canada', 'usa', 'latam', 'europe', 'africa', 'mideast', 'asia', 'oceania'}
@@ -219,10 +220,10 @@ def images(lib):
     return out, missing, made
 
 
-def phone_uri(vid, man):
+def phone_uri(vid, man, px=PHONE_PX, q=PHONE_Q):
     src = raw_path(vid)
     blur = man[vid].get('blur')
-    data, _ = process(src, blur, PHONE_PX, PHONE_Q) if src else process(IMG + man[vid]['f'], None, PHONE_PX, PHONE_Q)
+    data, _ = process(src, blur, px, q) if src else process(IMG + man[vid]['f'], None, px, q)
     return 'data:image/jpeg;base64,' + base64.b64encode(data).decode()
 
 
@@ -317,12 +318,15 @@ def main():
 
     # --- web
     web_imgs = {vid: ('img/' + m['f'], m['w'], m['h']) for vid, m in man.items()}
-    build = {'v': '4.0', 'built': now, 'phone': False, 'n': len(lib)}
+    # The version hashes the page without the build time, so an unchanged build keeps its
+    # version (and the service worker keeps its page cache).
+    build = {'v': '4.0', 'built': '__BUILD_TIME__', 'phone': False, 'n': len(lib)}
     html = tpl.replace('/*DATA*/', data_js(lib, web_imgs, gloss, build)).replace('/*APP*/', app)
     ver = hashlib.sha1(html.encode()).hexdigest()[:10]
-    html = html.replace('__BUILD_VERSION__', ver)
+    html = html.replace('__BUILD_VERSION__', ver).replace('__BUILD_TIME__', now)
     open(G + 'index.html', 'w', encoding='utf-8').write(html)
-    sw = open(S + 'sw.js', encoding='utf-8').read().replace('__BUILD_VERSION__', ver)
+    sw = (open(S + 'sw.js', encoding='utf-8').read().replace('__BUILD_VERSION__', ver)
+          .replace("'__IMG_LIST__'", json.dumps(sorted(m['f'] for m in man.values()))))
     open(G + 'sw.js', 'w', encoding='utf-8').write(sw)
     json.dump({'name': 'Daily crit', 'short_name': 'Daily crit', 'start_url': './', 'scope': './',
                'display': 'standalone', 'background_color': '#F6F4EF', 'theme_color': '#F6F4EF',
@@ -331,12 +335,20 @@ def main():
               open(G + 'manifest.webmanifest', 'w'), indent=1)
     icons()
 
-    # --- phone (heroes only, inlined)
+    # --- phone (heroes inlined, plus one small alternate photo per building so the first-run sort
+    # and pairs never spend a building's first-sight hero)
     heroes = [next(v for v in p['views'] if v.get('hero'))['vid'] for p in lib]
     phone_imgs = {vid: (phone_uri(vid, man), man[vid]['w'], man[vid]['h']) for vid in heroes}
+    for p in lib:
+        alts = [v for v in p['views'] if not v.get('hero') and v['vid'] in man and v['type'] in ('exterior', 'interior', 'context')
+                and (v.get('photoQ') or 2) >= 2]
+        alts.sort(key=lambda v: (-(v.get('photoQ') or 2), v['vid']))
+        if alts:
+            phone_imgs[alts[0]['vid']] = (phone_uri(alts[0]['vid'], man, PHONE_ALT_PX, PHONE_ALT_Q), man[alts[0]['vid']]['w'], man[alts[0]['vid']]['h'])
     pbuild = dict(build, phone=True)
     ph = tpl.replace('/*DATA*/', data_js(lib, phone_imgs, gloss, pbuild)).replace('/*APP*/', app)
-    ph = ph.replace('__BUILD_VERSION__', ver)
+    ph = ph.replace('__BUILD_VERSION__', ver).replace('__BUILD_TIME__', now)
+    ph = re.sub(r'<link rel="icon"[^>]*>\s*', '', ph)
     ph = re.sub(r'<link rel="manifest"[^>]*>\s*', '', ph)
     ph = re.sub(r'<link rel="apple-touch-icon"[^>]*>\s*', '', ph)
     ph = light_dark_fallback(ph)
@@ -389,7 +401,7 @@ def report(lib, man, problems, missing, dropped, made, html, ph, gloss):
     print(f'  insights.js     {"present" if os.path.exists(S + "insights.js") else "absent (base templates only)"}')
     print(f'  images          {made} processed this run, {imgbytes / 1e6:.1f} MB in img/ for this build')
     print(f'  index.html      {len(html.encode()) / 1024:.0f} KB')
-    print(f'  phone file      {len(ph.encode()) / 1e6:.1f} MB  (dist/daily-crit-phone.html, {n} heroes)')
+    print(f'  phone file      {len(ph.encode()) / 1e6:.1f} MB  (dist/daily-crit-phone.html, {n} heroes + alternates)')
     if missing:
         print(f'  missing images  {len(missing)}: {", ".join(sorted(missing))}  (views dropped)')
     if dropped:

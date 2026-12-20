@@ -61,20 +61,31 @@ DC.paint = function(app, html){
   if(key!==null && key===DC.tmp.paintKey && app.getAttribute('data-painted')==='1' && tpl){
     var news = tpl.content.querySelectorAll('.sheet');
     if(news.length && news.length===olds.length){
+      // keep the horizontal position of scrolling chip rows (the decade dial) across the update
+      var keep = Array.prototype.map.call(app.querySelectorAll('.scroller'), function(x){return x.scrollLeft});
       for(var i=0;i<news.length;i++){ if(olds[i].innerHTML!==news[i].innerHTML) olds[i].innerHTML = news[i].innerHTML; }
+      Array.prototype.forEach.call(app.querySelectorAll('.scroller'), function(x, j){if(keep[j]!=null) x.scrollLeft = keep[j]});
       return 'sheet';
     }
   }
   app.innerHTML = html; app.setAttribute('data-painted','1'); DC.tmp.paintKey = key;
+  DC.centerScrollers(app);
   return 'full';
+};
+// A freshly drawn chip scroller opens on its selected chip, or on the chip marked data-start.
+DC.centerScrollers = function(app){
+  Array.prototype.forEach.call(app.querySelectorAll('.scroller'), function(x){
+    var c = x.querySelector('.chip.on') || x.querySelector('[data-start]');
+    if(c && x.scrollWidth > x.clientWidth) x.scrollLeft = Math.max(0, c.offsetLeft - x.offsetLeft - (x.clientWidth - c.offsetWidth)/2);
+  });
 };
 DC.renderStep = {};
 
 DC.renderStep.begin = function(S){
   var m = DC.M, first = !DC.store.events.length && !DC.store.meta.sortOffered;
   var d = S.day, wd = DC.weekday(d);
-  var lines = {6:'A drawing, read blind. Then one pair.', 0:'One look, a look back at your week, one pair.'};
-  var line = S.plan.kind==='drawing' ? lines[6] : (S.plan.twist==='look' ? lines[0] : 'One look, one pair.');
+  var look = S.plan.look && S.plan.look.length;
+  var line = (S.plan.kind==='drawing' ? 'A drawing, read blind. Then one pair' : 'One look, one pair')+(look ? ', and a look back at your week.' : '.');
   var hint = '';
   if(!DC.standalone() && location.protocol!=='file:' && !DC.store.meta.installHintSeen)
     hint = '<p class="small mute">Tip: add this page to your Home Screen (Share → Add to Home Screen). Progress is safer there, and it works offline. Pick one place to play on each device; you can merge them with Export and Import.</p>';
@@ -87,7 +98,7 @@ DC.renderStep.begin = function(S){
       '<p class="mute">'+DC.sortPlan(DC.store.device, DC.lib).items.length+' quick looks and 10 pairs, no names, so day one already has a first sketch of your taste.</p>'+
       '<div class="row end"><button class="btn ghost" data-act="skipsort">Skip, start today</button><button class="btn" data-act="startsort">Start the sort</button></div>'+hint+'</div>';
   }
-  return '<div class="pad"><p class="label">'+DC.DOW[wd].toUpperCase()+' '+esc(DC.fmtDay(d)).toUpperCase()+' · DAY '+(Object.keys(m.days).filter(function(k){return k.slice(0,7)===d.slice(0,7)}).length+1)+' THIS MONTH</p>'+
+  return '<div class="pad"><p class="label">DAY '+(Object.keys(m.days).filter(function(k){return k.slice(0,7)===d.slice(0,7)}).length+1)+' THIS MONTH</p>'+
     '<h1 class="display">'+esc(line)+'</h1>'+
     '<p class="mute">Say where you are before you know what it is.</p>'+
     '<div class="row end"><span></span>'+DC.ui.next('Begin', true, 'begin')+'</div>'+hint+'</div>';
@@ -143,7 +154,7 @@ DC.renderStep.read = function(S){
   if(ph==='twist') return DC.renderTwist(S, vid, p, wrap, blindImg);
   if(ph==='place'){
     return wrap(blindImg({short:true, cls2:'shorter'}), '<p class="label">Place it · the one scored question</p><p class="q">When and where?</p>'+
-      DC.ui.chips('dec', DC.DECADES.map(function(d){return [String(d[0]), d[1]]}), c.dec!=null?String(c.dec):null, {scroll:true, sm:true, label:'Decade'})+
+      DC.ui.chips('dec', DC.DECADES.map(function(d){return [String(d[0]), d[1]]}), c.dec!=null?String(c.dec):null, {scroll:true, sm:true, label:'Decade'}).replace('data-v="1950"', 'data-v="1950" data-start="1"')+
       '<div style="height:6px"></div>'+DC.ui.chips('reg', DC.REGIONS, c.reg, {sm:true, grid:true, label:'Region'})+
       '<div class="row end"><span class="small mute">'+(c.known?'You said you know it, so this won’t count.':'')+'</span>'+DC.ui.next('Reveal', c.dec!=null&&!!c.reg, 'place')+'</div>');
   }
@@ -184,11 +195,13 @@ DC.renderTwist = function(S, vid, p, wrap, blindImg){
   if(t==='subtract'){
     var moves = DC.subMoves(p);
     if(moves){
-      return wrap(blindImg({short:true}), '<p class="label">Subtract</p><p class="q">If you could remove one move, which?</p>'+
-        DC.ui.chips('submove', moves.map(function(x,i){return [String(i), x]}).concat([['none','Nothing — it’s essential']]), c.subMove!=null?String(c.subMove):null)+
-        '<div class="row end"><span></span>'+DC.ui.next('Next', c.subMove!=null, 'twist')+'</div>');
+      // The building's own design moves. "Nothing" and the ring on the photo are only the fallback
+      // for a precedent without moves.
+      return wrap(blindImg({short:true}), '<p class="label">Subtract</p><p class="q">If you had to take away one of these moves, which?</p>'+
+        DC.ui.chips('submove', moves.map(function(x,i){return [String(i), x]}), c.subMove!=null?String(c.subMove):null)+
+        '<div class="row end"><button class="link" data-act="twistskip">Skip</button>'+DC.ui.next('Next', c.subMove!=null, 'twist')+'</div>');
     }
-    var ring = c.sub ? '<span style="position:absolute;left:'+(c.sub.x*100)+'%;top:'+(c.sub.y*100)+'%;width:44px;height:44px;margin:-22px;border:2px solid #8EA0FF;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.4);pointer-events:none"></span>' : '';
+    var ring = c.sub ? '<span class="ring" style="left:'+(c.sub.x*100)+'%;top:'+(c.sub.y*100)+'%"></span>' : '';
     return '<div class="split">'+DC.ui.stage('<div style="position:relative;line-height:0" class="pressable" data-act="ring">'+DC.ui.img(vid,{blind:true})+ring+'</div>', {fit:380})+'<div class="sheet">'+
       '<p class="label">Subtract</p><p class="q">If you could remove one thing, what? Tap it.</p>'+
       DC.ui.chips('subnone',[['1','Nothing — it’s essential']], c.subNone?'1':null)+
@@ -222,16 +235,6 @@ DC.renderTwist = function(S, vid, p, wrap, blindImg){
       row('sound','Sound')+row('temp','Temperature')+row('touch','Touch')+
       '<div class="row end"><button class="link" data-act="twistskip">Skip</button>'+DC.ui.next('Next', Object.keys(im).length>0, 'twist')+'</div>');
   }
-  if(t==='look'){
-    var ids = S.plan.look||[], lk = c.look||{};
-    var items = ids.map(function(id){var e=DC.ix.byId[id];if(!e)return '';var pid=e.pid||DC.lib.pidOf[e.view];
-      return '<li><p class="label">'+esc(DC.fmtDay(e.day))+' · '+esc(DC.ui.pname(pid))+'</p>'+
-        (e.lenses&&e.lenses.length?'<p class="small mute" style="margin:2px 0">'+e.lenses.map(function(l){return DC.LENSES[l]}).join(', ')+'</p>':'')+
-        (e.text?'<p class="t">“'+esc(e.text)+'”</p>':'')+
-        DC.ui.chips('look', [['still','still true'],['changed','changed'],['unsure','not sure']].map(function(x){return [id+':'+x[0], x[1]]}), lk[id]?id+':'+lk[id]:null, {sm:true})+'</li>'}).join('');
-    return wrap(blindImg({short:true}), '<p class="label">Sunday · your week</p><p class="q">Three whys from this week. Still true?</p><ul class="journal">'+items+'</ul>'+
-      '<div class="row end"><button class="link" data-act="twistskip">Skip</button>'+DC.ui.next('Next', true, 'twist')+'</div>');
-  }
   return '';
 };
 DC.pickFilter = function(S, vid){
@@ -250,6 +253,8 @@ DC.renderReveal = function(S, vid, p){
   if(S.plan.twist==='essence' && c.ess) blocks.push({label:'Your six', text:c.ess, mine:true});
   if(p.intent) blocks.push({label:'Another reading: the intent', text:p.intent});
   var sub = p.subtract && (p.subtract.text || (typeof p.subtract==='string'?p.subtract:null));
+  var subMv = S.plan.twist==='subtract' && c.subMove!=null && c.subMove!=='none' && (DC.subMoves(p)||[])[c.subMove];
+  if(subMv) blocks.push({label:'You’d take away', text:subMv, mine:true});
   if(S.plan.twist==='subtract' && sub) blocks.push({label:'What was left out', text:sub});
   (p.bf||[]).forEach(function(n){blocks.push({label:'Beyond the frame · '+(DC.LENS_LONG[n[0]]||n[0]), text:n[1]})});
   if(p.cv && p.cv[0]) blocks.push({label:'In conversation with', text:p.cv[0]+(p.cv[1]?': '+p.cv[1]:'')});
@@ -330,6 +335,19 @@ DC.renderStep.pair = function(S){
     '<div class="row end"><span></span>'+DC.ui.next('Next', true, 'pairnext')+'</div></div>';
 };
 
+// Sunday: a look back at three of the week's whys, after the pair, so it never interrupts the blind read.
+DC.renderStep.look = function(S){
+  var c = S.cur, ids = S.plan.look||[], lk = c.look||{};
+  var items = ids.map(function(id){var e=DC.ix.byId[id];if(!e)return '';var pid=e.pid||DC.lib.pidOf[e.view];
+    var th = e.view && DC.lib.view[e.view] && DC.M.revealed[pid] ? DC.ui.img(e.view,{lazy:true}) : '';
+    return '<li><div class="th">'+th+'</div><div><p class="label">'+esc(DC.fmtDay(e.day))+' · '+esc(DC.ui.pname(pid))+'</p>'+
+      (e.lenses&&e.lenses.length?'<p class="small mute" style="margin:2px 0">'+e.lenses.map(function(l){return esc(DC.LENSES[l]||l)}).join(', ')+'</p>':'')+
+      (e.text?'<p class="t">“'+esc(e.text)+'”</p>':'')+'</div>'+
+      DC.ui.chips('look', [['still','still true'],['changed','changed'],['unsure','not sure']].map(function(x){return [id+':'+x[0], x[1]]}), lk[id]?id+':'+lk[id]:null, {sm:true})+'</li>'}).join('');
+  return '<div class="pad sheet"><p class="label">Sunday · your week</p><p class="q">Three whys from this week. Still true?</p><ul class="journal lookback">'+items+'</ul>'+
+    '<div class="row end"><button class="link" data-act="lookskip">Skip</button>'+DC.ui.next('Next', true, 'lookdone')+'</div></div>';
+};
+
 DC.renderStep.close = function(S){
   if(!S.closed) DC.finishDay();
   var ins = S.insight, refs = (ins.refs||[]).map(function(id){return DC.ix.byId[id]}).filter(Boolean);
@@ -339,7 +357,9 @@ DC.renderStep.close = function(S){
     '<details class="more"><summary>Why does the app think this?</summary>'+refHtml+'</details>'+
     DC.ui.monthDots(S.day)+
     '<p class="serif" style="font-size:17px;margin:14px 0 6px">'+esc(S.tomorrow||'')+'</p>'+
-    '<p class="small mute">That’s today. <button class="link" data-tab="study" style="padding:0;min-height:0">Study</button> is open if you want more.</p></div>';
+    (S.day!==DC.gameDay()
+      ? '<p class="small mute">That was '+esc(DC.DOW[DC.weekday(S.day)])+'’s session, finished after the day turned over.</p><div class="row"><button class="btn" data-act="newday">Start today’s</button></div>'
+      : '<p class="small mute">That’s today. <button class="link" data-tab="study">Study</button> is open if you want more.</p>')+'</div>';
 };
 DC.describeEvent = function(e){
   var pid = e.pid || (e.view && DC.lib.pidOf[e.view]);
@@ -366,9 +386,9 @@ DC.todayCtx = function(){
   var S = DC.S, ids = S.ids||[], t = {ids:ids, day:S.day};
   ids.forEach(function(id){var e=DC.ix.byId[id];if(!e)return;
     if(e.k==='pulse'){
-      if(e.ctx==='blind'){t.blind=e.p;t.latency=e.lat;t.known=!!e.known;t.pid=e.pid;t.view=e.view}
-      if(e.ctx==='still')t.still=e.p;
-      if(e.ctx==='reveal')t.reveal=e.p;
+      if(e.ctx==='blind'||e.ctx==='drawing'){t.blind=e.p;t.latency=e.lat;t.known=!!e.known;t.pid=e.pid;t.view=e.view}
+      if(e.ctx==='still'||e.ctx==='drawing-still')t.still=e.p;
+      if(e.ctx==='reveal'||e.ctx==='drawing-reveal')t.reveal=e.p;
       if(e.ctx==='flash')t.flash={p:e.p, orig:e.orig, interval:e.interval, pid:e.pid, ids:[e.id]};
       if(e.ctx==='revisit')t.revisit={p:e.p, pid:e.pid};
     }
@@ -406,7 +426,7 @@ DC.act.pulse = function(v){
       DC.render();
       setTimeout(function(){
         var r = DC.S.plan.read;
-        DC.logOnce('blind','pulse',{view:r.view, pid:r.pid, p:c.blind, ctx:'blind', lat:c.lat, known:!!c.known, kind:DC.S.plan.kind});
+        DC.logOnce('blind','pulse',{view:r.view, pid:r.pid, p:c.blind, ctx:DC.readCtx('blind'), lat:c.lat, known:!!c.known, kind:DC.S.plan.kind});
         DC.go('quiet');
       }, 300);
       return;
@@ -421,6 +441,13 @@ DC.act.pulse = function(v){
     DC.render(); setTimeout(function(){DC.go('shown')},250); return;
   }
 };
+// Saturday's drawing is a re-read of a building already met by name: its Pulses are kept apart
+// ('drawing', 'drawing-still', 'drawing-reveal') so they don't count as the building's first sight,
+// its canon score or its reveal shift.
+DC.readCtx = function(base){
+  if(DC.S.plan.kind!=='drawing') return base;
+  return base==='blind' ? 'drawing' : 'drawing-'+base;
+};
 DC.act.quietskip = function(){
   if(Date.now()-(DC.tmp.qStart||0) < Math.min(8, DC.quietSecs())*1000) return;
   clearTimeout(DC.tmp.qt); DC.go('still');
@@ -428,7 +455,7 @@ DC.act.quietskip = function(){
 DC.act.still = function(){
   var S=DC.S, c=S.cur, r=S.plan.read;
   if(c.still==null) c.still=c.blind;
-  DC.logOnce('still','pulse',{view:r.view, pid:r.pid, p:c.still, ctx:'still'});
+  DC.logOnce('still','pulse',{view:r.view, pid:r.pid, p:c.still, ctx:DC.readCtx('still')});
   if(c.known){var b=DC.ix.byId[S.salt+'-blind'];if(b)b.known=true}
   DC.go('why');
 };
@@ -462,6 +489,8 @@ DC.act.fresp = function(v){DC.S.cur.fresp=v;DC.render()};
 DC.act.im = function(v){var c=DC.S.cur,s=v.split(':');c.im=c.im||{};c.im[s[0]]=c.im[s[0]]===s[1]?undefined:s[1];if(!c.im[s[0]])delete c.im[s[0]];DC.render()};
 DC.act.look = function(v){var c=DC.S.cur,s=v.split(':');c.look=c.look||{};c.look[s[0]]=s[1];DC.render()};
 DC.act.twistskip = function(){DC.S.cur.skipped=true;DC.act.twist()};
+DC.act.lookskip = function(){DC.logOnce('look','look',{week:DC.S.day, items:[], skipped:true});DC.nextStep()};
+DC.act.lookdone = function(){var c=DC.S.cur;DC.logOnce('look','look',{week:DC.S.day, items:Object.keys(c.look||{}).map(function(id){return {ref:id, verdict:c.look[id]}})});DC.nextStep()};
 DC.act.twist = function(){
   var S=DC.S, c=S.cur, r=S.plan.read, t=S.plan.twist, p=DC.lib.byId[r.pid], base={view:r.view, pid:r.pid};
   if(!c.skipped){
@@ -474,7 +503,6 @@ DC.act.twist = function(){
     if(t==='filter') DC.logOnce('filter','filter',Object.assign({}, base, {f:c.filter, resp:c.fresp}));
     if(t==='imagine') DC.logOnce('imagine','imagine',Object.assign({}, base, c.im||{}));
     if(t==='drawing' && (c.dq||'').trim()) DC.logOnce('dq','study',Object.assign({}, base, {mode:'drawing', answer:c.dq.trim()}));
-    if(t==='look') DC.logOnce('look','look',{week:S.day, items:Object.keys(c.look||{}).map(function(id){return {ref:id, verdict:c.look[id]}})});
   }
   DC.logOnce('twist','twist',{twist:t, skipped:!!c.skipped});
   DC.go('place');
@@ -492,7 +520,7 @@ DC.act.place = function(){
 DC.act.flag = function(){var c=DC.S.cur;c.flagOpen=true;DC.render();var t=document.querySelector('[data-in=flag]');if(t)t.focus()};
 DC.act.reveal = function(){
   var S=DC.S, c=S.cur, r=S.plan.read;
-  DC.logOnce('re','pulse',{view:r.view, pid:r.pid, p:c.re, ctx:'reveal'});
+  DC.logOnce('re','pulse',{view:r.view, pid:r.pid, p:c.re, ctx:DC.readCtx('reveal')});
   if((c.flag||'').trim()) DC.logOnce('flag','correct',{pid:r.pid, view:r.view, text:c.flag.trim()});
   DC.nextStep();
 };
@@ -517,6 +545,7 @@ DC.act.pair = function(){
 };
 DC.act.pairnext = function(){DC.nextStep()};
 DC.act.next = function(){};
+DC.act.newday = function(){DC.ensureSession();DC.render();window.scrollTo(0,0)};
 
 // ------------------------------------------------------------------ first-run sort
 DC.renderSort = function(app){

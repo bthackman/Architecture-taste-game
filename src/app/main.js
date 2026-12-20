@@ -9,11 +9,20 @@ DC.render = function(){
   var d = DC.gameDay();
   document.getElementById('dateline').textContent = DC.DOW[DC.weekday(d)]+' '+DC.fmtDay(d);
   DC.ui.notice();
-  if(DC.tab==='today') DC.renderToday(app);
-  else if(DC.tab==='study') DC.renderStudy(app);
-  else if(DC.tab==='taste') DC.renderTaste(app);
-  else if(DC.tab==='notebook') DC.renderNotebook(app);
-  else if(DC.tab==='settings') DC.renderSettings(app);
+  if(DC.tab!=='today') app.removeAttribute('data-painted');
+  try{
+    if(DC.tab==='today') DC.renderToday(app);
+    else if(DC.tab==='study') DC.renderStudy(app);
+    else if(DC.tab==='taste') DC.renderTaste(app);
+    else if(DC.tab==='notebook') DC.renderNotebook(app);
+    else if(DC.tab==='settings') DC.renderSettings(app);
+  }catch(e){
+    // Never leave a blank screen: say what happened and keep the way to a backup open.
+    app.removeAttribute('data-painted');
+    app.innerHTML = '<div class="pad"><p class="label">Something went wrong</p><p>This screen couldn’t be drawn. Your answers are still saved.</p>'+
+      '<p class="small mute err">'+DC.esc(String(e&&e.message||e))+'</p><div class="row"><button class="btn ghost" data-act="export">Export a backup</button><button class="btn ghost" data-tab="today">Back to today</button></div></div>';
+    try{console.error(e)}catch(x){}
+  }
 };
 
 DC.ensureSession = function(){
@@ -25,7 +34,11 @@ DC.ensureSession = function(){
     return [p.read&&p.read.view, p.flash&&p.flash.view, p.thennow&&p.thennow.view, p.pair&&p.pair.a, p.pair&&p.pair.b]
       .every(function(v){return !v || DC.lib.view[v]});
   };
-  if(valid(saved)){DC.S = saved; if(DC.S.phase==='quiet') DC.S.phase='quiet'; return}
+  if(valid(saved)){DC.S = saved; return}
+  // A daily session begun on an earlier game day (e.g. started at 03:50, or left halfway and opened
+  // the next morning) is resumed, not dropped: its blind Pulse is already logged, and dropping it
+  // would leave a building seen blind but never revealed.
+  if(DC.resumable(saved)){DC.S = saved; return}
   DC.S = DC.newSession(day);
   var done = DC.ev('day').filter(function(e){return e.day===day&&e.complete})[0];
   if(done){
@@ -34,6 +47,15 @@ DC.ensureSession = function(){
     DC.S.tomorrow = DC.tomorrowLine(day, DC.store.events, DC.lib);
   }
   DC.saveSession(DC.S);
+};
+
+DC.resumable = function(S){
+  if(!S || S.v!==4 || S.mode!=='daily' || S.closed || !(S.i>0) || S.day===DC.gameDay()) return false;
+  if(!S.steps || S.i>=S.steps.length) return false;
+  if(!(S.ids && S.ids.some(function(id){return DC.ix.byId[id]}))) return false; // nothing logged yet: start fresh
+  var p = S.plan; if(!p || !p.read || !DC.lib.byId[p.read.pid]) return false;
+  return [p.read.view, p.flash&&p.flash.view, p.thennow&&p.thennow.view, p.pair&&p.pair.a, p.pair&&p.pair.b]
+    .every(function(v){return !v || DC.lib.view[v]});
 };
 
 DC.applyTheme = function(){

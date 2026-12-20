@@ -58,6 +58,7 @@ function run(label, evs, today, expectSome) {
     try { text = t.text(ctx); why = t.why(ctx); } catch (e) { fails.push(`${label} ${t.id} text/why threw ${e.message}`); continue; }
     if (typeof text !== 'string' || /NaN|undefined|null|Infinity|\[object/.test(text)) fails.push(`${label} ${t.id} bad text: ${text}`);
     if (/good job|well done|great|excellent|you should|wrong/i.test(text)) fails.push(`${label} ${t.id} verdict-like wording: ${text}`);
+    if (/than not of the time|housings|infrastructures/i.test(text)) fails.push(`${label} ${t.id} wording bug: ${text}`);
     if (!Array.isArray(why) || !why.length || why.some(i => !evIds.has(i))) fails.push(`${label} ${t.id} why ids missing or unknown`);
     console.log(`  +  ${t.id} (${t.kind}) [${why.length} ev]\n     ${text}`);
   }
@@ -141,6 +142,47 @@ if (M.runInsights(tiny).length) fails.push('tiny log fired insights');
     const text = t.text(ctx); console.log(`  +  ${id}\n     ${text}`);
     if (/NaN|undefined|null/.test(text)) fails.push('stage 4 bad text ' + id);
   }
+}
+
+// ---- stage 5: regressions from the build review (wording, small n, chance baselines) ----
+{
+  // a library that is half Canadian, like the real one
+  const lib2 = {}, ids = [];
+  for (let i = 0; i < 40; i++) {
+    const id = 'q' + i, region = i % 2 ? 'canada' : ['usa', 'europe', 'asia', 'latam'][i % 4 === 0 ? 0 : (i / 2) % 4 | 0];
+    lib2[id] = { id, name: 'B' + i, type: i % 3 ? 'housing' : 'library', year: 1950 + i, region, ca: region === 'canada', fame: 2, ax: [0, 0, 0, 0, 0], vtype: i < 20 ? 'interior' : 'exterior' };
+    ids.push(id);
+  }
+  const evs = [], mk = (day, k, payload) => { const e = { id: 'r-' + evs.length + 'abcdefgh', t: day + 'T12:00:' + String(evs.length % 60).padStart(2, '0') + 'Z', day, k, ...payload }; evs.push(e); return e; };
+  // 12 reads: 6 interiors averaging -0.33, 6 exteriors averaging +0.83 (a gap of over a step, but n is tiny)
+  const ps = [-2, 1, -1, 0, 1, -1, 2, -1, 1, 2, -1, 2];
+  const views = ids.slice(0, 6).concat(ids.slice(20, 26));
+  views.forEach((v, i) => {
+    mk(dayOf(i), 'pulse', { view: v, p: ps[i], ctx: 'blind' });
+    // always answering Canada: right on exactly the Canadian half
+    mk(dayOf(i), 'place', { view: v, decade: 1960, region: 'canada', errYears: 5, regionHit: lib2[v].region === 'canada' });
+  });
+  // pairs at exactly chance: 4 of 8 pick the higher-Pulsed building
+  for (let i = 0; i < 8; i++) {
+    const a = views[i], b = views[(i + 6) % 12];
+    if (ps[i] === ps[(i + 6) % 12]) continue;
+    const hi = ps[i] > ps[(i + 6) % 12] ? a : b, lo = hi === a ? b : a;
+    mk(dayOf(20), 'pair', { a, b, win: i % 2 ? (hi === a ? 'a' : 'b') : (lo === a ? 'a' : 'b'), margin: 1, q: 'moves' });
+  }
+  const ctx = M.buildInsightCtx({ events: evs, lib: lib2, glossary, today: dayOf(30) });
+  console.log('\n=== stage 5 (review regressions) ===');
+  const say = id => { const t = M.INSIGHTS.find(x => x.id === id); const g = t.guard(ctx) ? t.text(ctx) : null; console.log(`  ${g ? '+' : '-'}  ${id}${g ? '\n     ' + g : ''}`); return g; };
+  const io = say('pattern-inside-out');
+  if (!io || !/Too early/.test(io)) fails.push('stage 5: inside-out claims "little difference" at n=6 each: ' + io);
+  const rr = say('place-region-rate');
+  if (!rr) fails.push('stage 5: place-region-rate did not fire');
+  else {
+    if (!/Always answering Canada/.test(rr)) fails.push('stage 5: region rate lacks the library baseline: ' + rr);
+    if (/by luck/.test(rr)) fails.push('stage 5: region rate claims above chance at the baseline: ' + rr);
+  }
+  const pv = say('early-pair-vs-pulse');
+  if (pv && /mostly agree/.test(pv)) fails.push('stage 5: pair-vs-pulse says "mostly agree" at chance: ' + pv);
+  for (const t of M.INSIGHTS) { try { if (t.guard(ctx)) { const x = t.text(ctx); if (/than not of the time|housings/.test(x)) fails.push('stage 5 wording: ' + x); } } catch (e) { fails.push('stage 5 threw ' + t.id); } }
 }
 
 // glossary sanity

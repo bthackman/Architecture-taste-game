@@ -27,10 +27,17 @@ DC.ui.pulseWord = function(p){return ({'-3':'lean back, strongly','-2':'lean bac
 DC.ui.leanPhrase = function(p){if(p==null)return '';if(p>=1)return 'You leaned in ('+DC.fmtPulse(p)+').';if(p<=-1)return 'You leaned back ('+DC.fmtPulse(p)+').';return 'You stayed flat (0).'};
 DC.ui.chips = function(act, items, sel, o){
   o = o || {};
-  return '<div class="chips'+(o.scroll?' scroller':'')+'">'+items.map(function(it){
+  return '<div class="chips'+(o.scroll?' scroller':'')+(o.grid?' grid':'')+'"'+(o.label?' role="group" aria-label="'+esc(o.label)+'"':'')+'>'+items.map(function(it){
     var k = it[0], on = Array.isArray(sel) ? sel.indexOf(k)>=0 : sel===k;
     return '<button type="button" class="chip'+(o.sm?' sm':'')+(on?' on':'')+'" data-act="'+act+'" data-v="'+esc(k)+'" aria-pressed="'+on+'">'+esc(it[1])+'</button>';
   }).join('')+'</div>';
+};
+// The image area of a step. o.fit: px the sheet below needs, so the image shrinks to leave the
+// controls on screen; o.short / o.cls2 ('shorter', 'pressable'): fixed caps; o.attrs: extra attributes.
+DC.ui.stage = function(inner, o){
+  o = o || {};
+  var cls = 'stage'+(o.fit?' fit':'')+(o.short?' short':'')+(o.cls2?' '+o.cls2:'');
+  return '<div class="'+cls+'"'+(o.fit?' style="--fit:'+(+o.fit)+'px"':'')+(o.attrs||'')+'>'+inner+'</div>';
 };
 DC.ui.next = function(label, enabled, act){
   return '<button type="button" class="btn" id="next" data-act="'+(act||'next')+'"'+(enabled===false?' disabled':'')+'>'+esc(label||'Next')+'</button>';

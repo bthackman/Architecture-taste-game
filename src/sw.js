@@ -2,6 +2,7 @@
 // Network-first for the page with a 3 s timeout, cache-first for images.
 var VERSION = '__BUILD_VERSION__';
 var PAGES = 'dc-pages-' + VERSION, IMGS = 'dc-img-v1';
+var CURRENT = '__IMG_LIST__'; // hashed image names in this build (filled in by build.py)
 var SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-180.png'];
 
 self.addEventListener('install', function(e){
@@ -10,6 +11,13 @@ self.addEventListener('install', function(e){
 self.addEventListener('activate', function(e){
   e.waitUntil(caches.keys().then(function(keys){
     return Promise.all(keys.filter(function(k){return k.indexOf('dc-pages-')===0&&k!==PAGES}).map(function(k){return caches.delete(k)}));
+  }).then(function(){
+    // prune images that are no longer part of the library (replaced photos keep old hashes)
+    if(!Array.isArray(CURRENT)) return;
+    var keep = {}; CURRENT.forEach(function(f){keep[f]=1});
+    return caches.open(IMGS).then(function(c){return c.keys().then(function(reqs){
+      return Promise.all(reqs.filter(function(r){var f=new URL(r.url).pathname.split('/').pop();return !keep[f]}).map(function(r){return c.delete(r)}));
+    })}).catch(function(){});
   }).then(function(){return self.clients.claim()}));
 });
 function timeout(ms, p){return new Promise(function(res, rej){var t=setTimeout(function(){rej(new Error('timeout'))}, ms);p.then(function(v){clearTimeout(t);res(v)}, function(e){clearTimeout(t);rej(e)})})}

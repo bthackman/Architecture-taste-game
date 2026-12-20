@@ -1,32 +1,18 @@
 # Handoff: taste game redesign
 
-Updated: 2026-12-19 12:45 (America/Edmonton). Read this first if you are picking the work up.
+Updated: 2026-12-20 (America/Edmonton). Read this first if you are picking the work up.
 
-## Goal
-Benjamin asked (2026-12-19) for a research-led redesign of the Daily crit game, with these agents:
-1. Rick Rubin / *The Creative Act*: how taste is developed, applied to the game.
-2. Magazines (Architectural Record, Detail, Canadian Architect): widen the precedent library, current and historical.
-3. Expert game designer + UI builder: the game's structure and how it runs.
-4. Academic literature: taste, vocabulary, history, why things trend.
-5. Orchestrator (main session): synthesize -> plan -> third-party review -> build -> review -> push.
+## State: v4.0 shipped to main
+- Research: research/1-rubin.md, 2-library.md/.json (124 candidates), 4-academic.md
+- Design: research/3-game-design.md (spec), research/5-review.md (spec review), PLAN.md (authoritative v4.0 decisions)
+- Build review: research/6-build-review.md (all code issues fixed; content items m8-m11 partly open)
+- Library: 60 precedents, 134 views, 48% Canadian, 8 Prairie, 12 divisive; every precedent has subtract moves and sources
+- Tests: `python3 tools/test_app.py` (63 checks, headless Chromium), `node tools/test_insights.js`
+- Outputs: index.html + sw.js + manifest (GitHub Pages), dist/daily-crit-phone.html (7.6 MB single file)
 
-Standing choices from Benjamin:
-- "Best taste game," whatever it turns out to look like. Reshape anything if the research supports it. Keep the core framing: taste is personal, not right answers.
-- Use defaults; ask only the most critical questions.
-- Host via GitHub Pages (repo is public, which he's fine with) and also keep the single-file phone build (his iOS is below 26.2).
-- Copyright isn't a concern (personal app). Credit images anyway.
-- Back up to GitHub + update this file roughly every 25% of the work.
-- He's fine with this running over several 5-hour usage windows.
-
-## Status
-| Phase | State | Output |
-|---|---|---|
-| Repo set up | done | this repo |
-| Research 1, 2, 4 | done | research/1-rubin.md, 2-library.md/.json (124 candidates), 4-academic.md |
-| Game design (3) | done | research/3-game-design.md | research/game-design.md |
-| Spec review + plan | done | research/5-review.md (build with changes), PLAN.md (authoritative) |
-| Build (engine, library, vocabulary agents in parallel) | running | src/app, src/library, src/glossary.json |
-| Build review + fixes | not started | |
-
-## Next step
-Three build agents are running per PLAN.md 'Work split'. When they finish, run build.py, have an independent agent review the build, fix, push, and update README/HANDOFF.
+## Open / next
+1. Benjamin turns on GitHub Pages (Settings > Pages > Deploy from branch: main, / root) and runs the on-device checklist in README.
+2. Not verified here: iOS service worker, Home Screen storage, share-sheet export, layout on a real phone.
+3. Deferred per PLAN.md item 12: reception twist, Jury day, sequences, hotspots, Bradley-Terry canon (~150 pairs), calibration, drift, field notes, crit sheet, 180-day revisits, "Your move", blind self-crit, go-see-it list.
+4. Library growth: 64 candidates left in research/2-library.json; unfinished drafts in src/library/_pending and tools/drafts (remai, qaumajuq, pompidou, eames, brion, bregenz, moriyamahouse, saynatsalo). canadianarchitect.com and kpmb.com were blocked by the proxy when last tried. Monthly drops use `drop: "YYYY-MM"`.
+5. The monthly scheduled library update task was written for v3 paths (/mnt/project-files/game/v2); it should be pointed at this repo's src/library + build.py.

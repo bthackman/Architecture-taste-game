@@ -137,3 +137,12 @@ The close card shows one observation a day, never repeating a template within 7 
 - **`src/insights.js`** (optional). It is used through its own `buildInsightCtx`. The engine passes it the log translated to its conventions: first-sight is `ctx:"first"` with `ms` and `knew`, and the settled Pulse is `ctx:"blind"`.
 
 Each template is `{id, guard(ctx), text(ctx), refs(ctx) or why(ctx)}`, and `refs`/`why` return event ids for "Why does the app think this?".
+
+## On-device checklist (15 minutes, iPhone)
+
+1. Open the GitHub Pages link in Safari, tap Share > Add to Home Screen, and play from the Home Screen icon from now on. Its saved progress is separate from Safari's.
+2. Play one full day. The main button should always be visible without scrolling, and photos shouldn't flicker when you tap chips.
+3. Turn on airplane mode, close the app and reopen it. It should still load.
+4. Settings > Back up progress: the share sheet should open, and "Save to Files" should work.
+5. Settings > Import that file: it should report 0 events added (nothing duplicated).
+6. Optional: open dist/daily-crit-phone.html from Files. If it says progress can't be saved there, use the Home Screen app as your main copy.

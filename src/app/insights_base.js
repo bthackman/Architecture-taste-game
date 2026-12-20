@@ -27,12 +27,16 @@ DC.BASE_INSIGHTS = [
     text:function(c){var l=c.topLens();return 'Early read: across '+c.m.whys.length+' whys, '+c.lensName(l[0]).toLowerCase()+' is what you name most ('+l[1]+' times). Not a verdict, just where your eye goes first so far.'},
     refs:function(c){var l=c.topLens()[0];return c.m.whys.filter(function(e){return (e.lenses||[]).indexOf(l)>=0}).map(function(e){return e.id})}},
   {id:'b-axis-lean', early:true,
-    guard:function(c){return c.m.canon.length>=6&&c.topAxis()!=null},
-    text:function(c){var a=c.topAxis();return 'Early read from '+c.m.canon.length+' buildings: you lean '+a.pole.toLowerCase()+' over '+a.other.toLowerCase()+'. Expect this to wobble for a few weeks.'},
+    // A lean from a handful of buildings is a hint, not a finding: it needs a clearer tilt when n is small.
+    guard:function(c){var a=c.topAxis(), n=c.m.canon.length;return n>=6&&a!=null&&Math.abs(a.v)>=(n<15?0.3:0.2)},
+    text:function(c){var a=c.topAxis(), n=c.m.canon.length;return 'Early read from '+n+' buildings: so far you tilt '+(Math.abs(a.v)<0.45?'slightly ':'')+'toward '+a.pole.toLowerCase()+' over '+a.other.toLowerCase()+'. With this few, it can easily flip; expect it to wobble for a few weeks.'},
     refs:function(c){return c.m.pulses.filter(function(e){return e.ctx==='blind'||e.ctx==='sort'}).map(function(e){return e.id})}},
   {id:'b-placement', early:true,
     guard:function(c){return c.m.placement.n>=3},
-    text:function(c){var p=c.m.placement;return 'Placing buildings: over your last '+p.of+' guesses on work you didn’t recognise, the median miss is '+Math.round(p.medianErr)+' years, and you named the region '+p.regionHits+' times.'},
+    text:function(c){var p=c.m.placement, b=p.base;
+      var t='Placing buildings: over your last '+p.of+' guesses on work you didn’t recognise, the median miss is '+Math.round(p.medianErr)+' years, and you named the region '+p.regionHits+' times.';
+      if(b) t+=' For scale: always answering '+DC.REGION_NAME[b.region]+' would get about '+(Math.round(b.regionShare*p.of*10)/10)+' regions, and always guessing the '+DC.decadeLabel(b.decade)+' would miss by a median '+Math.round(b.decadeErr)+' years.';
+      return t;},
     refs:function(c){return c.m.places.slice(-20).map(function(e){return e.id})}},
   {id:'b-cant-say', early:true,
     guard:function(c){return c.m.articulation.cantSay>=2},
@@ -40,7 +44,7 @@ DC.BASE_INSIGHTS = [
     refs:function(c){return c.m.whys.filter(function(e){return e.cantSay}).map(function(e){return e.id})}},
   {id:'b-flash', weight:3,
     guard:function(c){return c.today.flash!=null},
-    text:function(c){var f=c.today.flash;var held=Math.abs(f.p-f.orig)<=1;return 'The quick one was a building you’d seen '+f.interval+' days ago at '+c.fmt(f.orig)+'; today you gave it '+c.fmt(f.p)+'. '+(held?'Within one step counts as holding.':'A move of more than one step: did the building change, or did you?')},
+    text:function(c){var f=c.today.flash;var held=Math.abs(f.p-f.orig)<=1;return 'The quick one was a building you’d seen '+f.interval+' days ago at '+c.fmt(f.orig)+'; today you gave it '+c.fmt(f.p)+'. '+(held?'That is within one step of last time.':'A move of more than one step: did the building change, or did you?')},
     refs:function(c){return c.today.flash.ids}},
   {id:'b-toss-up',
     guard:function(c){return c.m.pairs.length>=5&&c.m.pairs.filter(function(e){return e.pick===0}).length>=2},

@@ -78,7 +78,8 @@ const INSIGHTS_MODULE = (function () {
 
   // ---------- formatting ----------
   const sg = x => (x > 0.05 ? '+' : x < -0.05 ? '\u2212' : '') + Math.abs(x).toFixed(1).replace(/\.0$/, '');
-  const chance = p => p < 0.01 ? 'under 1%' : p > 0.5 ? 'more often than not' : 'about ' + Math.round(p * 100) + '%';
+  // Always read as "... {chance} of the time" or "chance: {chance}", so it must be a share, not a clause.
+  const chance = p => p < 0.01 ? 'under 1%' : p > 0.5 ? 'more than half' : 'about ' + Math.round(p * 100) + '%';
   const pct = x => Math.round(x * 100) + '%';
   const plural = (n, w, ws) => n + ' ' + (n === 1 ? w : (ws || w + 's'));
   const list = a => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
@@ -98,7 +99,8 @@ const INSIGHTS_MODULE = (function () {
   }
   const axEnd = (i, v) => v >= 1 ? AXES[i][1] : v <= -1 ? AXES[i][0] : null;
   const ADJ_TYPES = /^(sacred|civic|academic|religious|cultural|residential|commercial|industrial|institutional|educational|performing arts|public|mixed use|mixed-use)$/i;
-  const ptype = t => ADJ_TYPES.test(t) ? t + ' buildings' : /[^aeiou]y$/.test(t) ? t.slice(0, -1) + 'ies' : /(s|sh|ch|x)$/.test(t) ? t + 'es' : t + 's';
+  const MASS_TYPES = { housing: 'housing projects', infrastructure: 'infrastructure projects', worship: 'places of worship', landscape: 'landscapes', education: 'schools', transport: 'transport buildings', healthcare: 'healthcare buildings', 'social housing': 'social housing projects' };
+  const ptype = t => MASS_TYPES[String(t).toLowerCase()] ? MASS_TYPES[String(t).toLowerCase()] : ADJ_TYPES.test(t) ? t + ' buildings' : /[^aeiou]y$/.test(t) ? t.slice(0, -1) + 'ies' : /(s|sh|ch|x)$/.test(t) ? t + 'es' : t + 's';
   const eraWork = b => b === 'since 2000' ? 'work since 2000' : b === 'before 1750' ? 'work from before 1750' : 'work from ' + b;
   const regionName = r => REGION[r] || cap(String(r || 'unknown'));
   function name(ctx, vid) { const v = L(ctx, vid); return v && v.name && ctx.revealed.has(vid) ? v.name : null; }
@@ -206,6 +208,19 @@ const INSIGHTS_MODULE = (function () {
       if (!best || p < best.p) best = { t, k, K, N: rs.length, p, pick };
     }
     return best && best.p <= 0.1 ? best : null;
+  }
+
+  // The bar to beat for region guesses: the share of the most common region, in the whole library or
+  // among the buildings actually placed, whichever is higher (the library is about half Canadian, so a
+  // uniform 1 in 8 would flatter the player).
+  function regionBaseline(ctx, placed) {
+    const top = rows => { const c = {}; let n = 0; for (const r of rows) if (r && r.region) { c[r.region] = (c[r.region] || 0) + 1; n++; }
+      const k = Object.keys(c).sort((a, b) => c[b] - c[a])[0]; return k ? { region: k, share: c[k] / n } : null; };
+    const seen = {}, all = [];
+    for (const v of Object.values(ctx.lib || {})) { const id = v.id || v.name; if (id && !seen[id]) { seen[id] = 1; all.push(v); } }
+    const a = top(all), b = top(placed.map(p => L(ctx, p.view)));
+    const best = [a, b].filter(Boolean).sort((x, y) => y.share - x.share)[0] || { region: 'canada', share: 1 / 8 };
+    return { region: best.region, share: Math.max(best.share, 1 / 8) };
   }
 
   // ---------- template factory ----------
@@ -328,9 +343,13 @@ const INSIGHTS_MODULE = (function () {
       if (rel.length < 4) return null;
       const k = rel.filter(x => ctx.settled[x.win] > ctx.settled[x.lose]).length;
       return { n: rel.length, k, p: binomTail(k, rel.length, 0.5), ev: rel.flatMap(x => [x.ev.id, ctx.readByVid[x.a].ev, ctx.readByVid[x.b].ev]) };
-    }, (d, ctx) => d.k / d.n >= 0.5
-      ? `${early(ctx)}in ${d.k} of ${d.n} pairs where you'd already Pulsed both buildings, you picked the one you'd Pulsed higher (a coin flip would average ${(d.n / 2).toFixed(1).replace(/\.0$/, '')}; ${d.k} or more turns up ${chance(d.p)} of the time). Side by side and alone, your reads mostly agree.`
-      : `${early(ctx)}in ${d.n - d.k} of ${d.n} pairs where you'd already Pulsed both buildings, you picked the one you'd Pulsed lower. Seen side by side, something else takes over; the pair's "What tipped it?" may say what.`),
+    }, (d, ctx) => {
+      const coin = (d.n / 2).toFixed(1).replace(/\.0$/, ''), head = `${early(ctx)}in ${d.k} of ${d.n} pairs where you'd already Pulsed both buildings, you picked the one you'd Pulsed higher (a coin flip would average ${coin}`;
+      if (d.p <= 0.2) return `${head}; ${d.k} or more turns up ${chance(d.p)} of the time). Side by side and alone, your reads mostly agree.`;
+      const pLow = binomTail(d.n - d.k, d.n, 0.5);
+      if (pLow <= 0.2) return `${early(ctx)}in ${d.n - d.k} of ${d.n} pairs where you'd already Pulsed both buildings, you picked the one you'd Pulsed lower (${d.n - d.k} or more turns up by chance ${chance(pLow)} of the time). Seen side by side, something else takes over; the pair's "What tipped it?" may say what.`;
+      return `${head}). That is about what chance gives, so it's too early to say whether your pairs and your Pulses agree.`;
+    }),
 
     // ===================== PATTERN =====================
     T('pattern-term-lean', 'pattern', ctx => {
@@ -345,7 +364,7 @@ const INSIGHTS_MODULE = (function () {
         if (!(k / n >= 0.8 || k / n <= 0.2)) continue;
         if (!best || p < best.p) best = { term, k, n, base, p, ev: Object.values(vs).concat(vids.map(v => ctx.readByVid[v].ev)) };
       }
-      return best;
+      return best && best.p <= 0.2 ? best : null;
     }, (d, ctx) => {
       const t = ctx.terms[d.term].term, inn = d.k / d.n >= 0.5;
       return `You've leaned ${inn ? 'in' : 'back'} on ${inn ? d.k : d.n - d.k} of the ${d.n} views where you named "${t}". Your overall lean-in rate is ${pct(d.base)}, so a split this lopsided turns up by chance ${chance(d.p)} of the time.`;
@@ -355,11 +374,12 @@ const INSIGHTS_MODULE = (function () {
       const set = ctx.reads.filter(r => r.both); if (set.length < 8) return null;
       const grew = set.filter(r => r.p - r.p0 >= 1), shrank = set.filter(r => r.p - r.p0 <= -1);
       const top = [...grew].sort((a, b) => (b.p - b.p0) - (a.p - a.p0))[0];
-      return { n: set.length, grew, shrank, top, ev: grew.concat(shrank).flatMap(r => [r.ev0, r.ev]) };
+      const moved = grew.length + shrank.length, p = moved ? Math.min(1, 2 * binomTail(Math.max(grew.length, shrank.length), moved, 0.5)) : 1;
+      return { n: set.length, grew, shrank, top, p, ev: grew.concat(shrank).flatMap(r => [r.ev0, r.ev]) };
     }, (d, ctx) => {
       const nm = d.top && name(ctx, d.top.vid);
       const tail = d.top ? (nm ? ` Biggest grower: ${nm} (${sg(d.top.p0)} to ${sg(d.top.p)}).` : ` The biggest grower went ${sg(d.top.p0)} to ${sg(d.top.p)}.`) : '';
-      return `During the quiet look, ${d.grew.length} of ${d.n} reads grew by a step or more and ${d.shrank.length} shrank.${tail} ${d.grew.length > d.shrank.length ? 'Looking longer tends to warm you up.' : d.shrank.length > d.grew.length ? 'Looking longer tends to cool you down.' : ''}`.trim();
+      return `During the quiet look, ${d.grew.length} of ${d.n} reads grew by a step or more and ${d.shrank.length} shrank.${tail} ${d.p > 0.2 ? '' : d.grew.length > d.shrank.length ? 'Looking longer tends to warm you up.' : 'Looking longer tends to cool you down.'}`.trim();
     }),
 
     T('pattern-lens-share', 'pattern', ctx => {
@@ -434,9 +454,10 @@ const INSIGHTS_MODULE = (function () {
       return { ...twoGroup(i, e), ev: i.concat(e).map(r => r.ev) };
     }, d => {
       const head = `Interior views averaged ${sg(d.mx)} (n=${d.nx}); exterior views ${sg(d.my)} (n=${d.ny}).`;
-      return d.p <= 0.15 && Math.abs(d.mx - d.my) >= 0.5
-        ? `${head} You respond more to buildings from the ${d.mx > d.my ? 'inside' : 'outside'}; a gap this size turns up by chance ${chance(d.p)} of the time.`
-        : `${head} Inside or out makes little difference to you so far.`;
+      // "Little difference" is a claim of no effect: only with a small gap and enough views on both sides.
+      if (d.p <= 0.15 && Math.abs(d.mx - d.my) >= 0.5) return `${head} You respond more to buildings from the ${d.mx > d.my ? 'inside' : 'outside'}; a gap this size turns up by chance ${chance(d.p)} of the time.`;
+      if (Math.abs(d.mx - d.my) < 0.3 && d.nx >= 15 && d.ny >= 15) return `${head} Inside or out makes little difference to you so far.`;
+      return `${head} Too early to say whether inside or out matters to you: a gap this size turns up by chance ${chance(d.p)} of the time.`;
     }),
 
     // ===================== PLACE (the one scored skill) =====================
@@ -450,9 +471,14 @@ const INSIGHTS_MODULE = (function () {
 
     T('place-region-rate', 'place', ctx => {
       const ps = ctx.places.filter(p => typeof p.regionHit === 'boolean'); if (ps.length < 8) return null;
-      const k = ps.filter(p => p.regionHit).length;
-      return { n: ps.length, k, p: binomTail(k, ps.length, 1 / 8), ev: ps.map(p => p.id) };
-    }, d => `You've named the right region in ${d.k} of ${d.n} guesses. Picking at random among the 8 regions would average ${(d.n / 8).toFixed(1)}${d.k > d.n / 8 ? `; ${d.k} or more turns up by luck ${chance(d.p)} of the time` : ''}.`),
+      const k = ps.filter(p => p.regionHit).length, b = regionBaseline(ctx, ps);
+      return { n: ps.length, k, base: b.share, region: b.region, p: binomTail(k, ps.length, b.share), ev: ps.map(p => p.id) };
+    }, d => {
+      const exp = (d.n * d.base).toFixed(1).replace(/\.0$/, '');
+      const head = `You've named the right region in ${d.k} of ${d.n} guesses. Always answering ${regionName(d.region)} would get about ${exp} (${pct(d.base)} of these buildings are there)`;
+      if (d.k > d.n * d.base && d.p <= 0.2) return `${head}; ${d.k} or more turns up by luck ${chance(d.p)} of the time.`;
+      return `${head}, so this is ${d.k >= d.n * d.base ? 'about' : 'below'} what that simple guess gives so far.`;
+    }),
 
     T('place-era-miss', 'place', ctx => {
       const g = {};
@@ -467,7 +493,8 @@ const INSIGHTS_MODULE = (function () {
       if (rows.length < 8) return null;
       const late = rows.filter(r => r.d > 0).length, k = Math.max(late, rows.length - late);
       if (k / rows.length < 0.7) return null;
-      return { n: rows.length, k, late: late >= rows.length - late, m: mean(rows.map(r => r.d)), p: Math.min(1, 2 * binomTail(k, rows.length, 0.5)), ev: rows.map(r => r.p.id) };
+      const p = Math.min(1, 2 * binomTail(k, rows.length, 0.5)); if (p > 0.2) return null;
+      return { n: rows.length, k, late: late >= rows.length - late, m: mean(rows.map(r => r.d)), p, ev: rows.map(r => r.p.id) };
     }, d => `On post-1900 work you tend to guess ${d.late ? 'late' : 'early'}: ${d.k} of ${d.n} misses put it ${d.late ? 'after' : 'before'} its real date (mean ${sg(d.m)} years). A coin would lean that hard ${chance(d.p)} of the time.`),
 
     // ===================== MEMORY (repeats and revisits) =====================
@@ -484,7 +511,8 @@ const INSIGHTS_MODULE = (function () {
       if (rows.length < 6) return null;
       const up = rows.filter(x => x.d > 0).length, k = Math.max(up, rows.length - up);
       if (k / rows.length < 0.7) return null;
-      return { n: rows.length, k, up: up >= rows.length - up, m: mean(rows.map(x => x.d)), p: Math.min(1, 2 * binomTail(k, rows.length, 0.5)), ev: rows.flatMap(x => [x.e.id, x.r.ev]) };
+      const p = Math.min(1, 2 * binomTail(k, rows.length, 0.5)); if (p > 0.2) return null;
+      return { n: rows.length, k, up: up >= rows.length - up, m: mean(rows.map(x => x.d)), p, ev: rows.flatMap(x => [x.e.id, x.r.ev]) };
     }, d => `Second looks run ${d.up ? 'warmer' : 'cooler'}: on ${d.k} of the ${d.n} repeats that moved, the Pulse went ${d.up ? 'up' : 'down'} (mean ${sg(d.m)}). A coin would split that unevenly ${chance(d.p)} of the time.`),
 
     T('memory-pair-repeat', 'memory', ctx => {
@@ -526,7 +554,7 @@ const INSIGHTS_MODULE = (function () {
       if (rows.length < 4) return null;
       const ds = rows.map(x => x.d), down = ds.filter(x => x < 0).length;
       return { n: rows.length, m: mean(ds), down, ev: rows.flatMap(x => [x.e.id, x.r.ev]) };
-    }, d => `On ${d.n} buildings shown again in a different view, your Pulse moved ${sg(d.m)} on average (${d.down} went down). ${d.m <= -0.5 ? 'Part of what you liked was the photograph: a photogenic premium of about ' + Math.abs(d.m).toFixed(1) + ' steps.' : d.m >= 0.5 ? 'The second view did them more favours than the hero shot.' : 'The hero shot isn\'t doing much of the work.'}`),
+    }, d => `On ${d.n} buildings shown again in a different view, your Pulse moved ${sg(d.m)} on average (${d.down} went down). ${d.n < 8 ? 'Too few yet to say how much the photograph is doing.' : d.m <= -0.5 ? 'Part of what you liked was the photograph: a photogenic premium of about ' + Math.abs(d.m).toFixed(1) + ' steps.' : d.m >= 0.5 ? 'The second view did them more favours than the hero shot.' : 'The hero shot isn\'t doing much of the work.'}`),
 
     // ===================== VOCAB =====================
     T('vocab-window', 'vocab', ctx => {

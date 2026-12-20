@@ -11,7 +11,7 @@ DC.renderStudy = function(app){
     app.innerHTML = '<div class="pad"><p class="label">Study</p><h1 class="display">Buildings you’ve met</h1>'+
       '<p class="mute">Every view, the full reading and the technical reads. Buildings join this list once you’ve met them by name, so Study never spoils a blind look.'+(hidden>0?' '+hidden+' more are still to come.':'')+'</p>'+
       (met.length?'<div class="cards" style="margin-top:16px">'+met.map(function(p){
-        return '<button class="card" data-act="study" data-v="'+p.id+'">'+DC.ui.img(p.hero.vid,{lazy:true})+'<div class="nm">'+esc(p.name)+'</div><div class="small mute">'+esc(p.arch)+' · '+(p.yearNote||p.year)+(p.views.length>1?' · '+p.views.length+' views':'')+(p.tech?' · '+p.tech.length+' read':'')+'</div></button>'}).join('')+'</div>'
+        return '<button class="card" data-act="study" data-v="'+p.id+'">'+DC.ui.img(p.hero.vid,{lazy:true})+'<div class="nm">'+esc(p.name)+'</div><div class="small mute">'+esc(p.arch)+' · '+p.year+(p.views.length>1?' · '+p.views.length+' views':'')+(p.tech?' · '+p.tech.length+' read':'')+'</div></button>'}).join('')+'</div>'
         :'<p class="mute" style="margin-top:16px">Nothing yet. Play today’s session first.</p>')+'</div>';
     return;
   }
@@ -28,7 +28,8 @@ DC.renderStudy = function(app){
         :'<textarea class="field" data-in="tq'+i+'" placeholder="Your prediction">'+esc((st.ans&&st.ans[i])||(prev&&prev.answer)||'')+'</textarea><div class="row end"><span></span><button class="btn ghost" data-act="techshow" data-v="'+i+'">Compare</button></div>')+'</div>';
   }).join('');
   app.innerHTML = '<div class="pad"><button class="link" data-act="studyback">← All buildings</button>'+
-    '<h1 class="display">'+esc(p.name)+'</h1><p class="label who">'+esc(p.arch)+' · '+(p.yearNote||p.year)+' · '+esc(p.place)+(p.mv?' · '+esc(p.mv):'')+'</p>'+
+    '<h1 class="display">'+esc(p.name)+'</h1><p class="label who">'+esc(p.arch)+' · '+p.year+' · '+esc(p.place)+(p.mv?' · '+esc(p.mv):'')+'</p>'+
+    (p.yearNote?'<p class="small mute yearnote">'+esc(p.yearNote)+'</p>':'')+
     '<div class="views">'+p.views.map(function(v){return '<figure>'+DC.ui.img(v.vid,{lazy:true})+'<figcaption>'+(v.caption?'<b>'+esc(v.caption)+'</b><br>':'')+DC.ui.credit(v.vid).replace('class="credit"','class=""')+'</figcaption></figure>'}).join('')+'</div>'+
     (p.intent?'<p class="prose">'+esc(p.intent)+'</p>':'')+
     '<ul class="notes prose">'+all.map(function(n){return '<li><span class="label">'+esc(DC.LENS_LONG[n[0]]||n[0])+(n[2]?' · '+n[2]:'')+'</span>'+esc(n[1])+'</li>'}).join('')+
@@ -64,7 +65,7 @@ DC.renderTaste = function(app){
   // canon
   var canon = m.canon.filter(function(c){return m.revealed[c.pid]}).slice(0,12);
   var unrevealed = m.canon.filter(function(c){return !m.revealed[c.pid]}).length;
-  var canonHtml = canon.length ? '<ol class="canon">'+canon.map(function(c){return '<li><span class="nm">'+esc(L.byId[c.pid].name)+'</span><span class="num small mute">'+DC.fmtPulse(c.mean)+' · n '+c.n+'</span></li>'}).join('')+'</ol>' : '<p class="mute">Your canon fills in as you meet buildings by name.</p>';
+  var canonHtml = canon.length ? '<ol class="canon">'+canon.map(function(c){return '<li><span class="nm">'+esc(L.byId[c.pid].name)+'</span><span class="num small"><b>'+DC.fmtPulse(Math.round(c.score*10)/10)+'</b> <span class="mute">mean '+DC.fmtPulse(c.mean)+' · n '+c.n+'</span></span></li>'}).join('')+'</ol>' : '<p class="mute">Your canon fills in as you meet buildings by name.</p>';
   if(unrevealed) canonHtml += '<p class="small mute">'+unrevealed+' more you’ve only seen blind count toward the axes, not this list.</p>';
   // axes
   var axes = DC.AXES.map(function(a,i){var v=m.axes[i];
@@ -73,7 +74,7 @@ DC.renderTaste = function(app){
   var pl = m.placement, cons = m.consistency, ind = m.independence, bl = m.blindness;
   var signals =
     sig('Placement · scored', pl.n>=pl.need ? '<span class="num">median miss '+Math.round(pl.medianErr)+' years · region '+pl.regionHits+' of '+pl.of+'</span>' : '—',
-      pl.n>=pl.need ? '<p class="why">Your last '+pl.of+' guesses on buildings you didn’t recognise. Chance would miss by about 40 years and name the region about 1 time in 8.</p>' : gate(pl.n, pl.need, 'unrecognised guesses'))+
+      pl.n>=pl.need ? '<p class="why">Your last '+pl.of+' guesses on buildings you didn’t recognise. '+DC.placeBaseText(pl)+'</p>' : gate(pl.n, pl.need, 'unrecognised guesses'))+
     sig('Consistency', cons.n>=cons.need ? '<span class="num">held within one step on '+cons.held+' of '+cons.n+' repeats</span>' : '—',
       cons.n>=cons.need ? '<p class="why">Chance, given how you use the scale: about '+Math.round(cons.chance*cons.n)+' of '+cons.n+'. Not a grade: taste is allowed to move.</p>' : gate(cons.n, cons.need, 'hidden repeats'))+
     sig('Independence', (ind.n3>=ind.need&&ind.n1>=ind.need) ? '<span class="num">names move famous work '+(ind.gap>=0?'+':'−')+Math.abs(ind.gap).toFixed(1)+' more than lesser-known work</span>' : '—',
@@ -95,7 +96,7 @@ DC.renderTaste = function(app){
     '<p class="mute">Descriptions of your own answers, against your own past. No grades: only Placement has a right answer.</p>'+
     statement+
     '<div class="sig"><p class="label">Where you lean · from '+m.axesN+' looks and pairs</p>'+axes+'</div>'+
-    '<div class="sig"><p class="label">Your canon · shrunk mean Pulse, with n</p>'+canonHtml+'</div>'+
+    '<div class="sig"><p class="label">Your canon · shrunk score, with n</p>'+canonHtml+'<p class="why">Ranked by the score in bold: your mean Pulse pulled toward zero while there are few looks (mean × n ÷ (n + 2)), so one strong reaction doesn’t top the list.</p></div>'+
     signals+
     '<div class="sig"><p class="label">Slow burn</p>'+slow+'</div>'+
     '<div class="sig"><p class="label">Lenses you name</p>'+lenses+'<p class="why">Words: '+a.chips+' opposites picked, '+a.own+' glossary words in your own writing, '+a.withText+' whys with words.</p></div>'+
@@ -103,6 +104,13 @@ DC.renderTaste = function(app){
     DC.observationsHtml()+
     DC.backupLine()+
     '</div>';
+};
+// The bar to beat for Place it, from the real library: always naming its most common region, and
+// always guessing its single best decade.
+DC.placeBaseText = function(pl){
+  var b = pl.base; if(!b) return '';
+  var exp = Math.round(b.regionShare*pl.of*10)/10;
+  return 'The bar to beat: always answering '+DC.REGION_NAME[b.region]+' would get about '+String(exp).replace(/\.0$/,'')+' of '+pl.of+' regions right ('+Math.round(b.regionShare*100)+'% of these buildings are there), and always guessing the '+DC.decadeLabel(b.decade)+' would miss by a median '+Math.round(b.decadeErr)+' years.';
 };
 DC.observationsHtml = function(){
   var obs = DC.allInsights(DC.gameDay()).filter(function(o){return o.kind!=='early'||DC.M.n.days<14}).slice(0,6);
@@ -133,14 +141,14 @@ DC.renderNotebook = function(app){
 DC.journalHtml = function(m, lens){
   var L = DC.lib, items = [];
   var nm = function(e){var pid=e.pid||(e.view&&L.pidOf[e.view]);return pid?DC.ui.pname(pid, m):''};
-  DC.store.events.forEach(function(e){
+  DC.store.events.forEach(function(e){ try{
     var head = DC.fmtDay(e.day), body = '', lenses = [];
     if(e.k==='why'){ if(!(e.text||(e.lenses&&e.lenses.length)||e.cantSay)) return; lenses=e.lenses||[];
       var terms=(e.terms||[]).map(function(t){var g=DC.glossary().term[t];return g?g.t.term:null}).filter(Boolean);
       body = (lenses.length?'<p class="small mute">'+lenses.map(function(l){return DC.LENSES[l]}).join(', ')+(terms.length?' · '+esc(terms.join(', ')):'')+'</p>':'')+(e.text?'<p class="t">“'+esc(e.text)+'”</p>':'')+(e.cantSay?'<p class="small mute">Couldn’t say yet.</p>':'');
       var r=m.byPid[e.pid||L.pidOf[e.view]]; head += ' · '+esc(nm(e))+(r&&r.blind?' · '+DC.fmtPulse(r.blind.p)+(r.reveal?' → '+DC.fmtPulse(r.reveal.p):''):''); }
     else if(e.k==='essence'&&e.text){ head+=' · six words · '+esc(nm(e)); body='<p class="t">'+esc(e.text)+'</p>'; }
-    else if(e.k==='revisit'){ head+=' · then & now · '+esc(nm(e)); body='<p class="small mute">'+esc(e.change||'')+'</p>'+(e.text?'<p class="t">'+esc(e.text)+'</p>':''); }
+    else if(e.k==='revisit'){ head+=' · then & now · '+esc(nm(e)); body='<p class="small mute">'+esc(DC.CHANGE_WORDS[e.change]||e.change||'')+'</p>'+(e.text?'<p class="t">'+esc(e.text)+'</p>':''); }
     else if(e.k==='subtract'&&(e.text||e.move)){ head+=' · subtract · '+esc(nm(e)); body='<p class="t">'+esc(e.move||e.text)+'</p>'; }
     else if(e.k==='steal'&&e.text){ head+=' · steal · '+esc(nm(e)); body='<p class="t">'+esc(e.text)+'</p>'; }
     else if(e.k==='correct'){ head+=' · your correction · '+esc(e.pid?DC.ui.pname(e.pid,m):''); body='<p class="t">'+esc(e.text)+'</p>'; }
@@ -153,12 +161,13 @@ DC.journalHtml = function(m, lens){
     else return;
     if(lens && lenses.indexOf(lens)<0) return;
     items.push('<li><p class="label">'+head+'</p>'+body+'</li>');
-  });
+  }catch(err){ /* one unreadable event never blanks the Notebook */ } });
   var filt = '<div class="chips" style="margin-bottom:8px">'+[['','All']].concat(Object.keys(DC.LENSES).map(function(k){return [k, DC.LENSES[k]]})).map(function(x){
     return '<button class="chip sm'+((lens||'')===x[0]?' on':'')+'" data-act="nblens" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
   return filt+(items.length?'<ul class="journal">'+items.reverse().join('')+'</ul>':'<p class="mute">Your whys, six-word essences and notes collect here.</p>')+
     (items.length?'<div class="row end"><span></span><button class="btn ghost" data-act="copyjournal">Copy as text</button></div>':'');
 };
+DC.CHANGE_WORDS = {more:'I see more', differently:'I see differently', same:'same', lost:'lost interest'};
 DC.wordsHtml = function(m){
   var g = DC.glossary(), used = m.termCount, own = {};
   m.whys.forEach(function(e){(e.textTerms||[]).forEach(function(t){own[t]=(own[t]||0)+1})});
@@ -204,10 +213,16 @@ DC.renderSettings = function(app){
     '<div class="sig"><p class="label">Start over</p><p class="small mute">Deletes every answer in '+where+'. Export first.</p>'+
       (se.reset?'<p class="small">Type <b>reset</b> to confirm.</p><input class="field" data-in="reset" autocomplete="off"><div class="row end"><button class="link" data-act="resetcancel">Cancel</button><button class="btn" data-act="resetgo">Delete everything</button></div>':'<button class="btn ghost" data-act="reset">Reset…</button>')+'</div>'+
     '<div class="sig"><p class="label">About</p><p class="small mute">Daily crit '+esc(BUILD.v)+', built '+esc(BUILD.built)+', '+DC.lib.all.length+' buildings. Readings are drafted by Claude; flag anything wrong.</p>'+
-      '<details class="more"><summary>Photo credits (names the buildings)</summary><ul class="journal small">'+DC.lib.all.map(function(p){return p.views.map(function(v){return '<li>'+esc(p.name)+(v.caption?': '+esc(v.caption):'')+DC.ui.credit(v.vid)+'</li>'}).join('')}).join('')+'</ul></details></div>'+
+      DC.creditsHtml()+'</div>'+
     '</div>';
   var f = document.getElementById('importfile');
   if(f) f.onchange = function(){var file=f.files&&f.files[0];if(!file)return;var rd=new FileReader();rd.onload=function(){DC.doImport(String(rd.result))};rd.readAsText(file)};
+};
+// Credits for the buildings he has met; the rest stay hidden until their reveal (CREDITS.md has all).
+DC.creditsHtml = function(){
+  var met = DC.lib.all.filter(function(p){return DC.M.revealed[p.id]}), hidden = DC.lib.all.length - met.length;
+  return '<details class="more"><summary>Photo credits</summary><ul class="journal small">'+met.map(function(p){return p.views.map(function(v){return '<li>'+esc(p.name)+(v.caption?': '+esc(v.caption):'')+DC.ui.credit(v.vid)+'</li>'}).join('')}).join('')+'</ul>'+
+    (hidden?'<p class="small mute">'+(met.length?'And ':'')+hidden+' more building'+(hidden===1?'':'s')+', hidden until you meet '+(hidden===1?'it':'them')+'.</p>':'')+'</details>';
 };
 DC.doImport = function(text){
   var se = DC.T.settings;
