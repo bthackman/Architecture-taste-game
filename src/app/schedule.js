@@ -11,7 +11,7 @@ DC.plan = function(day, events, L, m){
   L = L || DC.lib; m = m || DC.model(events, L);
   var r = function(tag){return DC.rng(day+'|'+tag)};
   var today = DC.dayNum(day), wd = DC.weekday(day), month = day.slice(0,7);
-  var plan = {day:day, kind:'read', read:null, twist:null, flash:null, thennow:null, pair:null, look:null};
+  var plan = {day:day, kind:'read', read:null, twist:null, flash:null, thennow:null, pair:null, look:null, find:null};
   var live = L.all.filter(function(p){return !p.drop || p.drop<=month});
   // recent reads, newest last
   var reads = m.pulses.filter(function(e){return e.ctx==='blind'&&e.day<day}).map(function(e){return {pid:e.pid||L.pidOf[e.view], day:e.day, view:e.view}})
@@ -117,6 +117,8 @@ DC.plan = function(day, events, L, m){
 
   // --- pair: same view type, photo quality within 1; prefer buildings he has already met
   plan.pair = DC.pickPair(day, live, m, L, used, readPid);
+  // --- one of his own finds, back blind after three weeks (finds.js; absent in the node sim)
+  if(DC.dueFind) plan.find = DC.dueFind(day, events);
   return plan;
 };
 
@@ -201,6 +203,7 @@ DC.tomorrowLine = function(day, events, L){
   if(p.twist && p.twist!=='drawing') line += ', with ' + DC.TWISTS[p.twist];
   if(p.look) line += ', and a look back at your week';
   if(p.flash||p.thennow) line += ', plus one you’ve seen before';
+  if(p.find) line += ', and one of your finds comes back';
   return line + '.';
 };
 

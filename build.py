@@ -36,7 +36,7 @@ SUBREGIONS = {'west', 'prairies', 'central', 'atlantic', 'north'}
 VIEW_TYPES = {'exterior', 'interior', 'plan', 'section', 'detail', 'context', 'model', 'drawing'}
 REQUIRED = ('id', 'name', 'arch', 'year', 'place', 'region', 'ax', 'views')
 APP_ORDER = ['util.js', 'store.js', 'model.js', 'schedule.js', 'insights_base.js', 'ui.js', 'session.js',
-             'tabs.js', 'main.js']
+             'tabs.js', 'finds.js', 'main.js']
 RAW_EXT = ('.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG')
 
 

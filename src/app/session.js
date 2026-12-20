@@ -10,6 +10,7 @@ DC.newSession = function(day){
   var m = DC.M, plan = DC.plan(day, DC.store.events, DC.lib, m);
   var steps = ['begin'];
   if(plan.read) steps.push('read');
+  if(plan.find) steps.push('find');
   if(plan.thennow) steps.push('thennow');
   if(plan.flash) steps.push('flash');
   if(plan.pair) steps.push('pair');
@@ -157,9 +158,13 @@ DC.renderStep.read = function(S){
           '<button type="button" class="chip'+(pick==='b'?' on':'')+'" data-act="opp" data-v="'+pr.id+':b" title="'+esc(pr.b.def)+'">'+esc(pr.b.term)+'</button></div>'+
           '<p class="small mute" style="margin:6px 0 0">'+esc((pick?pr[pick]:pr.a).def)+(pick?'':' · or: '+esc(pr.b.def))+'</p>';}
     }
-    return wrap(gal('short'), '<p class="q">'+esc(DC.whyPrompt(c.still!=null?c.still:c.blind, c))+'</p>'+
+    var nm = Object.keys(c.marks||{}).length;
+    var hint = !lenses.length || isDrawing ? 'Up to three. Words are optional.'
+      : nm>=lenses.length ? 'Marked. Tap the photo again to move the '+esc(DC.LENSES[lenses[lenses.length-1]].toLowerCase())+' mark.'
+      : 'Show me: tap the photo where you see <b>'+esc(DC.LENSES[lenses[lenses.length-1]].toLowerCase())+'</b>. Swipe for other views.';
+    return wrap(gal('short', {tap:'point'}), '<p class="q">'+esc(DC.whyPrompt(c.still!=null?c.still:c.blind, c))+'</p>'+
       DC.ui.chips('lens', Object.keys(DC.LENSES).map(function(k){return [k, DC.LENSES[k]]}), lenses)+oppRow+
-      '<p class="small mute" style="margin:12px 0 6px">Up to three. Words are optional.</p>'+
+      '<p class="small mute pointhint" style="margin:12px 0 6px">'+hint+'</p>'+
       '<input class="field" data-in="text" enterkeyhint="done" autocomplete="off" placeholder="The thing I keep looking at is…" value="'+esc(c.text||'')+'">'+
       '<div class="row end"><button class="link" data-act="cantsay">I can’t say yet</button>'+DC.ui.next('Next', !!(lenses.length||(c.text||'').trim()), 'why')+'</div>');
   }
@@ -284,6 +289,7 @@ DC.renderReveal = function(S, vid, p){
   var dqa = S.plan.kind==='drawing' ? DC.drawingQA(p, vid) : {};
   if(dqa.a) blocks.unshift({label:'The drawing', text:dqa.a});
   if(S.plan.twist==='essence' && c.ess) blocks.push({label:'Your six', text:c.ess, mine:true});
+  var ml = DC.markList(c);
   if(p.intent) blocks.push({label:'Another reading: the intent', text:p.intent});
   var sub = p.subtract && (p.subtract.text || (typeof p.subtract==='string'?p.subtract:null));
   var subMv = S.plan.twist==='subtract' && c.subMove!=null && c.subMove!=='none' && (DC.subMoves(p)||[])[c.subMove];
@@ -307,6 +313,7 @@ DC.renderReveal = function(S, vid, p){
     '<p class="label who">'+esc(p.arch)+' · '+p.year+' · '+esc(p.place)+'</p>'+placeLine+
     (p.yearNote?'<p class="small mute yearnote">'+esc(p.yearNote)+'</p>':'')+
     (c.text?'<p class="prose" style="margin:0 0 8px">You: “'+esc(c.text)+'”</p>':'')+
+    (ml.length?'<p class="small mute" style="margin:0 0 8px">You pointed at <span class="you">'+esc(ml.map(function(m){return m.label.toLowerCase()}).join(', '))+'</span>, marked on the photos.</p>':'')+
     DC.ui.budget(blocks, budgetN)+
     '<div class="hr"></div><p class="label">Now that you know</p><p class="q" style="font-size:18px">Where are you?</p>'+DC.ui.pulse('pulse', c.re, blindP)+
     '<p class="small mute">The faint mark is where you were blind ('+DC.fmtPulse(blindP)+')'+
@@ -531,7 +538,7 @@ DC.act.feelnext = function(){
 };
 DC.act.lens = function(v){
   var c=DC.S.cur, l=c.lenses=c.lenses||[], i=l.indexOf(v);
-  if(i>=0){l.splice(i,1); if(i===0) c.opp={};}
+  if(i>=0){l.splice(i,1); if(i===0) c.opp={}; if(c.marks) delete c.marks[v];}
   else{ if(l.length>=3) l.shift(); l.push(v); }
   DC.render();
 };
@@ -544,8 +551,30 @@ DC.act.cantsay = function(){DC.S.cur.cantSay=true;DC.act.why()};
 DC.act.why = function(){
   var S=DC.S, c=S.cur, r=S.plan.read, g=DC.glossary(), terms=[];
   Object.keys(c.opp||{}).forEach(function(pid){var pr=g.pairs.filter(function(p){return p.id===pid})[0];if(pr)terms.push(pr[c.opp[pid]].id)});
-  DC.logOnce('why','why',{view:r.view, pid:r.pid, lenses:c.lenses||[], terms:terms, text:(c.text||'').trim(), textTerms:DC.matchTerms(c.text), cantSay:!!c.cantSay});
+  var marks = DC.markList(c).map(function(m){return {lens:m.lens, vid:m.vid, x:m.x, y:m.y}});
+  DC.logOnce('why','why',Object.assign({view:r.view, pid:r.pid, lenses:c.lenses||[], terms:terms, text:(c.text||'').trim(), textTerms:DC.matchTerms(c.text), cantSay:!!c.cantSay}, marks.length?{marks:marks}:{}));
   DC.go('twist');
+};
+// "What do you see that makes you say that?" On Why, a tap on the photo pins the newest lens there
+// (one mark per lens; a new tap moves it). With no lens chosen yet, a tap opens the viewer as usual.
+DC.markList = function(c){
+  var l = c.lenses||[], mk = c.marks||{};
+  return l.filter(function(k){return mk[k]}).map(function(k){return Object.assign({lens:k, label:DC.LENSES[k]}, mk[k])});
+};
+DC.act.point = function(v, el, ev){
+  var S = DC.S, c = S.cur, l = c.lenses||[];
+  if(!(S.mode==='daily' && DC.step()==='read' && S.phase==='why') || !l.length){var g = el.closest('.gal'); if(g) DC.ui.viewerOpen(g, +v||0); return}
+  var pos = DC.ui.tapPos(el, ev); if(!pos) return;
+  var sl = el.closest('.gal-slide'), vid = sl && sl.getAttribute('data-vid'); if(!vid) return;
+  c.marks = c.marks || {}; c.marks[l[l.length-1]] = {vid:vid, x:pos.x, y:pos.y};
+  DC.ui.galSet('read', vid);
+  DC.saveSession(S); DC.render();
+};
+DC.ui.marks = function(key){
+  var S = DC.S;
+  if(key!=='read' || !S || S.mode!=='daily' || DC.step()!=='read' || ['why','twist','place','reveal'].indexOf(S.phase)<0) return [];
+  var l = S.cur.lenses||[], last = l[l.length-1];
+  return DC.markList(S.cur).map(function(m){m.on = S.phase==='why' && m.lens===last; return m});
 };
 DC.act.ring = function(v, el, ev){
   var img = el.querySelector('img'); if(!img) return;

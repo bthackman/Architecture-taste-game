@@ -172,7 +172,9 @@ DC.ui.gallery = function(vids, o){
   var slides = vids.map(function(vid, i){
     var v = DC.lib.view[vid] || {}, st = o.imgStyle ? o.imgStyle(vid) || {} : {};
     var cap = (!blind && o.cap) ? '<figcaption>'+(v.caption?'<b>'+esc(v.caption)+'</b> ':'')+DC.ui.credit(vid).replace(/^<div class="credit">|<\/div>$/g,'')+'</figcaption>' : '';
-    return '<figure class="gal-slide" data-vid="'+esc(vid)+'"><div class="gal-img'+(o.noopen?'':' pressable')+'"'+(o.noopen?'':' data-act="galopen" data-v="'+i+'" role="button" tabindex="0" aria-label="Photo '+(i+1)+' of '+n+', open full screen"')+'>'+
+    var act = o.tap ? ' data-act="'+o.tap+'" data-v="'+i+'" role="button" tabindex="0" aria-label="Photo '+(i+1)+' of '+n+'"'
+      : o.noopen ? '' : ' data-act="galopen" data-v="'+i+'" role="button" tabindex="0" aria-label="Photo '+(i+1)+' of '+n+', open full screen"';
+    return '<figure class="gal-slide" data-vid="'+esc(vid)+'"><div class="gal-img'+(o.noopen&&!o.tap?'':' pressable')+(o.tap?' tappable':'')+'"'+act+'>'+
       DC.ui.img(vid, {blind:blind, cls:st.cls, style:st.style, lazy:o.lazy&&i>0})+'</div>'+cap+'</figure>';
   }).join('');
   var dots = '';
@@ -209,6 +211,41 @@ DC.ui.galInit = function(root){
     if(DC.ui.galIndex(g)!==i) t.scrollLeft = i * t.clientWidth;
     DC.ui.galPill(g, i);
   });
+  DC.ui.marksDraw(root);
+};
+// Evidence marks ("what do you see that makes you say that?"): a labelled pin per lens, drawn over
+// the photo it was placed on. They are added to the DOM after a paint, never written into the
+// gallery's HTML, so DC.paint still keeps the gallery (and its decoded images) across chip taps.
+// Positions are fractions of the image itself, not of the letterboxed frame around it.
+DC.ui.marks = function(){return []};
+DC.ui.marksDraw = function(root){
+  root = root || document;
+  Array.prototype.forEach.call(root.querySelectorAll('.gal'), function(g){
+    var key = g.getAttribute('data-gal'), list = DC.ui.marks(key) || [];
+    Array.prototype.forEach.call(g.querySelectorAll('.mk'), function(x){x.remove()});
+    list.forEach(function(m){
+      var s = g.querySelector('.gal-slide[data-vid="'+m.vid+'"] .gal-img'), im = s && s.querySelector('img');
+      if(!im) return;
+      var place = function(){
+        if(!im.offsetWidth) return;
+        var x = im.offsetLeft + m.x*im.offsetWidth, y = im.offsetTop + m.y*im.offsetHeight;
+        el.style.left = x+'px'; el.style.top = y+'px'; el.style.visibility = 'visible';
+      };
+      var el = document.createElement('span');
+      el.className = 'mk'+(m.on?' on':''); el.style.visibility = 'hidden';
+      el.innerHTML = '<i></i><b>'+DC.esc(m.label)+'</b>';
+      s.appendChild(el);
+      if(im.complete && im.offsetWidth) place(); else im.addEventListener('load', place, {once:true});
+    });
+  });
+};
+// Where a tap landed on a gallery image, as fractions of the image (null if outside it).
+DC.ui.tapPos = function(el, ev){
+  var im = el.querySelector('img'); if(!im || ev.clientX==null) return null;
+  var b = im.getBoundingClientRect(); if(!b.width || !b.height) return null;
+  var x = (ev.clientX-b.left)/b.width, y = (ev.clientY-b.top)/b.height;
+  if(x<0||x>1||y<0||y>1) return null;
+  return {x:Math.round(x*1000)/1000, y:Math.round(y*1000)/1000};
 };
 // Jump a gallery to a view (e.g. the Subtract move just chosen).
 DC.ui.galGo = function(key, vid){

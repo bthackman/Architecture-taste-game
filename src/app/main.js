@@ -74,6 +74,7 @@ DC.toast = function(msg){
 // --- input fields write into the session or tab state without re-rendering
 DC.onInput = function(el){
   var k = el.getAttribute('data-in'), v = el.value, S = DC.S;
+  if(DC.findInput && DC.findInput(el)) return;
   var sessionFields = {text:1, dq:1, subtext:1, ess:1, tntext:1, flag:1};
   if(sessionFields[k] && S){
     S.cur[k] = v;
@@ -99,7 +100,7 @@ DC.bind = function(){
     if(t.hasAttribute('data-tab')){
       var tab = t.getAttribute('data-tab');
       if(tab==='today' && DC.tab==='today' && DC.S && DC.S.mode==='sort' && DC.S.phase==='done'){DC.act.sortdone();return}
-      DC.tab = tab; if(tab==='study') DC.T.study = {};
+      DC.tab = tab; if(tab==='study'){DC.T.study = {}; if(DC.T.find && DC.T.find.saved) DC.T.find = null;}
       if(tab==='today') DC.rollover();
       DC.render(); window.scrollTo(0,0); return;
     }
