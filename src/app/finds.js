@@ -14,7 +14,8 @@ DC.findImgs = {};           // fid -> data URL, once loaded
 // ------------------------------------------------------------------ IndexedDB (one store, reopened per transaction)
 DC.idb = function(mode, fn){
   return new Promise(function(res, rej){
-    var req;
+    var req, tm = setTimeout(function(){ rej(new Error('IndexedDB did not answer')); }, 4000);
+    var res0 = res, rej0 = rej; res = function(x){clearTimeout(tm); res0(x)}; rej = function(e){clearTimeout(tm); rej0(e)};
     try{ req = indexedDB.open(DC.FDB, 1); }catch(e){ rej(e); return; }
     req.onupgradeneeded = function(){ try{ req.result.createObjectStore('img'); }catch(e){} };
     req.onerror = function(){ rej(req.error || new Error('IndexedDB open failed')); };
@@ -80,7 +81,7 @@ DC.findsRegister = function(){
 // After boot: load the photos, swap them in, and bring the photo-present set up to date.
 DC.findsLoad = function(){
   return DC.findsCheck().then(function(ok){
-    if(!ok) return;
+    if(!ok){ DC.findsLoaded = true; DC.findSwapImages(); return; }
     return DC.idbAll().then(function(all){
       var changed = false, now = {};
       Object.keys(all).forEach(function(fid){ if(typeof all[fid]==='string'){ DC.findImgs[fid] = all[fid]; now[fid] = 1; } });
@@ -99,7 +100,14 @@ DC.findSwapImages = function(){
     Array.prototype.forEach.call(document.querySelectorAll('img'), function(im){ if(im.getAttribute('src')===ph) im.setAttribute('src', url); });
   });
   DC.tmp.paintKey = null;
-  if(DC.tab==='study') DC.render();
+  DC.findsLoaded = true;
+  // Today's planned find has no photo on this device (lost or never synced): if nothing has been
+  // answered yet, plan the day again (the plan only offers finds whose photo is present).
+  var S = DC.S;
+  if(S && S.mode==='daily' && S.plan && S.plan.kind==='find' && !DC.findImgs[(DC.lib.byId[S.plan.read.pid]||{}).fid] && !(S.ids&&S.ids.length)){
+    DC.S = DC.newSession(S.day); DC.S.i = S.i>0 ? 1 : 0; if(S.t0) DC.S.t0 = S.t0; DC.saveSession(DC.S);
+  }
+  if(DC.tab==='study' || DC.tab==='today') DC.render();
 };
 
 // ------------------------------------------------------------------ images
@@ -136,7 +144,12 @@ DC.addFind = function(meta, img){
     return e;
   });
 };
+// Today's unfinished session is playing this find: it can't be deleted until the session closes.
+DC.findInPlay = function(fid){
+  var S = DC.S; return !!(S && S.mode==='daily' && !S.closed && S.plan && S.plan.read && S.plan.read.pid==='f_'+fid);
+};
 DC.deleteFind = function(fid){
+  if(DC.findInPlay(fid)) return Promise.resolve();
   DC.log('find-del', {fid:fid}); DC.save();
   delete DC.findImgs[fid]; delete DC.findPhotos[fid]; DC.findPhotosSave();
   DC.findsRegister(); DC.M = DC.model(DC.store.events, DC.lib);
@@ -214,6 +227,7 @@ DC.findsHtml = function(st){
       '<div class="row end" style="position:static;box-shadow:none"><button class="link" data-act="findcancel">Cancel</button><button class="btn" data-act="findsave"'+(st.findImg&&!st.findBusy?'':' disabled')+'>'+(st.findBusy?'Saving…':'Save find')+'</button></div></div>';
   }
   var del = function(e){
+    if(DC.findInPlay(e.fid)) return '<span class="small mute">today’s read</span>';
     return st.confirmDel===e.fid
       ? '<button class="link" data-act="finddelno">Keep</button><button class="btn ghost" data-act="finddelyes" data-v="'+esc(e.fid)+'">Delete it</button>'
       : '<button class="link" data-act="finddel" data-v="'+esc(e.fid)+'" aria-label="Delete this find">Delete</button>';
@@ -245,7 +259,7 @@ DC.renderFind = function(app, st){
       line('You felt', r.feel?'<span class="you">'+esc(DC.feelWords(r.feel))+'</span>':'')+
       line('You said', why?esc((why.lenses||[]).map(function(l){return DC.LENSES[l]}).join(', '))+(why.text?' — “'+esc(why.text)+'”':''):'')+'</ul>'+
     '<div class="sig"><p class="small mute">Your finds stay out of the taste profile, the pairs and the insights.</p>'+
-      (st.confirmDel===st.find?'<div class="row"><button class="link" data-act="finddelno">Keep</button><button class="btn ghost" data-act="finddelyes" data-v="'+esc(st.find)+'">Delete it</button></div>'
+      (DC.findInPlay(st.find)?'<p class="small mute">It’s today’s read; you can delete it once today is done.</p>':st.confirmDel===st.find?'<div class="row"><button class="link" data-act="finddelno">Keep</button><button class="btn ghost" data-act="finddelyes" data-v="'+esc(st.find)+'">Delete it</button></div>'
         :'<button class="link" data-act="finddel" data-v="'+esc(st.find)+'">Delete this find</button>')+'</div></div>';
   DC.ui.galInit(app);
   if(why && why.pins) DC.ui.pinsDraw(app, why.pins);

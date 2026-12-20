@@ -62,7 +62,7 @@ DC.paint = function(app, html){
     tpl = document.createElement('template'); tpl.innerHTML = html;
     var shell = tpl.content.cloneNode(true);
     Array.prototype.forEach.call(shell.querySelectorAll('.sheet'), function(x){x.innerHTML=''});
-    var d = document.createElement('div'); d.appendChild(shell); key = d.innerHTML;
+    var d = document.createElement('div'); d.appendChild(shell); key = d.innerHTML.replace(/src="data:[^"]{64,}"/g, function(m){return 'src="#'+m.length+m.slice(-24)+'"'});
   }catch(e){key = null}
   var olds = app.querySelectorAll('.sheet');
   if(key!==null && key===DC.tmp.paintKey && app.getAttribute('data-painted')==='1' && tpl){
@@ -119,6 +119,10 @@ DC.renderStep.read = function(S){
   var blindImg = function(o){return DC.ui.stage(DC.ui.img(vid,{blind:true, cls:o&&o.cls, style:o&&o.style}), o)};
   var wrap = function(stage, sheet){return '<div class="split">'+stage+'<div class="sheet">'+sheet+'</div></div>'};
   var isDrawing = S.plan.kind==='drawing', isFind = S.plan.kind==='find';
+  if(!p) return '<div class="pad"><p class="mute">Today’s read is no longer here.</p><div class="row"><button class="btn" data-act="newday">Start again</button></div></div>';
+  // A find's photo comes from IndexedDB after boot: never Pulse on the placeholder.
+  if(isFind && !DC.findImgs[p.fid] && (ph==='first'||ph==='quiet'||ph==='still'))
+    return '<div class="pad"><p class="label">One of your finds</p><p class="mute">Loading your photo…</p></div>';
   // After the gut check (first sight, quiet look, "Still there?" stay on the one photo), the deeper
   // steps show all of the building's views, blind. A Saturday drawing stays on the drawing until
   // the reveal, so the photos don't answer its question.

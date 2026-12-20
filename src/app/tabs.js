@@ -317,7 +317,7 @@ DC.renderSettings = function(app){
     '<div class="sig"><p class="label">Theme</p>'+DC.ui.chips('theme',[['auto','Follow system'],['light','Light'],['dark','Dark']], s.theme)+'</div>'+
     '<div class="sig"><p class="label">Quiet look</p>'+DC.ui.chips('quietlen',[['10','10 s'],['15','15 s'],['20','20 s'],['30','30 s']], String(s.quiet))+'<p class="why">You can tap to go on after 8 seconds.</p></div>'+
     '<div class="sig"><p class="label">Backup and sync</p><p class="small">Your answers live only in '+where+' ('+DC.store.events.length+' events). Export a backup now and then; import merges backups from other devices without duplicates. A Daily crit v2/v3 dump also imports.</p>'+
-      '<div class="row" style="margin-top:8px"><button class="btn" data-act="export">Back up progress</button>'+(DC.findList().length&&DC.findsOK!==false?'<button class="btn ghost" data-act="exportphotos">Back up with photos</button>':'')+'<button class="btn ghost" data-act="importfile">Import a file</button><button class="btn ghost" data-act="importpaste">Paste</button></div>'+
+      '<div class="row" style="margin-top:8px"><button class="btn" data-act="export">Back up progress</button>'+(DC.findList().length&&DC.findsOK!==false?(DC.T.settings.full?'<button class="btn" data-act="exportfullsend">Share backup with photos</button>':'<button class="btn ghost" data-act="exportphotos">Back up with photos</button>'):'')+'<button class="btn ghost" data-act="importfile">Import a file</button><button class="btn ghost" data-act="importpaste">Paste</button></div>'+
       (DC.findList().length?'<p class="why">“Back up progress” keeps your answers and your finds’ notes. “Back up with photos” adds your finds’ photos too (a bigger file).</p>':'')+
       '<input type="file" id="importfile" accept="application/json,.json,text/plain" class="sr" aria-hidden="true" tabindex="-1">'+
       (se.paste?'<textarea class="field" data-in="paste" style="margin-top:10px" placeholder="Paste a backup here"></textarea><div class="row end"><span></span><button class="btn" data-act="importgo">Import</button></div>':'')+
@@ -348,7 +348,21 @@ DC.doImport = function(text){
 };
 DC.act.theme = function(v){DC.store.settings.theme=v;DC.save();DC.applyTheme();DC.render()};
 DC.act.quietlen = function(v){DC.store.settings.quiet=+v;DC.save();DC.render()};
-DC.act.exportphotos = function(){DC.T.settings.msg='Preparing photos…';DC.render();DC.act.export(true)};
+// "Back up with photos" is two taps: the first prepares the file (IndexedDB reads and re-encoding take
+// long enough that iOS drops the tap's permission to share); the second shares it straight away.
+DC.act.exportphotos = function(){
+  var se=DC.T.settings; se.msg='Preparing photos…'; se.full=null; DC.render();
+  DC.exportFullText().then(function(t){se.full=t; se.msg='Photos ready ('+Math.round(t.length/1024/102.4)/10+' MB).'; DC.render()},
+    function(e){se.msg='Couldn’t prepare the photos: '+(e&&e.message||e); DC.render()});
+};
+DC.act.exportfullsend = function(){
+  var se=DC.T.settings, t=se.full; if(!t) return;
+  DC.exportSend(t, true).then(function(how){
+    se.msg = {shared:'Shared.', downloaded:'Downloaded.', copied:'Copied to the clipboard. Paste it somewhere safe.', cancelled:'Cancelled.'}[how] || 'Your browser blocked sharing, downloading and copying. Copy the text below.';
+    if(how==='shown') se.exportText = t; else se.full = null;
+    DC.render();
+  });
+};
 DC.act.export = function(withPhotos){
   DC.exportData(withPhotos===true).then(function(how){
     var se=DC.T.settings;

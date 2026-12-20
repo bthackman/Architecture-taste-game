@@ -8,7 +8,7 @@
 // with an elevation. State lives in DC.S.cur (daily) or DC.T.study.dr (Study).
 
 // ------------------------------------------------------------------ the drawing
-DC.EXPR_RE = /^[0-9.+\-*\/() v]+$/;
+DC.EXPR_RE = /^(?!.*\/\/)[0-9.+\-*\/() v]+$/;
 DC.elevFns = {};
 // A coordinate: a number, or a plain arithmetic expression in v (checked against DC.EXPR_RE first).
 DC.elevNum = function(x, v){
@@ -16,7 +16,7 @@ DC.elevNum = function(x, v){
   if(typeof x!=='string' || !DC.EXPR_RE.test(x)) return 0;
   var f = DC.elevFns[x];
   if(!f){ try{ f = new Function('v', 'return ('+x+');'); }catch(e){ f = function(){return 0}; } DC.elevFns[x] = f; }
-  var r = +f(v); return isFinite(r) ? r : 0;
+  var r; try{ r = +f(v); }catch(e){ r = 0; } return isFinite(r) ? r : 0;
 };
 DC.elevDyn = function(e){
   if(!e) return false;
@@ -185,7 +185,7 @@ DC.act.drillskip = function(){
 // ------------------------------------------------------------------ daily step (after the read)
 DC.renderStep.drill = function(S){
   var c = S.cur, pid = S.plan.read.pid, it = DC.elevFor(pid), p = DC.lib.byId[pid];
-  if(!it){ setTimeout(function(){DC.nextStep()}, 0); return ''; }
+  if(!it){ var at = S.i; setTimeout(function(){ if(DC.S===S && S.i===at && DC.step()==='drill') DC.nextStep(); }, 0); return ''; }
   if(S.plan.drill==='edit' && !c.built) c.built = DC.rng(S.day+'|edit|'+pid)() < 0.5 ? 'a' : 'b';
   var top = '<div class="pad drillhead"><p class="label">'+esc(p.name)+' · '+esc(it.title)+'</p></div>';
   return '<div class="drill">'+top+(S.plan.drill==='edit' ? DC.editHtml(it, c, {where:'daily', skip:true}) : DC.moveHtml(it, c, {where:'daily', skip:true}))+'</div>';

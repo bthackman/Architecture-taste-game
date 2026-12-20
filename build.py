@@ -268,7 +268,7 @@ def glossary():
 
 ELEV_TYPES = {'ground', 'rect', 'line', 'poly', 'arc', 'rep'}
 ELEV_CLASSES = {'solid', 'mass', 'glass', 'column', 'roof', 'thin', 'thick', 'void', 'water', 'earth'}
-ELEV_EXPR = re.compile(r'^[0-9.+\-*/() v]+$')
+ELEV_EXPR = re.compile(r'^(?!.*//)[0-9.+\-*/() v]+$')
 
 
 def elev_num(x, where, errs):

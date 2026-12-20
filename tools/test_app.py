@@ -679,6 +679,8 @@ def v42(browser, new_page, errors):
           and all(v.startswith('data:image/jpeg') for v in fo['finds'].values()), str(list(fo.get('finds', {}).keys())))
     page.locator('[data-tab="settings"]:visible').first.click(); page.wait_for_timeout(150)
     check('Settings offers "Back up with photos" when there are finds', page.locator('[data-act="exportphotos"]').count() == 1)
+    click_act(page, 'exportphotos'); page.wait_for_selector('[data-act="exportfullsend"]', timeout=8000)
+    check('"Back up with photos" prepares first, then offers a share button that carries the photos', page.evaluate("DC.T.settings.full && JSON.parse(DC.T.settings.full).finds && Object.keys(JSON.parse(DC.T.settings.full).finds).length > 0"))
     ctx2, p2 = new_page('dark')
     n = p2.evaluate('(t) => { const r = DC.importText(t); return r.photos.then(n => ({n, added: r.added})) }', full)
     got = p2.evaluate("(fid) => DC.idbGet(fid).then(u => typeof u === 'string')", fe['fid'])
