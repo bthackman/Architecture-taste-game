@@ -18,6 +18,7 @@
   "ax": [-1, -2, -2, 1, -1],
   "intent": "A bronze and glass office tower set back from Park Avenue behind an open granite plaza, which became the model for countless corporate towers.",
   "ask": "Do non-structural mullions bother you?",
+  "take": "The best of its type, and responsible for a thousand worse ones. The bronze, the setback plaza and the proportions are exact. The bronze I-beams on the facade carry nothing and are honest about being decoration, which I like. But the plaza, cloned across cities, gave us empty, windy corners. Worth stealing: step back from the street only if you make the gap a real room, with ledges to sit on and a reason to stay.",
   "bf": [
     ["tectonics", "The bronze I-beam mullions are not structural; they express the steel frame within."],
     ["site", "The plaza helped prompt New York’s 1961 zoning rules."]

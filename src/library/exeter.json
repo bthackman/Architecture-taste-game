@@ -18,6 +18,7 @@
   "ax": [1, -1, -2, 1, 1],
   "intent": "A school library built as three rings: an outer ring of load-bearing brick with study carrels at the windows, a concrete ring holding the book stacks, and a central hall open to the roof. Kahn described taking a book to the light.",
   "ask": "Is the central hall a gift of space, or a waste of it?",
+  "take": "I think this is Kahn’s best building, because the idea is so simple. Three rings: brick for the reader at the window, concrete for the books, and a tall hall in the middle. You understand it the moment you walk in. The giant circles in the central hall are the one move I’m unsure about. They’re thrilling, but they announce themselves. Worth stealing: give each scale of use its own material, and let the person reading get the daylight first.",
   "bf": [
     ["space", "The central hall rises the full height and is cut by huge circular openings in concrete walls that show the stacks on every level."],
     ["light", "Clerestories at the top light the hall; deep X-shaped concrete beams at the ceiling diffuse the light down."],

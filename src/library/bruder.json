@@ -18,6 +18,7 @@
   "ax": [2, -1, -1, -2, 2],
   "intent": "A small chapel built by local farmers: a tent of tree trunks was cast in 24 layers of rammed concrete, then the trunks were burned out, leaving a blackened interior.",
   "ask": "Does knowing the process change how you feel about the result?",
+  "take": "One of the best small buildings I know, and I’d defend it against the charge of being a stunt. Burning out the logs could have been a gimmick. Instead it leaves a dark, charred, tent-shaped room open to the sky, and it feels earned because local farmers built it layer by layer. My one doubt is the outside, a monolith that knows it’s being photographed. Worth stealing: let the process of making leave its trace on the surface you live with.",
   "bf": [
     ["tectonics", "The concrete was rammed in 24 lifts around a tent of tree trunks, which were then burned out, leaving a blackened interior."],
     ["light", "Inside, light enters from an opening at the top and through glass stoppers in the tie holes."]

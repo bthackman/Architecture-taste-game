@@ -18,6 +18,7 @@
   "ax": [1, 0, 0, 0, 1],
   "intent": "After fire gutted the 1906 cathedral in 1968, the parish kept the stone facade and side walls as an open forecourt and built a smaller modern church behind and within them. Gaboury let the ruin stay a ruin.",
   "ask": "Does keeping the burnt shell feel like honouring the past, or like refusing to let it go?",
+  "take": "One of the best things built in Canada, and it’s mostly a decision not to build. Keeping the burnt facade with its empty rose window, and putting a smaller church behind it, makes loss visible every day. The new church itself is modest, maybe too plain to hold its own. Worth stealing: don’t restore what the fire took. Let the ruin speak, and build humbly beside it. Most clients would never have allowed that.",
   "bf": [
     ["site", "The cathedral faces the Red River across from downtown Winnipeg; Louis Riel is buried in the cemetery in front."],
     ["space", "The ruined nave is now an open-air court; you pass through the old church to reach the new one."],

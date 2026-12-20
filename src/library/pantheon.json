@@ -18,6 +18,7 @@
   "ax": [2, 0, -2, 2, 1],
   "intent": "A temple to all the gods whose rotunda holds a perfect sphere: the dome’s diameter equals the height to its oculus, about 43 metres.",
   "ask": "Is there anything in this room you would change?",
+  "take": "It deserves its reputation, and the reason is the oculus more than the dome. One open hole, no glass, and the room becomes a sundial; rain falls in and drains away through the floor. What I find awkward is the portico, which meets the rotunda like two buildings bolted together. Worth stealing: one source of light, left open, and a room shaped so that light moves across it all day. Nothing else in the room has to work hard.",
   "bf": [
     ["tectonics", "Unreinforced concrete with lighter aggregate toward the top; still the largest such dome."],
     ["order", "The interior holds a perfect sphere: dome diameter equals the height to the oculus, about 43 m."]

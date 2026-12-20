@@ -18,6 +18,7 @@
   "ax": [-1, -1, -1, 1, -1],
   "intent": "An expansion of the state art gallery made of several glass and pale-stone pavilions under thin overlapping roofs, stepping down a steep slope from the Domain toward Woolloomooloo Bay. At the bottom, a Second World War naval fuel bunker with 125 concrete columns has become a gallery called the Tank.",
   "ask": "Your SANAA test: do the scattered light pavilions feel effortless to you here, or bland?",
+  "take": "SANAA being careful rather than great. The pavilions step down the slope with real ease, and the glass and thin roofs sit lightly. But it lacks the urgency of Kanazawa, and next to that building it reads as polite. The Tank is the best room: a found, dark, columned hall nobody would dare design. Worth stealing: keep the found space raw. It can carry more weight than anything new on the site.",
   "bf": [
     ["site", "The pavilions follow the fall of the land, over a freeway cut and two buried wartime fuel bunkers that limited where the structure could land."],
     ["tectonics", "Glass, white Portuguese limestone, and a long rammed-earth wall made with local soils, the firm’s first use of rammed earth."],

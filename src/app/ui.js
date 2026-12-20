@@ -53,6 +53,20 @@ DC.ui.budget = function(blocks, max){
   var li = function(b){return '<li class="'+(b.mine?'mine':'')+'"><span class="label">'+esc(b.label)+(b.mine?' · you named this':'')+'</span>'+esc(b.text)+'</li>'};
   return '<ul class="notes prose">'+vis.map(li).join('')+'</ul>'+(rest.length?'<details class="more"><summary>more</summary><ul class="notes prose">'+rest.map(li).join('')+'</ul></details>':'');
 };
+// "My take": Claude's short opinion on a precedent (`take`). Split into a lead of whole sentences
+// (at most `max` words, but always the first sentence) and the rest, which goes behind "more".
+DC.takeSplit = function(text, max){
+  var parts = (text||'').trim().replace(/([.!?])\s+(?=[A-Z“"‘'(])/g, '$1\u0001').split('\u0001'), s = [];
+  parts.forEach(function(x){ if(s.length && /\b(St|Dr|Mr|Mrs|Ms|Mt)\.$/.test(s[s.length-1])) s[s.length-1] += ' '+x; else s.push(x); });
+  var lead = [], n = 0;
+  s.forEach(function(x, i){ var w = DC.words(x); if(i===0 || (lead.length===i && n+w<=max)){lead.push(x); n+=w} });
+  return {lead:lead.join(' '), rest:s.slice(lead.length).join(' ')};
+};
+DC.ui.take = function(text, max){
+  var t = max ? DC.takeSplit(text, max) : {lead:text, rest:''};
+  return '<div class="take"><p class="label">My take</p><p class="small mute takenote">Claude’s opinion: one reading, not the answer.</p>'+
+    '<p class="prose">'+esc(t.lead)+'</p>'+(t.rest?'<details class="more"><summary>more</summary><p class="prose">'+esc(t.rest)+'</p></details>':'')+'</div>';
+};
 DC.ui.monthDots = function(day){
   var y=+day.slice(0,4), mo=+day.slice(5,7), n=new Date(Date.UTC(y,mo,0)).getUTCDate(), done={}, out='';
   DC.ev('day').forEach(function(e){if(e.complete)done[e.day]=1});

@@ -18,6 +18,7 @@
   "ax": [-1, 1, 1, 1, 1],
   "intent": "A library that bridges a curving light-rail line: the entrance is a cedar-lined arch, said to recall the chinook arch cloud, under a facade of hexagonal glazing.",
   "ask": "You know this one in person. What do you feel walking in under the arch?",
+  "take": "The entrance is great and the skin is a little too pleased with itself. The cedar arch comes straight out of the worst constraint, the rail line under the building, and it gives Calgary a warm, generous front door. The hexagon facade I’m less sure about: it photographs well, but pattern for its own sake ages fast. Inside, the skylit atrium earns its keep. Worth stealing: turn the hardest problem on the site into the front door.",
   "bf": [
     ["site", "The building spans a curving LRT line; the entrance is a cedar-lined arch carved under it."],
     ["light", "A central atrium brings daylight down through every level."],

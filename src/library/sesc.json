@@ -18,6 +18,7 @@
   "ax": [2, 1, -1, 1, 1],
   "intent": "A leisure and sports centre made from an old drum factory, plus two raw concrete towers joined by flying walkways; Bo Bardi called it a citadel of freedom.",
   "ask": "Raw and rough on purpose: does it read as generous or harsh to you?",
+  "take": "One of the great buildings of the century, and a model for what to do with an old factory. Bo Bardi kept the brick sheds, ran a stony stream through the floor, and built raw concrete towers joined by flying walkways. It feels free, a bit rough, and heavily used. The ragged window holes in the towers are pure joy. Worth stealing: design for use and leisure rather than for the photo, and let people make it messy.",
   "bf": [
     ["use", "The old factory sheds hold a library, restaurant and leisure spaces; the towers hold sports courts and changing rooms."]
   ],

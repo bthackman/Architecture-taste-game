@@ -18,6 +18,7 @@
   "ax": [1, -2, -2, -2, 1],
   "intent": "Barragán’s own home: almost blank to the street, then a sequence of rooms, light and colour inside, opening to a walled garden.",
   "ask": "Would you give the street this little?",
+  "take": "I love this, with one reservation. The sequence from the blank street wall, through dim low rooms, into colour and garden is as good a lesson in compression and release as exists. The reservation: the pinks and yellows have become a cliché, and the copies use the colour without the darkness that makes it land. Barragán earned his colour with shadow. Worth stealing: give the street almost nothing, and make people pass through a dark room before the good one.",
   "bf": [
     ["light", "Inside, light and strong colour are composed room by room."],
     ["site", "The rooms open to a private walled garden at the back."]

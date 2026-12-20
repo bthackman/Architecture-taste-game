@@ -18,6 +18,7 @@
   "ax": [0, -1, -2, -2, 2],
   "intent": "Kéré’s first building, for his home village: classrooms of compressed earth blocks built by the community, under a raised metal roof that shades and ventilates.",
   "ask": "How much of your reaction is about the story rather than the building?",
+  "take": "This matters more than most buildings on the list, and it isn’t trying to be beautiful, which is fine. The raised metal roof that shades and ventilates the earth-block classrooms is climate design you can see. The village building it together is the real project. My worry is that its photos become a style, copied where the conditions don’t apply. Worth stealing: separate the roof from the room so air moves between them, and build with what people can build.",
   "bf": [
     ["tectonics", "A perforated clay ceiling under the raised roof lets hot air escape."],
     ["use", "Villagers made the bricks and built the school; it won an Aga Khan Award in 2004."]

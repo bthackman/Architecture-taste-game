@@ -18,6 +18,7 @@
   "ax": [2, 2, 2, 0, 2],
   "intent": "Cardinal’s first major building: a Catholic church whose curving brick walls and swept roof gather the congregation around the altar, close to home for you in Alberta.",
   "ask": "Compare it with his later Museum of History. What carried through?",
+  "take": "I think St. Mary’s is better than the Museum of History, and more honest. The curves here come from gathering people around the altar, not from a metaphor about landscape. The brick shaped like clay works, and the swept roof is a strong figure on the flat prairie. Outside it’s a little heavy, more mound than welcome. Worth stealing: let the seating plan, people around a centre, generate the walls.",
   "bf": [
     ["space", "Inside, the curves gather the congregation around a central altar."],
     ["atmos", "Light enters from above and the sides, softened by the curved brick."]

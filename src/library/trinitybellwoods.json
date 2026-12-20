@@ -18,6 +18,7 @@
   "ax": [0, -1, -2, -1, 0],
   "intent": "A three-storey, roughly 3,280-square-foot family house on a narrow downtown lot, replacing an undistinguished 1980s house. It is two gabled forms side by side: a wider one for living and bedrooms, and a narrow one for the stair, a gallery and a vertical atrium that brings daylight from roof to ground.",
   "ask": "Does the house belong on its street of brick gables, or stand politely apart?",
+  "take": "I like this a lot, mainly because it’s modest. Two gables, one brick, two bonds, and you can read the house from the sidewalk. The atrium solves the darkness of a deep, narrow lot. My doubt is that pale brick and white oak are very much of this moment, and I’d want to see it in twenty years. Worth stealing: use one material in two patterns to tell people what’s behind it.",
   "bf": [
     ["tectonics", "Beige Belgian brick is laid in horizontal courses on the living volume and in a vertical stack bond on the stair tower, so the bond tells you what is inside."],
     ["light", "A linear atrium in the narrow volume carries daylight from the roof down to the ground floor of a deep, narrow house."],

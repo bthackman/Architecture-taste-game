@@ -18,6 +18,7 @@
   "ax": [-1, 1, -2, 0, -2],
   "intent": "A research institute where physicists are meant to meet by chance: offices, blackboards and lounges stacked behind a shifting glass facade beside a reflecting pool.",
   "ask": "Does the restless facade suit a building about ideas?",
+  "take": "I like what this building wants more than how it looks. Blackboards in lounges and bridges for chance meetings: that’s a real brief turned into a plan. But the shifting glass boxes feel restless for the sake of it, and the reflecting pool is a little corporate. I’d trade some of the facade’s drama for one quiet, great room. Worth stealing: put a blackboard where people stop for coffee. Design for the conversation, not the office.",
   "bf": [
     ["use", "Lounges, blackboards and bridges are placed to cause chance meetings between researchers."],
     ["site", "A reflecting pool runs along the north facade."]

@@ -18,6 +18,7 @@
   "ax": [-1, 0, -1, 1, 0],
   "intent": "A huge early-1900s railway freight hall, about 280 by 140 metres, restored and filled with free-standing timber pavilions for offices, shops and restaurants. The old steel roof becomes a covered city climate; the pavilions are insulated buildings inside it.",
   "ask": "Does the new timber inside the old iron hall feel generous to you, or crowded?",
+  "take": "I love the generosity: keep the old hall, put warm timber buildings inside, and the space between becomes a covered town. But the hall does almost all the work. The pavilions are well made and polite, and in some views they crowd the iron. I’d have left more of the floor empty. Worth stealing: treat a big old shed as climate rather than as a volume to fill, and design the streets between the new buildings before the rooms.",
   "bf": [
     ["tectonics", "The pavilions use spruce glulam and cross-laminated timber with oak slat facades; about 9,000 m³ of wood in all."],
     ["space", "Streets and squares run between the pavilions under the glass roof, so the hall works as an indoor town."],

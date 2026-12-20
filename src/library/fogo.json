@@ -18,6 +18,7 @@
   "ax": [-1, 1, -1, 0, 1],
   "intent": "A 29-room inn on stilts over the rocks, a modern relative of the island’s fishing stages, built and furnished largely by local hands.",
   "ask": "Does it feel at home on the island, or like a visitor?",
+  "take": "Close to perfect regional modernism, and I’m wary of how much I like it. The stilts, the white boards and the cross plan come straight from the fishing stages, and every room gets the sea. The risk is a luxury inn dressed in vernacular clothes, when the vernacular was never about views. Still, local hands and local furniture make it more than a costume. Worth stealing: touch the ground lightly, and let the land carry on underneath.",
   "bf": [
     ["site", "A 29-room inn built largely by local hands as part of a community economic project."]
   ],

@@ -18,6 +18,7 @@
   "ax": [2, 1, -2, 2, 0],
   "intent": "A competition-winning city hall on a vast brick plaza: a concrete building that expresses its parts, with public departments at the base, the mayor’s office and council chamber projecting in the middle, and a repeated band of office windows crowning the top.",
   "ask": "Do you see civic honesty here, or hostility?",
+  "take": "I’ve come around on this one, slowly. It’s heavy, it’s hard to love on a grey day, and the brick plaza is far too big and too empty. But it does something most civic buildings won’t: it tells you what’s inside from the outside. The council chamber and the mayor’s rooms get their own shapes, and the routine offices get the repeating top. Worth stealing: let the important rooms show on the facade, even when the result isn’t pretty.",
   "bf": [
     ["order", "An inverted ziggurat: upper floors step outward over the lower ones, so the building gets larger as it rises."],
     ["site", "City Hall Plaza was meant as a civic square, but its scale and exposure have made it hard to occupy outside events."],

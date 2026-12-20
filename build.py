@@ -138,6 +138,9 @@ def load_library(skip_invalid):
         for v in p['views']:
             seen[v['vid']] = p['id']
         lib.append(p)
+    no_take = [p['id'] for p in lib if not (isinstance(p.get('take'), str) and p['take'].strip())]
+    if no_take:
+        print(f'warning: {len(no_take)} precedent(s) have no "take" (the reveal skips "My take"): ' + ', '.join(no_take))
     names = collections.defaultdict(list)
     for p in lib:
         names[re.sub(r'[^a-z0-9]', '', p['name'].lower())].append(p['id'])

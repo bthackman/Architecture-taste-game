@@ -18,6 +18,7 @@
   "ax": [2, -2, -1, -1, 2],
   "intent": "A bath built into the hillside from layered local quartzite, conceived as a quarry of caves for bathing in warm and cold water, light and darkness.",
   "ask": "Do you trust your first feeling about this place? What caused it?",
+  "take": "Maybe the best building of the last fifty years, and I’m suspicious of how easily I say it. The layered stone, the dark pools, the light through slots in the roof, the sound of water: you feel it more than see it. The risk is that it became the template for every luxury spa that copies the stone without the darkness. Worth stealing: one material in one coursing system, so the building reads as quarried rather than assembled.",
   "bf": [
     ["light", "Inside, narrow glass slots between roof slabs let thin blades of light into dim water."],
     ["atmos", "Zumthor designed the baths around atmosphere and bodily experience."]

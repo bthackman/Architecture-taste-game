@@ -18,6 +18,7 @@
   "ax": [2, -1, -2, 1, 0],
   "intent": "A triangular concrete prism that cuts through the mountain, with galleries off its sides; the route zigzags until it opens to a view of the landscape.",
   "ask": "Should architecture steer emotions this strongly?",
+  "take": "Safdie’s best building, because he holds back. One concrete prism through the mountain, a route that zigzags across it, and light from a slot above. The end, where it opens to the landscape, is hard to forget. The risk is that the route feels scripted, and some visitors will resent being steered. Worth stealing: make people cross the main space again and again, so the spine is always in view, then release them at the end.",
   "bf": [
     ["space", "The route zigzags through galleries on either side before it opens onto a view of the hills."],
     ["site", "The prism cuts through the mountain; only its ends emerge."]

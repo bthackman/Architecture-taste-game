@@ -18,6 +18,7 @@
   "ax": [0, 2, -1, 1, -2],
   "intent": "A crystalline addition of tilted, aluminium-and-glass prisms that bursts out of the older museum onto Bloor Street.",
   "ask": "Contrast with the old building: exciting or disrespectful?",
+  "take": "The Crystal is a strong idea, poorly fitted. Bursting out of the old museum onto Bloor Street was a bold civic gesture, and the city noticed. But tilted walls make awkward rooms for showing objects, and the skin has had well-known leaks. It feels like a sketch built at full size. Worth stealing: the urge to make a museum show up on its street. Then let the rooms inside decide the angles, not the other way round.",
   "bf": [
     ["use", "The sloped walls make displaying objects inside more difficult."]
   ],

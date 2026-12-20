@@ -104,6 +104,7 @@ Fields added in v4.0 beyond the spec (all optional unless noted):
 | `subtract` | precedent | `{moves:["…", …], moveViews:[…], text, src}`. `moves` (3–4 design moves) become the Subtract chips; `text` is shown at the reveal. Without `moves`, Subtract uses a ring on the photo. |
 | `subtract.moveViews` | precedent | Optional, parallel to `moves`: for each move, the `vid` of the view that shows it best, or `null`. Choosing a chip turns the view gallery to that view. When at least 2 moves have a view that is in the build, only those moves are offered (so every chip can be seen); otherwise all moves are. Give the moves you can show a view, e.g. `"moveViews": ["ngc_3", null, "ngc_2", "ngc_4"]`. |
 | `tech` | precedent | `[{vid, q, a}]` technical reads, shown in Study. |
+| `take` | precedent | Claude's short critic's opinion (60–90 words, first person). Shown as "My take" on the reveal only after the re-Pulse is set (its first sentences count against the 90-word budget; the rest is behind "more"), and in full in Study. Not facts and not an answer key. The build warns, but doesn't fail, when it's missing. |
 | `drafted` | precedent | `"claude"` when the readings are Claude's drafts. |
 | `w`, `h` | view | Added by the build (image size); don't write them. |
 

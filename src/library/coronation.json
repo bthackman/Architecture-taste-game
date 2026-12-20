@@ -18,6 +18,7 @@
   "ax": [0, 1, 1, 2, -1],
   "intent": "A city recreation centre with an elite-standard banked cycling track, built into bermed earth in Edmonton’s 1953 Coronation Park. A four-lane running track circles above the velodrome, basketball courts fill the infield, and one great oval roof of steel ribs and mass plywood covers everything.",
   "ask": "Background building or foreground building: which one do you see?",
+  "take": "Quietly the best kind of civic building: one big roof over everyone. The berms are the clever part; the building repairs the park instead of sitting on it. Inside, the plywood deck on straight steel ribs is warm and easy to read, and it makes a huge span feel calm. I’m less sure about the copper-tinted skin, which feels like a nod to the camera. Worth stealing: put the public use in the middle, here an open infield, instead of at the edges.",
   "bf": [
     ["site", "“It really was a landscape move that started it,” says HCMA’s Darryl Condon: the building is set into berms to repair a park fractured by earlier buildings."],
     ["tectonics", "Straight radiating steel ribs carry an exposed mass-plywood roof deck, with panels over 2 inches thick and up to 36 feet long, on four massive concrete columns."],

@@ -283,14 +283,20 @@ DC.renderReveal = function(S, vid, p){
     placeLine = '<p class="placeline">'+p.year+' — you said '+esc(DC.decadeLabel(c.dec))+' · '+(pl.errYears===0?'right decade':'off by '+pl.errYears+' years')+' · region '+(pl.regionHit?'✓':'✗ ('+esc(DC.REGION_NAME[p.region])+')')+(c.known?' · <span class="mute">recognised, not counted</span>':'')+'</p>';
   }
   var blindP = c.still!=null?c.still:c.blind;
+  // "My take" appears only once he has given his own re-Pulse, so Claude's opinion never steers his
+  // answers. Its visible lead is reserved from the 90-word budget up front (the rest sits behind
+  // "more"), so the notes don't reflow when it appears.
+  var TAKE_LEAD = 40, tk = p.take ? DC.takeSplit(p.take, TAKE_LEAD) : null;
+  var budgetN = tk ? Math.max(50, 90 - DC.words(tk.lead)) : 90;
   return '<div class="split">'+DC.ui.gallery(DC.ui.galViews(p, vid), {key:'read', blind:false, h:'tall', cap:true})+'<div class="sheet">'+
     '<h1 class="display">'+esc(p.name)+'</h1>'+
     '<p class="label who">'+esc(p.arch)+' · '+p.year+' · '+esc(p.place)+'</p>'+placeLine+
     (p.yearNote?'<p class="small mute yearnote">'+esc(p.yearNote)+'</p>':'')+
     (c.text?'<p class="prose" style="margin:0 0 8px">You: “'+esc(c.text)+'”</p>':'')+
-    DC.ui.budget(blocks, 90)+
+    DC.ui.budget(blocks, budgetN)+
     '<div class="hr"></div><p class="label">Now that you know</p><p class="q" style="font-size:18px">Where are you?</p>'+DC.ui.pulse('pulse', c.re, blindP)+
-    '<p class="small mute">The faint mark is where you were blind ('+DC.fmtPulse(blindP)+').</p>'+
+    '<p class="small mute">The faint mark is where you were blind ('+DC.fmtPulse(blindP)+').'+(tk&&c.re==null?' Set it to see Claude’s take.':'')+'</p>'+
+    (tk&&c.re!=null?DC.ui.take(p.take, TAKE_LEAD):'')+
     (c.flagOpen?'<textarea class="field" data-in="flag" placeholder="What’s wrong or missing?">'+esc(c.flag||'')+'</textarea>':'')+
     '<div class="row end"><button class="link" data-act="flag">'+(c.flagOpen?'Your note is kept with the building':'Flag a fact / disagree')+'</button>'+DC.ui.next('Next', c.re!=null, 'reveal')+'</div>'+
     '<p class="drafted">Reading drafted by Claude'+(p.sources&&p.sources.length?'; sources in Study':'')+'.</p></div></div>';

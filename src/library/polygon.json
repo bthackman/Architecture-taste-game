@@ -18,6 +18,7 @@
   "ax": [-1, 0, -2, 0, -2],
   "intent": "A photography gallery on the waterfront, lifted above a glazed ground floor that keeps the harbour edge open, under a sawtooth roof that brings north light into the galleries.",
   "ask": "Does a shiny metal skin suit a gallery for photographs?",
+  "take": "A very good, very quiet building, and I’d rather have it than a louder one. The sawtooth roof is the right answer for photography, and lifting the galleries keeps the waterfront public. The mirrored metal is the one thing I’d question: clever in sun, but it can make the building dissolve when it should hold the edge of the harbour. Worth stealing: lift the box, open the ground floor, and give the city its shore back.",
   "bf": [
     ["light", "The sawtooth roof brings in north light for the photography galleries."],
     ["use", "The glazed ground floor stays open to the public waterfront."]

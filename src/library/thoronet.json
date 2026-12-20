@@ -18,6 +18,7 @@
   "ax": [2, -2, -1, 0, 2],
   "intent": "A Cistercian monastery in the hills of Provence, built to the order’s rule of poverty and austerity: no figurative carving, no stained glass, no colour. Everything rests on the cut and laying of the local stone and on how a few small windows let the light in.",
   "ask": "Is the austerity serene to you, or severe?",
+  "take": "The purest building on the list, and maybe the most useful one for training an eye. The Cistercian rule banned ornament, so stone, proportion and light carry everything; light falling on rough stone is the decoration. I’m a little wary that it’s now loved as a look rather than as a discipline. The poverty was the point. Worth stealing: take things away until what’s left has to be very good, then stop.",
   "bf": [
     ["tectonics", "Precisely cut ashlar with very fine joints, so the walls read as if carved from a single mass."],
     ["light", "Small, deep openings let in raking shafts of sunlight that move across bare stone through the day."],

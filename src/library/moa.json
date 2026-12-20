@@ -18,6 +18,7 @@
   "ax": [1, 0, -1, 1, 0],
   "intent": "A post-and-beam concrete frame that recalls the timber big houses of the Northwest Coast peoples, opening the Great Hall to the sea and mountains behind huge poles.",
   "ask": "How do you feel about concrete standing in for timber?",
+  "take": "Erickson at his best, because the structure says one thing clearly. Concrete posts and beams, scaled up from the timber big houses, step toward a glass wall onto the sea, and the poles stand inside that frame as if it were built for them. It was. Away from the Great Hall the building is more ordinary. Worth stealing: size the frame to the objects it holds, not to the people walking past them.",
   "bf": [
     ["site", "Inside, the Great Hall faces the sea and mountains from the cliffs of Point Grey."]
   ],

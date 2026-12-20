@@ -104,6 +104,11 @@ TAP_JS = r"""() => {
   });
   return bad;
 }"""
+# "My take" (Claude's opinion) anywhere in #app.
+TAKE_JS = r"""() => /My take/.test(document.getElementById('app').innerText) || !!document.querySelector('#app .take')"""
+# Visible reading words on the reveal: the notes list plus the take's lead (labels and closed "more" excluded).
+REVEAL_WORDS_JS = r"""() => { let n = 0; document.querySelectorAll('.sheet > ul.notes, .sheet > .take > p.prose').forEach(u => {
+  const c = u.cloneNode(true); c.querySelectorAll('.label').forEach(x => x.remove()); n += c.innerText.split(/\s+/).filter(Boolean).length }); return n }"""
 FOLD = []
 TAPS = []
 GAL = []   # gallery problems: present where it shouldn't be, missing where it should, or leaking
@@ -247,8 +252,11 @@ def play_read(page, tag, leak_list, reload_at_why=False):
     shot(page, f'{tag}-06-place')
     fold(page, f'{tag} place')
     gal(page, f'{tag} place', None if drawing else True)
+    take_before = page.evaluate(TAKE_JS)
     click_act(page, 'place')
     page.wait_for_selector('h1.display')
+    has_take = page.evaluate("!!DC.readP().take")
+    take_at_reveal = page.evaluate(TAKE_JS)
     shot(page, f'{tag}-07-reveal')
     fold(page, f'{tag} reveal')
     g = page.evaluate(GAL_JS)
@@ -261,6 +269,18 @@ def play_read(page, tag, leak_list, reload_at_why=False):
     check(f'{tag}: reveal shows at most ~90 visible words of reading', words <= 90, f'{words} words')
     check(f'{tag}: re-Pulse starts unset', page.locator('.pulse button.on').count() == 0)
     page.locator('.pulse button').nth(4).click()
+    page.wait_for_timeout(100)
+    take_after = page.evaluate(TAKE_JS)
+    check(f'{tag}: "My take" is not in the DOM before the reveal, nor before the re-Pulse, and is after',
+          not take_before and not take_at_reveal and (take_after or not has_take),
+          f'before {take_before}, at reveal {take_at_reveal}, after re-Pulse {take_after}, has take {has_take}')
+    if take_after:
+        shot(page, f'{tag}-07b-reveal-take')
+        fold(page, f'{tag} reveal with take')
+        w2 = page.evaluate(REVEAL_WORDS_JS)
+        check(f'{tag}: reveal with "My take" still shows at most ~90 visible words', w2 <= 90, f'{w2} words')
+        page.evaluate("document.querySelector('#app .take').scrollIntoView({block: 'center'})")
+        shot(page, f'{tag}-07c-reveal-take-scrolled')
     click_act(page, 'reveal')
 
 

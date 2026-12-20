@@ -18,6 +18,7 @@
   "ax": [1, -1, -1, -1, 1],
   "intent": "Fifty-seven homes for older people around a garden court, built by the almshouse charity United St Saviour’s. Witherford Watson Mann stacked two almshouse types, one facing the street and one facing the rear, and lined the court with oak-framed glazed walkways where residents can sit and meet.",
   "ask": "Does this feel like dignified care to you, or institutional?",
+  "take": "This is what care housing should look like, and almost never does. The move I admire is the corridor: make it wide, glaze it onto a garden, put armchairs in it, and circulation becomes where the social life happens. The street front convinces me less. The oak bays are lovely, but the dark brick above is a bit dutiful, all good manners and no risk. Worth stealing: spend the money where people actually linger, and let the rest be plain.",
   "bf": [
     ["use", "The glazed walkways around the court are wide enough for chairs, so circulation doubles as a place to sit and talk."],
     ["site", "The building rises to five storeys on the busy Southwark Park Road and steps down to two at the back, toward lower terraced houses."],

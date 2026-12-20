@@ -18,6 +18,7 @@
   "ax": [-2, 1, -2, 1, -2],
   "intent": "The US pavilion for Expo 67: a 76-metre geodesic sphere of steel tubes, once clad in acrylic panels that burned away in a 1976 fire.",
   "ask": "Pure structure: enough for you, or does it need more?",
+  "take": "I like the Biosphère better as a skeleton than I would have as a pavilion. With the acrylic gone, it’s pure structure, a drawing of a sphere against the sky, and you can read every tube. What I find weak is everything inside it now: the exhibits tucked into the frame feel like furniture in a cathedral. Worth stealing: a structure clear enough to survive losing its skin. Most buildings would be nothing without theirs, and that’s worth asking of your own work.",
   "bf": [
     ["tectonics", "The sphere is a double-layer geodesic frame, about 76 m across; its acrylic skin burned away in 1976."],
     ["use", "Built as the US pavilion for Expo 67, now an environment museum."]

@@ -18,6 +18,7 @@
   "ax": [2, 2, 1, 1, 1],
   "intent": "A home for the National Music Centre made of nine tall, curving towers, likened by the architects to vessels or instruments, clad in glazed terracotta. A skybridge over 4th Street links it to the restored King Edward Hotel, a historic blues bar.",
   "ask": "Do the vessels read as instruments to you, or as a heavy cluster?",
+  "take": "A beautiful skin on a confusing building. The glazed terracotta is lovely, and carrying it inside makes the rooms feel like the body of an instrument. But nine curved towers make it hard to know where you are, and the metaphor is doing a lot of work. The bridge to the King Eddy, old blues bar joined to new museum, is the best idea here. Worth stealing: one material inside and out, so the building feels like one thing.",
   "bf": [
     ["form", "Nine towers lean and curve against each other; no two faces are the same, so the building has no single front."],
     ["tectonics", "Inside and out, the towers are clad in more than 200,000 glazed terracotta tiles whose sheen shifts with the light."],

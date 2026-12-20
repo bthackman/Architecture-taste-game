@@ -18,6 +18,7 @@
   "ax": [-2, -1, 1, 0, -1],
   "intent": "A single, gently undulating floor and roof, pierced by patios, holding a library and study spaces as one continuous landscape.",
   "ask": "Would you study here? What would you change?",
+  "take": "The idea is wonderful and the experience is a bit tiring. One floor that rises and falls like a landscape, with patios cut through it, sounds like freedom. In practice the slopes make furniture awkward and need inclined lifts, and a library wants flat ground more than it wants hills. I like it best from outside, walking under the curves. Worth stealing: let changes in floor level, not walls, separate one zone from the next.",
   "bf": [
     ["tectonics", "The undulating slabs were cast in place in a precise sequence, a hard engineering feat."],
     ["use", "A library and study spaces as one continuous landscape, with no doors between areas."]

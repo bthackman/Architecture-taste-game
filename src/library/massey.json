@@ -18,6 +18,7 @@
   "ax": [1, 0, -1, -1, 2],
   "intent": "A graduate residential college built around an enclosed quadrangle in the manner of Oxford and Cambridge colleges. Thom designed it down to the furniture and lights, in brick, wood and stone, as a modern building with a medieval sense of enclosure.",
   "ask": "Does the crafted, romantic detail draw you in, or feel like nostalgia?",
+  "take": "One of the warmest institutional buildings in Canada. Thom took the Oxford quad, kept the sense of enclosure, and made it modern with brick piers and his own furniture and lights. The pond and the quad are a truly shared room. My doubt is the pointed finials on the piers, a wink at Gothic that dates it. Worth stealing: stairs off a courtyard instead of corridors, so every door faces the shared space.",
   "bf": [
     ["space", "Rooms are reached from stairs off the quad rather than corridors, so the college works like a small walled town."],
     ["tectonics", "Brick piers in vertical bands, dark-stained wood, and custom furniture and fixtures by Thom."],

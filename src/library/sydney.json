@@ -18,6 +18,7 @@
   "ax": [0, 2, 1, 2, 0],
   "intent": "Sail- or shell-like vaults on a massive stepped podium on Bennelong Point, now a symbol of a whole country.",
   "ask": "Symbol first, building second: is that okay with you?",
+  "take": "The shells are the greatest roof of the twentieth century and the inside is a compromise, and both are true. Utzon’s sails over the podium make Bennelong Point a place. But he left before the interiors, and the halls are not his and not as good. Worth stealing: one geometry, here every shell cut from the same sphere, that makes a wild roof buildable. The idea and the construction become the same thing.",
   "bf": [
     ["tectonics", "Every shell was cut from a single sphere so the ribs could be precast from shared moulds."],
     ["site", "Utzon resigned in 1966; the interiors were finished by others."]

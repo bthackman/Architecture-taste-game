@@ -18,6 +18,7 @@
   "ax": [0, 1, -1, 2, 0],
   "intent": "A national institution that answers Parliament Hill across the river: a glass Great Hall that echoes the Library of Parliament, reached by a long, rising colonnade.",
   "ask": "Is the long approach a pleasure or a delay for you?",
+  "take": "I’m mixed. The long rising colonnade, with Parliament across the river, is one of the best arrivals in Canada, and the glass hall answering the Library of Parliament is good civic manners. But the galleries themselves are conventional, and the glass prows outside feel busy next to the calm of the route. It’s a great approach to a fairly ordinary museum. Worth stealing: make the walk to the art the first exhibit, with the city as the view.",
   "bf": [
     ["site", "The glass Great Hall echoes the Library of Parliament across the river."],
     ["space", "Visitors climb a long sloped glass colonnade to reach the Great Hall."]

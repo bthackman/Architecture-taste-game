@@ -18,6 +18,7 @@
   "ax": [-1, 2, -1, 1, -1],
   "intent": "Instead of demolishing or crowding the college’s existing building, Alsop lifted a new two-storey box about 26 metres into the air on tall, multi-coloured steel legs, leaving the ground and the park behind it open. The box is wrapped in a black-and-white pixel pattern.",
   "ask": "Joyful and generous, or a gimmick that dates?",
+  "take": "Joyful and a little silly, and I mean that as a compliment. Lifting a box on coloured legs instead of tearing down the old building was a smart urban move, and the street underneath keeps its scale. The pixel cladding is fun, but it’s the kind of fun that ages, and I’m not sure the box inside lives up to the legs. Worth stealing: build over rather than instead of. Cities need that more than another demolition.",
   "bf": [
     ["site", "The box hovers over the old building and next to Grange Park; raising it kept the park views and the street open."],
     ["tectonics", "The legs are steel tubes set at angles; the box is a steel truss structure, and a concrete core holds the stairs and lifts."],

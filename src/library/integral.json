@@ -18,6 +18,7 @@
   "ax": [-1, 0, 1, -1, 2],
   "intent": "A house for a mathematician that doubles as a concert hall for 150 people, curving along the edge of a Toronto ravine and wrapped in oak fins and glass.",
   "ask": "Does a house this crafted feel generous or precious to you?",
+  "take": "Beautiful and a little airless. The oak fins and curving glass along the ravine are crafted to a level few Canadian houses reach, and a living room that is also a concert hall is a wonderful brief. But it’s so resolved that I’m not sure where everyday life goes; it feels like an instrument nobody’s allowed to scuff. Worth stealing: wrap curved glass in timber fins, so a big view is filtered rather than framed.",
   "bf": [
     ["site", "The house steps down into a ravine; from inside, the curving glass faces the trees."],
     ["use", "The main room is a performance space for chamber music."]

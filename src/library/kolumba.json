@@ -18,6 +18,7 @@
   "ax": [1, -2, -1, 0, 2],
   "intent": "A museum for the Archdiocese built over the ruins of a Gothic church destroyed in the Second World War, enclosing the ruins in a perforated brick filter.",
   "ask": "How much restraint is too much for you?",
+  "take": "Zumthor’s most moving building, because it doesn’t pretend the past is intact. The perforated brick wall over the ruins lets in dappled light and moving air, so the ruin stays a ruin and the new building simply covers it. The galleries above are calm, perhaps a touch precious. Worth stealing: a wall with gaps in the brick bond, which makes a room that is inside and outside at once. Light and air become the material.",
   "bf": [
     ["site", "The museum is built over the ruins of a Gothic church destroyed in the Second World War."],
     ["light", "Over the ruins, a perforated brick wall filters daylight into a soft haze."]

@@ -18,6 +18,7 @@
   "ax": [1, 2, 1, 2, -1],
   "intent": "A national museum at The Forks, the meeting of the Red and Assiniboine rivers. Predock described it as roots of stone, a wrapping glass cloud and a Tower of Hope, joined by a long route of ramps that climbs from darkness to light.",
   "ask": "Is the journey of ramps moving, or is the form trying too hard?",
+  "take": "The ramps are the building, and almost everything else is noise. Climbing through the dark on glowing alabaster, crossing other ramps in that tall void, is a real spatial experience of moving toward light. The glass cloud and the spire, though, are symbolism you have to be told about, and that faceted skin was costly to build. Worth stealing: if the story is ascent, make the section tell it. The skyline doesn’t need to.",
   "bf": [
     ["space", "Visitors climb through the galleries on long ramps lit from within by back-lit alabaster panels."],
     ["order", "The route rises from dark lower galleries to the glass Tower of Hope at the top, a deliberate narrative from darkness to light."],

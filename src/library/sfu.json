@@ -18,6 +18,7 @@
   "ax": [2, -1, -2, 2, 0],
   "intent": "A whole university conceived as one linked building along the top of Burnaby Mountain, an acropolis organised by covered malls and courtyards rather than separate faculty buildings.",
   "ask": "Serene or bleak to you? What tips it?",
+  "take": "A big idea that works better in sun than in rain. One linked building along a ridge, with covered malls for West Coast weather, is a brilliant plan, and the concrete is beautiful up close. But in grey weather it can feel like a fortress, and later additions have blurred the original clarity. Worth stealing: make the circulation the campus. A covered route that everyone uses every day can be the main public space.",
   "bf": [
     ["site", "The campus is one linked building along the ridge of Burnaby Mountain."],
     ["use", "Long covered routes shelter people from the coastal rain."]

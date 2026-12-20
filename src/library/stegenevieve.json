@@ -18,6 +18,7 @@
   "ax": [1, 0, -1, 1, 0],
   "intent": "A public library on the Place du Panthéon: a long masonry box whose upper reading room is roofed by two parallel barrel vaults on slender cast-iron arches, carried down the middle on a single row of iron columns. Outside, the walls are carved with the names of 810 authors, a facade that is itself a catalogue.",
   "ask": "Does the iron inside a stone box feel honest to you, or uneasy?",
+  "take": "Labrouste deserves more fame than he gets. A heavy masonry box outside; inside, two barrel vaults on slender cast iron, at a time when iron in a civic building was a bold call. The reading room is airy and bright. The exterior is a bit dry, with authors’ names carved across it like a ledger. Worth stealing: let a new, lighter material live inside an old, heavy shell, and let the contrast do the work.",
   "bf": [
     ["tectonics", "Openwork cast-iron arches spring from thin iron columns on stone bases; the iron structure is shown, not hidden, which was radical for a public building."],
     ["light", "Tall arched windows along both long sides light the reading room evenly from above the shelves."],

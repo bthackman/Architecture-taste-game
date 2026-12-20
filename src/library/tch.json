@@ -18,6 +18,7 @@
   "ax": [1, 2, 1, 2, -1],
   "intent": "Won in an international competition: two curved towers of unequal height cradle a saucer-shaped council chamber, with Nathan Phillips Square as the city’s civic room.",
   "ask": "Do you read a symbol in the form? Does that help or hinder it for you?",
+  "take": "The best civic building in Canada, and the square is half of why. Two curved towers holding the council chamber is an image a child can read, and it gave the city a face. Inside, the offices are just offices, and the raised walkway feels cut off from the life of the square. Worth stealing: give the most important room the most distinct shape, and put the biggest public room outside, in front.",
   "bf": [
     ["site", "Won in an international competition in 1958; Nathan Phillips Square became Toronto’s civic room."]
   ],

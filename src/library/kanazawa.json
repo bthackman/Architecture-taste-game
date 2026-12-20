@@ -18,6 +18,7 @@
   "ax": [-2, -2, -2, 0, -2],
   "intent": "A low, round glass drum with no front or back, holding galleries of many sizes and courtyards, open to the city from every side.",
   "ask": "A building with no front: freeing or confusing?",
+  "take": "SANAA at their best, because the lightness serves something. A round glass building with no back makes the museum part of the city, and rooms of different heights give each artist a different box. My hesitation is that the thin white detailing makes everything the same temperature; nothing is warm, nothing is rough. Worth stealing: a building with no front, so every side of the neighbourhood gets its own way in.",
   "bf": [
     ["space", "Galleries of many sizes are scattered inside with courtyards between them."]
   ],

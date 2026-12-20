@@ -18,6 +18,7 @@
   "ax": [0, 1, 1, -1, 1],
   "intent": "A weekend house built over a waterfall: concrete terraces cantilever from a stone core anchored on the rocks of Bear Run.",
   "ask": "Would you live there?",
+  "take": "Fallingwater is a better image than a house. The cantilevers over the stream are unforgettable, and the stone core rising from the rock really does tie it to the site. But the rooms are low and dim, the terraces are bigger than some of the rooms, and those cantilevers famously needed structural repair. Worth stealing: the hearth built on the boulder where the family used to sunbathe, the one place where house and site become a single thing.",
   "bf": [
     ["tectonics", "The cantilevers sagged for decades and were post-tensioned in 2002."],
     ["space", "Inside, low ceilings compress and then release toward the terraces and views."]

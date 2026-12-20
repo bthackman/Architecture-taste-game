@@ -18,6 +18,7 @@
   "ax": [0, 0, -1, 0, 0],
   "intent": "A natural history museum turned inside out: research labs and collections sit behind big windows on the gallery routes, so visitors watch the science happen.",
   "ask": "Do you like buildings that show their workings?",
+  "take": "I like the idea more than the building. Putting labs behind glass on the gallery route is a real programmatic move, and it makes the museum honest about what it does. But the black steel, mesh and raw ducts are Olson Kundig’s house style, and here they feel applied rather than earned. I wanted one moment of real craft, the kind their houses have. Worth stealing: show the work. A window into the back room teaches more than another display case.",
   "bf": [
     ["use", "Labs and collection rooms are visible from the galleries through large windows: the museum shows its work."]
   ],

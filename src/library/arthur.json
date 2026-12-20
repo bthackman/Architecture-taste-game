@@ -18,6 +18,7 @@
   "ax": [1, 0, -1, -1, 0],
   "intent": "A 3,450-square-foot house for David and Jane Arthur on a Regina lot, with a below-grade suite for family or renters. A long concrete ground floor is organised around open courtyards, after Mies van der Rohe’s 1930s court-house studies; above it, two bedroom suites in white stucco each have their own stair and are lit only by triangular windows.",
   "ask": "Austere and calm, or closed to the street?",
+  "take": "I’m torn. The two-layer concrete wall and the triangle windows are genuinely clever: a window made from the gap between two lines of studs, so no curtains are ever needed. But from the street it reads as a bunker on a Regina lot, and I’m not sure a house owes its neighbours that much silence. Inside, the warped plaster ceiling is the best thing here, cheap material with a real spatial payoff. Worth stealing: let one construction trick make the windows, instead of drawing windows on a wall.",
   "bf": [
     ["order", "The main floor is one long rectangle broken by open courts, so every room has a private outdoor room beside it."],
     ["tectonics", "The ground-floor walls are poured in two layers: 8-inch structural concrete inside, a thin self-consolidating concrete skin outside, insulation between."],

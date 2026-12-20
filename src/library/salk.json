@@ -18,6 +18,7 @@
   "ax": [2, -1, -2, 2, 1],
   "intent": "Laboratories for Jonas Salk around a bare travertine plaza split by a thin channel of water that runs to the Pacific horizon.",
   "ask": "Is the empty plaza generous or cold?",
+  "take": "One of the few great outdoor rooms of the century, and great because of what isn’t there. The channel does all the work: one thin line, and the whole court points at the sea. Where I’m less convinced is the study towers, whose angled bays feel fussy against the calm of the plaza, a lot of geometry for a view. Worth stealing: decide what the empty space is for, then defend it from every good idea, including your own.",
   "bf": [
     ["site", "The water channel runs down the middle of the plaza toward the Pacific horizon."],
     ["order", "Lab floors alternate with full-height service floors: served and servant spaces."]

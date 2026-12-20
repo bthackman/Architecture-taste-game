@@ -18,6 +18,7 @@
   "ax": [0, 2, 0, 2, -2],
   "intent": "A residential tower at the south end of downtown on a site squeezed by the Granville Bridge ramps. The tower starts as a narrow triangle to stay clear of the bridge and widens upward into a full rectangle, so it appears to unfold or twist as you move around it.",
   "ask": "Is the twist a real site response, or a signature shape?",
+  "take": "A clever answer to a site problem, dressed as a sculpture. The triangle that widens as it rises recovers floor area above the bridge clearances, which is genuinely smart. But from most angles it’s just a tower; the twist only reads from a few places. The best part is at the bottom, the shops and spaces tucked under the ramps. Worth stealing: let the constraint shape the form, then admit it when it’s a slab.",
   "bf": [
     ["site", "Required setbacks from the Granville Bridge left a triangular footprint; the cantilevering upper floors recover area above the clearance."],
     ["form", "From one side the tower looks like a thin blade; from another it looks like a full slab. The effect depends on where you stand."],

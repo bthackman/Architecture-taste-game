@@ -18,6 +18,7 @@
   "ax": [-1, -2, -2, 0, 1],
   "intent": "Germany’s pavilion for the 1929 Exposition, rebuilt in 1986: free-standing planes of marble, onyx and glass under a thin roof on eight chrome-clad steel columns.",
   "ask": "Does flowing space relax you or leave you unsettled?",
+  "take": "I think it’s the most overrated great building there is, and still worth the fuss. Overrated, because what people visit is a 1986 rebuild that holds nothing but visitors, and it’s easy to love a building that never had to hold anything. Worth the fuss, because the planes really do slip past each other, and that onyx wall makes a room on its own. Worth stealing: one rich material, used once, at the centre, does more than ten materials used everywhere.",
   "bf": [
     ["space", "Inside, walls slide past each other rather than enclosing rooms; you are never in a corner."],
     ["tectonics", "Eight cruciform steel columns clad in chrome carry the roof."]

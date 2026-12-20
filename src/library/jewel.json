@@ -18,6 +18,7 @@
   "ax": [-2, 2, 2, 2, -1],
   "intent": "A glass and steel torus filled with a terraced indoor forest and the world’s tallest indoor waterfall, linking airport terminals.",
   "ask": "Spectacle in architecture: thrilling or tiring for you?",
+  "take": "A great experience and a weak piece of architecture. A waterfall falling through a forest under a glass dome is pure spectacle, and people love it, fairly. But most of the building around it is a mall, and the structure exists to serve a water feature. It’s closer to a theme park than to Habitat. Worth stealing: one unforgettable natural element at the centre makes people stay. Just don’t let the shopping be everything else.",
   "bf": [
     ["use", "It links airport terminals and is a destination in its own right."]
   ],

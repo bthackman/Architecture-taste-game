@@ -18,6 +18,7 @@
   "ax": [1, 0, -1, 1, 0],
   "intent": "Erickson laid the province’s courthouse on its side: three city blocks of terraces, water, planting and stairs, ending in the glass-roofed Law Courts.",
   "ask": "A building as landscape: does it read as one to you?",
+  "take": "Erickson’s most generous work, and underrated because it’s hard to photograph. Laying the courthouse on its side gave the city three blocks of terraces and water, and the stair-ramps were accessible design long before that was a common brief. The lower plaza can feel empty and the concrete reads tired in rain. Worth stealing: a stair and a ramp woven into one element, so everyone takes the same route and nobody is sent around the back.",
   "bf": [
     ["site", "Landscape architect Cornelia Hahn Oberlander designed the planting."],
     ["space", "The sequence ends at the Law Courts’ sloping glass roof."]

@@ -18,6 +18,7 @@
   "ax": [1, 0, -2, -2, 2],
   "intent": "A Finnish-style sauna in the woods: a brick box with a sod roof for the sauna, and a sleeping room above an outdoor shower under an exaggerated pitched roof.",
   "ask": "What makes such a small building feel like architecture?",
+  "take": "I love this one, partly because it’s slightly awkward. The low brick sauna and the tall, over-pitched sleeping room don’t quite agree, and that disagreement is the charm: a tiny building that feels like a farmstead of two pieces. If I’m critical, the roof is pitched as a quote more than as a reason. It knows it’s being Finnish. Worth stealing: split a small program into two honest masses instead of one compromised box.",
   "bf": [
     ["tectonics", "The sauna box has a sod roof; the upper room is a sleeping space above an outdoor shower."],
     ["atmos", "Reviewers compared it to Finnish farmsteads."]

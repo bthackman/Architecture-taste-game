@@ -18,6 +18,7 @@
   "ax": [-2, -2, -2, -1, -1],
   "intent": "A weekend house for Dr Edith Farnsworth beside the Fox River: one room of glass between two white steel-framed planes, lifted above the floodplain on eight columns. A service core holds the kitchen, bathrooms and fireplace; everything else is open to the trees.",
   "ask": "Is a glass room in a meadow paradise or exposure?",
+  "take": "I find this beautiful and a little cruel. The white steel and the lifted floor are as refined as anything built, and the house turns a meadow into the main event. But a glass box on a floodplain, for one person, with nowhere to hide, is a picture of an idea more than a home, and the river keeps making that point. Worth stealing: the floor that floats above the ground, so the landscape passes under the building.",
   "bf": [
     ["tectonics", "The steel columns are welded to the outside faces of the floor and roof beams, so the frame is clamped, not stacked; the welds were ground smooth and the steel painted white."],
     ["site", "The floor is raised about 1.6 m above grade because the river floods; even so, major floods have entered the house."],

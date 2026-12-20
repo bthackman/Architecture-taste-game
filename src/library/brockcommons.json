@@ -18,6 +18,7 @@
   "ax": [0, -2, -2, 0, -1],
   "intent": "An 18-storey student residence that was among the tallest mass-timber buildings in the world when it opened. Cross-laminated timber floors sit on glulam columns around two concrete cores, and the result was designed to look like an ordinary, well-made residence.",
   "ask": "Should a structural first be visible, or is it better that it looks ordinary?",
+  "take": "Hiding the timber was smart and a little sad. Smart, because it got an 18-storey wood building approved and up fast, which matters more than any photo. Sad, because the result is an ordinary slab wearing printed wood grain, which feels like an apology for the very thing that made it new. As architecture I find it forgettable; as a precedent it’s important. Worth stealing: the plain structural logic of flat timber panels on a column grid, with no beams at all.",
   "bf": [
     ["tectonics", "The timber is largely encapsulated in gypsum board for fire safety, so the innovation is mostly hidden from residents."],
     ["order", "A regular grid of glulam columns supports flat CLT floor panels with no beams; the two concrete cores take lateral load."],

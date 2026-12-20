@@ -18,6 +18,7 @@
   "ax": [-1, -2, -2, -2, 1],
   "intent": "A rural subdivision that clusters 64 houses so most of the land stays open prairie: narrow gabled houses no wider than 24 feet, with steep 12/12 roofs drawn from the nearby historic village.",
   "ask": "Is this what you want suburbs to be?",
+  "take": "One of the smartest pieces of planning on the list, and the houses matter less than the rule behind them. Cluster 64 houses, cap the width at 24 feet, use one steep roof, and the prairie stays open. The danger is that rules turn into a theme park of gables, and it brushes up against that. Worth stealing: a simple width limit and roof pitch, written down, can do more for a place than any single beautiful house.",
   "bf": [
     ["order", "Houses are capped at 24 feet wide and use 12/12 roofs drawn from the historic village nearby."],
     ["site", "Landscape architects Shane Coen and Jon Stumpf co-planned the site."]

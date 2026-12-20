@@ -18,6 +18,7 @@
   "ax": [0, 0, -2, 0, -1],
   "intent": "A seven-storey rental building for the developer RNDSQR that wraps a 1905 yellow-brick and heavy-timber warehouse on the edge of the Exchange District. Its S-shaped plan forms a south-facing courtyard, and the new and old buildings are joined only by an open steel bridge stair, leaving public lanes and passages between them.",
   "ask": "Do the spaces between the buildings matter more to you than the buildings?",
+  "take": "The most interesting new housing on this list. The S-plan wraps the old warehouse without touching it, and the lanes between are the real gift. The black metal skin is handsome, but a dark facade in a prairie winter worries me a little; I’d want to see it at dusk in February before I decide. Worth stealing: join new and old with nothing more than an open stair, and give the gap between them to the public.",
   "bf": [
     ["site", "The S-shaped plan wraps the warehouse without touching it, making a south-facing courtyard and a network of public lanes."],
     ["tectonics", "The new building is clad in black brake-formed steel strips, all the same length, overlapping in a checkerboard pattern over exterior insulation."],

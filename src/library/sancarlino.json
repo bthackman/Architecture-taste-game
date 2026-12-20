@@ -18,6 +18,7 @@
   "ax": [1, 2, 1, -1, 1],
   "intent": "A small church and friary for the Spanish Trinitarians on a cramped corner site at the Quattro Fontane crossroads. Borromini generated the plan from interlocking geometric figures, so the walls seem to swell and contract around the visitor, under an oval dome.",
   "ask": "Does the movement of the walls feel alive to you, or restless?",
+  "take": "The best small church in Rome, and it’s mostly the dome. Borromini packs crosses, octagons and hexagons into an oval coffered dome whose coffers shrink toward the lantern, so a tiny room feels enormous. The facade is wonderful but busy, and it’s hard to see properly from the narrow street. Worth stealing: use geometry and shrinking scale to make a cramped room feel bigger. That works in a small house as well as in a church.",
   "bf": [
     ["order", "The plan is built on triangles and circles that resolve into an oval; columns are packed tightly around an undulating wall."],
     ["light", "The oval dome is coffered with crosses, octagons and hexagons that shrink toward the lantern, which makes it look deeper and brighter than it is."],

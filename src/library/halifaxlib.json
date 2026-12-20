@@ -18,6 +18,7 @@
   "ax": [-1, 1, -2, 1, -1],
   "intent": "A downtown library on Spring Garden Road made of five glass volumes stacked and turned on a bias, with the top one cantilevered out toward Citadel Hill. Extensive public forums shaped the design as it developed.",
   "ask": "Do the stacked, shifted boxes feel lively to you, or restless?",
+  "take": "The cantilever is a gimmick and the inside is excellent. The top box pointing at Citadel Hill is a logo, the thing on the postcard. But the atrium with stairs zigzagging across it, where you see people on every level, is genuinely social, and the big room up top is actually used as a living room. That’s rare for a library. Worth stealing: put the circulation on display, so the building advertises its own use from the inside.",
   "bf": [
     ["space", "A skylit central atrium is crossed by zigzagging stairs and bridges, so you see people moving on every level."],
     ["site", "The cantilevered top floor points north to Citadel Hill, with the other end turned toward the harbour."],

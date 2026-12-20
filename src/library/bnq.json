@@ -18,6 +18,7 @@
   "ax": [-1, -1, -1, 0, 1],
   "intent": "A public library wrapped in cast glass panels, with a warm yellow birch inner skin: a protective glass box outside, a wooden reading room inside.",
   "ask": "Does the shift from glass to wood make you want to go in?",
+  "take": "The idea is right and the outside undersells it. Hard green glass outside, yellow birch inside, is a clear story about shelter in a Montréal winter. But on the street the cast-glass bands read a little corporate, and the warmth you’re promised only shows up once you’re through the door. I’d have let more of the birch show from the sidewalk. Worth stealing: the material sequence, cool to warm as you move inward, so arriving feels like coming in from the cold.",
   "bf": [
     ["tectonics", "Inside, the reading areas are lined in yellow birch, so the building warms as you move in."],
     ["use", "Direct link to the metro; it works as a covered public route as much as a library."]

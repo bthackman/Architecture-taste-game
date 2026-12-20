@@ -18,6 +18,7 @@
   "ax": [0, 1, 2, 0, 1],
   "intent": "The redesign of Nepean Point, a limestone bluff above the Ottawa River, for the National Capital Commission. Its Algonquin name means “returning to one’s homeland.” Curving paths wind through meadow to Whispering Point, a saucer-shaped overlook whose sheltered lower gallery is wrapped in laminated yellow-cedar fins.",
   "ask": "Is the sculpted overlook a worthy civic gesture, or too much object for a park?",
+  "take": "I’m mixed on this. The ha-ha is a brilliant small decision: no railing between you and Parliament, just a drop you don’t notice until you need to. The meadow paths feel right. But the cedar-fin overlook is a lot of object for a park whose subject is the view, and I suspect it will photograph better than it shelters. Worth stealing: sink the safety barrier into the ground, so the landscape reads as one uninterrupted surface.",
   "bf": [
     ["site", "The bluff looks across the river to Parliament Hill; the park was rebuilt to open those views from a sunken ha-ha instead of guardrails."],
     ["tectonics", "The overlook’s lower gallery is clad in laminated yellow-cedar fins that flare out to the rim, lit from below at night."],
