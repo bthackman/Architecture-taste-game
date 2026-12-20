@@ -144,6 +144,7 @@ DC.cleanEvent = function(e){
     case 'pair': if(!str(e.a)||!str(e.b)||(e.pick!=null&&typeof e.pick!=='number')) return null; break;
     case 'place': if((e.errYears!=null&&typeof e.errYears!=='number')||(e.decade!=null&&typeof e.decade!=='number')) return null; break;
     case 'look': if(!arr(e.items)) return null; break;
+    case 'feel': if(!arr(e.feels)||(e.feels||[]).some(function(f){return typeof f!=='string'})||!str(e.ctx)||!str(e.view)||!str(e.pid)) return null; break;
   }
   if(e.text!=null&&typeof e.text!=='string') return null;
   return e;

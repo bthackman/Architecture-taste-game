@@ -10,6 +10,12 @@ Updated: 2026-12-20 (America/Edmonton). Read this first if you are picking the w
 - Tests: `python3 tools/test_app.py` (63 checks, headless Chromium), `node tools/test_insights.js`
 - Outputs: index.html + sw.js + manifest (GitHub Pages), dist/daily-crit-phone.html (7.6 MB single file)
 
+## v4.1 (2026-12-20, from Benjamin's first play)
+- Gut check (first sight, quiet look, Still there?, new Feel step "How does this make you feel?") stays on ONE hero photo; from Why on, a swipeable photo strip (precedent-study style). 317 views, every building 4+; subtract.moveViews links moves to photos.
+- "My take": Claude's first-person crit (`take`) shown after he responds.
+- Environment network is now unrestricted (he approved), so photos can come from architects' sites, ArchDaily, Divisare etc. Avoid Wikimedia (rate-limits this container). He doesn't care about citations; a simple credit is enough.
+- Later idea (after testing): push his results to GitHub automatically.
+
 ## Open / next
 1. Benjamin turns on GitHub Pages (Settings > Pages > Deploy from branch: main, / root) and runs the on-device checklist in README.
 2. Not verified here: iOS service worker, Home Screen storage, share-sheet export, layout on a real phone.

@@ -31,6 +31,7 @@ DC.renderStudy = function(app){
     '<h1 class="display">'+esc(p.name)+'</h1><p class="label who">'+esc(p.arch)+' · '+p.year+' · '+esc(p.place)+(p.mv?' · '+esc(p.mv):'')+'</p>'+
     (p.yearNote?'<p class="small mute yearnote">'+esc(p.yearNote)+'</p>':'')+
     DC.ui.gallery(DC.ui.galViews(p, p.hero.vid), {key:'study', blind:false, h:'study', cap:true, lazy:true})+
+    DC.studyFeelHtml(p, st)+
     (p.intent?'<p class="prose">'+esc(p.intent)+'</p>':'')+
     '<ul class="notes prose">'+all.map(function(n){return '<li><span class="label">'+esc(DC.LENS_LONG[n[0]]||n[0])+(n[2]?' · '+n[2]:'')+'</span>'+esc(n[1])+'</li>'}).join('')+
     (p.cv&&p.cv[0]?'<li><span class="label">In conversation with</span>'+esc(p.cv[0])+(p.cv[1]?': '+esc(p.cv[1]):'')+'</li>':'')+'</ul>'+
@@ -42,6 +43,27 @@ DC.renderStudy = function(app){
     (st.flag?'<textarea class="field" data-in="sflag" placeholder="What’s wrong or missing?"></textarea><div class="row end"><span></span><button class="btn ghost" data-act="studyflagsave">Save note</button></div>':'')+
     '</div>';
   DC.ui.galInit(app);
+};
+// Feel in Study: what he felt before (first look, revisits, earlier studies), and a fresh answer now.
+DC.studyFeelHtml = function(p, st){
+  var past = DC.feelsFor(p.id).map(function(e){
+    var where = {read:'first look', drawing:'the drawing', revisit:'Then & now', study:'Study'}[e.ctx] || 'first look';
+    return '<li><span class="label">'+esc(DC.fmtDay(e.day))+' · '+where+'</span> <span class="you">'+esc(DC.feelWords(e))+'</span></li>';
+  }).join('');
+  var body = st.feelSaved
+    ? '<p class="small">Saved: <span class="you">'+esc(st.feelSaved)+'</span>.</p>'
+    : DC.ui.feel({feels:st.feels, text:st.feelText, act:'sfeel', input:'sfeeltext', q:'How does this make you feel?', noNext:true})+
+      '<div class="row end" style="position:static;box-shadow:none"><button class="link" data-act="sfeelnone">Nothing much</button><button class="btn ghost" data-act="sfeelsave"'+((st.feels||[]).length||(st.feelText||'').trim()?'':' disabled')+'>Save</button></div>';
+  return '<div class="sig"><p class="label">Feel</p>'+(past?'<ul class="journal small">'+past+'</ul>':'')+body+'</div>';
+};
+DC.act.sfeel = function(v){var st=DC.T.study;st.feels=DC.feelToggle(st.feels,v);DC.render()};
+DC.act.sfeelnone = function(){var st=DC.T.study;st.feels=[];st.feelText='';DC.act.sfeelsave(true)};
+DC.act.sfeelsave = function(none){
+  var st=DC.T.study, p=DC.lib.byId[st.id], c={feels:none===true?[]:st.feels, feelText:none===true?'':st.feelText, feelNone:none===true};
+  var pay=DC.feelPayload(c, {view:p.hero.vid, pid:p.id}, 'study');
+  DC.log('feel', pay); DC.save(); DC.M = DC.model(DC.store.events, DC.lib);
+  st.feelSaved = DC.feelWords(pay); st.feels=[]; st.feelText='';
+  DC.render();
 };
 DC.act.study = function(v){DC.T.study={id:v, open:{}, ans:{}};DC.render();window.scrollTo(0,0)};
 DC.act.studyback = function(){DC.T.study={};DC.render()};
@@ -101,11 +123,33 @@ DC.renderTaste = function(app){
     '<div class="sig"><p class="label">Your canon · shrunk score, with n</p>'+canonHtml+'<p class="why">Ranked by the score in bold: your mean Pulse pulled toward zero while there are few looks (mean × n ÷ (n + 2)), so one strong reaction doesn’t top the list.</p></div>'+
     signals+
     '<div class="sig"><p class="label">Slow burn</p>'+slow+'</div>'+
+    '<div class="sig"><p class="label">Feelings</p>'+DC.feelingsHtml(m, bars)+'</div>'+
     '<div class="sig"><p class="label">Lenses you name</p>'+lenses+'<p class="why">Words: '+a.chips+' opposites picked, '+a.own+' glossary words in your own writing, '+a.withText+' whys with words.</p></div>'+
     '<div class="sig"><p class="label">What this game has shown you</p>'+exposure+'</div>'+
     DC.observationsHtml()+
     DC.backupLine()+
     '</div>';
+};
+// Feelings: most frequent, and for the top three the Pulse, lenses and buildings that go with them.
+DC.FEEL_NEED = 5;
+DC.feelingsHtml = function(m, bars){
+  var rs = m.feelReads.filter(function(r){return r.feels.length}), n = rs.length;
+  if(n < DC.FEEL_NEED) return '<p class="mute">“How does this make you feel?” answers collect here.</p><p class="why">'+n+' of '+DC.FEEL_NEED+' looks with a feeling so far.</p>';
+  var cnt = {}; rs.forEach(function(r){r.feels.forEach(function(f){cnt[f]=(cnt[f]||0)+1})});
+  var keys = Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]});
+  var top = {}; keys.slice(0,8).forEach(function(k){top[k]=cnt[k]});
+  var rows = keys.slice(0,3).filter(function(k){return cnt[k]>=2}).map(function(f){
+    var with_ = rs.filter(function(r){return r.feels.indexOf(f)>=0});
+    var ps = with_.map(function(r){return r.p}).filter(function(p){return p!=null});
+    var lc = {}; with_.forEach(function(r){r.lenses.forEach(function(l){lc[l]=(lc[l]||0)+1})});
+    var ls = Object.keys(lc).sort(function(a,b){return lc[b]-lc[a]}).slice(0,2).map(function(l){return DC.LENSES[l]});
+    var bs = with_.filter(function(r){return m.revealed[r.pid]}).map(function(r){return DC.lib.byId[r.pid].name}).filter(function(x,i,a){return a.indexOf(x)===i}).slice(0,3);
+    return '<li><span class="nm you">'+esc(f)+'</span> <span class="small mute num">'+with_.length+'× · mean Pulse '+(ps.length?DC.fmtPulse(Math.round(DC.mean(ps)*10)/10):'—')+'</span>'+
+      (ls.length?'<br><span class="small">with '+esc(ls.join(', '))+'</span>':'')+(bs.length?'<br><span class="small mute">'+esc(bs.join(' · '))+'</span>':'')+'</li>';
+  }).join('');
+  var none = m.feelReads.filter(function(r){return r.none}).length;
+  return bars(top)+(rows?'<ul class="journal" style="margin-top:10px">'+rows+'</ul>':'')+
+    '<p class="why">From '+n+' looks where you named a feeling'+(none?' ('+none+' more were “nothing much”)':'')+'. The lenses are the ones you gave in the Why that followed.</p>';
 };
 // The bar to beat for Place it, from the real library: always naming its most common region, and
 // always guessing its single best decade.
@@ -141,16 +185,19 @@ DC.renderNotebook = function(app){
   app.innerHTML = '<div class="pad"><p class="label">Notebook</p><h1 class="display" style="margin-bottom:14px">In your words</h1>'+seg+body+'</div>';
 };
 DC.journalHtml = function(m, lens){
-  var L = DC.lib, items = [];
+  var L = DC.lib, items = [], feltBy = {};
+  // Feelings sit with the why (or the Then & now) of the same look; Study feelings get their own entry.
+  DC.ev('feel').forEach(function(e){if(e.ctx!=='study'){var k=e.day+'|'+(e.pid||L.pidOf[e.view])+'|'+(e.ctx==='revisit'?'r':'w');feltBy[k]=e}});
+  var felt = function(e, kind){var f=feltBy[e.day+'|'+(e.pid||L.pidOf[e.view])+'|'+kind];return f?'<p class="small">Felt <span class="you">'+esc(DC.feelWords(f))+'</span></p>':''};
   var nm = function(e){var pid=e.pid||(e.view&&L.pidOf[e.view]);return pid?DC.ui.pname(pid, m):''};
   DC.store.events.forEach(function(e){ try{
     var head = DC.fmtDay(e.day), body = '', lenses = [];
     if(e.k==='why'){ if(!(e.text||(e.lenses&&e.lenses.length)||e.cantSay)) return; lenses=e.lenses||[];
       var terms=(e.terms||[]).map(function(t){var g=DC.glossary().term[t];return g?g.t.term:null}).filter(Boolean);
-      body = (lenses.length?'<p class="small mute">'+lenses.map(function(l){return DC.LENSES[l]}).join(', ')+(terms.length?' · '+esc(terms.join(', ')):'')+'</p>':'')+(e.text?'<p class="t">“'+esc(e.text)+'”</p>':'')+(e.cantSay?'<p class="small mute">Couldn’t say yet.</p>':'');
+      body = felt(e,'w')+(lenses.length?'<p class="small mute">'+lenses.map(function(l){return DC.LENSES[l]}).join(', ')+(terms.length?' · '+esc(terms.join(', ')):'')+'</p>':'')+(e.text?'<p class="t">“'+esc(e.text)+'”</p>':'')+(e.cantSay?'<p class="small mute">Couldn’t say yet.</p>':'');
       var r=m.byPid[e.pid||L.pidOf[e.view]]; head += ' · '+esc(nm(e))+(r&&r.blind?' · '+DC.fmtPulse(r.blind.p)+(r.reveal?' → '+DC.fmtPulse(r.reveal.p):''):''); }
     else if(e.k==='essence'&&e.text){ head+=' · six words · '+esc(nm(e)); body='<p class="t">'+esc(e.text)+'</p>'; }
-    else if(e.k==='revisit'){ head+=' · then & now · '+esc(nm(e)); body='<p class="small mute">'+esc(DC.CHANGE_WORDS[e.change]||e.change||'')+'</p>'+(e.text?'<p class="t">'+esc(e.text)+'</p>':''); }
+    else if(e.k==='revisit'){ head+=' · then & now · '+esc(nm(e)); body=felt(e,'r')+'<p class="small mute">'+esc(DC.CHANGE_WORDS[e.change]||e.change||'')+'</p>'+(e.text?'<p class="t">'+esc(e.text)+'</p>':''); }
     else if(e.k==='subtract'&&(e.text||e.move)){ head+=' · subtract · '+esc(nm(e)); body='<p class="t">'+esc(e.move||e.text)+'</p>'; }
     else if(e.k==='steal'&&e.text){ head+=' · steal · '+esc(nm(e)); body='<p class="t">'+esc(e.text)+'</p>'; }
     else if(e.k==='correct'){ head+=' · your correction · '+esc(e.pid?DC.ui.pname(e.pid,m):''); body='<p class="t">'+esc(e.text)+'</p>'; }
@@ -158,6 +205,7 @@ DC.journalHtml = function(m, lens){
       var w=e.win?(L.pidOf[e.win]||e.win):null, lo=e.win?(e.win===e.a?e.b:e.a):null;
       head+=' · pair'+(w?' · '+esc(DC.ui.pname(w,m))+' over '+esc(DC.ui.pname(L.pidOf[lo]||lo,m)):'');
       body=(e.lens?'<p class="small mute">tipped by '+DC.LENSES[e.lens]+'</p>':'')+(e.text?'<p class="t">“'+esc(e.text)+'”</p>':''); }
+    else if(e.k==='feel'&&e.ctx==='study'){ head+=' · felt, in Study · '+esc(nm(e)); body='<p class="t you">'+esc(DC.feelWords(e))+'</p>'; }
     else if(e.k==='statement'){ head+=' · statement'; body='<p class="t" style="white-space:pre-line">'+esc(e.text)+'</p>'; }
     else if(e.k==='study'&&e.answer){ head+=' · '+(e.mode==='drawing'?'drawing read':'study')+' · '+esc(e.pid?DC.ui.pname(e.pid,m):nm(e)); body='<p class="t">'+esc(e.answer)+'</p>'; }
     else return;

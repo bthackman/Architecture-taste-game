@@ -32,6 +32,23 @@ DC.ui.chips = function(act, items, sel, o){
     return '<button type="button" class="chip'+(o.sm?' sm':'')+(on?' on':'')+'" data-act="'+act+'" data-v="'+esc(k)+'" aria-pressed="'+on+'">'+esc(it[1])+'</button>';
   }).join('')+'</div>';
 };
+// "How does this make you feel?": up to three feeling chips (a 4 x 4 grid, one loose group per row),
+// an optional line in his own words, and "Nothing much", which answers and moves on in one tap.
+// o: {feels:[], text, act ('feel'), input ('feeltext'), none ('feelnone'), next ('feelnext'),
+//     nextLabel, label, q, lead (html above the chips), noNext}
+DC.ui.feel = function(o){
+  var sel = o.feels||[], can = !!(sel.length || (o.text||'').trim());
+  return (o.label?'<p class="label">'+esc(o.label)+'</p>':'')+'<p class="q">'+esc(o.q||'How does this make you feel?')+'</p>'+(o.lead||'')+
+    DC.ui.chips(o.act||'feel', DC.FEELS.map(function(f){return [f[0], f[0]]}), sel, {sm:true, grid:true, label:'Feelings, up to three'})+
+    '<input class="field" style="margin-top:8px" data-in="'+(o.input||'feeltext')+'" enterkeyhint="done" autocomplete="off" placeholder="In your words… (optional)" value="'+esc(o.text||'')+'">'+
+    (o.noNext ? '' : '<div class="row end"><button class="link" data-act="'+(o.none||'feelnone')+'">Nothing much</button>'+DC.ui.next(o.nextLabel||'Next', can, o.next||'feelnext')+'</div>');
+};
+// Toggle a feeling in a list, at most DC.FEEL_MAX (a fourth replaces the oldest).
+DC.feelToggle = function(list, v){
+  list = (list||[]).slice(); var i = list.indexOf(v);
+  if(i>=0) list.splice(i,1); else { if(list.length>=DC.FEEL_MAX) list.shift(); list.push(v); }
+  return list;
+};
 // The image area of a step. o.fit: px the sheet below needs, so the image shrinks to leave the
 // controls on screen; o.short / o.cls2 ('shorter', 'pressable'): fixed caps; o.attrs: extra attributes.
 DC.ui.stage = function(inner, o){

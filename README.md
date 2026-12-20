@@ -1,6 +1,6 @@
 # Daily crit: architecture taste game (v4)
 
-A personal, phone-first daily game for finding and putting words to your own architectural taste. Each day (about three minutes) shows one real building **blind**. You say where you are on it at first sight, look quietly, say whether that held, say why through eight lenses, do one short "twist", guess when and where it was built (the only scored question), and then the building is revealed. A hidden repeat, an announced "Then & now" revisit and one blind pair follow when due, and the day ends with one observation about your own data.
+A personal, phone-first daily game for finding and putting words to your own architectural taste. Each day (about three minutes) shows one real building **blind**. You say where you are on it at first sight, look quietly, say whether that held, say how it makes you feel, say why through eight lenses, do one short "twist", guess when and where it was built (the only scored question), and then the building is revealed. A hidden repeat, an announced "Then & now" revisit and one blind pair follow when due, and the day ends with one observation about your own data.
 
 There are no grades on preference. Progress shows as descriptions of your own answers against your past self, each with a chance baseline.
 
@@ -13,7 +13,7 @@ Readings are drafted by Claude; flag anything wrong in the game. Photos are cred
 - **Desktop:** open `index.html` from a static server (`python3 -m http.server`) or from Pages. Keys: `1`–`7` Pulse, `K` "I know this", `Enter` next, `Space` ends the quiet look; in pairs `1`–`5`, `A`, `B`, `T` (toss-up).
 - **Backups:** Settings → Export backup (share sheet, download or clipboard). Import merges by event id, so you can combine devices; importing the same file twice adds nothing. A v2/v3 data dump also imports.
 
-Photos: first sight, the quiet look and "Still there?" use one photo, so the gut check stays a gut check. From the Why step on (and in Study), a strip of all the building's views appears: swipe it, or tap a photo for full screen (pinch or double-tap to zoom, swipe between views, Escape or ✕ to close). Before the reveal it shows no captions or credits. At the reveal the notes follow the view on screen. A Saturday drawing stays on the drawing until the reveal.
+Photos: first sight, the quiet look, "Still there?" and Feel use one photo, so the gut check stays a gut check. From the Why step on (and in Study), a strip of all the building's views appears: swipe it, or tap a photo for full screen (pinch or double-tap to zoom, swipe between views, Escape or ✕ to close). Before the reveal it shows no captions or credits. At the reveal the notes follow the view on screen. A Saturday drawing stays on the drawing until the reveal.
 
 Weekly shape: Saturday is a drawing (a blind plan or section with a free question) when the library has one; Sunday adds a look back at three of the week's whys. Hidden repeats come at about 7 and 60 days (the 60-day one uses a different photo when there is one), and Then & now at about 21 days (or 7 after "I can't say yet"). The day rolls over at 04:00.
 
@@ -30,7 +30,7 @@ python3 build.py --skip-invalid  # leaves invalid files out, still lists them, e
 The build:
 
 1. Validates every `src/library/*.json` (files starting with `_`, such as `_pending/`, are ignored).
-2. Processes each view's original `raw/<vid>.jpg` (or `.jpeg`, `.png`, `.webp`) into `img/<content-hash>.jpg` (1400 px, q80), applying any `blur` boxes. `img/manifest.json` maps view ids to hashed files. A hashed name means long-press "Save image" doesn't leak the building's name, and a changed photo gets a new name, so caches never go stale. Images are only re-processed when the original or its blur boxes change. `raw/` is git-ignored, so on a fresh clone the build reuses the processed files.
+2. Processes each view's original `raw/<vid>.jpg` (or `.jpeg`, `.png`, `.webp`) into `img/<content-hash>.jpg` (1400 px, q80), applying any `blur` boxes. `img/manifest.json` maps view ids to hashed files. A hashed name means long-press "Save image" doesn't leak the building's name, and a changed photo gets a new name, so caches never go stale. Images are only re-processed when the original or its blur boxes change. `raw/` originals are committed, so a fresh clone can rebuild every image.
 3. Writes `index.html`, `sw.js`, `manifest.webmanifest` and icons for Pages, and `dist/daily-crit-phone.html` (inlined: main photos at 900 px q62, plus up to 3 alternates per building at 720 px q55, chosen moveViews first, then interior, exterior and detail, drawings, model, context). If the file would pass 14 MB, alternates are dropped in this order until it fits: context, model, extra exteriors, drawings, details, interiors, keeping one photo per building that the sort and pairs can use. The report prints the size and what was left out.
 4. Regenerates `CREDITS.md` and prints a report (counts, Canadian and Prairie share, views by type, drawings, eras, regions, fame, drops, file sizes).
 
@@ -125,7 +125,8 @@ An append-only list of `{id, t, day, k, …}` events, as in spec §7.1, with the
   - `reveal {pid, view}`;
   - `twist {twist, skipped}`;
   - `imagine {view, sound, temp, touch}`;
-  - `statement {text}`.
+  - `statement {text}`;
+  - `feel {view, pid, feels[], text, none?, ctx}`: "How does this make you feel?", up to 3 of the 16 words in `DC.FEELS` plus optional own words; `none` for "Nothing much". `ctx` is `read` (after "Still there?"), `drawing`, `revisit` (Then & now) or `study`. Why quotes it back; the reveal, Then & now, Study, the Notebook and the Taste tab's Feelings readout (from 5 looks) show it, and the `f-*` insights use it.
 - `pair` has `pick` (−2..2, negative = A, 0 = toss-up), `win` (view id or null), `margin` (0–2), and `lens` ("what tipped it").
 - `day` has `insight` and `insightText`.
 
@@ -136,8 +137,8 @@ The session lives in `localStorage["dailycrit.v4.session"]`.
 The close card shows one observation a day, never repeating a template within 7 days. Templates come from two places:
 
 - **`src/app/insights_base.js`** (built in). These get `ctx = {day, m, today, events, L, fmt, lensName, name, revealed, topLens, topAxis}`, where:
-  - `m` is the model from `model.js` (pulses, canon, axes, placement, consistency, independence, blindness, slow, exposure, articulation, n);
-  - `today` holds today's `blind`, `still`, `reveal`, `latency`, `known`, `flash` and `ids`.
+  - `m` is the model from `model.js` (pulses, canon, axes, placement, consistency, independence, blindness, slow, exposure, articulation, feels, feelCount, feelReads (each feel joined to that look's settled Pulse and Why lenses), n);
+  - `today` holds today's `blind`, `still`, `reveal`, `latency`, `known`, `flash`, `feel` and `ids`.
 - **`src/insights.js`** (optional). It is used through its own `buildInsightCtx`. The engine passes it the log translated to its conventions: first-sight is `ctx:"first"` with `ms` and `knew`, and the settled Pulse is `ctx:"blind"`.
 
 Each template is `{id, guard(ctx), text(ctx), refs(ctx) or why(ctx)}`, and `refs`/`why` return event ids for "Why does the app think this?".

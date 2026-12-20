@@ -54,11 +54,86 @@ DC.BASE_INSIGHTS = [
     guard:function(c){return c.m.exposure.n>=10},
     text:function(c){var e=c.m.exposure;return 'So far the game has shown you '+e.n+' buildings, '+e.ca+' of them Canadian. What you see often, you tend to like more; the exposure map on the Taste tab keeps the game honest about that.'},
     refs:function(c){return []}},
+  // ---- feelings ("How does this make you feel?"), joined to the settled Pulse of the same look
+  {id:'f-high', weight:2,
+    guard:function(c){var x=DC.feelSplit(c.m, function(p){return p>=2});return x&&x.n>=8&&x.k>=3&&x.top&&x.top.inK>=2&&x.top.inK/x.k>x.top.all/x.n+0.15},
+    text:function(c){var x=DC.feelSplit(c.m, function(p){return p>=2}), t=x.top;
+      return 'Your strongest lean-ins (+2 or more, '+x.k+' looks) came with '+t.f+' more than anything else: '+t.inK+' of '+x.k+'. Across all '+x.n+' looks you named '+t.f+' '+t.all+' times, so if it were spread evenly you’d expect about '+DC.round1(t.all*x.k/x.n)+' here. '+DC.cap(t.f)+' seems to travel with what you like most.'},
+    refs:function(c){return DC.feelSplit(c.m, function(p){return p>=2}).ids}},
+  {id:'f-low', weight:2,
+    guard:function(c){var x=DC.feelSplit(c.m, function(p){return p<=-1});return x&&x.n>=8&&x.k>=3&&x.top&&x.top.inK>=2&&x.top.inK/x.k>x.top.all/x.n+0.15},
+    text:function(c){var x=DC.feelSplit(c.m, function(p){return p<=-1}), t=x.top;
+      return 'When you lean back, the feeling you name most is '+t.f+' ('+t.inK+' of '+x.k+' looks). Evenly spread, it would be about '+DC.round1(t.all*x.k/x.n)+'. Worth asking what, in a building, makes '+t.f+' for you.'},
+    refs:function(c){return DC.feelSplit(c.m, function(p){return p<=-1}).ids}},
+  {id:'f-lens',
+    guard:function(c){return !!DC.feelLens(c.m)},
+    text:function(c){var x=DC.feelLens(c.m);
+      return 'When you feel '+x.f+', the lens you reach for next is usually '+DC.LENSES[x.l].toLowerCase()+' ('+x.k+' of '+x.n+' times). Across all your whys it’s '+x.all+' of '+x.whys+'. The feeling and the reason seem to go together.'},
+    refs:function(c){return DC.feelLens(c.m).ids}},
+  {id:'f-mixed',
+    guard:function(c){var rs=DC.feelMixed(c.m);return c.m.feelReads.length>=6&&rs.length>=2},
+    text:function(c){var rs=DC.feelMixed(c.m), names=rs.filter(function(r){return c.m.revealed[r.pid]}).map(function(r){return c.name(r.pid)}).filter(function(x,i,a){return a.indexOf(x)===i}).slice(0,3);
+      var fs=[]; rs.forEach(function(r){r.feels.forEach(function(f){if(DC.FEEL_V[f]<0&&fs.indexOf(f)<0)fs.push(f)})});
+      return 'On '+rs.length+' looks you leaned in while naming '+DC.andList(fs.slice(0,3))+(names.length?' ('+names.join(', ')+')':'')+'. Liking something that also unsettles you is a real reaction, not a contradiction; those buildings are often the ones worth a second visit.'},
+    refs:function(c){return DC.feelMixed(c.m).map(function(r){return r.e.id})}},
+  {id:'f-again', early:true, weight:2,
+    guard:function(c){var x=DC.feelAgain(c);return !!x},
+    text:function(c){var x=DC.feelAgain(c);
+      return 'You felt '+x.f+' again today. That’s '+x.n+' looks now, with a mean settled Pulse of '+c.fmt(x.mean)+'. Over time the Taste tab shows which lenses and buildings go with it.'},
+    refs:function(c){return DC.feelAgain(c).ids}},
   {id:'b-fallback', fallback:true,
     guard:function(){return true},
     text:function(c){return 'Day '+c.m.n.days+' of looking. Patterns need a week or two of data; until then, each day’s read is the point.'},
     refs:function(){return []}}
 ];
+
+// Feeling helpers for the templates above (pure functions of the model).
+DC.round1 = function(x){return String(Math.round(x*10)/10).replace(/\.0$/,'')};
+DC.cap = function(t){return t ? t.charAt(0).toUpperCase()+t.slice(1) : t};
+// Looks with a feeling and a Pulse, and the subset whose Pulse passes `inSet`; the feeling most
+// over-represented in that subset (by count, ties to the larger lift).
+DC.feelSplit = function(m, inSet){
+  var rs = m.feelReads.filter(function(r){return r.feels.length && r.p!=null}), k = rs.filter(function(r){return inSet(r.p)});
+  var all = {}, sub = {};
+  rs.forEach(function(r){r.feels.forEach(function(f){all[f]=(all[f]||0)+1})});
+  k.forEach(function(r){r.feels.forEach(function(f){sub[f]=(sub[f]||0)+1})});
+  var top = Object.keys(sub).sort(function(a,b){return sub[b]-sub[a] || (sub[b]/all[b])-(sub[a]/all[a])})[0];
+  return {n:rs.length, k:k.length, top:top?{f:top, inK:sub[top], all:all[top]}:null,
+    ids:k.filter(function(r){return top&&r.feels.indexOf(top)>=0}).map(function(r){return r.e.id})};
+};
+// A feeling named at least 4 times whose following Why names one lens at least half the time, and
+// clearly more often than that lens comes up overall.
+DC.feelLens = function(m){
+  var rs = m.feelReads.filter(function(r){return r.feels.length && r.lenses.length});
+  var whys = m.whys.filter(function(w){return (w.lenses||[]).length}).length, best = null;
+  if(rs.length < 6 || !whys) return null;
+  DC.FEELS.forEach(function(F){
+    var f = F[0], w = rs.filter(function(r){return r.feels.indexOf(f)>=0}); if(w.length<4) return;
+    var lc = {}; w.forEach(function(r){r.lenses.forEach(function(l){lc[l]=(lc[l]||0)+1})});
+    Object.keys(lc).forEach(function(l){
+      var inAll = m.whys.filter(function(x){return (x.lenses||[]).indexOf(l)>=0}).length, share = lc[l]/w.length, base = inAll/whys;
+      if(share>=0.5 && share>base+0.2 && (!best || share-base>best.lift))
+        best = {f:f, l:l, k:lc[l], n:w.length, all:inAll, whys:whys, lift:share-base,
+          ids:w.filter(function(r){return r.lenses.indexOf(l)>=0}).map(function(r){return r.e.id})};
+    });
+  });
+  return best;
+};
+// Looks where he leaned in (+1 or more) while naming an uneasy feeling.
+DC.feelMixed = function(m){
+  return m.feelReads.filter(function(r){return r.p!=null && r.p>=1 && r.feels.some(function(f){return DC.FEEL_V[f]<0})});
+};
+// Today's feeling, when it has come up at least 3 times in all.
+DC.feelAgain = function(c){
+  var t = c.today && c.today.feel; if(!t || !(t.feels||[]).length) return null;
+  var best = null;
+  t.feels.forEach(function(f){
+    var w = c.m.feelReads.filter(function(r){return r.feels.indexOf(f)>=0}); if(w.length<3) return;
+    var ps = w.map(function(r){return r.p}).filter(function(p){return p!=null});
+    if(!best || w.length>best.n) best = {f:f, n:w.length, mean:Math.round(DC.mean(ps)*10)/10, ids:w.map(function(r){return r.e.id})};
+  });
+  return best;
+};
 
 // Build the context passed to every insight template.
 DC.insightCtx = function(day, m, today){

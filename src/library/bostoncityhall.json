@@ -15,29 +15,272 @@
   "mv": "Brutalism",
   "fame": 2,
   "divisive": true,
-  "ax": [2, 1, -2, 2, 0],
+  "ax": [
+    2,
+    1,
+    -2,
+    2,
+    0
+  ],
   "intent": "A competition-winning city hall on a vast brick plaza: a concrete building that expresses its parts, with public departments at the base, the mayor’s office and council chamber projecting in the middle, and a repeated band of office windows crowning the top.",
   "ask": "Do you see civic honesty here, or hostility?",
   "take": "I’ve come around on this one, slowly. It’s heavy, it’s hard to love on a grey day, and the brick plaza is far too big and too empty. But it does something most civic buildings won’t: it tells you what’s inside from the outside. The council chamber and the mayor’s rooms get their own shapes, and the routine offices get the repeating top. Worth stealing: let the important rooms show on the facade, even when the result isn’t pretty.",
   "bf": [
-    ["order", "An inverted ziggurat: upper floors step outward over the lower ones, so the building gets larger as it rises."],
-    ["site", "City Hall Plaza was meant as a civic square, but its scale and exposure have made it hard to occupy outside events."],
-    ["tectonics", "Cast-in-place and precast concrete, with brick paving that flows from the plaza into the lower hall."],
-    ["use", "Public-facing departments sit low and open to the plaza; the most symbolic rooms are expressed as projecting volumes."]
+    [
+      "order",
+      "An inverted ziggurat: upper floors step outward over the lower ones, so the building gets larger as it rises."
+    ],
+    [
+      "site",
+      "City Hall Plaza was meant as a civic square, but its scale and exposure have made it hard to occupy outside events."
+    ],
+    [
+      "tectonics",
+      "Cast-in-place and precast concrete, with brick paving that flows from the plaza into the lower hall."
+    ],
+    [
+      "use",
+      "Public-facing departments sit low and open to the plaza; the most symbolic rooms are expressed as projecting volumes."
+    ]
   ],
   "moment": "Built during Boston’s urban renewal programme, which cleared Scollay Square, when Brutalism promised a frank, democratic monumentality. It was designated a Boston landmark in 2025.",
   "idea": "Government made legible: the building’s outline shows what happens inside.",
-  "cv": ["Toronto City Hall", "a contemporary civic competition winner that chose a sculptural, curved image over Boston’s stepped, gridded mass"],
-  "reception": {"open": "acclaimed by critics", "now": "divided; renovated and defended", "note": "Ranked among the greatest American buildings in a 1976 AIA poll, yet regularly named on public lists of ugliest buildings.", "src": "https://en.wikipedia.org/wiki/Boston_City_Hall"},
-  "subtract": {"moves": ["The inverted ziggurat", "The vast brick plaza", "The projecting ceremonial rooms", "The repeated window band"], "moveViews": ["bostoncityhall", "bostoncityhall_3", "bostoncityhall_3", "bostoncityhall"]},
+  "cv": [
+    "Toronto City Hall",
+    "a contemporary civic competition winner that chose a sculptural, curved image over Boston’s stepped, gridded mass"
+  ],
+  "reception": {
+    "open": "acclaimed by critics",
+    "now": "divided; renovated and defended",
+    "note": "Ranked among the greatest American buildings in a 1976 AIA poll, yet regularly named on public lists of ugliest buildings.",
+    "src": "https://en.wikipedia.org/wiki/Boston_City_Hall"
+  },
+  "subtract": {
+    "moves": [
+      "The inverted ziggurat",
+      "The vast brick plaza",
+      "The projecting ceremonial rooms",
+      "The repeated window band"
+    ],
+    "moveViews": [
+      "bostoncityhall",
+      "bostoncityhall_3",
+      "bostoncityhall_4",
+      "bostoncityhall"
+    ]
+  },
   "sources": [
-    {"label": "Wikipedia: Boston City Hall", "url": "https://en.wikipedia.org/wiki/Boston_City_Hall", "kind": "reference"}
+    {
+      "label": "Wikipedia: Boston City Hall",
+      "url": "https://en.wikipedia.org/wiki/Boston_City_Hall",
+      "kind": "reference"
+    }
   ],
   "drafted": "claude",
   "drop": null,
   "views": [
-    {"vid": "bostoncityhall", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Boston City Hall from the plaza", "alt_blind": "A massive concrete building with stepped, repeating window bays on its upper floors, overhanging a recessed brick and concrete base, across a wide paved plaza with flagpoles.", "credit": {"author": "Crisco 1492, Wikimedia Commons (via Architectural Record)", "lic": "Wikimedia Commons licence (see source); personal study use", "page": "https://www.architecturalrecord.com/articles/17330-boston-city-hall-designated-as-historic-landmark"}, "ph": [["order", "The top floors are a dense, repeated rhythm of concrete fins and windows; the lower floors break into larger, irregular blocks."], ["form", "The building grows wider as it rises: upper floors overhang the base like an upside-down ziggurat."], ["site", "A broad, open paved plaza with almost no shade stretches out in front."], ["tectonics", "Board-marked and precast concrete above, red brick at the base and in the plaza."]]},
-    {"vid": "bostoncityhall_2", "type": "interior", "hero": false, "photoQ": 3, "alt": "Boston City Hall: The City Council Chamber after its renovation", "alt_blind": "A council chamber under a deep coffered concrete ceiling, with curved wooden desks and tiered public seating on both sides.", "credit": {"author": "Raj Das (via Architectural Record)", "lic": "© Raj Das; personal study use", "page": "https://www.architecturalrecord.com/articles/13859-more-changes-ahead-for-boston-city-hall"}, "caption": "The council chamber, one of the projecting ceremonial rooms", "ph": [["tectonics", "A deep grid of concrete beams forms the ceiling; the walls are raw board-formed concrete."], ["use", "Desks face a central dais, with tiered public seats rising on both sides."], ["atmos", "Warm wood and blue curtains soften the concrete without hiding it."]]},
-    {"vid": "bostoncityhall_3", "type": "exterior", "hero": false, "photoQ": 2, "alt": "Boston City Hall: Main front across the brick plaza", "alt_blind": "A concrete civic building seen head-on across a vast sloping brick plaza, its upper floors a dense band of concrete fins over larger blocks and open undercroft.", "credit": {"author": "Alexius Horatius (via Architectural Record)", "lic": "© Alexius Horatius; personal study use", "page": "https://www.architecturalrecord.com/articles/13859-more-changes-ahead-for-boston-city-hall"}, "caption": "The front across the brick plaza", "ph": [["site", "The brick plaza runs right up to and under the building, with low brick walls and steps."], ["order", "Three tiers read clearly: a fine band of fins on top, big projecting blocks in the middle, open columns at the base."], ["form", "The building is deep and dark at ground level, as if the plaza flows underneath it."]], "blur": [[0.53, 0.3, 0.68, 0.42]]}
+    {
+      "vid": "bostoncityhall",
+      "type": "exterior",
+      "hero": true,
+      "photoQ": 3,
+      "alt": "Boston City Hall from the plaza",
+      "alt_blind": "A massive concrete building with stepped, repeating window bays on its upper floors, overhanging a recessed brick and concrete base, across a wide paved plaza with flagpoles.",
+      "credit": {
+        "author": "Crisco 1492, Wikimedia Commons (via Architectural Record)",
+        "lic": "Wikimedia Commons licence (see source); personal study use",
+        "page": "https://www.architecturalrecord.com/articles/17330-boston-city-hall-designated-as-historic-landmark"
+      },
+      "ph": [
+        [
+          "order",
+          "The top floors are a dense, repeated rhythm of concrete fins and windows; the lower floors break into larger, irregular blocks."
+        ],
+        [
+          "form",
+          "The building grows wider as it rises: upper floors overhang the base like an upside-down ziggurat."
+        ],
+        [
+          "site",
+          "A broad, open paved plaza with almost no shade stretches out in front."
+        ],
+        [
+          "tectonics",
+          "Board-marked and precast concrete above, red brick at the base and in the plaza."
+        ]
+      ],
+      "blur": [
+        [
+          0.52,
+          0.4,
+          0.63,
+          0.46
+        ]
+      ]
+    },
+    {
+      "vid": "bostoncityhall_2",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Boston City Hall: The City Council Chamber after its renovation",
+      "alt_blind": "A council chamber under a deep coffered concrete ceiling, with curved wooden desks and tiered public seating on both sides.",
+      "credit": {
+        "author": "Raj Das (via Architectural Record)",
+        "lic": "© Raj Das; personal study use",
+        "page": "https://www.architecturalrecord.com/articles/13859-more-changes-ahead-for-boston-city-hall"
+      },
+      "caption": "The council chamber, one of the projecting ceremonial rooms",
+      "ph": [
+        [
+          "tectonics",
+          "A deep grid of concrete beams forms the ceiling; the walls are raw board-formed concrete."
+        ],
+        [
+          "use",
+          "Desks face a central dais, with tiered public seats rising on both sides."
+        ],
+        [
+          "atmos",
+          "Warm wood and blue curtains soften the concrete without hiding it."
+        ]
+      ]
+    },
+    {
+      "vid": "bostoncityhall_3",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 2,
+      "alt": "Boston City Hall: Main front across the brick plaza",
+      "alt_blind": "A concrete civic building seen head-on across a vast sloping brick plaza, its upper floors a dense band of concrete fins over larger blocks and open undercroft.",
+      "credit": {
+        "author": "Alexius Horatius (via Architectural Record)",
+        "lic": "© Alexius Horatius; personal study use",
+        "page": "https://www.architecturalrecord.com/articles/13859-more-changes-ahead-for-boston-city-hall"
+      },
+      "caption": "The front across the brick plaza",
+      "ph": [
+        [
+          "site",
+          "The brick plaza runs right up to and under the building, with low brick walls and steps."
+        ],
+        [
+          "order",
+          "Three tiers read clearly: a fine band of fins on top, big projecting blocks in the middle, open columns at the base."
+        ],
+        [
+          "form",
+          "The building is deep and dark at ground level, as if the plaza flows underneath it."
+        ]
+      ],
+      "blur": [
+        [
+          0.53,
+          0.3,
+          0.68,
+          0.42
+        ]
+      ]
+    },
+    {
+      "vid": "bostoncityhall_4",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 2,
+      "alt": "Boston City Hall: Projecting rooms over the street corner",
+      "alt_blind": "Black-and-white view of a massive concrete building: big blocky volumes jut out of the facade above deep piers, over a sidewalk with trees and a stair rising beside it.",
+      "credit": {
+        "author": "ArchDaily",
+        "lic": "personal study",
+        "page": "https://www.archdaily.com/117442/ad-classics-boston-city-hall-kallmann-mckinnell-knowles"
+      },
+      "caption": "Projecting rooms over the street corner",
+      "ph": [
+        [
+          "form",
+          "The important rooms push out of the facade as separate concrete blocks."
+        ],
+        [
+          "tectonics",
+          "Heavy precast fins and cast concrete piers show the weight of the building."
+        ]
+      ]
+    },
+    {
+      "vid": "bostoncityhall_5",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 2,
+      "alt": "Boston City Hall: The lobby stairs",
+      "alt_blind": "Black-and-white interior: a broad brick-paved stair climbs through a tall concrete lobby with a coffered ceiling and tall windows.",
+      "credit": {
+        "author": "ArchDaily",
+        "lic": "personal study",
+        "page": "https://www.archdaily.com/117442/ad-classics-boston-city-hall-kallmann-mckinnell-knowles"
+      },
+      "caption": "The lobby stairs",
+      "ph": [
+        [
+          "site",
+          "The brick of the plaza continues inside, so the lobby is part of the public ground."
+        ],
+        [
+          "tectonics",
+          "Exposed concrete beams and coffers overhead."
+        ]
+      ]
+    },
+    {
+      "vid": "bostoncityhall_6",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 2,
+      "alt": "Boston City Hall: The inner courtyard",
+      "alt_blind": "Black-and-white view down into an inner courtyard ringed by concrete office floors, with a square sunken brick planter in the middle.",
+      "credit": {
+        "author": "ArchDaily",
+        "lic": "personal study",
+        "page": "https://www.archdaily.com/117442/ad-classics-boston-city-hall-kallmann-mckinnell-knowles"
+      },
+      "caption": "The inner courtyard",
+      "ph": [
+        [
+          "space",
+          "Offices wrap an open court in the centre of the block."
+        ],
+        [
+          "order",
+          "The repeated window band of the outside continues around the court."
+        ]
+      ]
+    },
+    {
+      "vid": "bostoncityhall_p1",
+      "type": "plan",
+      "hero": false,
+      "photoQ": 1,
+      "alt": "Boston City Hall: Upper office floor plan",
+      "alt_blind": "A plan on a regular grid of columns: a ring of offices around a large open central court, with stairs and cores at each side.",
+      "credit": {
+        "author": "ArchDaily",
+        "lic": "personal study",
+        "page": "https://www.archdaily.com/117442/ad-classics-boston-city-hall-kallmann-mckinnell-knowles"
+      },
+      "caption": "Upper office floor plan",
+      "ph": [
+        [
+          "order",
+          "A regular column grid carries a ring of office floors around a central court."
+        ]
+      ],
+      "blur": [
+        [
+          0.68,
+          0.92,
+          1,
+          1
+        ]
+      ]
+    }
   ]
 }

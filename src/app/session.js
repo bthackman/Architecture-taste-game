@@ -1,6 +1,6 @@
 // session.js: the daily session and the first-run taste sort.
 // Order (PLAN decision 1): Begin -> first-sight Pulse (+ "I know this") -> quiet look ->
-// "Still there?" -> Why -> one twist -> Place it -> Reveal (unset re-Pulse) -> Then & now (when due)
+// "Still there?" -> Feel ("How does this make you feel?") -> Why -> one twist -> Place it -> Reveal (unset re-Pulse) -> Then & now (when due)
 // -> Flash (when due) -> Pair -> Close. State lives in DC.S and is written to its own key
 // at every step boundary, so a reload resumes where it was.
 DC.S = null;
@@ -143,6 +143,10 @@ DC.renderStep.read = function(S){
       '<div class="row" style="margin-top:10px">'+DC.ui.chips('known',[['1','I know this']], c.known?'1':null,{sm:true})+'</div>'+
       '<div class="row end"><span></span>'+DC.ui.next('Next', true, 'still')+'</div>');
   }
+  if(ph==='feel'){
+    // Still the one photo: the feeling is part of the gut check, before any reasons or other views.
+    return wrap(blindImg({fit:390}), DC.ui.feel({feels:c.feels, text:c.feelText}));
+  }
   if(ph==='why'){
     var lenses = c.lenses||[], first = lenses[0], oppRow = '';
     if(first){
@@ -153,7 +157,7 @@ DC.renderStep.read = function(S){
           '<button type="button" class="chip'+(pick==='b'?' on':'')+'" data-act="opp" data-v="'+pr.id+':b" title="'+esc(pr.b.def)+'">'+esc(pr.b.term)+'</button></div>'+
           '<p class="small mute" style="margin:6px 0 0">'+esc((pick?pr[pick]:pr.a).def)+(pick?'':' · or: '+esc(pr.b.def))+'</p>';}
     }
-    return wrap(gal('short'), '<p class="q">'+esc(DC.ui.leanPhrase(c.still!=null?c.still:c.blind))+' What did it?</p>'+
+    return wrap(gal('short'), '<p class="q">'+esc(DC.whyPrompt(c.still!=null?c.still:c.blind, c))+'</p>'+
       DC.ui.chips('lens', Object.keys(DC.LENSES).map(function(k){return [k, DC.LENSES[k]]}), lenses)+oppRow+
       '<p class="small mute" style="margin:12px 0 6px">Up to three. Words are optional.</p>'+
       '<input class="field" data-in="text" enterkeyhint="done" autocomplete="off" placeholder="The thing I keep looking at is…" value="'+esc(c.text||'')+'">'+
@@ -168,6 +172,15 @@ DC.renderStep.read = function(S){
   }
   if(ph==='reveal') return DC.renderReveal(S, vid, p);
   return '';
+};
+
+// Why quotes his feeling back (and the Pulse): "You leaned in and felt calm and curiosity. What in
+// the building does that?" Without a feeling it falls back to the Pulse alone.
+DC.whyPrompt = function(p, c){
+  var f = c.feelNone ? null : DC.feelWords({feels:c.feels, text:c.feelText});
+  if(!f) return DC.ui.leanPhrase(p)+' What did it?';
+  var lean = p==null ? 'You' : p>=1 ? 'You leaned in and' : p<=-1 ? 'You leaned back and' : 'You stayed flat and';
+  return lean+' felt '+f+'. What in the building does that?';
 };
 
 DC.quietSecs = function(){var q=+DC.store.settings.quiet||15;return (typeof window!=='undefined'&&window.__DC_FAST)?1:q};
@@ -283,6 +296,7 @@ DC.renderReveal = function(S, vid, p){
     placeLine = '<p class="placeline">'+p.year+' — you said '+esc(DC.decadeLabel(c.dec))+' · '+(pl.errYears===0?'right decade':'off by '+pl.errYears+' years')+' · region '+(pl.regionHit?'✓':'✗ ('+esc(DC.REGION_NAME[p.region])+')')+(c.known?' · <span class="mute">recognised, not counted</span>':'')+'</p>';
   }
   var blindP = c.still!=null?c.still:c.blind;
+  var fw = c.feelNone ? '' : DC.feelWords({feels:c.feels, text:c.feelText});
   // "My take" appears only once he has given his own re-Pulse, so Claude's opinion never steers his
   // answers. Its visible lead is reserved from the 90-word budget up front (the rest sits behind
   // "more"), so the notes don't reflow when it appears.
@@ -295,7 +309,8 @@ DC.renderReveal = function(S, vid, p){
     (c.text?'<p class="prose" style="margin:0 0 8px">You: “'+esc(c.text)+'”</p>':'')+
     DC.ui.budget(blocks, budgetN)+
     '<div class="hr"></div><p class="label">Now that you know</p><p class="q" style="font-size:18px">Where are you?</p>'+DC.ui.pulse('pulse', c.re, blindP)+
-    '<p class="small mute">The faint mark is where you were blind ('+DC.fmtPulse(blindP)+').'+(tk&&c.re==null?' Set it to see Claude’s take.':'')+'</p>'+
+    '<p class="small mute">The faint mark is where you were blind ('+DC.fmtPulse(blindP)+')'+
+      (fw?', feeling <span class="you">'+esc(fw)+'</span>':'')+'.'+(tk&&c.re==null?' Set it to see Claude’s take.':'')+'</p>'+
     (tk&&c.re!=null?DC.ui.take(p.take, TAKE_LEAD):'')+
     (c.flagOpen?'<textarea class="field" data-in="flag" placeholder="What’s wrong or missing?">'+esc(c.flag||'')+'</textarea>':'')+
     '<div class="row end"><button class="link" data-act="flag">'+(c.flagOpen?'Your note is kept with the building':'Flag a fact / disagree')+'</button>'+DC.ui.next('Next', c.re!=null, 'reveal')+'</div>'+
@@ -306,11 +321,19 @@ DC.renderStep.thennow = function(S){
   var t = S.plan.thennow, p = DC.lib.byId[t.pid], rec = DC.M.byPid[t.pid], c = S.cur, ph = S.phase||'pulse';
   var why = DC.M.whys.filter(function(e){return (e.pid||DC.lib.pidOf[e.view])===t.pid})[0];
   var head = '<p class="label">Then &amp; now · first seen '+esc(DC.fmtDay(rec.blind.day))+'</p><h1 class="display" style="font-size:28px;line-height:32px">'+esc(p.name)+'</h1>';
+  var thenF = DC.feelsFor(t.pid).filter(function(e){return e.day!==S.day})[0];
   if(ph==='pulse'){
     return '<div class="split">'+DC.ui.stage(DC.ui.img(t.view,{}), {fit:330})+'<div class="sheet">'+head+'<p class="q">Where are you on it now?</p>'+DC.ui.pulse('pulse', c.p)+'</div></div>';
   }
+  if(ph==='feel'){
+    return '<div class="split">'+DC.ui.stage(DC.ui.img(t.view,{}), {short:true, cls2:'shorter'})+'<div class="sheet">'+head+
+      DC.ui.feel({feels:c.feels, text:c.feelText, q:'And how does it make you feel now?', next:'tnfeel',
+        lead:thenF?'<p class="small mute" style="margin:-6px 0 10px">Then you felt <span class="you">'+esc(DC.feelWords(thenF))+'</span>.</p>':''})+'</div></div>';
+  }
+  var nowF = c.feelNone ? 'nothing much' : DC.feelWords({feels:c.feels, text:c.feelText});
   return '<div class="split"><div class="stage short">'+DC.ui.img(t.view,{})+'</div><div class="sheet">'+head+
     '<p class="placeline">Then: '+DC.fmtPulse(rec.blind.p)+(rec.reveal?' (after the reveal '+DC.fmtPulse(rec.reveal.p)+')':'')+' · now: '+DC.fmtPulse(c.p)+'</p>'+
+    (thenF||nowF?'<p class="small" style="margin:-8px 0 12px">Felt then: <span class="you">'+esc(thenF?DC.feelWords(thenF):'not asked')+'</span> · now: <span class="you">'+esc(nowF||'—')+'</span></p>':'')+
     (why&&(why.text||why.lenses&&why.lenses.length)?'<p class="prose">Then you said: '+(why.lenses||[]).map(function(l){return DC.LENSES[l]}).join(', ')+(why.text?' — “'+esc(why.text)+'”':'')+(why.cantSay?' (you couldn’t say yet)':'')+'</p>':'')+
     '<p class="q" style="font-size:18px">Did the building change, or did you?</p>'+
     DC.ui.chips('change',[['more','I see more'],['differently','I see differently'],['same','same'],['lost','lost interest']], c.change)+
@@ -389,10 +412,11 @@ DC.renderStep.close = function(S){
 };
 DC.describeEvent = function(e){
   var pid = e.pid || (e.view && DC.lib.pidOf[e.view]);
-  var what = {pulse:'Pulse'+(e.ctx?' ('+e.ctx+')':''), why:'Why', pair:'Pair', place:'Place it', revisit:'Then & now'}[e.k] || e.k;
+  var what = {pulse:'Pulse'+(e.ctx?' ('+e.ctx+')':''), why:'Why', pair:'Pair', place:'Place it', revisit:'Then & now', feel:'Felt'}[e.k] || e.k;
   var val = e.k==='pulse' ? ' '+DC.fmtPulse(e.p)+(e.known?' · recognised':'') :
     e.k==='why' ? ' '+(e.lenses||[]).map(function(l){return DC.LENSES[l]}).join(', ')+(e.text?' “'+e.text+'”':'') :
     e.k==='place' ? ' '+DC.decadeLabel(e.decade)+', '+(DC.REGION_NAME[e.region]||'')+' · off '+e.errYears+' yrs' :
+    e.k==='feel' ? ' '+DC.feelWords(e) :
     e.k==='pair' ? ' '+(e.pick===0?'toss-up':(e.pick<0?'A':'B')+(Math.abs(e.pick)===2?', clearly':'')) : '';
   return '<li><span class="label">'+esc(DC.fmtDay(e.day))+' · '+esc(what)+'</span> '+esc(pid?DC.ui.pname(pid):'')+esc(val)+'</li>';
 };
@@ -419,6 +443,7 @@ DC.todayCtx = function(){
       if(e.ctx==='revisit')t.revisit={p:e.p, pid:e.pid};
     }
     if(e.k==='why'){t.lenses=e.lenses;t.text=e.text;t.cantSay=!!e.cantSay}
+    if(e.k==='feel'&&e.ctx!=='revisit'){t.feel=e}
     if(e.k==='place')t.place=e;
     if(e.k==='pair')t.pair=e;
     if(e.k==='twist')t.twist=e.twist;
@@ -462,7 +487,7 @@ DC.act.pulse = function(v){
     if(ph==='still'){c.still=p;DC.render();return}
     if(ph==='reveal'){c.re=p;DC.render();return}
   }
-  if(st==='thennow' && (ph||'pulse')==='pulse'){c.p=p;DC.render();setTimeout(function(){DC.go('ask')},250);return}
+  if(st==='thennow' && (ph||'pulse')==='pulse'){c.p=p;DC.render();setTimeout(function(){DC.go('feel')},250);return}
   if(st==='flash' && (ph||'pulse')==='pulse'){
     c.p=p; var f=S.plan.flash;
     DC.logOnce('flash','pulse',{view:f.view, pid:f.pid, p:p, ctx:'flash', orig:f.orig, interval:f.interval, alt:!!f.alt});
@@ -485,6 +510,23 @@ DC.act.still = function(){
   if(c.still==null) c.still=c.blind;
   DC.logOnce('still','pulse',{view:r.view, pid:r.pid, p:c.still, ctx:DC.readCtx('still')});
   if(c.known){var b=DC.ix.byId[S.salt+'-blind'];if(b)b.known=true}
+  DC.go('feel');
+};
+// Feel: chips toggle (max 3); "Nothing much" answers and moves on in one tap.
+DC.act.feel = function(v){var c=DC.S.cur;c.feels=DC.feelToggle(c.feels,v);c.feelNone=false;DC.render()};
+DC.feelPayload = function(c, base, ctx){
+  var f = {feels:(c.feels||[]).slice(), text:(c.feelText||'').trim()};
+  if(c.feelNone || (!f.feels.length && !f.text)) f = {feels:[], text:'', none:true};
+  return Object.assign({}, base, f, {ctx:ctx});
+};
+DC.act.feelnone = function(){
+  var c=DC.S.cur; c.feels=[]; c.feelText=''; c.feelNone=true;
+  if(DC.step()==='thennow') return DC.act.tnfeel();
+  DC.act.feelnext();
+};
+DC.act.feelnext = function(){
+  var S=DC.S, c=S.cur, r=S.plan.read;
+  DC.logOnce('feel','feel',DC.feelPayload(c, {view:r.view, pid:r.pid}, S.plan.kind==='drawing'?'drawing':'read'));
   DC.go('why');
 };
 DC.act.lens = function(v){
@@ -571,6 +613,13 @@ DC.act.thennow = function(){
   DC.logOnce('tn','revisit',{view:t.view, pid:t.pid, interval:t.interval, change:c.change, text:(c.tntext||'').trim()});
   DC.nextStep();
 };
+DC.act.tnfeel = function(){
+  var S=DC.S, t=S.plan.thennow;
+  DC.logOnce('tnfeel','feel',DC.feelPayload(S.cur, {view:t.view, pid:t.pid}, 'revisit'));
+  DC.go('ask');
+};
+// Feel events for a building, oldest first.
+DC.feelsFor = function(pid){return DC.ev('feel').filter(function(e){return (e.pid||DC.lib.pidOf[e.view])===pid})};
 DC.act.flashnext = function(){DC.nextStep()};
 DC.act.pick = function(v){
   var c=DC.S.cur; c.pick=+v; if(c.pick===0) c.tip=null;

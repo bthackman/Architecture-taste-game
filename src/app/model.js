@@ -5,7 +5,7 @@ DC.CANON_CTX = {blind:1, sort:1, flash:1, revisit:1};
 DC.model = function(events, L){
   L = L || DC.lib;
   var m = {pulses:[], byPid:{}, revealed:{}, read:{}, seen:{}, whys:[], pairs:[], places:[], flashes:[], revisits:[],
-    days:{}, twists:[], lensCount:{}, termCount:{}, textTerms:{}, n:{}};
+    days:{}, twists:[], feels:[], feelCount:{}, lensCount:{}, termCount:{}, textTerms:{}, n:{}};
   var P = function(pid){return m.byPid[pid]||(m.byPid[pid]={pid:pid, blind:null, still:null, reveal:null, sort:[], flash:[], revisit:[], all:[]})};
   events.forEach(function(e){
     var pid = e.pid || (e.view && (L.pidOf[e.view] || (L.byId[e.view] && e.view)));
@@ -28,6 +28,7 @@ DC.model = function(events, L){
       case 'revisit': m.revisits.push(e); break;
       case 'day': if(e.complete)m.days[e.day]=e; break;
       case 'twist': m.twists.push(e); break;
+      case 'feel': m.feels.push(e); (e.feels||[]).forEach(function(f){m.feelCount[f]=(m.feelCount[f]||0)+1}); break;
     }
   });
   // A building counts as read once its blind Pulse has been followed by the reveal. A blind Pulse
@@ -93,9 +94,25 @@ DC.model = function(events, L){
   m.whys.forEach(function(e){if(e.text){withText++;(e.textTerms||[]).forEach(function(t){own[t]=1})}});
   m.articulation = {chips:Object.keys(m.termCount).length, own:Object.keys(own).length, withText:withText, whys:m.whys.length,
     cantSay:m.whys.filter(function(e){return e.cantSay}).length};
-  m.n = {blind:blinds.length, pulses:m.pulses.length, pairs:m.pairs.length, whys:m.whys.length, days:Object.keys(m.days).length,
+  // Feelings: each first-time feeling (daily read or drawing, not Study or revisits) joined with the
+  // settled Pulse of that look (the "Still there?" value, else first sight) and that read's lenses.
+  m.feelReads = DC.feelReads(m, L);
+  m.n = {feels:m.feelReads.filter(function(r){return r.feels.length}).length, blind:blinds.length, pulses:m.pulses.length, pairs:m.pairs.length, whys:m.whys.length, days:Object.keys(m.days).length,
     revealed:Object.keys(m.revealed).length, seen:Object.keys(m.seen).length, flashes:fl.length, sort:m.pulses.filter(function(e){return e.ctx==='sort'}).length};
   return m;
+};
+
+DC.feelReads = function(m, L){
+  var whyBy = {};
+  m.whys.forEach(function(e){var pid=e.pid||L.pidOf[e.view]; whyBy[e.day+'|'+pid] = e});
+  return m.feels.filter(function(e){return e.ctx!=='study'&&e.ctx!=='revisit'}).map(function(e){
+    var pid = e.pid || L.pidOf[e.view], r = m.byPid[pid];
+    if(!pid || !L.byId[pid]) return null;
+    var same = r ? r.all.filter(function(x){return x.day===e.day}) : [];
+    var st = same.filter(function(x){return x.ctx==='still'||x.ctx==='drawing-still'})[0] || same.filter(function(x){return x.ctx==='blind'||x.ctx==='drawing'})[0];
+    var w = whyBy[e.day+'|'+pid];
+    return {e:e, pid:pid, day:e.day, feels:e.feels||[], none:!!e.none, p:st?st.p:null, lenses:w?(w.lenses||[]):[], why:w||null, pulse:st||null};
+  }).filter(Boolean);
 };
 
 // Five-line statement draft from data (only offered once there is enough data).

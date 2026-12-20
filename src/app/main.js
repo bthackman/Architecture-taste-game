@@ -82,6 +82,12 @@ DC.onInput = function(el){
     if(k==='text' && nx) nx.disabled = !((S.cur.lenses||[]).length || v.trim());
     if(k==='ess'){var n=DC.words(v), wc=document.getElementById('wc'); if(wc){wc.textContent=n+' of 6';wc.style.color=n>6?'var(--warn)':'var(--mute)'} if(nx) nx.disabled = n===0}
   }
+  if(k==='feeltext' && S){
+    S.cur.feelText = v; if(v.trim()) S.cur.feelNone = false;
+    clearTimeout(DC.tmp.ss); DC.tmp.ss = setTimeout(function(){DC.saveSession(DC.S)}, 400);
+    var fx = document.getElementById('next'); if(fx) fx.disabled = !((S.cur.feels||[]).length || v.trim());
+  }
+  if(k==='sfeeltext'){DC.T.study.feelText = v; var sb=document.querySelector('[data-act=sfeelsave]'); if(sb) sb.disabled = !((DC.T.study.feels||[]).length || v.trim())}
   var m = /^tq(\d+)$/.exec(k); if(m){DC.T.study.ans = DC.T.study.ans||{}; DC.T.study.ans[m[1]] = v}
   if(k==='stmt') DC.T.taste.text = v;
 };

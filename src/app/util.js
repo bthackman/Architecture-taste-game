@@ -37,6 +37,27 @@ DC.IMAGINE = {
   touch:['smooth','rough','soft','hard']
 };
 
+// "How does this make you feel?" (Rubin: the body speaks first). Sixteen plain words, in four loose
+// rows of four: lift, settle, pull, push. `v` is a rough valence (+1 / 0 / -1), used only by the
+// insights to spot mixed reactions; it is never shown as good or bad.
+DC.FEELS = [
+  ['awe',1],['joy',1],['lightness',1],['warmth',1],
+  ['calm',1],['stillness',1],['intimacy',1],['reverence',1],
+  ['curiosity',1],['nostalgia',0],['tension',0],['exposure',-1],
+  ['unease',-1],['coldness',-1],['heaviness',-1],['boredom',-1]
+];
+DC.FEEL_V = {}; DC.FEELS.forEach(function(f){DC.FEEL_V[f[0]]=f[1]});
+DC.FEEL_MAX = 3;
+// "calm, curiosity and unease"
+DC.andList = function(a){a=(a||[]).filter(Boolean);return a.length<=1?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]};
+// A feel event (or session state) as words: chips first, then his own words in quotes.
+DC.feelWords = function(f){
+  if(!f) return '';
+  if(f.none) return 'nothing much';
+  var w = DC.andList(f.feels||[]), t = (f.text||'').trim();
+  return w + (t ? (w?', ':'')+'“'+t+'”' : '');
+};
+
 DC.esc = function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 DC.rng = function(seed){
   var h=1779033703^seed.length;
