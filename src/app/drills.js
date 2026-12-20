@@ -224,7 +224,7 @@ DC.movesHtml = function(m){
     mv.forEach(function(e){var it = DC.elevFor(e.pid), tol = it ? it.move.step/2 : 0; if(e.v < e.actual - tol) lo++; else if(e.v > e.actual + tol) hi++; if(ch[e.choice]!=null) ch[e.choice]++});
     var lean = lo>hi && lo>=2 ? 'You tend to set things lower or smaller than built ('+lo+' of '+mv.length+').' :
       hi>lo && hi>=2 ? 'You tend to set things higher or bigger than built ('+hi+' of '+mv.length+').' : 'No clear direction yet.';
-    out += '<p class="v">'+esc(lean)+'</p><p class="why">From '+mv.length+' move'+(mv.length===1?'':'s')+'. Asked “yours or theirs?”, you said mine '+ch.mine+', theirs '+ch.theirs+', can’t choose '+ch.cant+'. Not a score: built is one answer, not the answer.</p>';
+    out += '<p class="v">'+esc(lean)+'</p><p class="why">From '+mv.length+' move'+(mv.length===1?'':'s')+'. Asked “yours or theirs?”, you said mine '+ch.mine+', theirs '+ch.theirs+', can’t choose '+ch.cant+'. The built version is one answer, not the answer.</p>';
   }
   if(ed.length){
     var chg = ed.filter(function(e){return e.changed==='yes'||e.changed==='little'}).length, asked = ed.filter(function(e){return e.changed}).length;
