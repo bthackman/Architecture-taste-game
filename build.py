@@ -27,7 +27,7 @@ PHONE_BUDGET = 14_000_000             # bytes; alternates are dropped (lowest pr
 # in when the file is over budget (lower dropped first): context, model, extra exteriors, drawings,
 # details, interiors.
 PHONE_KEEP_RANK = {'interior': 0, 'exterior': 1, 'detail': 1, 'plan': 2, 'section': 2, 'drawing': 2, 'model': 3, 'context': 4}
-PHONE_DROP_TIER = {'context': 0, 'model': 1, 'exterior': 2, 'plan': 3, 'section': 3, 'drawing': 3, 'detail': 4, 'interior': 5}
+PHONE_DROP_TIER = {'context': 0, 'model': 1, 'exterior': 2, 'detail': 3, 'interior': 5, 'plan': 6, 'section': 6, 'drawing': 6}
 PAIR_TYPES = {'exterior', 'interior', 'context'}
 
 LENSES = {'form', 'order', 'space', 'light', 'tectonics', 'site', 'use', 'atmos'}
@@ -509,13 +509,25 @@ def phone_selection(lib, man):
             if spare:
                 capped.append(keep.pop())
                 keep.append(spare[0])
+        # one plan or section per building when it has one (the reading often names what only a drawing shows)
+        isdraw = lambda v: v['type'] in ('plan', 'section', 'drawing')
+        if not any(isdraw(v) for v in keep):
+            dr = next((v for i, v in cand if isdraw(v) and v not in keep), None)
+            if dr:
+                if len(keep) < PHONE_MAX_VIEWS - 1:
+                    keep.append(dr)
+                else:
+                    ok = lambda v: not (pairable(v) and sum(pairable(x) for x in keep) == 1)
+                    out = next((v for v in reversed(keep) if v['vid'] not in mv and ok(v)), None) or next((v for v in reversed(keep) if ok(v)), None)
+                    if out:
+                        keep[keep.index(out)] = dr
         capped += [v for i, v in cand if v not in keep]
         guard = next((v for v in keep if pairable(v)), None)
         for v in keep:
             imgs[v['vid']] = (phone_uri(v['vid'], man, PHONE_ALT_PX, PHONE_ALT_Q), man[v['vid']]['w'], man[v['vid']]['h'])
             n_keep = len(keep)
             alts.append(dict(vid=v['vid'], pid=p['id'], type=v['type'],
-                             key=(v is guard, v['vid'] in mv, PHONE_DROP_TIER.get(v['type'], 0), -n_keep, v.get('photoQ') or 2, v['vid'])))
+                             key=(v is guard, v['vid'] in mv or v['type'] in ('plan', 'section', 'drawing'), PHONE_DROP_TIER.get(v['type'], 0), -n_keep, v.get('photoQ') or 2, v['vid'])))
     alts.sort(key=lambda a: a['key'])
     return imgs, alts, [dict(vid=v['vid'], type=v['type'], cap=True) for v in capped]
 
