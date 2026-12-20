@@ -1,0 +1,48 @@
+{
+  "id": "savoye",
+  "name": "Villa Savoye",
+  "arch": "Le Corbusier and Pierre Jeanneret",
+  "year": 1931,
+  "yearNote": "Designed 1928; completed 1931.",
+  "place": "Poissy, France",
+  "country": "France",
+  "region": "europe",
+  "subregion": null,
+  "ca": false,
+  "type": "house",
+  "scale": "small",
+  "era": "1900-1945",
+  "mv": "International Style; Le Corbusier’s Five Points",
+  "fame": 3,
+  "divisive": false,
+  "ax": [-1, -1, -2, 0, -1],
+  "intent": "A manifesto of Le Corbusier’s Five Points: pilotis, free plan, free facade, ribbon windows and a roof garden, approached by car and climbed by a ramp.",
+  "ask": "Is the purity worth the leaks?",
+  "take": "Every architecture student meets it as a diagram, and it is better than the diagram. The ramp is the real building: you climb from car to living room to roof garden, and the views change like film frames. The box on stilts is thrilling in a meadow. But the white purity was always a costume over leaking roofs and condensation. Worth stealing: design the route through a house as carefully as the rooms.",
+  "bf": [
+    ["order", "A box lifted on thin columns with a continuous ribbon window: the frame frees the walls from carrying load."],
+    ["space", "The ramp at the centre is the spine; you understand the house by walking up it."],
+    ["form", "A pure white prism hovering over the meadow, with curved screens on the roof."],
+    ["use", "The curve of the ground floor follows the turning circle of a car arriving under the house."]
+  ],
+  "cv": ["Farnsworth House", "another raised glass-and-white box in a meadow, twenty years later and more radical still"],
+  "notes": [
+    ["tectonics", "The flat roof leaked badly from the start, a reminder that manifestos must still keep the rain out."]
+  ],
+  "moment": "Finished in 1931, the clearest built statement of the Five Points Le Corbusier had published in 1926, just before the Depression ended the era of such villas.",
+  "idea": "The house as a machine for living in: a promenade from car to roof.",
+  "subtract": {"moves": ["Lifted on thin columns", "The ramp through the middle", "The ribbon window", "The roof garden screens"], "moveViews": ["savoye_4", "savoye_3", "savoye", "savoye_3"], "text": "The curved glass wall of the ground floor follows the turning radius of a car, which drove under the house to the front door.", "src": "https://www.archdaily.com/84524/ad-classics-villa-savoye-le-corbusier"},
+  "sources": [
+    {"label": "ArchDaily: AD Classics: Villa Savoye / Le Corbusier", "url": "https://www.archdaily.com/84524/ad-classics-villa-savoye-le-corbusier", "kind": "magazine"},
+    {"label": "Metalocus: Villa Savoye, Le Corbusier’s machine to inhabit", "url": "https://www.metalocus.es/en/news/villa-savoye-le-corbusiers-machine-inhabit", "kind": "magazine"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "savoye", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Villa Savoye", "alt_blind": "A white rectangular box with one long horizontal window band, raised on thin round columns over a lawn, with curved white screens on its roof.", "credit": {"author": "Montse Zamorano, via Metalocus", "lic": "personal study", "page": "https://www.metalocus.es/en/news/villa-savoye-le-corbusiers-machine-inhabit"}, "ph": [["form", "A pure white box floating above the grass, with soft curved shapes on top."], ["order", "Thin columns in a regular grid; the window runs continuously across the facade."], ["site", "Set in the middle of an open meadow, seen whole from every side."]]},
+    {"vid": "savoye_2", "type": "interior", "hero": false, "photoQ": 2, "alt": "Villa Savoye: The living room and terrace", "alt_blind": "A long living room with tiled floor, thin round columns, a pink wall with a long horizontal window, and a full-height glass wall onto a terrace with a lounge chair.", "credit": {"author": "Flickr user, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/84524/ad-classics-villa-savoye-le-corbusier"}, "caption": "The living room and terrace", "ph": [["space", "Living room and terrace flow into each other through a wall of glass."], ["light", "Horizontal windows give an even band of light and a panoramic view."]]},
+    {"vid": "savoye_3", "type": "exterior", "hero": false, "photoQ": 3, "alt": "Villa Savoye: The ramp up to the roof garden", "alt_blind": "A sloping ramp with plain white parapets climbs from a terrace toward a roof with curved white screens under a blue sky.", "credit": {"author": "Montse Zamorano, via Metalocus", "lic": "personal study", "page": "https://www.metalocus.es/en/news/villa-savoye-le-corbusiers-machine-inhabit"}, "caption": "The ramp up to the roof garden", "ph": [["space", "The ramp continues from inside up to the roof: one continuous route."]]},
+    {"vid": "savoye_4", "type": "detail", "hero": false, "photoQ": 3, "alt": "Villa Savoye: Columns and the curved ground-floor glazing", "alt_blind": "Under a white overhang, slender round columns stand in gravel in front of a curved wall of black-framed glass.", "credit": {"author": "Montse Zamorano, via Metalocus", "lic": "personal study", "page": "https://www.metalocus.es/en/news/villa-savoye-le-corbusiers-machine-inhabit"}, "caption": "Columns and the curved ground-floor glazing", "ph": [["order", "Columns carry the upper floor, so the ground floor can curve freely behind them."]]},
+    {"vid": "savoye_5", "type": "interior", "hero": false, "photoQ": 3, "alt": "Villa Savoye: The spiral stair", "alt_blind": "A white spiral stair with a dark handrail rising beside thin round columns in a tiled hall.", "credit": {"author": "Montse Zamorano, via Metalocus", "lic": "personal study", "page": "https://www.metalocus.es/en/news/villa-savoye-le-corbusiers-machine-inhabit"}, "caption": "The spiral stair", "ph": [["form", "A sculptural white spiral beside the gentle ramp: two ways up."]]}
+  ]
+}

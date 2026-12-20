@@ -1,0 +1,47 @@
+{
+  "id": "baiturrouf",
+  "name": "Bait Ur Rouf Mosque",
+  "arch": "Marina Tabassum Architects",
+  "year": 2012,
+  "yearNote": null,
+  "place": "Dhaka",
+  "country": "Bangladesh",
+  "region": "asia",
+  "subregion": null,
+  "ca": false,
+  "type": "sacred",
+  "scale": "small",
+  "era": "2000-2019",
+  "mv": "Contemporary South Asian; brick regionalism",
+  "fame": 2,
+  "divisive": false,
+  "ax": [1, -1, -1, 1, 1],
+  "intent": "A neighbourhood mosque in Dhaka on land given by the architect’s grandmother, built of local brick with no dome and no minaret. A cylinder is set inside a square and turned toward Mecca; light comes in through perforated brick walls, corner light wells and small holes in the roof.",
+  "ask": "Without dome or minaret, does it still feel sacred to you?",
+  "take": "Proof that a sacred room needs light more than symbols. Tabassum drops the dome and minaret and gives the prayer hall daylight instead: speckled through perforated brick, falling down tall corner wells, scattered across the floor like stars. All of it with ordinary local brick and cheap labour. From the street it is almost severe, which I like. Worth stealing: before you add an icon, ask whether light could carry the meaning.",
+  "bf": [
+    ["light", "Light enters through perforated brick walls, four corner light wells and small openings in the roof, falling as spots across the prayer floor."],
+    ["order", "A cylinder is set inside a square plan and rotated toward the qibla; the leftover corners become light wells and service spaces."],
+    ["tectonics", "Locally made brick throughout, laid with gaps in the outer walls so the wall breathes and filters light."],
+    ["site", "Raised on a plinth above the flood level in a dense, low-income neighbourhood."]
+  ],
+  "cv": ["Kimbell Art Museum", "Kahn’s silver daylight; Tabassum, working in Kahn’s Dhaka, uses brick and pinholes instead"],
+  "moment": "Completed in 2012 and given the Aga Khan Award for Architecture in 2016, part of a new generation of Bangladeshi architects working with brick and climate after Louis Kahn’s parliament in Dhaka.",
+  "idea": "Light instead of icon: a mosque defined by how daylight falls, not by dome or minaret.",
+  "reception": {"open": "acclaimed", "now": "acclaimed", "note": "Aga Khan Award for Architecture, 2016.", "src": "https://the.akdn/en/architecture/project/bait-ur-rouf-mosque"},
+  "subtract": {"moves": ["No dome or minaret", "Perforated brick walls", "Corner light wells", "A circle turned inside a square"], "moveViews": ["baiturrouf", "baiturrouf_3", "baiturrouf_4", "baiturrouf_5"], "text": "The prayer hall is a cylinder inside a square, rotated to face Mecca; the four leftover corners become light courts.", "src": "https://the.akdn/en/architecture/project/bait-ur-rouf-mosque"},
+  "sources": [
+    {"label": "Aga Khan Development Network: Bait Ur Rouf Mosque", "url": "https://the.akdn/en/architecture/project/bait-ur-rouf-mosque", "kind": "institution"},
+    {"label": "Divisare: Bait Ur Rouf Mosque", "url": "https://divisare.com/projects/320757-marina-tabassum-architects-sandro-di-carlo-darsa-hasan-saifuddin-chandan-rajesh-vora-bait-ur-rouf-mosque", "kind": "magazine"},
+    {"label": "Dezeen: Daylight filters through Bait Ur Rouf Mosque", "url": "https://www.dezeen.com/2017/03/05/bait-ur-rouf-mosque-dhaka-bangladesh-marina-tabassum-brick-aga-khan-award/", "kind": "magazine"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "baiturrouf", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Bait Ur Rouf Mosque", "alt_blind": "A low, solid brick building on a raised brick plinth with steps, its walls part solid and part latticed with gaps between bricks, while children play on the dusty ground in front.", "credit": {"author": "Sandro di Carlo Darsa / Hasan Saifuddin Chandan / Rajesh Vora, via Divisare", "lic": "personal study", "page": "https://divisare.com/projects/320757-marina-tabassum-architects-sandro-di-carlo-darsa-hasan-saifuddin-chandan-rajesh-vora-bait-ur-rouf-mosque"}, "ph": [["tectonics", "Brick everywhere; parts of the walls are laid with open gaps, like a lattice."], ["form", "A plain, heavy block with a curved wall rising behind; no dome, no tower."], ["site", "Raised on a plinth above an unpaved neighbourhood street, among people and trees."]]},
+    {"vid": "baiturrouf_2", "type": "interior", "hero": false, "photoQ": 3, "alt": "Bait Ur Rouf Mosque: The prayer hall", "alt_blind": "A dark, tall brick hall with a polished floor scattered with spots of sunlight, light falling from many small holes in the ceiling, and a single figure before a glowing brick screen.", "credit": {"author": "Sandro di Carlo Darsa / Hasan Saifuddin Chandan / Rajesh Vora, via Divisare", "lic": "personal study", "page": "https://divisare.com/projects/320757-marina-tabassum-architects-sandro-di-carlo-darsa-hasan-saifuddin-chandan-rajesh-vora-bait-ur-rouf-mosque"}, "caption": "The prayer hall", "ph": [["light", "Dozens of pinholes in the roof cast spots of sun across the floor."], ["atmos", "Dark, cool and quiet, with light as the only ornament."]]},
+    {"vid": "baiturrouf_3", "type": "detail", "hero": false, "photoQ": 3, "alt": "Bait Ur Rouf Mosque: Perforated brick", "alt_blind": "A close view of a brick wall laid with regular gaps between bricks, sunlight glowing through each gap.", "credit": {"author": "Sandro di Carlo Darsa / Hasan Saifuddin Chandan / Rajesh Vora, via Divisare", "lic": "personal study", "page": "https://divisare.com/projects/320757-marina-tabassum-architects-sandro-di-carlo-darsa-hasan-saifuddin-chandan-rajesh-vora-bait-ur-rouf-mosque"}, "caption": "Perforated brick", "ph": [["tectonics", "Bricks set apart so the wall filters light and air."]]},
+    {"vid": "baiturrouf_4", "type": "interior", "hero": false, "photoQ": 3, "alt": "Bait Ur Rouf Mosque: A corner light well", "alt_blind": "A tall, narrow brick shaft open at the top, with a single sharp line of sunlight slicing down its wall to the floor.", "credit": {"author": "Sandro di Carlo Darsa / Hasan Saifuddin Chandan / Rajesh Vora, via Divisare", "lic": "personal study", "page": "https://divisare.com/projects/320757-marina-tabassum-architects-sandro-di-carlo-darsa-hasan-saifuddin-chandan-rajesh-vora-bait-ur-rouf-mosque"}, "caption": "A corner light well", "ph": [["light", "A blade of sunlight falls down the brick shaft and moves through the day."]]},
+    {"vid": "baiturrouf_5", "type": "plan", "hero": false, "photoQ": 2, "alt": "Bait Ur Rouf Mosque: Ground floor plan", "alt_blind": "A ground-floor plan: a large circle inscribed in a square, with a tilted square grid inside the circle and small rooms in the corners.", "credit": {"author": "Marina Tabassum Architects, via Divisare", "lic": "personal study", "page": "https://divisare.com/projects/320757-marina-tabassum-architects-sandro-di-carlo-darsa-hasan-saifuddin-chandan-rajesh-vora-bait-ur-rouf-mosque"}, "caption": "Ground floor plan", "ph": [["order", "Square outside, circle inside, and the inner square rotated off the outer one."]], "q": "Why is the inner square rotated relative to the outer walls?", "a": "The outer square follows the site and street; the inner prayer area is turned to face the qibla, the direction of Mecca. The circle reconciles the two geometries, and the leftover corners become light wells and service rooms."}
+  ]
+}

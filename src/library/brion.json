@@ -1,0 +1,45 @@
+{
+  "id": "brion",
+  "name": "Brion Tomb",
+  "arch": "Carlo Scarpa",
+  "year": 1978,
+  "yearNote": "Built 1969–78.",
+  "place": "San Vito d’Altivole, near Treviso",
+  "country": "Italy",
+  "region": "europe",
+  "subregion": null,
+  "ca": false,
+  "type": "funerary",
+  "scale": "small",
+  "era": "1975-1999",
+  "mv": "Late modernism; Scarpa’s craft and detail",
+  "fame": 2,
+  "divisive": false,
+  "ax": [1, 1, 0, -1, 2],
+  "intent": "A private memorial garden for Giuseppe Brion, founder of the Brionvega electronics company, commissioned by his widow on an L-shaped plot wrapping the village cemetery. A low arch shelters the two sarcophagi, and pools, pavilions and stepped concrete edges organise the ground around them.",
+  "ask": "Is the obsessive detail devotional to you, or fussy?",
+  "take": "The most moving modern place I know of on paper, and the stepped mouldings are why: every edge is cut back in little zigzags, so the concrete catches light like carved stone. It is a garden first, lawn and water and a low arch, and the detail is how grief gets attention. Yes, it can tip into private language, a code only Scarpa holds. Worth stealing: in a place for mourning, slow people down with edges.",
+  "bf": [
+    ["tectonics", "Board-formed concrete is cut into stepped, zigzag mouldings, inlaid with mosaic and brass; every edge is designed."],
+    ["form", "Two interlocking circles frame the view from the entry cloister, a motif often read as the union of a couple."],
+    ["site", "Low walls angle inward, so the garden is enclosed yet open to the sky and the surrounding fields."],
+    ["atmos", "A meditation pavilion floats in a pool; water lilies and channels lead the eye to the tomb."]
+  ],
+  "cv": ["Kolumba Art Museum", "Zumthor’s memory-laden fragments in brick; Scarpa layers concrete, water and brass instead"],
+  "moment": "Scarpa’s last major work; he died in 1978 and is buried in a corner of the complex.",
+  "idea": "Detail as meaning: each joint and step is a small ceremony.",
+  "subtract": {"moves": ["The stepped zigzag mouldings", "The interlocking circles", "The low arch over the sarcophagi", "Water channels and lily pool"], "moveViews": ["brion_3", "brion_4", "brion", "brion_5"], "text": "Scarpa worked on the complex for nearly a decade and is himself buried in a corner of it, at the edge between the Brion garden and the village cemetery.", "src": "https://www.archdaily.com/991218/architecture-that-hides-stories-a-look-at-the-brion-tomb-by-carlo-scarpa"},
+  "sources": [
+    {"label": "ArchDaily: Architecture that hides stories, the Brion Tomb by Carlo Scarpa", "url": "https://www.archdaily.com/991218/architecture-that-hides-stories-a-look-at-the-brion-tomb-by-carlo-scarpa", "kind": "magazine"},
+    {"label": "Wikipedia: Brion tomb", "url": "https://en.wikipedia.org/wiki/Brion_tomb", "kind": "reference"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "brion", "type": "context", "hero": true, "photoQ": 3, "alt": "Brion Tomb", "alt_blind": "A sunny walled lawn with a narrow water channel running toward a low concrete arch half hidden by shrubs, with a village bell tower and mountains beyond.", "credit": {"author": "Mili Sánchez Azcona, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/991218/architecture-that-hides-stories-a-look-at-the-brion-tomb-by-carlo-scarpa"}, "ph": [["site", "Grass, sky and low walls: it reads first as a garden, not a building."], ["order", "A thin channel of water leads the eye across the lawn to the arch."], ["atmos", "Quiet and bright; the distant bell tower and hills tie it to the village."]]},
+    {"vid": "brion_2", "type": "interior", "hero": false, "photoQ": 3, "alt": "Brion Tomb: Inside the chapel", "alt_blind": "A square concrete chapel with tall narrow windows, small framed panels on the walls, a bronze altar and a stepped ceiling opening to a timber lantern.", "credit": {"author": "Federico Covre, via Divisare", "lic": "personal study", "page": "https://divisare.com/projects/390066-carlo-scarpa-federico-covre-cappella-tomba-brion"}, "caption": "Inside the chapel", "ph": [["light", "Daylight comes down from a stepped opening in the roof and through narrow slits."], ["tectonics", "Board-marked concrete, bronze, timber: each material is set off by a shadow line."]]},
+    {"vid": "brion_3", "type": "detail", "hero": false, "photoQ": 3, "alt": "Brion Tomb: Stepped concrete mouldings", "alt_blind": "A close view of board-marked concrete walls whose edges are cut back in small zigzag steps, with leaves and blue sky beyond.", "credit": {"author": "Mili Sánchez Azcona, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/991218/architecture-that-hides-stories-a-look-at-the-brion-tomb-by-carlo-scarpa"}, "caption": "Stepped concrete mouldings", "ph": [["tectonics", "Edges stepped in small increments, like a ziggurat in miniature, catching light and shadow."]]},
+    {"vid": "brion_4", "type": "detail", "hero": false, "photoQ": 3, "alt": "Brion Tomb: The interlocking circles", "alt_blind": "Two overlapping round openings in a dark concrete wall, rimmed in blue and red mosaic, framing a lawn and a long wall.", "credit": {"author": "Mili Sánchez Azcona, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/991218/architecture-that-hides-stories-a-look-at-the-brion-tomb-by-carlo-scarpa"}, "caption": "The interlocking circles", "ph": [["form", "Two circles overlap to make one opening; you see the garden through both."]]},
+    {"vid": "brion_5", "type": "context", "hero": false, "photoQ": 3, "alt": "Brion Tomb: The lily pool", "alt_blind": "A pool covered in water lilies, with a cross-shaped inlaid concrete form in the water and long angled concrete walls behind.", "credit": {"author": "Mili Sánchez Azcona, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/991218/architecture-that-hides-stories-a-look-at-the-brion-tomb-by-carlo-scarpa"}, "caption": "The lily pool", "ph": [["atmos", "Still water and lilies; the inlaid concrete sits in the pool like an island."]]}
+  ]
+}

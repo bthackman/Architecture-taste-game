@@ -1,0 +1,48 @@
+{
+  "id": "remai",
+  "name": "Remai Modern",
+  "arch": "KPMB Architects with Architecture49",
+  "year": 2017,
+  "yearNote": null,
+  "place": "Saskatoon, Saskatchewan",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "prairies",
+  "ca": true,
+  "type": "art gallery",
+  "scale": "large",
+  "era": "2000-2019",
+  "mv": "Contemporary Canadian modernism; low, horizontal Prairie massing",
+  "fame": 1,
+  "divisive": false,
+  "ax": [0, -1, -2, 0, -1],
+  "intent": "A city art museum on the bank of the South Saskatchewan River, made of four long horizontal volumes that cantilever over one another. KPMB tie the low stacking to the flat prairie and its sheds and barns, and the copper-toned metal screen to the copper roofs of the 1932 Bessborough Hotel down the river.",
+  "ask": "Does the restraint read to you as calm, or as corporate?",
+  "take": "The massing is the best thing: four bars stacked and slid so the drama is all in the overhangs, and from the river path it really does read as horizon. The copper screen is handsome by day and lovely veiled at night. Inside I find it more generic, good white galleries and a well-made stair you could meet in any city. Worth stealing: on flat land, make the cantilever your tower.",
+  "bf": [
+    ["site", "The long south side faces the river, and the ground floor is fully glazed so the public rooms open onto the riverbank path."],
+    ["order", "Four one-storey bars are stacked and shifted so that each cantilevers past the one below; the gesture is all in the overhangs."],
+    ["space", "A central atrium with a broad connecting stair begins one continuous route up through every level."],
+    ["tectonics", "A copper-coloured metal screen wraps the opaque gallery boxes, so the same skin reads as solid by day and veiled at night."]
+  ],
+  "cv": ["Qaumajuq, Winnipeg Art Gallery", "another Prairie gallery of the same years, with one carved and curving stone mass instead of stacked rectangular boxes"],
+  "moment": "Opened in 2017 as the successor to Saskatoon’s Mendel Art Gallery, one of a run of Prairie cultural buildings in the 2010s and 2020s that used a gallery to remake a river edge.",
+  "idea": "The horizon as a massing rule: stay low, stretch long, and let the cantilevers carry the drama.",
+  "reception": {"open": "acclaimed", "now": "acclaimed", "note": "Received a Governor General’s Medal in Architecture.", "src": "https://www.canadianarchitect.com/governor-generals-medal-winner-remai-modern/"},
+  "subtract": {"moves": ["Kept it low and horizontal", "Cantilevered the bars", "One copper-toned skin all round", "Glazed the whole ground floor"], "moveViews": ["remai_4", "remai_4", "remai_3", "remai_5"], "text": "KPMB describe the massing as a response to the flat prairie and its low agrarian sheds: no tower and no landmark gesture, just long bars that overhang the river path.", "src": "https://kpmb.com/project/remai-modern"},
+  "sources": [
+    {"label": "KPMB Architects: Remai Modern", "url": "https://kpmb.com/project/remai-modern", "kind": "architect"},
+    {"label": "Canadian Architect: Governor General’s Medal winner, Remai Modern", "url": "https://www.canadianarchitect.com/governor-generals-medal-winner-remai-modern/", "kind": "magazine"},
+    {"label": "Architecture49: Remai Modern", "url": "https://architecture49.com/en/portfolio/projects/remai-modern/", "kind": "architect"},
+    {"label": "ArchDaily: Remai Modern / KPMB Architects + Architecture49", "url": "https://www.archdaily.cl/cl/889970/remai-modern-kpmb-architects-plus-architecture49", "kind": "magazine"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "remai", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Remai Modern", "alt_blind": "At sunset above a planted riverbank, a building of stacked, shifted horizontal boxes in copper-red screen and glass, with a white box on top overhanging the rest; a bridge in the distance.", "credit": {"author": "KPMB Architects", "lic": "personal study", "page": "https://kpmb.com/project/remai-modern"}, "ph": [["form", "Long boxes stacked and slid past each other; the top one overhangs dramatically."], ["site", "It sits low above a landscaped riverbank, with a bridge and the river beyond."], ["tectonics", "A copper-toned perforated metal skin on the solid boxes, glass between them."]]},
+    {"vid": "remai_2", "type": "interior", "hero": false, "photoQ": 3, "alt": "Remai Modern: The atrium stair", "alt_blind": "A tall white atrium with a pale timber ceiling and a sculptural white stair climbing in a single sweep in front of a black wall.", "credit": {"author": "Adrien Williams, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.cl/cl/889970/remai-modern-kpmb-architects-plus-architecture49"}, "caption": "The atrium stair", "ph": [["space", "A double-height atrium organised around one sculptural stair."], ["tectonics", "White plaster, warm wood ceiling, black panelling: a restrained palette."]]},
+    {"vid": "remai_3", "type": "detail", "hero": false, "photoQ": 3, "alt": "Remai Modern: Under the copper screen and overhang", "alt_blind": "A long glazed walkway under a deep copper-coloured overhang, with a perforated metal screen on one side throwing patterned shadows on the deck.", "credit": {"author": "Adrien Williams, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.cl/cl/889970/remai-modern-kpmb-architects-plus-architecture49"}, "caption": "Under the copper screen and overhang", "ph": [["tectonics", "Expanded metal mesh in a copper tone, set out from the glass, casts a moving shadow."], ["light", "The screen filters strong prairie sun into a dappled pattern."]]},
+    {"vid": "remai_4", "type": "section", "hero": false, "photoQ": 2, "alt": "Remai Modern: Section with programme colours", "alt_blind": "A colour-coded section through stacked horizontal floors that shift past each other, with stairs connecting them and small human figures throughout.", "credit": {"author": "KPMB Architects, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.cl/cl/889970/remai-modern-kpmb-architects-plus-architecture49"}, "caption": "Section with programme colours", "ph": [["order", "Each level is a long bar that overhangs or steps back from the one below."]], "q": "Which levels cantilever past the ones below, and what does the overhang shelter?", "a": "The upper bars slide out past the floors beneath, so the building overhangs its own ground floor. The overhangs shelter the glazed public level and the terraces and paths along the riverbank, giving covered outdoor space on both sides."},
+    {"vid": "remai_5", "type": "exterior", "hero": false, "photoQ": 3, "alt": "Remai Modern: The glazed ground floor at dusk", "alt_blind": "At dusk, a lit glass ground floor with shop and café under a dark mesh-clad box that overhangs a recessed entrance, with a tall building on the right.", "credit": {"author": "KPMB Architects", "lic": "personal study", "page": "https://kpmb.com/project/remai-modern"}, "caption": "The glazed ground floor at dusk", "ph": [["use", "The whole ground floor is glass, so shop, café and lobby face the street."]], "blur": [[0.34, 0.76, 0.47, 0.93]]}
+  ]
+}

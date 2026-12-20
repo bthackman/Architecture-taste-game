@@ -1,0 +1,43 @@
+{
+  "id": "pierre",
+  "name": "The Pierre",
+  "arch": "Olson Kundig (Tom Kundig)",
+  "year": 2010,
+  "yearNote": null,
+  "place": "San Juan Islands, Washington",
+  "country": "USA",
+  "region": "usa",
+  "subregion": null,
+  "ca": false,
+  "type": "house",
+  "scale": "small",
+  "era": "2000-2019",
+  "mv": "Pacific Northwest contemporary",
+  "fame": 1,
+  "divisive": false,
+  "ax": [2, 0, 1, -1, 1],
+  "intent": "A house for an art collector set into a rock outcrop on one of the San Juan Islands. Parts of the stone were blasted and then hand-chiselled away, so the rock forms walls, a hearth and even a sink, and a planted roof lets the house disappear into the knoll.",
+  "ask": "Is carving into the rock respectful of the site, or the opposite?",
+  "take": "I am torn. Cutting a house into a granite knoll is violent, yet the result is the quietest building Kundig made: from the meadow you see only a concrete wall and the grassy back of the rock. Inside, the raw chiselled stone beside polished concrete is magnificent. Then the furnishing piles on candelabra and heavy antiques, and I lose the thread. Worth stealing: let the site be a material you shape, not only a view you frame.",
+  "bf": [
+    ["site", "The house is tucked into a rock outcrop; its green roof continues the top of the knoll."],
+    ["tectonics", "Rock was removed by blasting and then finished by hand, so tool marks show where stone meets concrete."],
+    ["form", "Seen from the field, it is mostly one long, low concrete wall partly hidden by the rock."]
+  ],
+  "cv": ["Chicken Point Cabin", "the same office opening one wall to a lake instead of hiding in stone"],
+  "idea": "The house as a cut into the ground rather than an object on it.",
+  "subtract": {"moves": ["Carved into the rock outcrop", "The rock left raw indoors", "The planted roof", "The tall steel-framed glass wall"], "moveViews": ["pierre_5", "pierre_2", "pierre_5", "pierre"], "text": "The outcrop was partly blasted out and then shaped with hand tools; in the powder room a basin is carved straight from the rock.", "src": "https://www.archdaily.com/255187/the-pierre-olson-kundig-architects-2"},
+  "sources": [
+    {"label": "ArchDaily: The Pierre / Olson Kundig", "url": "https://www.archdaily.com/255187/the-pierre-olson-kundig-architects-2", "kind": "magazine"},
+    {"label": "Olson Kundig: The Pierre", "url": "https://olsonkundig.com/projects/the-pierre/", "kind": "architect"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "pierre", "type": "exterior", "hero": true, "photoQ": 3, "alt": "The Pierre", "alt_blind": "A tall concrete box with a two-storey steel-framed glass wall wedged between huge lichen-covered boulders, under a grey sky with wind-bent pines.", "credit": {"author": "Benjamin Benschneider / Dwight Eschliman, Olson Kundig, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/255187/the-pierre-olson-kundig-architects-2"}, "ph": [["site", "Rock presses in on both sides; the building seems to sit inside the outcrop, not on it."], ["tectonics", "Board-smooth concrete with tie holes and black steel window frames against rough, mossy stone."], ["light", "Warm lamplight behind the glass against the cold, overcast sky."]]},
+    {"vid": "pierre_2", "type": "interior", "hero": false, "photoQ": 3, "alt": "The Pierre: The dining room, with rock left in place", "alt_blind": "A long dining room with concrete walls and floor, a heavy wooden table with candles, and a ridge of raw rock running along one wall toward tall windows onto water.", "credit": {"author": "Benjamin Benschneider / Dwight Eschliman, Olson Kundig, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/255187/the-pierre-olson-kundig-architects-2"}, "caption": "The dining room, with rock left in place", "ph": [["tectonics", "Raw rock left in the room, beside smooth concrete and steel doors."], ["site", "Tall windows at the end look out across water to islands."]]},
+    {"vid": "pierre_3", "type": "detail", "hero": false, "photoQ": 3, "alt": "The Pierre: A basin carved from the rock", "alt_blind": "A small washroom where a basin is cut straight into a rough block of dark stone, with a wall tap above and a tall window behind.", "credit": {"author": "Benjamin Benschneider / Dwight Eschliman, Olson Kundig, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/255187/the-pierre-olson-kundig-architects-2"}, "caption": "A basin carved from the rock", "ph": [["tectonics", "The basin is chiselled out of the bedrock itself; chisel marks are left showing."]]},
+    {"vid": "pierre_4", "type": "section", "hero": false, "photoQ": 2, "alt": "The Pierre: East-west section", "alt_blind": "An east-west section through a low house pressed into the top of a hatched rock mound, with planting on its roof and trees around.", "credit": {"author": "Olson Kundig, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/255187/the-pierre-olson-kundig-architects-2"}, "caption": "East-west section", "ph": [["site", "The house sits within the rock profile; the roof line roughly follows the top of the mound."]], "q": "Where is the original ground line, and how much of the house sits below it?", "a": "The hatched rock rises to about the roof level, so most of the single storey is cut into the outcrop. Only the glazed ends break out, and the planted roof restores the top of the knoll."},
+    {"vid": "pierre_5", "type": "exterior", "hero": false, "photoQ": 2, "alt": "The Pierre: From the meadow, mostly rock and roof", "alt_blind": "Across a green meadow, a long, low concrete wall partly hidden behind a mossy granite boulder, with a grass roof and windswept pines.", "credit": {"author": "Benjamin Benschneider / Dwight Eschliman, Olson Kundig, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/255187/the-pierre-olson-kundig-architects-2"}, "caption": "From the meadow, mostly rock and roof", "ph": [["site", "From this side the house is nearly invisible: rock, grass and one concrete edge."]]}
+  ]
+}
