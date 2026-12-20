@@ -29,7 +29,10 @@
     ["order", "Pure geometry, a sphere within a cylinder, makes the room instantly legible."],
     ["atmos", "Vast, still, and centred: the sky is part of the room."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The open oculus", "The coffered ceiling", "The columned portico", "The block behind the portico"], "text": "The portico’s columns may have been planned taller and built shorter, which would explain the awkward second pediment on the block behind it; scholars still argue about it.", "src": "https://en.wikipedia.org/wiki/Pantheon,_Rome"},
+  "sources": [
+    {"label": "Wikipedia: Pantheon, Rome", "url": "https://en.wikipedia.org/wiki/Pantheon,_Rome", "kind": "reference"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "pantheon", "type": "interior", "hero": true, "photoQ": 3, "alt": "Pantheon", "alt_blind": "Looking straight up into a coffered concrete dome with a round opening to the sky at its centre.", "credit": {"author": "Livioandronico2013", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Pantheon_%28Rome%29_-_Dome_interior.jpg"}, "ph": [["order", "Five rings of coffers diminish toward the oculus: perfect radial geometry."], ["light", "The oculus is the only light source; it reads as a bright disc in shadowed concrete."], ["tectonics", "The coffers are stepped, which lightens the dome and shows its thickness."], ["atmos", "Looking straight up removes the walls entirely: there is only dome and sky."]]},

@@ -23,7 +23,11 @@
     ["site", "The rooms open to a private walled garden at the back."]
   ],
   "cv": ["Kolumba", "another blank, restrained exterior that protects an inner world"],
-  "sources": [],
+  "subtract": {"moves": ["The blank street wall", "The high-walled roof terrace", "The saturated colour walls", "The rail-less cantilevered stair"], "text": "Barragán gave the house an almost blank face to the street and walled the roof terrace so only the sky shows; every view turns inward, to the garden.", "src": "https://whc.unesco.org/en/list/1136"},
+  "sources": [
+    {"label": "Wikipedia: Luis Barragán House and Studio", "url": "https://en.wikipedia.org/wiki/Luis_Barragán_House_and_Studio", "kind": "reference"},
+    {"label": "UNESCO World Heritage: Luis Barragán House and Studio", "url": "https://whc.unesco.org/en/list/1136", "kind": "institution"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "barragan", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Luis Barragán House and Studio", "alt_blind": "A plain grey rendered wall along a quiet city street, with a few small, deep windows and trees at the kerb.", "credit": {"author": "Thomas Ledl", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Luis_Barrag%C3%A1n_House_and_Studio_Street_view.JPG"}, "ph": [["form", "A plain grey stucco wall to the street, with only a few small, barred windows and one large gridded window."], ["site", "A narrow neighbourhood street with bollards and street trees: the house gives almost nothing away."], ["order", "Openings are placed sparingly and irregularly, making the wall feel more like a mass than a facade."]]}

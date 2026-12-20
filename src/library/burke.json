@@ -28,7 +28,10 @@
     ["site", "Faces a landscape of native plants that extends the museum’s subject outdoors."],
     ["order", "A tall central space organises galleries and labs around it."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The windows into the labs", "The planted terraced forecourt", "The tall central hall", "The raw industrial palette"]},
+  "sources": [
+    {"label": "Wikipedia: Burke Museum of Natural History and Culture", "url": "https://en.wikipedia.org/wiki/Burke_Museum_of_Natural_History_and_Culture", "kind": "reference"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "burke", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Burke Museum", "alt_blind": "A long, low building with dark timber cladding and large glazed bays, set behind planted terraces and steps where people sit.", "credit": {"author": "Richard N Horne", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Burke_Museum_of_Natural_History_and_Culture_in_Seattle%2C_Washington.jpg"}, "ph": [["tectonics", "Timber-clad bays and dark metal frame a rhythm of vertical fins; large glazed openings cut through the cladding."], ["order", "The facade is a regular grid of bays, broken by a few full-height glazed openings and a canopy at the entrance."], ["site", "The building sits behind a landscape of planted terraces and paths, with people sitting on the steps."], ["use", "You can see people using the outdoor terraces as a place to stay, not just to pass."]]}

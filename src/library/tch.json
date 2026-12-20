@@ -28,7 +28,10 @@
     ["site", "The square in front, with its pool and arches, matters as much as the building; together they made a civic centre."],
     ["order", "Strong symmetry broken by the different heights of the towers."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The unequal tower heights", "The saucer council chamber", "The raised podium walkway", "The pool and arches"]},
+  "sources": [
+    {"label": "Wikipedia: Toronto City Hall", "url": "https://en.wikipedia.org/wiki/Toronto_City_Hall", "kind": "reference"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "tch", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Toronto City Hall", "alt_blind": "Two curved towers of unequal height facing each other around a low round building, beyond a wide paved square and a ramp.", "credit": {"author": "Arild Vågen", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Toronto_city_hall_August_2017_01.jpg"}, "ph": [["form", "Two curved towers of unequal height cradle a low saucer-shaped council chamber."], ["site", "The wide paved square and the raised walkway are part of the composition."], ["order", "Near-symmetry, broken deliberately by the different tower heights."]]},

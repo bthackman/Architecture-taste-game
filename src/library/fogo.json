@@ -28,7 +28,11 @@
     ["tectonics", "Painted wood cladding in white, in the tradition of the island’s houses."],
     ["atmos", "Exposed and sheltered at once: a lookout on the edge of the world."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The stilts over the rock", "The cross-shaped plan", "The cantilevered wings", "The all-white cladding"]},
+  "sources": [
+    {"label": "Wikipedia: Fogo Island Inn", "url": "https://en.wikipedia.org/wiki/Fogo_Island_Inn", "kind": "reference"},
+    {"label": "Architectural Record: On the edge of the world", "url": "https://architecturalrecord.com/articles/5826-on-the-edge-of-the-world", "kind": "magazine"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "fogo", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Fogo Island Inn", "alt_blind": "A long white timber-clad block cantilevered over bare rock on thin dark stilts, with the sea beyond.", "credit": {"author": "Flickr user 72874821@N03", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Fogo_Island_Inn.jpg"}, "ph": [["form", "A long white box cantilevers out on thin stilts, with a heavier block holding the land."], ["site", "Bare granite rock and the sea: the stilts keep the building off the shore, touching the ground lightly."], ["order", "Narrow vertical windows of varied widths keep the long facade from feeling like an institution."], ["tectonics", "The stilts are slender and slightly irregular in spacing, like timber posts of a fishing stage."]]},

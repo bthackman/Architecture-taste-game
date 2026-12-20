@@ -27,6 +27,7 @@
   "moment": "Built in the 1840s, when iron was entering architecture through railway sheds and markets but was rarely trusted in civic buildings.",
   "idea": "New material in a classical body: Labrouste lets the structure explain itself.",
   "cv": ["Gare Maritime", "iron and steel halls of the industrial era again, with modern timber set inside"],
+  "subtract": {"moves": ["The exposed iron arches", "The names carved outside", "The central iron columns", "The blank lower walls"], "text": "Labrouste left the iron frame exposed inside a masonry box instead of hiding the new material behind plaster, as public buildings then did.", "src": "https://en.wikipedia.org/wiki/Bibliothèque_Sainte-Geneviève"},
   "sources": [
     {"label": "Wikipedia: Bibliothèque Sainte-Geneviève", "url": "https://en.wikipedia.org/wiki/Bibliothèque_Sainte-Geneviève", "kind": "reference"}
   ],

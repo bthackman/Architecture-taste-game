@@ -28,6 +28,7 @@
   "idea": "Government made legible: the building’s outline shows what happens inside.",
   "cv": ["Toronto City Hall", "a contemporary civic competition winner that chose a sculptural, curved image over Boston’s stepped, gridded mass"],
   "reception": {"open": "acclaimed by critics", "now": "divided; renovated and defended", "note": "Ranked among the greatest American buildings in a 1976 AIA poll, yet regularly named on public lists of ugliest buildings.", "src": "https://en.wikipedia.org/wiki/Boston_City_Hall"},
+  "subtract": {"moves": ["The inverted ziggurat", "The vast brick plaza", "The projecting ceremonial rooms", "The repeated window band"]},
   "sources": [
     {"label": "Wikipedia: Boston City Hall", "url": "https://en.wikipedia.org/wiki/Boston_City_Hall", "kind": "reference"}
   ],

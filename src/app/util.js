@@ -69,7 +69,7 @@ DC.addDays = function(day,n){var d=new Date((DC.dayNum(day)+n)*864e5);return d.g
 DC.weekday = function(day){return new Date(DC.dayNum(day)*864e5).getUTCDay()}; // 0 Sun .. 6 Sat
 DC.MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 DC.DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-DC.fmtDay = function(day){var p=day.split('-');return (+p[2])+' '+DC.MONTHS[+p[1]-1]};
+DC.fmtDay = function(day){if(typeof day!=='string')return '';var p=day.split('-');if(p.length!==3||!DC.MONTHS[+p[1]-1])return '';return (+p[2])+' '+DC.MONTHS[+p[1]-1]};
 DC.fmtPulse = function(p){if(p==null)return '–';p=Math.round(p*10)/10;return (p>0?'+':p<0?'−':'')+Math.abs(p)};
 
 DC.randId = function(n){

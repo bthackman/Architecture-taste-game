@@ -27,6 +27,7 @@
   "moment": "Completed in 2025, as Toronto’s laneway-housing rules and a generation of small practices turned narrow-lot infill into a laboratory for careful brick architecture.",
   "idea": "Masonry as a diagram: one material, two bonds, and the plan made legible on the facade.",
   "cv": ["Arthur Residence", "another 2020s Canadian house that hides its light: courts on the Prairie, an atrium on a Toronto lot"],
+  "subtract": {"moves": ["The stack-bond stair tower", "The twin gables", "The roof-to-ground atrium", "The laneway house"]},
   "sources": [
     {"label": "Architectural Record: StudioAC orients bricks to suggest the inner workings of a gabled rowhouse in Toronto", "url": "https://www.architecturalrecord.com/articles/18191-studioac-orients-bricks-to-suggest-the-inner-workings-of-a-gabled-rowhouse-in-toronto", "kind": "magazine"}
   ],

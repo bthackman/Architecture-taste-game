@@ -22,7 +22,11 @@
     ["use", "The old factory sheds hold a library, restaurant and leisure spaces; the towers hold sports courts and changing rooms."]
   ],
   "cv": ["Simon Fraser University", "a calmer, more orderly kind of raw concrete"],
-  "sources": [],
+  "subtract": {"moves": ["The flying concrete walkways", "The cave-hole windows", "The cylindrical water tower", "The stream in the hall"], "text": "The factory was meant to be demolished. Bo Bardi kept the brick sheds after seeing people already using them, and put the new construction into two concrete towers.", "src": "https://en.wikipedia.org/wiki/SESC_Pompeia"},
+  "sources": [
+    {"label": "Wikipedia: SESC Pompeia", "url": "https://en.wikipedia.org/wiki/SESC_Pompeia", "kind": "reference"},
+    {"label": "Twentieth Century Society: SESC Pompéia", "url": "https://c20society.org.uk/building-of-the-month/sesc-pompeia-sao-paulo-brazil", "kind": "institution"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "sesc", "type": "exterior", "hero": true, "photoQ": 3, "alt": "SESC Pompéia", "alt_blind": "Looking up at a raw concrete tower with irregular small windows in red frames, crossed by heavy concrete walkways.", "credit": {"author": "paulisson miura", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Lina_Bo_Bardi%2C_SESC_Pomp%C3%A9ia_%285391718290%29.jpg"}, "ph": [["tectonics", "Board-formed concrete with the timber grain left visible on every surface."], ["order", "Irregular, cave-like window openings scattered across the tower, each with a red frame."], ["form", "Heavy concrete walkways cross the sky between towers at steep angles."]]}

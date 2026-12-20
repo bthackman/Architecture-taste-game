@@ -31,7 +31,7 @@ DC.load = function(){
   }
   s.settings=Object.assign({theme:'auto',quiet:15},s.settings||{});
   s.meta=s.meta||{};
-  s.events=(s.events||[]).filter(function(e){return e&&e.id&&e.k});
+  s.events=(Array.isArray(s.events)?s.events:[]).map(DC.cleanEvent).filter(Boolean);
   DC.store=s;
   DC.reindex();
   return s;
@@ -124,10 +124,35 @@ DC.parseImport = function(text){
   if(o&&o.store&&(o.store.ratings||o.store.pairs))return {events:DC.fromV2(o.store), from:'v2', kind:'v2 dump'};
   throw new Error('This file is not a Daily crit backup.');
 };
+// Validate (and where possible repair) one imported event. Returns the event, or null if unusable.
+// Every event needs a string id and kind, a parseable time and a YYYY-MM-DD game day (derived from
+// the time when missing); kinds the app computes with need their key fields.
+DC.DAY_RE = /^\d{4}-\d\d-\d\d$/;
+DC.cleanEvent = function(e){
+  if(!e||typeof e!=='object'||Array.isArray(e)) return null;
+  if(typeof e.id!=='string'||!e.id||typeof e.k!=='string'||!e.k) return null;
+  if(typeof e.t!=='string'||isNaN(Date.parse(e.t))) return null;
+  if(typeof e.day!=='string'||!DC.DAY_RE.test(e.day)){
+    var d=DC.gameDay(new Date(e.t)); if(!DC.DAY_RE.test(d)) return null;
+    e=Object.assign({},e,{day:d});
+  }
+  var str=function(x){return x==null||typeof x==='string'};
+  var arr=function(x){return x==null||Array.isArray(x)};
+  switch(e.k){
+    case 'pulse': if(typeof e.p!=='number'||!isFinite(e.p)||e.p<-3||e.p>3||!str(e.ctx)||!str(e.view)) return null; break;
+    case 'why': if(!arr(e.lenses)||!arr(e.terms)||!arr(e.textTerms)||!str(e.text)) return null; break;
+    case 'pair': if(!str(e.a)||!str(e.b)||(e.pick!=null&&typeof e.pick!=='number')) return null; break;
+    case 'place': if((e.errYears!=null&&typeof e.errYears!=='number')||(e.decade!=null&&typeof e.decade!=='number')) return null; break;
+    case 'look': if(!arr(e.items)) return null; break;
+  }
+  if(e.text!=null&&typeof e.text!=='string') return null;
+  return e;
+};
 DC.mergeEvents = function(events){
   var added=0,dup=0,bad=0;
-  events.forEach(function(e){
-    if(!e||typeof e.id!=='string'||typeof e.k!=='string'||!e.t){bad++;return}
+  (Array.isArray(events)?events:[]).forEach(function(e){
+    e=DC.cleanEvent(e);
+    if(!e){bad++;return}
     if(DC.ix.byId[e.id]){dup++;return}
     DC.store.events.push(e);DC.ix.byId[e.id]=e;added++;
   });

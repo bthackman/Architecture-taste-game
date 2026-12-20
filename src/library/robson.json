@@ -29,7 +29,10 @@
     ["site", "Planting by landscape architect Cornelia Hahn Oberlander softens the concrete and makes the terraces a park."],
     ["order", "The procession builds toward the Law Courts’ great sloping glass roof."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The woven stair-ramps", "The cascading waterfalls", "The sloping glass roof", "The sunken skating rink"], "text": "Erickson replaced a planned 55-storey government tower with the same programme laid on its side: three blocks of low buildings, gardens and water.", "src": "https://en.wikipedia.org/wiki/Robson_Square"},
+  "sources": [
+    {"label": "Wikipedia: Robson Square", "url": "https://en.wikipedia.org/wiki/Robson_Square", "kind": "reference"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "robson", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Robson Square", "alt_blind": "Broad concrete steps and sloping ramps woven together, with planting and a flowering tree, rising toward glass towers.", "credit": {"author": "Xicotencatl", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Robson_Square_Vancouver_04.JPG"}, "ph": [["space", "Long stair-ramps and terraces step down toward the Law Courts, inviting you to walk through."], ["site", "Planting, blossoming trees and terraced beds soften the concrete."], ["use", "Steps double as seating; the space is a public landscape rather than a plaza in front of a building."]]}

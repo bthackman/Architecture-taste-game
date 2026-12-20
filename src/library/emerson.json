@@ -23,7 +23,10 @@
     ["atmos", "Reviewers compared it to Finnish farmsteads."]
   ],
   "cv": ["Bruder Klaus Field Chapel", "another tiny building that feels monumental"],
-  "sources": [],
+  "subtract": {"moves": ["The sod roof", "The exaggerated pitched roof", "The shower under the bedroom", "The diagonal split of masses"]},
+  "sources": [
+    {"label": "Archidose: Emerson Sauna", "url": "https://archidose.blogspot.com/2004/05/emerson-sauna.html", "kind": "magazine"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "emerson", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Emerson Sauna", "alt_blind": "A small brick building with a chimney in a forest clearing, beside a raised pale timber volume under a steep, oversized pitched roof.", "credit": {"author": "© Peter Bastianelli-Kerze, via salmelaarchitect.com", "lic": "used for private study", "page": "https://www.salmelaarchitect.com/Emerson-Sauna"}, "ph": [["form", "A low brick box and a tall pitched-roof volume sit side by side, joined but clearly separate."], ["tectonics", "Warm red brick below, weathered wood above; small square windows punched in a row."], ["site", "Mown lawn and a dense forest edge: the building sits quietly at the clearing."]]}

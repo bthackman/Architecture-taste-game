@@ -29,7 +29,10 @@
     ["site", "The plaza is a facade to the sky and sea; Luis Barragán advised leaving it empty."],
     ["atmos", "Monumental, silent, and timeless; sunset on the water channel is famous."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The water channel", "The empty travertine plaza", "The teak window panels", "The angled study towers"], "text": "Kahn planned a garden of trees for the court. Luis Barragán told him to leave it empty, a facade to the sky, and Kahn did.", "src": "https://en.wikipedia.org/wiki/Salk_Institute_for_Biological_Studies"},
+  "sources": [
+    {"label": "Wikipedia: Salk Institute for Biological Studies", "url": "https://en.wikipedia.org/wiki/Salk_Institute_for_Biological_Studies", "kind": "reference"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "salk", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Salk Institute", "alt_blind": "A symmetrical view between two rows of concrete towers with warm timber panels, across a bare stone plaza.", "credit": {"author": "Daniel L. Lu (dllu)", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Salk_Institute_for_Biological_Studies_and_a_seagull_dllu.jpg"}, "ph": [["order", "Mirror symmetry: two rows of concrete study towers frame a bare travertine plaza."], ["tectonics", "Concrete with visible form-tie holes and joints, and warm teak panels inset in each tower."], ["space", "The emptiness of the plaza is the main event; only a seagull breaks it."]]},

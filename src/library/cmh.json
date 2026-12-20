@@ -29,7 +29,10 @@
     ["tectonics", "Curved forms of this size were an early test of computer-aided design in Canadian practice."],
     ["atmos", "Earthy and continuous; the building seems to grow out of the riverbank."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The curved stone strata", "The copper domed roofs", "The tall glass hall wall", "The split into two wings"]},
+  "sources": [
+    {"label": "Wikipedia: Canadian Museum of History", "url": "https://en.wikipedia.org/wiki/Canadian_Museum_of_History", "kind": "reference"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "cmh", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Canadian Museum of History", "alt_blind": "At dusk, curving, layered stone masses with dark domed roofs and a tall glass wall lit from inside, approached by a curving drive.", "credit": {"author": "Wladyslaw", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Gatineau_-_QC_-_Museum_of_Civilisation.jpg"}, "ph": [["form", "Curved, layered masses with no straight corners: the roof domes and the stepped curves read as one flowing figure."], ["tectonics", "Rough-textured stone banding wraps the curves; tall glazed bays between thin piers show the interior lit up."], ["light", "At dusk, the building glows from inside, turning the glass wall into a lantern."], ["site", "A curving drive leads to it; landscape and building share the same rounded lines."]]}

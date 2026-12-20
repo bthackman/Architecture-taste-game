@@ -27,6 +27,7 @@
   "moment": "Completed in 2020 by the developer Westbank, which brought international architects to Vancouver in the 2010s and made towers into marketing icons.",
   "idea": "Constraint turned into silhouette: the rule that shaped the plot becomes the image of the building.",
   "cv": ["Habitat 67", "another Canadian residential icon where the unit stacking makes the form; Habitat’s logic is the unit, Vancouver House’s is the setback"],
+  "subtract": {"moves": ["The triangular base", "The unfolding upper floors", "The shops under the ramps", "The stepped balcony edges"]},
   "sources": [
     {"label": "Wikipedia: Vancouver House", "url": "https://en.wikipedia.org/wiki/Vancouver_House", "kind": "reference"},
     {"label": "BIG: Vancouver House", "url": "https://big.dk/projects/vancouver-house-2359", "kind": "architect"}

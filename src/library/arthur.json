@@ -28,6 +28,7 @@
   "moment": "Completed in 2023 by a Winnipeg office that has spent two decades proving that ambitious contemporary architecture can be built on Prairie budgets.",
   "idea": "The courtyard house brought to the Prairie: privacy and sky inside a closed wall, instead of a lawn and a picture window.",
   "cv": ["Farnsworth House", "Mies again, but the opposite choice: one glass room exposed to the land rather than rooms hidden behind walls around courts"],
+  "subtract": {"moves": ["The triangle-only upper windows", "The two separate stairs", "The open courtyards", "The red wooden entrance"]},
   "sources": [
     {"label": "Architectural Record: 5468796 Architecture reprises a Miesian typology for a western Canadian Prairie context", "url": "https://www.architecturalrecord.com/articles/17418-5468796-architecture-reprises-a-miesian-typology-for-a-western-canadian-prairie-context", "kind": "magazine"}
   ],

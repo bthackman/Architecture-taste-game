@@ -28,6 +28,7 @@
   "idea": "The library as a stack of public rooms you can read from the street.",
   "cv": ["Calgary Central Library", "a peer in scale and ambition with a single unified skin instead of stacked, shifted boxes"],
   "reception": {"open": "acclaimed", "now": "acclaimed", "note": "Embraced by the public and recognised with a Governor General’s Medal in Architecture.", "src": "https://www.canadianarchitect.com/governor-generals-halifax/"},
+  "subtract": {"moves": ["The cantilevered top box", "The zigzag atrium stairs", "The letter-pattern frit", "The turned, stacked floors"]},
   "sources": [
     {"label": "Architectural Record: Halifax Central Library", "url": "https://www.architecturalrecord.com/articles/7436-halifax-central-library", "kind": "magazine"},
     {"label": "Canadian Architect: Governor General’s Medal, Halifax Central Library", "url": "https://www.canadianarchitect.com/governor-generals-halifax/", "kind": "magazine"},

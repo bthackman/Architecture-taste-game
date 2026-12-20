@@ -13,6 +13,7 @@ DC.newSession = function(day){
   if(plan.thennow) steps.push('thennow');
   if(plan.flash) steps.push('flash');
   if(plan.pair) steps.push('pair');
+  if(plan.look && plan.look.length) steps.push('look');
   steps.push('close');
   return {v:4, mode:'daily', day:day, salt:DC.randId(8), plan:plan, steps:steps, i:0, phase:null, cur:{}, t0:null};
 };
@@ -42,8 +43,30 @@ DC.renderToday = function(app){
   if(S.mode==='sort') return DC.renderSort(app);
   var st = DC.step();
   var f = DC.renderStep[st];
-  app.innerHTML = f ? f(S) : '';
+  DC.paint(app, f ? f(S) : '');
   if(DC.after) {var a = DC.after; DC.after = null; a(app);}
+};
+// Put new HTML into #app. If everything outside the .sheet panels is unchanged (same image, same
+// stage), only the sheets are replaced, so a chip tap never re-creates or re-decodes the photo
+// (in the phone file each photo is a large data URI). Otherwise the whole screen is replaced.
+DC.paint = function(app, html){
+  var key = null, tpl = null;
+  try{
+    tpl = document.createElement('template'); tpl.innerHTML = html;
+    var shell = tpl.content.cloneNode(true);
+    Array.prototype.forEach.call(shell.querySelectorAll('.sheet'), function(x){x.innerHTML=''});
+    var d = document.createElement('div'); d.appendChild(shell); key = d.innerHTML;
+  }catch(e){key = null}
+  var olds = app.querySelectorAll('.sheet');
+  if(key!==null && key===DC.tmp.paintKey && app.getAttribute('data-painted')==='1' && tpl){
+    var news = tpl.content.querySelectorAll('.sheet');
+    if(news.length && news.length===olds.length){
+      for(var i=0;i<news.length;i++){ if(olds[i].innerHTML!==news[i].innerHTML) olds[i].innerHTML = news[i].innerHTML; }
+      return 'sheet';
+    }
+  }
+  app.innerHTML = html; app.setAttribute('data-painted','1'); DC.tmp.paintKey = key;
+  return 'full';
 };
 DC.renderStep = {};
 
@@ -75,22 +98,29 @@ DC.readP = function(){return DC.lib.byId[DC.S.plan.read.pid]};
 
 DC.renderStep.read = function(S){
   var c = S.cur, vid = DC.readView(), p = DC.readP(), ph = S.phase || 'first';
-  var blindImg = function(o){return '<div class="stage'+(o&&o.short?' short':'')+'">'+DC.ui.img(vid,{blind:true, cls:o&&o.cls, style:o&&o.style})+'</div>'};
+  var blindImg = function(o){return DC.ui.stage(DC.ui.img(vid,{blind:true, cls:o&&o.cls, style:o&&o.style}), o)};
   var wrap = function(stage, sheet){return '<div class="split">'+stage+'<div class="sheet">'+sheet+'</div></div>'};
   var isDrawing = S.plan.kind==='drawing';
   if(ph==='first'){
-    DC.after = function(app){var im=app.querySelector('.stage img');DC.tmp.shown=Date.now();if(im&&!im.complete)im.onload=function(){DC.tmp.shown=Date.now()}};
-    return wrap(blindImg(), '<p class="label">'+(isDrawing?'A drawing · first sight':'First sight')+'</p><p class="q">Where are you?</p>'+DC.ui.pulse('pulse', c.blind)+
+    // Latency runs from the moment the image is first on screen; re-renders (e.g. tapping
+    // "I know this") don't restart it.
+    var key = S.salt+'|'+vid;
+    if(DC.tmp.shownKey!==key){
+      DC.tmp.shownKey = key; DC.tmp.shown = null;
+      DC.after = function(app){var im=app.querySelector('.stage img');DC.tmp.shown=Date.now();if(im&&!im.complete)im.onload=function(){DC.tmp.shown=Date.now()}};
+    }
+    return wrap(blindImg({fit:300}), '<p class="label">'+(isDrawing?'A drawing · first sight':'First sight')+'</p><p class="q">Where are you?</p>'+DC.ui.pulse('pulse', c.blind)+
       '<div class="row" style="margin-top:12px">'+DC.ui.chips('known',[['1','I know this']], c.known?'1':null,{sm:true})+'<span class="spacer"></span><span class="small mute">Tap as soon as you feel it.</span></div>');
   }
   if(ph==='quiet'){
     var secs = DC.quietSecs();
     DC.after = function(app){DC.startQuiet(secs)};
-    return wrap(blindImg(), '<p class="label">Quiet look</p>')+
+    DC.tmp.shownKey = null;
+    return wrap(blindImg({fit:300}), '<p class="label">Quiet look</p>')+
       '<div class="quiet" data-act="quietskip" role="dialog" aria-label="Quiet look">'+DC.ui.img(vid,{blind:true})+'<div class="hair" style="animation:grow '+secs+'s linear forwards"></div><div class="hint">'+(DC.reducedMotion()?secs+' s · ':'')+'tap to go on</div></div>';
   }
   if(ph==='still'){
-    return wrap(blindImg(), '<p class="label">Still there?</p><p class="q">Move it if the longer look changed anything.</p>'+DC.ui.pulse('pulse', c.still!=null?c.still:c.blind)+
+    return wrap(blindImg({fit:300}), '<p class="label">Still there?</p><p class="q">Move it if the longer look changed anything.</p>'+DC.ui.pulse('pulse', c.still!=null?c.still:c.blind)+
       '<div class="row" style="margin-top:10px">'+DC.ui.chips('known',[['1','I know this']], c.known?'1':null,{sm:true})+'</div>'+
       '<div class="row end"><span></span>'+DC.ui.next('Next', true, 'still')+'</div>');
   }
@@ -112,9 +142,9 @@ DC.renderStep.read = function(S){
   }
   if(ph==='twist') return DC.renderTwist(S, vid, p, wrap, blindImg);
   if(ph==='place'){
-    return wrap(blindImg({short:true}), '<p class="label">Place it · the one scored question</p><p class="q">When and where?</p>'+
-      DC.ui.chips('dec', DC.DECADES.map(function(d){return [String(d[0]), d[1]]}), c.dec!=null?String(c.dec):null, {scroll:true, sm:true})+
-      '<div style="height:8px"></div>'+DC.ui.chips('reg', DC.REGIONS, c.reg, {sm:true})+
+    return wrap(blindImg({short:true, cls2:'shorter'}), '<p class="label">Place it · the one scored question</p><p class="q">When and where?</p>'+
+      DC.ui.chips('dec', DC.DECADES.map(function(d){return [String(d[0]), d[1]]}), c.dec!=null?String(c.dec):null, {scroll:true, sm:true, label:'Decade'})+
+      '<div style="height:6px"></div>'+DC.ui.chips('reg', DC.REGIONS, c.reg, {sm:true, grid:true, label:'Region'})+
       '<div class="row end"><span class="small mute">'+(c.known?'You said you know it, so this won’t count.':'')+'</span>'+DC.ui.next('Reveal', c.dec!=null&&!!c.reg, 'place')+'</div>');
   }
   if(ph==='reveal') return DC.renderReveal(S, vid, p);
@@ -147,7 +177,7 @@ DC.renderTwist = function(S, vid, p, wrap, blindImg){
   var c = S.cur, t = S.plan.twist;
   if(t==='drawing'){
     var dq = DC.drawingQA(p, vid);
-    return wrap(blindImg(), '<p class="label">Read the drawing</p><p class="q">'+esc(dq.q||'How would you move through this, and where does the light come from?')+'</p>'+
+    return wrap(blindImg({fit:330}), '<p class="label">Read the drawing</p><p class="q">'+esc(dq.q||'How would you move through this, and where does the light come from?')+'</p>'+
       '<input class="field" data-in="dq" enterkeyhint="done" autocomplete="off" placeholder="A line is plenty" value="'+esc(c.dq||'')+'">'+
       '<div class="row end"><span class="small mute">Not scored.</span>'+DC.ui.next('Next', true, 'twist')+'</div>');
   }
@@ -159,7 +189,7 @@ DC.renderTwist = function(S, vid, p, wrap, blindImg){
         '<div class="row end"><span></span>'+DC.ui.next('Next', c.subMove!=null, 'twist')+'</div>');
     }
     var ring = c.sub ? '<span style="position:absolute;left:'+(c.sub.x*100)+'%;top:'+(c.sub.y*100)+'%;width:44px;height:44px;margin:-22px;border:2px solid #8EA0FF;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.4);pointer-events:none"></span>' : '';
-    return '<div class="split"><div class="stage"><div style="position:relative;line-height:0" class="pressable" data-act="ring">'+DC.ui.img(vid,{blind:true})+ring+'</div></div><div class="sheet">'+
+    return '<div class="split">'+DC.ui.stage('<div style="position:relative;line-height:0" class="pressable" data-act="ring">'+DC.ui.img(vid,{blind:true})+ring+'</div>', {fit:380})+'<div class="sheet">'+
       '<p class="label">Subtract</p><p class="q">If you could remove one thing, what? Tap it.</p>'+
       DC.ui.chips('subnone',[['1','Nothing — it’s essential']], c.subNone?'1':null)+
       '<input class="field" style="margin-top:10px" data-in="subtext" enterkeyhint="done" autocomplete="off" placeholder="What would go, in a few words (optional)" value="'+esc(c.subtext||'')+'">'+
@@ -179,7 +209,7 @@ DC.renderTwist = function(S, vid, p, wrap, blindImg){
     if(f==='fragment'){var fr=v2.fragment||[0.5,0.5];style='transform:scale(2.5);transform-origin:'+(fr[0]*100)+'% '+(fr[1]*100)+'%'}
     else if(f==='flip') cls='f-flip';
     else style='filter:'+F.css+';-webkit-filter:'+F.css;
-    return '<div class="split"><div class="stage pressable" data-hold="1">'+DC.ui.img(vid,{blind:true, cls:cls, style:style})+'</div><div class="sheet">'+
+    return '<div class="split">'+DC.ui.stage(DC.ui.img(vid,{blind:true, cls:cls, style:style}), {fit:340, cls2:'pressable', attrs:' data-hold="1"'})+'<div class="sheet">'+
       '<p class="label">Filter</p><p class="q">'+esc(F.line)+' Does your lean hold?</p>'+
       DC.ui.chips('fresp',[['grows','grows'],['holds','holds'],['weakens','weakens']], c.fresp)+
       '<p class="small mute">Press and hold the image to see the original.</p>'+
@@ -204,17 +234,6 @@ DC.renderTwist = function(S, vid, p, wrap, blindImg){
   }
   return '';
 };
-// A drawing's question and answer: on the view itself (q/a), or in the precedent's tech list.
-DC.drawingQA = function(p, vid){
-  var v = DC.lib.view[vid] || {}, t = (p.tech||[]).filter(function(x){return x.vid===vid})[0] || {};
-  return {q:v.q||t.q, a:v.a||t.a};
-};
-DC.subMoves = function(p){
-  var s = p.subtract; if(!s) return null;
-  var a = Array.isArray(s) ? s : (s.moves || s.chips || null);
-  a = (a||[]).map(function(x){return typeof x==='string'?x:(x&&(x.label||x.text))}).filter(Boolean);
-  return a.length ? a.slice(0,4) : null;
-};
 DC.pickFilter = function(S, vid){
   var keys = Object.keys(DC.FILTERS);
   return keys[Math.floor(DC.rng(S.day+'|filter')()*keys.length)];
@@ -236,12 +255,13 @@ DC.renderReveal = function(S, vid, p){
   if(p.cv && p.cv[0]) blocks.push({label:'In conversation with', text:p.cv[0]+(p.cv[1]?': '+p.cv[1]:'')});
   var pl = c.placeRes, placeLine = '';
   if(pl){
-    placeLine = '<p class="placeline">'+(p.yearNote?esc(p.yearNote):p.year)+' — you said '+esc(DC.decadeLabel(c.dec))+' · '+(pl.errYears===0?'right decade':'off by '+pl.errYears+' years')+' · region '+(pl.regionHit?'✓':'✗ ('+esc(DC.REGION_NAME[p.region])+')')+(c.known?' · <span class="mute">recognised, not counted</span>':'')+'</p>';
+    placeLine = '<p class="placeline">'+p.year+' — you said '+esc(DC.decadeLabel(c.dec))+' · '+(pl.errYears===0?'right decade':'off by '+pl.errYears+' years')+' · region '+(pl.regionHit?'✓':'✗ ('+esc(DC.REGION_NAME[p.region])+')')+(c.known?' · <span class="mute">recognised, not counted</span>':'')+'</p>';
   }
   var blindP = c.still!=null?c.still:c.blind;
   return '<div class="split"><div><div class="stage">'+DC.ui.img(vid,{})+'</div>'+DC.ui.credit(vid)+'</div><div class="sheet">'+
     '<h1 class="display">'+esc(p.name)+'</h1>'+
-    '<p class="label who">'+esc(p.arch)+' · '+(p.yearNote?esc(p.yearNote):p.year)+' · '+esc(p.place)+'</p>'+placeLine+
+    '<p class="label who">'+esc(p.arch)+' · '+p.year+' · '+esc(p.place)+'</p>'+placeLine+
+    (p.yearNote?'<p class="small mute yearnote">'+esc(p.yearNote)+'</p>':'')+
     (c.text?'<p class="prose" style="margin:0 0 8px">You: “'+esc(c.text)+'”</p>':'')+
     DC.ui.budget(blocks, 90)+
     '<div class="hr"></div><p class="label">Now that you know</p><p class="q" style="font-size:18px">Where are you?</p>'+DC.ui.pulse('pulse', c.re, blindP)+
@@ -256,7 +276,7 @@ DC.renderStep.thennow = function(S){
   var why = DC.M.whys.filter(function(e){return (e.pid||DC.lib.pidOf[e.view])===t.pid})[0];
   var head = '<p class="label">Then &amp; now · first seen '+esc(DC.fmtDay(rec.blind.day))+'</p><h1 class="display" style="font-size:28px;line-height:32px">'+esc(p.name)+'</h1>';
   if(ph==='pulse'){
-    return '<div class="split"><div class="stage">'+DC.ui.img(t.view,{})+'</div><div class="sheet">'+head+'<p class="q">Where are you on it now?</p>'+DC.ui.pulse('pulse', c.p)+'</div></div>';
+    return '<div class="split">'+DC.ui.stage(DC.ui.img(t.view,{}), {fit:330})+'<div class="sheet">'+head+'<p class="q">Where are you on it now?</p>'+DC.ui.pulse('pulse', c.p)+'</div></div>';
   }
   return '<div class="split"><div class="stage short">'+DC.ui.img(t.view,{})+'</div><div class="sheet">'+head+
     '<p class="placeline">Then: '+DC.fmtPulse(rec.blind.p)+(rec.reveal?' (after the reveal '+DC.fmtPulse(rec.reveal.p)+')':'')+' · now: '+DC.fmtPulse(c.p)+'</p>'+
@@ -270,13 +290,13 @@ DC.renderStep.thennow = function(S){
 DC.renderStep.flash = function(S){
   var f = S.plan.flash, c = S.cur, ph = S.phase||'pulse', p = DC.lib.byId[f.pid];
   if(ph==='pulse'){
-    return '<div class="split"><div class="stage">'+DC.ui.img(f.view,{blind:true})+'</div><div class="sheet"><p class="label">Flash</p><p class="q">Quick: where are you on this one?</p>'+DC.ui.pulse('pulse', c.p)+'</div></div>';
+    return '<div class="split">'+DC.ui.stage(DC.ui.img(f.view,{blind:true}), {fit:270})+'<div class="sheet"><p class="label">Flash</p><p class="q">Quick: where are you on this one?</p>'+DC.ui.pulse('pulse', c.p)+'</div></div>';
   }
   var rec = DC.M.byPid[f.pid], held = Math.abs(c.p - f.orig) <= 1;
-  return '<div class="split"><div><div class="stage">'+DC.ui.img(f.view,{blind:!DC.M.revealed[f.pid]})+'</div>'+(DC.M.revealed[f.pid]?DC.ui.credit(f.view):'')+'</div><div class="sheet">'+
+  return '<div class="split"><div>'+DC.ui.stage(DC.ui.img(f.view,{blind:!DC.M.revealed[f.pid]}), {short:true})+(DC.M.revealed[f.pid]?DC.ui.credit(f.view):'')+'</div><div class="sheet">'+
     '<p class="label">You’ve seen this before</p><h1 class="display" style="font-size:28px;line-height:32px">'+esc(DC.ui.pname(f.pid))+'</h1>'+
     '<p class="placeline num">'+esc(DC.fmtDay(rec.blind.day))+': '+DC.fmtPulse(f.orig)+' · today: '+DC.fmtPulse(c.p)+'</p>'+
-    '<p class="mute">'+(f.alt?'A different photo of the same building. ':'')+(held?'Within one step: it held.':'It moved more than one step.')+'</p>'+
+    '<p class="mute">'+(f.alt?'A different photo of the same building. ':'')+(held?'Within one step of last time.':'More than one step from last time.')+'</p>'+
     '<div class="row end"><span></span>'+DC.ui.next('Next', true, 'flashnext')+'</div></div></div>';
 };
 
@@ -301,7 +321,7 @@ DC.renderStep.pair = function(S){
   var side = function(vid, pid, lab, won){
     var known = DC.M.revealed[pid], p = DC.lib.byId[pid];
     return '<div class="'+(won?'won':'')+'"><p class="label">'+lab+(won?' · your pick':'')+'</p>'+
-      (known?'<p class="nm">'+esc(p.name)+'</p><p class="small mute">'+esc(p.arch)+' · '+(p.yearNote||p.year)+'</p>'+note(vid,pid)
+      (known?'<p class="nm">'+esc(p.name)+'</p><p class="small mute">'+esc(p.arch)+' · '+p.year+'</p>'+note(vid,pid)
         :'<p class="nm">Not named yet</p><p class="small mute">You’ll meet this one properly on another day.</p>')+'</div>';
   };
   return '<div class="pair"><figure>'+DC.ui.img(pr.a,{blind:!DC.M.revealed[pa]})+'<figcaption>A</figcaption></figure><figure>'+DC.ui.img(pr.b,{blind:!DC.M.revealed[pb]})+'<figcaption>B</figcaption></figure></div>'+
@@ -503,13 +523,14 @@ DC.renderSort = function(app){
   var S = DC.S, n = S.items.length, c = S.cur;
   if(S.phase==='pulse'){
     var it = S.items[S.i];
-    app.innerHTML = '<div class="split"><div class="stage">'+DC.ui.img(it.view,{blind:true})+'</div><div class="sheet">'+
+    DC.paint(app, '<div class="split">'+DC.ui.stage(DC.ui.img(it.view,{blind:true}), {fit:300})+'<div class="sheet">'+
       '<p class="label">Taste sort · '+(S.i+1)+' of '+n+'</p><p class="q">Where are you?</p>'+DC.ui.pulse('pulse', null)+
-      '<div class="row" style="margin-top:12px">'+DC.ui.chips('known',[['1','I know this']], c.known?'1':null,{sm:true})+'<span class="spacer"></span><button class="link" data-act="sortend">Stop here</button></div></div></div>';
+      '<div class="row" style="margin-top:12px">'+DC.ui.chips('known',[['1','I know this']], c.known?'1':null,{sm:true})+'<span class="spacer"></span><button class="link" data-act="sortend">Stop here</button></div></div></div>');
     return;
   }
   if(S.phase==='pair'){
     var pr = S.pairs[S.i];
+    app.removeAttribute('data-painted');
     app.innerHTML = '<div class="pad" style="padding-top:14px"><p class="label">Taste sort · pair '+(S.i+1)+' of '+S.pairs.length+'</p><p class="q serif" style="font-size:21px;margin:4px 0 12px">Which moves you more?</p></div>'+
       '<div class="pair"><figure>'+DC.ui.img(pr.a,{blind:true})+'<figcaption>A</figcaption></figure><figure>'+DC.ui.img(pr.b,{blind:true})+'<figcaption>B</figcaption></figure></div>'+
       '<div class="sheet"><div class="five">'+DC.PICKS.map(function(x){return '<button type="button" data-act="pick" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+
@@ -517,10 +538,11 @@ DC.renderSort = function(app){
     return;
   }
   var m = DC.M, a = DC.insightCtx(S.day, m).topAxis();
+  app.removeAttribute('data-painted');
   app.innerHTML = '<div class="pad"><p class="label">Taste sort · done</p><h1 class="display">A first sketch.</h1>'+
     '<div class="prose"><p>'+m.n.sort+' looks and '+m.pairs.length+' pairs, all blind.'+(a?' So far you lean <b>'+esc(a.pole.toLowerCase())+'</b> over '+esc(a.other.toLowerCase())+'.':' No clear lean yet, which is fine.')+'</p>'+
     '<p>The names stay hidden: you’ll meet these buildings properly, one a day. The Taste tab shows the sketch and how it changes.</p></div>'+
-    '<div class="row end"><button class="btn ghost" data-tab="taste">See the sketch</button><button class="btn" data-act="sortdone">Start today</button></div></div>';
+    '<div class="row end"><button class="btn ghost" data-act="sketch">See the sketch</button><button class="btn" data-act="sortdone">Start today</button></div></div>';
 };
 DC.sortPulse = function(p){
   var S=DC.S, it=S.items[S.i];
@@ -538,3 +560,5 @@ DC.sortPick = function(v){
 };
 DC.act.sortend = function(){DC.S.phase='done';DC.commit();DC.render()};
 DC.act.sortdone = function(){DC.S=DC.newSession(DC.gameDay());DC.S.i=1;DC.S.t0=Date.now();DC.commit();DC.render()};
+// "See the sketch": end the sort first, so coming back to Today shows today's session, not the sort.
+DC.act.sketch = function(){DC.S=DC.newSession(DC.gameDay());DC.S.i=1;DC.commit();DC.tab='taste';DC.render();window.scrollTo(0,0)};

@@ -29,7 +29,10 @@
     ["light", "The colonnade and Great Hall are flooded with daylight; the galleries use light wells and shafts to bring daylight into lower floors."],
     ["form", "Granite masses below, crystalline glass above: a heavy base supporting a light, faceted crown."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The rising glass colonnade", "The faceted glass hall", "The granite base", "The reconstructed chapel inside"]},
+  "sources": [
+    {"label": "Wikipedia: National Gallery of Canada", "url": "https://en.wikipedia.org/wiki/National_Gallery_of_Canada", "kind": "reference"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "ngc", "type": "exterior", "hero": true, "photoQ": 2, "alt": "National Gallery of Canada", "alt_blind": "Across a bed of red tulips, a faceted glass pavilion and a long glazed colonnade on a broad stone base.", "credit": {"author": "Maksim Sokolov (maxergon.com)", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:National_Gallery_of_Canada_-_May_2019.jpg"}, "ph": [["form", "A faceted glass pavilion rises above lower granite and glass wings, like a crown."], ["site", "A park with tulips in the foreground: the photo shows the building as a landmark in a landscape, not up close."], ["order", "The glass crown is clearly the most important element; the rest is a calm base."]]}

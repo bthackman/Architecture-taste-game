@@ -27,6 +27,7 @@
   "moment": "Opened in 2016 as a centrepiece of Calgary’s East Village regeneration, in the same years as the new Central Library a few blocks away.",
   "idea": "Acoustic and musical form as massing: the building is meant to resonate like the instruments it keeps.",
   "cv": ["Canadian Museum for Human Rights", "another Prairie museum of the 2010s that bets everything on a sculptural form"],
+  "subtract": {"moves": ["The glazed terracotta tiles", "The bridge over the street", "The nine curving towers", "The top-lit slots between"]},
   "sources": [
     {"label": "Canadian Architect: Music of the spheres (Studio Bell)", "url": "https://www.canadianarchitect.com/music-of-the-spheres/", "kind": "magazine"},
     {"label": "Architectural Record: National Music Centre of Canada by Allied Works", "url": "https://www.architecturalrecord.com/articles/11989-national-music-centre-of-canada-by-allied-works-architecture", "kind": "magazine"},

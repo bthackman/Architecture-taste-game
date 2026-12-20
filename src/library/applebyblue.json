@@ -28,6 +28,7 @@
   "idea": "An old charitable type, the almshouse, made new by stacking it and opening it to the street.",
   "cv": ["Massey College", "another inward-looking court of rooms around a shared garden, for a very different community"],
   "reception": {"open": "acclaimed", "now": "acclaimed", "note": "Won the 2025 RIBA Stirling Prize.", "src": "https://www.architecturalrecord.com/articles/17799-witherford-watson-manns-appleby-blue-almshouse-in-south-london-wins-2025-stirling-prize"},
+  "subtract": {"moves": ["The oak-framed garden walkways", "The stacked almshouse types", "The double-height street room", "The step down behind"]},
   "sources": [
     {"label": "Architectural Record: Witherford Watson Mann’s take on the almshouse typology", "url": "https://www.architecturalrecord.com/articles/16555-in-south-london-witherford-watson-mann-offers-a-clever-take-on-the-almshouse-typology", "kind": "magazine"},
     {"label": "Architectural Record: Appleby Blue wins 2025 Stirling Prize", "url": "https://www.architecturalrecord.com/articles/17799-witherford-watson-manns-appleby-blue-almshouse-in-south-london-wins-2025-stirling-prize", "kind": "magazine"}

@@ -29,7 +29,10 @@
     ["tectonics", "Modules were cast in a factory on site, finished, then craned into place and tied together. Each weighs roughly 70 to 90 tonnes, so the structure is the stack itself."],
     ["atmos", "From the river it feels like a village; up close, the open-air streets and terraces feel private and sheltered."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The offset box stacking", "The roof gardens on neighbours", "The open-air upper streets", "The cantilevered boxes"], "text": "Safdie’s plan was for a much larger hill-town of about a thousand homes with shops and a school; it was cut to 158 homes, so the prefabrication never reached the scale that would have made it cheap.", "src": "https://en.wikipedia.org/wiki/Habitat_67"},
+  "sources": [
+    {"label": "Wikipedia: Habitat 67", "url": "https://en.wikipedia.org/wiki/Habitat_67", "kind": "reference"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "habitat", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Habitat 67", "alt_blind": "Dozens of identical concrete boxes stacked and offset into a hill-like mass, with planted terraces on their roofs.", "credit": {"author": "Dllu", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Habitat_67_2019_dllu_02.jpg"}, "ph": [["form", "Identical concrete boxes stacked and shifted so the mass becomes a broken, hill-like silhouette."], ["order", "The order is in the single repeated module; the variety comes entirely from how the modules are placed."], ["use", "Planted roof terraces on top of neighbouring units are visible: each home gets its own garden."], ["tectonics", "The precast concrete boxes and the dark joints between them are clearly legible."]]},

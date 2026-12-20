@@ -29,7 +29,11 @@
     ["tectonics", "The cantilevers deflected for decades and were post-tensioned in 2002 to stop the sag."],
     ["atmos", "Low ceilings, then views that open out; compression and release."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The cantilevered terraces", "The hanging stair to stream", "The boulder left as hearth", "The mullion-free glass corners"], "text": "Wright set the house on top of the falls rather than facing them, so the waterfall is heard more than seen, and left a boulder of the site rising through the living-room floor as the hearth.", "src": "https://en.wikipedia.org/wiki/Fallingwater"},
+  "sources": [
+    {"label": "Wikipedia: Fallingwater", "url": "https://en.wikipedia.org/wiki/Fallingwater", "kind": "reference"},
+    {"label": "Fallingwater (Western Pennsylvania Conservancy)", "url": "https://fallingwater.org/", "kind": "institution"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "falling", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Fallingwater", "alt_blind": "A house of cream concrete terraces stacked over a waterfall in dense woods, with a tall stone mass behind.", "credit": {"author": "Carol M. Highsmith", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Fallingwater_2007.jpg"}, "ph": [["form", "Cream concrete trays cantilever horizontally over the stream, stacked and offset like rock ledges."], ["site", "The house sits directly over the waterfall, almost hidden in dense trees; the falls are in the foreground."], ["tectonics", "The vertical stone core and chimney contrast with the smooth horizontal concrete."], ["atmos", "Seen from below, it feels like part of the ravine rather than a house placed in it."]]}

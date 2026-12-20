@@ -28,7 +28,10 @@
     ["tectonics", "A steel frame of irregular geometry; the sloped walls made gallery display and weatherproofing harder."],
     ["atmos", "Dramatic and restless, divisive since it opened."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The leaning prisms", "The aluminium strip cladding", "The slot windows", "The overhang over the sidewalk"]},
+  "sources": [
+    {"label": "Wikipedia: Royal Ontario Museum", "url": "https://en.wikipedia.org/wiki/Royal_Ontario_Museum", "kind": "reference"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "rom", "type": "exterior", "hero": true, "photoQ": 1, "alt": "Royal Ontario Museum, Michael Lee-Chin Crystal", "alt_blind": "Tilted prisms of metal cladding and angled glass lean out over a crowded street.", "credit": {"author": "Staka", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Royal_Ontario_Museum_-_Michael_Lee-Chin_Crystal.jpg"}, "blur": [[0.55, 0.71, 0.66, 0.86]], "ph": [["form", "Tilted prisms of aluminium and glass lean out over the sidewalk; no wall is vertical."], ["tectonics", "Narrow strips of glazing follow the crystalline edges; metal cladding is laid in thin horizontal strips."], ["site", "The older stone museum is visible behind; crowds on the sidewalk show how close the addition comes to the street."]]}

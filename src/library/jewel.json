@@ -28,7 +28,10 @@
     ["form", "A doughnut-shaped dome, symmetrical, with the void at its centre as the event."],
     ["site", "Built as a destination in its own right, to make Singapore’s airport memorable."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The indoor waterfall", "The terraced indoor forest", "The rail bridge across", "The doughnut glass roof"]},
+  "sources": [
+    {"label": "Wikipedia: Jewel Changi Airport", "url": "https://en.wikipedia.org/wiki/Jewel_Changi_Airport", "kind": "reference"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "jewel", "type": "interior", "hero": true, "photoQ": 3, "alt": "Jewel Changi Airport", "alt_blind": "Inside a vast glass-and-steel dome, a waterfall pours through a central opening into a terraced indoor forest crowded with people.", "credit": {"author": "Matteo Morando", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:JewelSingaporeVortex1.jpg"}, "ph": [["form", "A vast doughnut-shaped glass roof with the waterfall falling through its central opening."], ["tectonics", "A gridshell of steel and glass triangles spans the whole space without interior columns."], ["space", "Terraced planting climbs the sides like a valley; a train bridge crosses the void."], ["atmos", "Spectacle: the eye goes straight to the falling water."]]}

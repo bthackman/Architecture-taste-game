@@ -29,7 +29,10 @@
     ["order", "Rooms are replaced by topography: you find your place by slope and view, not by walls."],
     ["atmos", "Light and dreamy to some; disorienting to others."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The undulating floor slab", "The circular patios", "The walk-under arches", "The single open floor"]},
+  "sources": [
+    {"label": "Wikipedia: Rolex Learning Center", "url": "https://en.wikipedia.org/wiki/Rolex_Learning_Center", "kind": "reference"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "rolex", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Rolex Learning Center", "alt_blind": "A gently curving glass building lifted off the ground in a long arch, so people can walk underneath across a paved plaza.", "credit": {"author": "Guilhem Vellut", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:EPFL_Rolex_Learning_Center_%40_EPFL_%40_Lausanne_%2836749824932%29.jpg"}, "ph": [["form", "The floor slab curves upward to make a wide covered opening you can walk under."], ["tectonics", "A thin concrete edge carries a continuous band of glass; the slab seems almost weightless."], ["space", "Indoors and outdoors run into each other: the space under the lift is a shaded plaza."]]}

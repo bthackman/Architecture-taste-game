@@ -29,7 +29,11 @@
     ["tectonics", "Over a million glazed and matte off-white tiles, made in Sweden, catch the changing light."],
     ["site", "Utzon resigned in 1966; the interiors were finished by others, a lasting debate."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The tiled shells", "The massive stepped podium", "The glass end walls", "The monumental stairs"], "text": "Utzon resigned in 1966 before the interiors and glass walls were built; others finished them to different designs, and he never returned to see the building.", "src": "https://en.wikipedia.org/wiki/Sydney_Opera_House"},
+  "sources": [
+    {"label": "Wikipedia: Sydney Opera House", "url": "https://en.wikipedia.org/wiki/Sydney_Opera_House", "kind": "reference"},
+    {"label": "UNESCO World Heritage: Sydney Opera House", "url": "https://whc.unesco.org/en/list/166", "kind": "institution"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "sydney", "type": "context", "hero": true, "photoQ": 3, "alt": "Sydney Opera House", "alt_blind": "At night, a cluster of white shell-like roofs on a waterfront podium, lit against a city skyline across the harbour.", "credit": {"author": "see file page", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_-_Dec_2008.jpg"}, "ph": [["form", "White shells rise in a cluster from a massive podium on the point."], ["site", "Seen at night across the water, with the city behind, the building is a landmark in the harbour."], ["light", "Floodlighting and the warm glow inside the shells make it read as a sculpture at night."]]}

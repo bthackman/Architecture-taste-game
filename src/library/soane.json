@@ -27,6 +27,7 @@
   "moment": "Built during Soane’s career as architect of the Bank of England, in the decades when Neoclassicism was turning toward the Picturesque and the Romantic.",
   "idea": "The house as a collection and a lesson: every wall teaches how light and spatial layering can expand a narrow lot.",
   "cv": ["Kimbell Art Museum", "another lesson in indirect daylight, but serene and ordered where Soane is crowded and theatrical"],
+  "subtract": {"moves": ["The hidden yellow glass", "The convex mirrors", "The hinged picture panels", "The floating breakfast-room dome"], "text": "Soane secured an Act of Parliament in 1833 so that nothing could be added or moved after his death; the house is still kept as he left it.", "src": "https://www.soane.org/"},
   "sources": [
     {"label": "Wikipedia: Sir John Soane's Museum", "url": "https://en.wikipedia.org/wiki/Sir_John_Soane's_Museum", "kind": "reference"},
     {"label": "Sir John Soane’s Museum", "url": "https://www.soane.org/", "kind": "institution"}

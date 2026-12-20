@@ -29,7 +29,11 @@
     ["order", "Structure as the whole architecture: there is nothing else to look at."],
     ["atmos", "Weightless, optimistic, futuristic; now also a ruin-like skeleton."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The acrylic skin", "The motorised sun shades", "The double-layer frame", "The monorail through it"], "text": "After the 1976 fire burned off the acrylic panels, the skin was never replaced: the bare steel frame became the building.", "src": "https://en.wikipedia.org/wiki/Montreal_Biosphere"},
+  "sources": [
+    {"label": "Wikipedia: Montreal Biosphere", "url": "https://en.wikipedia.org/wiki/Montreal_Biosphere", "kind": "reference"},
+    {"label": "Espace pour la vie: History of the Biosphère", "url": "https://espacepourlavie.ca/en/history-biosphere", "kind": "institution"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "bio", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Biosphère", "alt_blind": "A black-and-white view across a river to a large lattice sphere rising above a line of trees.", "credit": {"author": "Maela Ohana", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Montreal_Biosphere%2C_Le_Moyne_Channel%2C_St_Lawrence_River.jpg"}, "ph": [["form", "A three-quarter sphere, legible as a single pure figure even at a distance across the water."], ["tectonics", "The steel lattice is transparent here: you can read the triangulated mesh and see structures standing inside it."], ["site", "Set back across the river behind trees, it reads as an object in a landscape rather than part of a street."]]}

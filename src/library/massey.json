@@ -27,6 +27,7 @@
   "moment": "Commissioned by the Massey Foundation and opened in 1963, when Thom was a self-taught designer moving from West Coast houses to a major public commission.",
   "idea": "Modernism that admits tradition: enclosure, ritual and craft brought back into a modern plan.",
   "cv": ["Säynätsalo Town Hall", "Aalto’s brick courtyard of a decade earlier, the same instinct for an inward-facing communal court"],
+  "subtract": {"moves": ["The tower over the gate", "The enclosed quadrangle", "The custom furniture throughout", "The vertical brick piers"]},
   "sources": [
     {"label": "Wikipedia: Massey College, Toronto", "url": "https://en.wikipedia.org/wiki/Massey_College,_Toronto", "kind": "reference"},
     {"label": "Massey College: Architecture", "url": "https://www.masseycollege.ca/about/architecture/", "kind": "institution"}

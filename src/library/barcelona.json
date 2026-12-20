@@ -29,7 +29,11 @@
     ["tectonics", "Cruciform columns clad in chrome carry the roof so the walls carry nothing."],
     ["atmos", "Calm, cool, and endlessly moving: you never stand in a corner."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The reflecting pools", "The chrome column cladding", "The free-standing onyx wall", "The travertine plinth"], "text": "The pavilion held no exhibits. Mies and Reich left it nearly empty: the building, one bronze figure in the small pool and a few Barcelona chairs were the whole display.", "src": "https://en.wikipedia.org/wiki/Barcelona_Pavilion"},
+  "sources": [
+    {"label": "Wikipedia: Barcelona Pavilion", "url": "https://en.wikipedia.org/wiki/Barcelona_Pavilion", "kind": "reference"},
+    {"label": "Fundació Mies van der Rohe: the Pavilion", "url": "https://miesbcn.com/", "kind": "institution"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "barcelona", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Barcelona Pavilion", "alt_blind": "A low pavilion with a thin flat roof over glass and veined stone walls, beside a shallow reflecting pool on a pale stone plinth, at dusk.", "credit": {"author": "Ashley Pomeroy", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:The_Barcelona_Pavilion%2C_Barcelona%2C_2010.jpg"}, "ph": [["order", "The thin roof plate and the travertine plinth are two strong horizontals; everything between them is free-standing planes."], ["tectonics", "You can see that the walls stop short of the roof edge and that the roof oversails them. The walls are clearly not what holds it up."], ["light", "Dusk light reflects in the shallow pool, so the pavilion appears twice, and the water doubles the horizontals."], ["site", "The long travertine bench wall at left extends the building out into the site, blurring where building ends and terrace begins."]]}

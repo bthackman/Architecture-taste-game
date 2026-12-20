@@ -13,7 +13,7 @@ DC.model = function(events, L){
       case 'pulse':
         if(!pid||!L.byId[pid])return;
         m.pulses.push(e); var r=P(pid); r.all.push(e);
-        if(e.ctx==='blind'){if(!r.blind)r.blind=e;m.read[pid]=1;m.seen[pid]=1}
+        if(e.ctx==='blind'){if(!r.blind)r.blind=e;m.seen[pid]=1}
         else if(e.ctx==='still'){if(!r.still)r.still=e}
         else if(e.ctx==='reveal'){r.reveal=e;m.revealed[pid]=1}
         else if(e.ctx==='sort'){r.sort.push(e);m.seen[pid]=1}
@@ -30,6 +30,9 @@ DC.model = function(events, L){
       case 'twist': m.twists.push(e); break;
     }
   });
+  // A building counts as read once its blind Pulse has been followed by the reveal. A blind Pulse
+  // whose session was never finished (an orphan) leaves the building in the unread pool.
+  Object.keys(m.byPid).forEach(function(pid){if(m.byPid[pid].blind&&m.revealed[pid])m.read[pid]=1});
   // Canon: shrunk mean of blind, sort, flash and revisit Pulses: mean × n/(n+2).
   m.canon = Object.keys(m.byPid).map(function(pid){
     var r=m.byPid[pid], ps=r.all.filter(function(e){return DC.CANON_CTX[e.ctx]}).map(function(e){return e.p});
@@ -54,8 +57,10 @@ DC.model = function(events, L){
   // Placement (scored), unrecognised items only.
   var pl=m.places.filter(function(e){return !e.known&&e.errYears!=null});
   var last=pl.slice(-20);
+  var lastP=last.map(function(e){return L.byId[e.pid||L.pidOf[e.view]]}).filter(Boolean);
   m.placement = {n:pl.length, need:5, medianErr:DC.median(last.map(function(e){return e.errYears})),
-    regionHits:last.filter(function(e){return e.regionHit}).length, of:last.length};
+    regionHits:last.filter(function(e){return e.regionHit}).length, of:last.length,
+    base:DC.placeBaseline(L.live&&L.live.length?L.live:L.all, lastP)};
   // Consistency: flash Pulses within one step of the original blind Pulse, vs chance from his own Pulses.
   var fl=m.pulses.filter(function(e){return e.ctx==='flash'&&e.orig!=null});
   var held=fl.filter(function(e){return Math.abs(e.p-e.orig)<=1}).length;
@@ -108,4 +113,27 @@ DC.statementDraft = function(m, L){
   if(m.independence.nAll>=5)lines.push(Math.abs(m.independence.all)<0.3?'Knowing the name barely moves me.':m.independence.all>0?'Knowing the name pulls me up a little.':'Knowing the name makes me cooler, not warmer.');
   while(lines.length<5)lines.push('…');
   return lines.slice(0,5).join('\n');
+};
+
+// Chance baselines for Place it, from the real library rather than a uniform guess. The library is
+// about half Canadian, so "always say Canada" is the bar to beat, not 1 in 8. Two references are
+// computed: the whole live library and the buildings he actually placed; the higher bar is shown.
+//   region: share of the most common region (the best constant guess), and which region it is;
+//   decade: median miss (years) of always guessing the single best decade.
+DC.placeBaseline = function(lib, placed){
+  var one = function(ps){
+    if(!ps||!ps.length) return null;
+    var c={}; ps.forEach(function(p){c[p.region]=(c[p.region]||0)+1});
+    var top=Object.keys(c).sort(function(a,b){return c[b]-c[a]})[0];
+    var best=null;
+    DC.DECADES.forEach(function(d){
+      var med=DC.median(ps.map(function(p){return DC.placeErr(p.year,d[0])}));
+      if(best==null||med<best.err) best={err:med, decade:d[0]};
+    });
+    return {n:ps.length, region:top, regionShare:c[top]/ps.length, decadeErr:best.err, decade:best.decade};
+  };
+  var a=one(lib), b=one(placed);
+  if(!a) return b; if(!b||b.n<5) return a;
+  return {n:b.n, region:b.regionShare>=a.regionShare?b.region:a.region, regionShare:Math.max(a.regionShare,b.regionShare),
+    decadeErr:Math.min(a.decadeErr,b.decadeErr), decade:a.decadeErr<=b.decadeErr?a.decade:b.decade};
 };

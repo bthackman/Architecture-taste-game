@@ -23,7 +23,11 @@
     ["site", "Landscape architects Shane Coen and Jon Stumpf co-planned the site."]
   ],
   "cv": ["Habitat 67", "another attempt to give each home a house-like identity in a dense group"],
-  "sources": [],
+  "subtract": {"moves": ["The 24-foot width cap", "The steep 12/12 roofs", "The all-white cladding", "The detached garages"], "text": "The plan left about 70 percent of the 145-acre site as prairie and woods, and dropped curbs, gutters and storm sewers in favour of a wetland drainage system.", "src": "https://sah-archipedia.org/buildings/MN-01-163-0062"},
+  "sources": [
+    {"label": "SAH Archipedia: Jackson Meadow", "url": "https://sah-archipedia.org/buildings/MN-01-163-0062", "kind": "reference"},
+    {"label": "Coen + Partners: Jackson Meadow", "url": "https://www.coenpartners.com/project/jackson-meadow/", "kind": "architect"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "jacksonmeadow", "type": "context", "hero": true, "photoQ": 2, "alt": "Jackson Meadow", "alt_blind": "A road through orange prairie grass toward a cluster of small white gabled houses, with a tall dark gabled tower in the foreground at dusk.", "credit": {"author": "© Peter Bastianelli-Kerze, via salmelaarchitect.com", "lic": "used for private study", "page": "https://www.salmelaarchitect.com/Jackson-Meadow"}, "ph": [["form", "A tall, narrow, dark timber tower with a steep gabled roof stands alone in the prairie."], ["site", "Open grassland in the foreground, houses clustered in the distance: the land is the main subject."], ["order", "The distant houses repeat one simple gabled shape, like a farmstead or village."]]}

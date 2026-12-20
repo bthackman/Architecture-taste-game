@@ -28,7 +28,10 @@
     ["light", "Courtyards and skylights mix daylight throughout; the glass edge blurs inside and out."],
     ["atmos", "Airy, playful, and egalitarian."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The circular glass wall", "The boxes rising through roof", "Entrances on every side", "The light-court gardens"], "text": "SANAA gave the museum no front or back: a circle with several entrances, approached from any side like a park.", "src": "https://en.wikipedia.org/wiki/21st_Century_Museum_of_Contemporary_Art,_Kanazawa"},
+  "sources": [
+    {"label": "Wikipedia: 21st Century Museum of Contemporary Art, Kanazawa", "url": "https://en.wikipedia.org/wiki/21st_Century_Museum_of_Contemporary_Art,_Kanazawa", "kind": "reference"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "kanazawa", "type": "exterior", "hero": true, "photoQ": 3, "alt": "21st Century Museum of Contemporary Art", "alt_blind": "From above: a low circular glass building with white boxes of different heights rising through its flat roof, in a lawn crossed by curving paths.", "credit": {"author": "City of Kanazawa", "lic": "CC BY 2.1 JP", "page": "https://commons.wikimedia.org/wiki/File:21st_Century_Museum_of_Contemporary_Art%2C_Kanazawa011.jpg"}, "ph": [["form", "A low glass ring under a flat roof, with white boxes of different heights rising through it."], ["site", "The round building sits in a lawn crossed by curving paths, approachable from all sides."], ["order", "No front facade: the circle gives every side equal importance."], ["light", "The glass edge is fully transparent, so inside and outside blur."]]}

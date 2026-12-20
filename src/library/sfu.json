@@ -29,7 +29,10 @@
     ["order", "The Academic Quadrangle and the covered central mall act as the campus’s rooms, with everything else threaded along them."],
     ["atmos", "Austere and calm. Some find it monastic and serene, others find it bleak in grey weather."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The covered central mall", "The glass space-frame roof", "The raised quadrangle", "The exposed-aggregate piers"]},
+  "sources": [
+    {"label": "Wikipedia: Simon Fraser University", "url": "https://en.wikipedia.org/wiki/Simon_Fraser_University", "kind": "reference"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "sfu", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Simon Fraser University", "alt_blind": "A long concrete colonnade under a deep overhang, with massive piers framing an opening onto a lawn.", "credit": {"author": "RestfulC401 (WinterforceMedia)", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Academic-Quadrangle-SFU-Burnaby-British-Columbia-Canada-06-A.jpg"}, "ph": [["tectonics", "Massive concrete piers with a rough exposed-aggregate finish carry a deep, smooth concrete beam; the contrast in finish is deliberate."], ["space", "A long covered colonnade frames an arch at the end that opens onto bright green lawn: compression, then release."], ["order", "The piers repeat at a steady rhythm down the colonnade, pulling your eye to the end."], ["light", "The arcade is in shade; the courtyard beyond is lit, so you are drawn out toward the light."]]},

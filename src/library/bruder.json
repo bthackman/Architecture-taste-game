@@ -29,7 +29,10 @@
     ["light", "An opening at the top and small glass stoppers in the formwork tie holes let in pinpricks of light."],
     ["atmos", "Cave-like, smoky, solitary: a place for one person."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The burned-out trunk formwork", "The glass tie-hole stoppers", "The triangular steel door", "The unglazed roof opening"], "text": "Zumthor left the top opening unglazed, so rain and snow fall into the chapel onto a floor of lead poured by hand.", "src": "https://en.wikipedia.org/wiki/Bruder_Klaus_Field_Chapel"},
+  "sources": [
+    {"label": "Wikipedia: Bruder Klaus Field Chapel", "url": "https://en.wikipedia.org/wiki/Bruder_Klaus_Field_Chapel", "kind": "reference"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "bruder", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Bruder Klaus Field Chapel", "alt_blind": "A single tall, narrow concrete block standing alone in a field of yellow flowers under a deep blue sky.", "credit": {"author": "Mr.Nutt", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Bruder-Klaus-Feldkapelle_Wachendorf.jpg"}, "ph": [["form", "A single, closed, slightly irregular prism standing alone in a field: almost no openings, no visible door from this side."], ["site", "The field of rapeseed, the low horizon and the tree line make the chapel a vertical marker in flat farmland."], ["tectonics", "Faint horizontal lines in the concrete show it was built up in layers."], ["atmos", "From here it is mute and solitary, like a standing stone."]]}

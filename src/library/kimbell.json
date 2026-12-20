@@ -28,7 +28,10 @@
     ["order", "A single repeated room-type creates a calm, measured plan."],
     ["tectonics", "Concrete, travertine and white oak, used with great care at every joint."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The perforated light reflectors", "The open-ended porch vaults", "The holly grove forecourt", "The travertine infill walls"], "text": "Kahn meant visitors to arrive on foot through the holly grove and the open porches on the west; in practice most enter from the car park at the back, missing the sequence he designed.", "src": "https://en.wikipedia.org/wiki/Kimbell_Art_Museum"},
+  "sources": [
+    {"label": "Wikipedia: Kimbell Art Museum", "url": "https://en.wikipedia.org/wiki/Kimbell_Art_Museum", "kind": "reference"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "kimbell", "type": "interior", "hero": true, "photoQ": 3, "alt": "Kimbell Art Museum", "alt_blind": "A long gallery under a vaulted concrete ceiling with a strip of light along its crown, travertine walls and a wood floor.", "credit": {"author": "Joe Mabel", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kimbell_Art_Museum_interior_01.jpg"}, "ph": [["space", "You look down a long hall toward a gallery under a vaulted ceiling, a sequence from low entry to high vault."], ["light", "A strip of daylight runs along the crown of the vault and washes the curved ceiling silvery."], ["tectonics", "Concrete columns, travertine walls and a white oak floor: a small palette joined precisely."], ["order", "Strict symmetry and a clear frame-within-frame view."]]},

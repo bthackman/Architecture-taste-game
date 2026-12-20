@@ -23,7 +23,11 @@
     ["use", "Villagers made the bricks and built the school; it won an Aga Khan Award in 2004."]
   ],
   "cv": ["Fogo Island Inn", "another building made by local hands for a remote community"],
-  "sources": [],
+  "subtract": {"moves": ["The raised metal roof", "The perforated clay ceiling", "The wide roof overhang", "The hand-made earth blocks"], "text": "Kéré left out mechanical cooling entirely: compressed earth walls made by villagers and a vented ceiling under a separate raised roof do the work.", "src": "https://the.akdn/en/architecture/project/primary-school"},
+  "sources": [
+    {"label": "Aga Khan Award for Architecture: Primary School, Gando", "url": "https://the.akdn/en/architecture/project/primary-school", "kind": "institution"},
+    {"label": "Archnet: Primary School at Gando", "url": "https://archnet.org/sites/4363", "kind": "reference"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "gando", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Gando Primary School", "alt_blind": "A row of brick classrooms under a raised, wide-overhanging corrugated metal roof, on dry red earth with trees.", "credit": {"author": "Schulbausteine", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Primary_School_Gando.jpg"}, "ph": [["tectonics", "Walls of earth blocks sit under a separate steel roof, held up by concrete columns well above them."], ["form", "A wide, low roof plane hovers over the classrooms and casts deep shade."], ["site", "Red earth, bright sun and scattered trees: you can feel the heat the roof is answering."]]}

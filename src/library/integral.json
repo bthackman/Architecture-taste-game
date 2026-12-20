@@ -23,7 +23,11 @@
     ["use", "The main room is a performance space for chamber music."]
   ],
   "cv": ["Barcelona Pavilion", "another building where precious materials meet a strict frame"],
-  "sources": [],
+  "subtract": {"moves": ["The curving glass walls", "The vertical oak fins", "The double-height performance room", "The frosted-glass upper volumes"]},
+  "sources": [
+    {"label": "Wikipedia: Integral House", "url": "https://en.wikipedia.org/wiki/Integral_House", "kind": "reference"},
+    {"label": "Architectural Record: Integral House", "url": "https://www.architecturalrecord.com/articles/8226-integral-house", "kind": "magazine"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "integral", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Integral House", "alt_blind": "A paved forecourt enclosed by a house with curved frosted-glass upper volumes over a low base of timber fins and dark glass.", "credit": {"author": "David e cooper", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Canada-toronto-integral-ho.jpg"}, "ph": [["tectonics", "Frosted glass panels in curved upper volumes sit over a base of vertical timber fins and dark recessed glass."], ["space", "A paved forecourt enclosed by hedges and the house: the arrival is a quiet outdoor room."], ["form", "The upper volumes bend in soft curves, while the base stays straight and low."]]}

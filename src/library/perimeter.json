@@ -23,7 +23,11 @@
     ["site", "A reflecting pool runs along the north facade."]
   ],
   "cv": ["Salk Institute", "another research institute that designs for thinking together"],
-  "sources": [],
+  "subtract": {"moves": ["The reflecting pool", "The shifting glass boxes", "The bridges across the atrium", "Blackboards in every lounge"]},
+  "sources": [
+    {"label": "Wikipedia: Perimeter Institute for Theoretical Physics", "url": "https://en.wikipedia.org/wiki/Perimeter_Institute_for_Theoretical_Physics", "kind": "reference"},
+    {"label": "Terri Meyer Boake: Perimeter Institute", "url": "https://tboake.com/perimeter.html", "kind": "reference"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "perimeter", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Perimeter Institute for Theoretical Physics", "alt_blind": "A long building with a shifting facade of large glazed panels in dark frames, above a planted bank and a lawn.", "credit": {"author": "Ryan Hodnett", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Perimeter_Institute_for_Theoretical_Physics_-_Waterloo%2C_Ontario_2019-10-11_%2802%29.jpg"}, "ph": [["tectonics", "Glazed boxes in dark frames are set at slightly shifting angles, so the facade looks stacked and restless."], ["form", "A long, low volume that leans and steps instead of standing as one plain box."], ["site", "An ivy-covered base wall and lawn sit in front; the building rises above them."]]}

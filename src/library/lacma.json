@@ -29,6 +29,7 @@
   "idea": "The museum as one horizontal room: no hierarchy of wings, floors or periods, only a loop through the collection.",
   "cv": ["Therme Vals", "Zumthor’s small, dark, carved stone bath, against this long, lifted concrete loop"],
   "reception": {"open": "contested", "now": "contested", "note": "Opened to admiration for its interiors and criticism of its cost, reduced gallery area and the demolition it required.", "src": "https://www.architecturalrecord.com/articles/18145-peter-zumthors-bold-behemoth-for-lacma-finally-opens"},
+  "subtract": {"moves": ["The bridge over the boulevard", "The seven concrete supports", "The coloured concrete galleries", "The all-round glass wall"], "text": "Zumthor kept everything on one floor: critics noted less gallery space than in the buildings it replaced, and no curatorial offices.", "src": "https://www.architecturalrecord.com/articles/18145-peter-zumthors-bold-behemoth-for-lacma-finally-opens"},
   "sources": [
     {"label": "Architectural Record: Peter Zumthor’s bold behemoth for LACMA finally opens", "url": "https://www.architecturalrecord.com/articles/18145-peter-zumthors-bold-behemoth-for-lacma-finally-opens", "kind": "magazine"}
   ],

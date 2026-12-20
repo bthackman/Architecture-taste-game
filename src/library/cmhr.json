@@ -28,6 +28,7 @@
   "idea": "A building as a pilgrimage: architecture that stages a moral journey rather than housing a collection.",
   "cv": ["Yad Vashem Holocaust History Museum", "Safdie’s answer to a similar brief is a single buried prism; Predock’s is an exploding, climbing sculpture"],
   "reception": {"open": "contested", "now": "mixed", "note": "Debated from the start over cost, curation and form; the building is now a Winnipeg landmark.", "src": "https://www.canadianarchitect.com/difficult-harmonies/"},
+  "subtract": {"moves": ["The backlit alabaster ramps", "The wrapping glass cloud", "The glass spire on top", "The dark stone base"]},
   "sources": [
     {"label": "Canadian Architect: Difficult harmonies", "url": "https://www.canadianarchitect.com/difficult-harmonies/", "kind": "magazine"},
     {"label": "Architectural Record: First look, Canadian Museum for Human Rights", "url": "https://www.architecturalrecord.com/articles/3271-first-look-antoine-predock-s-canadian-museum-for-human-rights", "kind": "magazine"},

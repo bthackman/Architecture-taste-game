@@ -28,7 +28,10 @@
     ["form", "Simple repeated frames that step up in height toward the Great Hall, like a procession of gateways."],
     ["atmos", "The scale shift from low entry to the tall, glassy hall is a deliberate moment of awe."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The giant glass wall", "The stepped concrete frames", "The outdoor houses and poles", "The cliff-edge siting"]},
+  "sources": [
+    {"label": "Wikipedia: Museum of Anthropology at UBC", "url": "https://en.wikipedia.org/wiki/Museum_of_Anthropology_at_UBC", "kind": "reference"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "moa", "type": "exterior", "hero": true, "photoQ": 1, "alt": "Museum of Anthropology", "alt_blind": "A concrete-and-glass building at the edge of a dry meadow, with tall carved poles standing in the grass beyond.", "credit": {"author": "Xicotencatl", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:UBC_Museum_of_Anthropology_04.jpg"}, "ph": [["form", "A tall glazed hall framed by heavy concrete posts and beams, scaled up from the lower wing beside it."], ["site", "The poles and houses in the open field relate the building to the Northwest Coast landscape outside."], ["tectonics", "Deep concrete beams rest on square posts with very large glass panes between them."], ["atmos", "The dry grass and grey sky make this view austere; the building’s warmth is inside."]]},

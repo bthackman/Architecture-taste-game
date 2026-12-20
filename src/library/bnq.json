@@ -29,7 +29,11 @@
     ["site", "Set on a dense downtown block with direct metro access; it acts as a covered public street."],
     ["order", "A clear inside/outside idea: hard and cool outside, soft and warm within."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The cast-glass outer skin", "The birch-lined reading areas", "The direct metro link", "The one-column entrance canopy"]},
+  "sources": [
+    {"label": "Wikipedia: Grande Bibliothèque", "url": "https://en.wikipedia.org/wiki/Grande_Bibliothèque", "kind": "reference"},
+    {"label": "RAIC: Governor General’s Medal 2010, Grande Bibliothèque du Québec", "url": "https://raic.org/node/101677", "kind": "institution"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "bnq", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Grande Bibliothèque", "alt_blind": "A large building clad in horizontal bands of green-tinted glass, with an entrance canopy on a single round column, on a snowy street corner.", "credit": {"author": "Jeangagnon", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Grande_Bibliotheque_13.JPG"}, "blur": [[0.44, 0.33, 0.7, 0.48]], "ph": [["tectonics", "A rainscreen of green-tinted glass panels hangs in horizontal bands in front of the clear glazing; the layering is visible at the corner."], ["order", "Long horizontal bands and a projecting entrance canopy carried on a single round column mark the way in."], ["site", "A dense corner with snow and pedestrians: the building meets the sidewalk directly, with little setback."], ["atmos", "In winter light the green glass reads cool and crisp; the warmth is promised inside, not shown here."]]}

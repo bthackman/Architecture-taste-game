@@ -23,7 +23,11 @@
     ["atmos", "Light enters from above and the sides, softened by the curved brick."]
   ],
   "cv": ["Canadian Museum of History", "Cardinal twenty years later, at national scale"],
-  "sources": [],
+  "subtract": {"moves": ["The swept rising roof", "The curving brick walls", "The fan-shaped seating", "No straight walls anywhere"]},
+  "sources": [
+    {"label": "Wikipedia: St. Mary’s Church, Red Deer", "url": "https://en.wikipedia.org/wiki/St._Mary's_Church,_Red_Deer", "kind": "reference"},
+    {"label": "Douglas Cardinal Architect: St. Mary’s Church", "url": "https://www.djcarchitect.com/work/spiritual/st-marys-church", "kind": "architect"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "stmary", "type": "exterior", "hero": true, "photoQ": 2, "alt": "St. Mary’s Church", "alt_blind": "A brick building with curving walls and a swept, rising roof, under a dramatic cloudy sky.", "credit": {"author": "Tsc9i8", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:St_Mary%27s_Church%2C_Red_Deer.png"}, "ph": [["form", "Curving brick walls sweep up into a tall, scooped form, with no straight lines in the main mass."], ["tectonics", "Brick laid into continuous curves, almost like clay shaped by hand."], ["site", "A flat lawn and a big prairie sky make the building read as a sculpture in open ground."]]}

@@ -29,7 +29,10 @@
     ["atmos", "Slow, quiet, bodily; Zumthor speaks of the building’s atmosphere before its form."],
     ["tectonics", "Each stone table is a cantilevered slab on a hollow stone-faced block, with joints in the roof that let in the light."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The glazed roof slots", "The grass-covered roof", "The thin quartzite courses", "The large framed windows"]},
+  "sources": [
+    {"label": "Wikipedia: Therme Vals", "url": "https://en.wikipedia.org/wiki/Therme_Vals", "kind": "reference"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "vals", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Therme Vals", "alt_blind": "A long wall of thin layered grey stone with deep-set windows, half buried in a grassy slope, with snowy peaks beyond.", "credit": {"author": "p2cl", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Therme_Vals_wall_structure%2C_Vals%2C_Graub%C3%BCnden%2C_Switzerland_-_20040530.jpg"}, "ph": [["tectonics", "Thin, long courses of grey quartzite stone, laid like a wall in a quarry."], ["order", "Large deep-set glazed openings cut into the stone mass, with a band of small square windows above."], ["site", "The grass slope runs up to the building, which sits into the hillside with mountains behind."], ["atmos", "Heavy, grounded and quiet, even from outside."]]}

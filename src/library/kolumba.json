@@ -29,7 +29,11 @@
     ["light", "Over the ruins, the perforated brick turns daylight into a soft, speckled haze."],
     ["order", "Extreme restraint: one material, few openings, rooms of different heights and light."]
   ],
-  "sources": [],
+  "subtract": {"moves": ["The perforated brick filter", "The walkway over the ruins", "The large picture windows", "The single grey brick"], "text": "The galleries carry no wall labels; visitors get a booklet instead, so objects and rooms are met without explanation.", "src": "https://www.kolumba.de/"},
+  "sources": [
+    {"label": "Wikipedia: Kolumba", "url": "https://en.wikipedia.org/wiki/Kolumba", "kind": "reference"},
+    {"label": "Kolumba (museum website)", "url": "https://www.kolumba.de/", "kind": "institution"}
+  ],
   "drafted": "claude",
   "views": [
     {"vid": "kolumba", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Kolumba Art Museum", "alt_blind": "A gravel courtyard with slender trees and scattered chairs, enclosed by a pale grey wall of long thin bricks with a deep glazed opening.", "credit": {"author": "Raimond Spekking", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kolumba_K%C3%B6ln_-_Innenhof.jpg"}, "ph": [["tectonics", "A thin, pale grey brick laid in very long, slender courses gives the wall a fine horizontal grain."], ["space", "An enclosed courtyard with trees and a gravel floor: a quiet outdoor room inside the city."], ["order", "Very few openings, each a deep rectangular cut in the brick, and an old stone wall fragment at left."], ["use", "People sitting in the courtyard with chairs scattered: it is used as a place to pause."]]}
