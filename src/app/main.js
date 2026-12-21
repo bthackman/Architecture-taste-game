@@ -124,6 +124,7 @@ DC.bind = function(){
       else if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault();V.step(ev.key==='ArrowRight'?1:-1)}
       return;
     }
+    if(tag==='button' && ev.key==='Enter')return;
     if((ev.key==='Enter'||ev.key===' ') && ev.target.getAttribute && ev.target.getAttribute('data-act')==='galopen'){ev.preventDefault();ev.target.click();return}
     if(ev.key==='Enter' && tag==='input' && ev.target.hasAttribute('data-in')){ev.target.blur();return}
     if(tag==='input'||tag==='textarea'||tag==='select'||ev.metaKey||ev.ctrlKey||ev.altKey) return;

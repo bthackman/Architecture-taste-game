@@ -437,12 +437,12 @@ DC.renderReveal = function(S, vid, p){
     (p.yearNote?'<p class="small mute yearnote">'+esc(p.yearNote)+'</p>':'')+
     (c.text?'<p class="prose" style="margin:0 0 8px">You: “'+esc(c.text)+'”</p>':'')+
     DC.ui.budget(blocks, budgetN)+
-    '<div class="hr"></div><p class="label">Now that you know</p><p class="q" style="font-size:18px">Where are you?</p>'+DC.ui.pulse('pulse', c.re, blindP)+
-    '<p class="small mute">The faint mark is where you were blind ('+DC.fmtPulse(blindP)+')'+
-      (fw?', feeling <span class="you">'+esc(fw)+'</span>':'')+'.'+(tk&&c.re==null?' Set it to see Claude’s take.':'')+'</p>'+
+    '<div class="hr"></div><p class="label">Final rating · required</p><p class="q" style="font-size:18px">Now that you know, how do you feel?</p>'+DC.ui.pulse('pulse', c.re, blindP)+
+    '<p class="small mute">Your earlier rating was ('+DC.fmtPulse(blindP)+')'+
+      (fw?', feeling <span class="you">'+esc(fw)+'</span>':'')+'.'+(tk&&c.re==null?' Rate again to see Claude’s take.':'')+'</p>'+
     (tk&&c.re!=null?DC.ui.take(p.take, TAKE_LEAD):'')+
-    (c.flagOpen?'<textarea class="field" data-in="flag" placeholder="What’s wrong or missing?">'+esc(c.flag||'')+'</textarea>':'')+
-    '<div class="row end"><button class="link" data-act="flag">'+(c.flagOpen?'Your note is kept with the building':'Flag a fact / disagree')+'</button>'+DC.ui.next('Next', c.re!=null, 'reveal')+'</div>'+
+    (c.flagOpen?'<label class="small">Note or correction (optional)<textarea class="field" data-in="flag" placeholder="What’s wrong or missing?">'+esc(c.flag||'')+'</textarea></label>':'<button class="link" data-act="flag">Flag a fact / disagree</button>')+
+    DC.ui.finalActions(c,blindP)+
     (c.re!=null?'<button class="link" data-act="earlyfinish">Finish today without extra drills</button>':'')+
     '<p class="drafted">Reading drafted by Claude'+(p.sources&&p.sources.length?'; sources in Study':'')+'.</p></div></div>';
 };
@@ -690,6 +690,15 @@ DC.act.submove = function(v){
   var c = DC.S.cur; c.subMove = v==='none'?'none':+v; DC.render();
   var d = DC.subMoveData(DC.readP()), it = d && d[c.subMove];
   if(it && it.vid) DC.ui.galGo('read', it.vid);
+};
+DC.act.keepRating = function(){
+  var c=DC.S.cur;
+  DC.act.pulse(c.still!=null?c.still:c.blind);
+};
+DC.act.photoStep = function(v,el){
+  if(DC.tmp.viewer){DC.tmp.viewer.step(+v);return}
+  var g=el.closest('.gal');
+  if(g) DC.ui.galStep(g,+v);
 };
 DC.act.galopen = function(v, el){var g = el.closest('.gal'); if(g) DC.ui.viewerOpen(g, +v||0)};
 // A swipe that settles on another view: the reveal's notes follow it.

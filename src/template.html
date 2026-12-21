@@ -79,10 +79,17 @@ main{max-width:1180px;margin:0 auto}
 .gal-slide figcaption{flex:1 1 auto;background:var(--bg);color:var(--mute);font-size:12.5px;line-height:1.35;padding:6px 16px 0;min-height:24px}
 .gal-slide figcaption b{color:var(--ink);font-weight:500}
 .gal-slide figcaption a{color:inherit}
-.gal-pill{position:absolute;top:8px;right:8px;display:flex;align-items:center;gap:6px;padding:3px 8px;border-radius:12px;background:rgba(13,13,12,.62);color:#ECEAE4;font:600 11.5px/1.4 var(--sans);pointer-events:none;font-variant-numeric:tabular-nums}
-.gal-dots{display:flex;gap:4px}
-.gal-dots i{width:5px;height:5px;border-radius:50%;background:rgba(236,234,228,.4)}
-.gal-dots i.on{background:#ECEAE4}
+.photo-nav{display:flex;align-items:center;justify-content:center;gap:8px;background:#151514;color:white;font:600 14px/1.2 var(--sans);font-variant-numeric:tabular-nums;pointer-events:auto}
+.photo-nav button{font:inherit;color:white;background:#333330;min-height:44px;padding:0 10px;border:0;cursor:pointer;border-radius:6px}
+.photo-nav button:disabled{color:#aaa;background:transparent;cursor:default}
+.photo-nav button:enabled:hover{background:#555550}
+.photo-nav span{min-width:38px;text-align:center}
+.vw-top .photo-nav{gap:2px;border-radius:6px}
+.vw-top .photo-nav button{padding:0 6px}
+.vw-top .vw-x{margin-left:auto}
+.rate-hint{font-size:14px;line-height:1.3}
+.keep-rating{min-height:44px;background:var(--bg);color:var(--acc);border:1px solid currentColor;border-radius:5px;padding:0 10px;font-weight:600;white-space:nowrap;cursor:pointer}
+
 /* full-screen viewer */
 .vw-open,.vw-open body{overflow:hidden}
 .viewer{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;z-index:70;background:#0D0D0C;animation:fade .18s ease-out}
@@ -247,6 +254,7 @@ textarea.field{min-height:84px;resize:vertical;line-height:1.4}
   .split .sheet{padding:28px 32px}
   .split .gal{position:sticky;top:0;align-self:start}
   .split .gal-img,.split .gal-shorter .gal-img,.split .gal-tall .gal-img{height:calc(100vh - var(--toph) - 40px)}
+  .split .photo-nav + .gal-track .gal-img{height:calc(100vh - var(--toph) - 84px)}
   .gal-study .gal-img{height:60vh}
   .pad .gal{margin:12px -32px}
   .pad{padding:32px}

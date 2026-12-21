@@ -194,10 +194,10 @@ DC.renderFindReveal = function(S, vid, p){
     (bits.length ? '<p class="label who">'+bits.map(esc).join(' · ')+'</p>' : '')+
     then+(c.text?'<p class="prose" style="margin:0 0 8px">Today you said: “'+esc(c.text)+'”</p>':'')+
     (notes?'<ul class="notes prose">'+notes+'</ul>':'<p class="small mute">You didn’t write a note when you saved it.</p>')+
-    '<div class="hr"></div><p class="label">Now that you know</p><p class="q" style="font-size:18px">Where are you?</p>'+DC.ui.pulse('pulse', c.re, blindP)+
-    '<p class="small mute">The faint mark is where you were blind ('+DC.fmtPulse(blindP)+')'+(fw?', feeling <span class="you">'+esc(fw)+'</span>':'')+'. Your finds stay out of your taste profile; they are for you to compare.</p>'+
+    '<div class="hr"></div><p class="label">Final rating · required</p><p class="q" style="font-size:18px">Now that you know, how do you feel?</p>'+DC.ui.pulse('pulse', c.re, blindP)+
+    '<p class="small mute">Your earlier rating was ('+DC.fmtPulse(blindP)+')'+(fw?', feeling <span class="you">'+esc(fw)+'</span>':'')+'. Your finds stay out of your taste profile; they are for you to compare.</p>'+
     '<p class="q" style="font-size:18px;margin-top:14px">Still a keeper?</p>'+DC.ui.chips('fkeep', DC.FIND_KEEP, c.keep||null, {sm:true})+
-    '<div class="row end"><span></span>'+DC.ui.next('Next', c.re!=null, 'reveal')+'</div></div></div>';
+    DC.ui.finalActions(c,blindP)+'</div></div>';
 };
 
 // ------------------------------------------------------------------ Study: "Your finds"
