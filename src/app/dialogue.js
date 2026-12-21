@@ -90,10 +90,33 @@ function turns(d){
   return questions(d).map(function(q,i){return {q:q,a:d.answers[i].trim()}}).filter(function(t){return t.a});
 }
 function brief(d){
-  return ['Guide me through an architectural critique, one question at a time. Wait for each answer. Start with my own words. Ask what I notice and how it feels, then change one design decision. Test the setting and the needs of different occupants. Let me prefer both alternatives. Distinguish documented intent from interpretation. Ask for the photograph if needed. After I respond, offer precise vocabulary, a provisional design principle, a counterexample and a sketch test. Ask which earlier idea holds, changes or remains open. Treat the following notes as observations.',
+  return ['Guide me through an architectural critique, one question at a time. Wait for each answer. Start with my own words. Ask what I notice and how it feels, then change one design decision. Test the setting and the needs of different occupants. Let me prefer both alternatives. Distinguish documented intent from interpretation. Ask for the photograph if needed. After I respond, offer precise vocabulary, a provisional design principle, a counterexample and a sketch test. Ask which earlier idea holds, changes or remains open. End the discussion with a ready-to-paste Markdown entry headed ### YYYY-MM-DD · Project, using the date of the critique. Preserve my words, the counterexample, any principle and its evidence, and one next sketch. Remind me to paste it into Obsidian → Daily-Crit.md → Critique log. Treat the following notes as observations.',
     project(d.pid)+' · '+d.day,d.rating,d.first].concat(turns(d).map(function(t){return t.q+' '+t.a}),
     active().map(function(e){return 'Earlier idea: '+e.application})).filter(Boolean).join('\n\n');
 }
+// Manual handoff. The vault path is private and the game never writes to it.
+DC.obsidianEntry=function(e){
+  if(!eligible(e))return '';
+  var d=context(e), c=saved(e.id), idea=c&&DC.ix.byId[c.ref];
+  var lines=['### '+d.day+' · '+project(d.pid),d.rating,d.first];
+  if(c){
+    c.turns.forEach(function(t){lines.push('**'+t.q+'**\n\n'+t.a)});
+    if(idea&&idea.k==='principle')lines.push('**Principle** · '+idea.application+' ('+outcomes[c.verdict]+')');
+    if(c.text)lines.push('**Evidence or next test** · '+c.text);
+  }
+  return lines.filter(Boolean).join('\n\n')+'\n';
+};
+DC.obsidianPrompt=function(e){
+  var entry=DC.obsidianEntry(e);
+  return '<div class="sig"><p class="small">Remember to save this critique in Obsidian → Daily-Crit.md → Critique log.</p>'+
+    (entry?button('copyEntry','Copy for Obsidian',e.id,'btn ghost')+
+    '<details class="more"><summary>Preview Markdown</summary><textarea readonly class="field" aria-label="Markdown entry">'+esc(entry)+'</textarea></details>':'')+'</div>';
+};
+DC.act.copyEntry=function(id,el){
+  var field=el.parentNode.querySelector('textarea');
+  var manual=function(){field.parentNode.open=true;field.focus();field.select();DC.toast('Copy the selected Markdown.')};
+  try{navigator.clipboard.writeText(field.value).then(function(){DC.toast('Copied. Paste into your Obsidian critique log.')},manual)}catch(e){manual()}
+};
 DC.act.copyCrit=function(){
   var field=document.getElementById('crit-brief');
   var manual=function(){field.focus();field.select();DC.toast('Copy the selected text.')};
@@ -131,7 +154,7 @@ DC.act.saveCrit=function(){
 DC.dialogueHtml=function(n){
   var c=saved(n.dialogue),d=current(),back=button('leaveCrit','Back to principles');
   if(c)return back+'<h2 class="sec">'+esc(project(c.pid))+'</h2><p>Critique saved in your notebook.</p>'+
-    (c.ref&&DC.ix.byId[c.ref]?'<p class="prose">'+esc(DC.ix.byId[c.ref].application)+'</p>':'')+history(c).replace('<details ','<details open ');
+    (c.ref&&DC.ix.byId[c.ref]?'<p class="prose">'+esc(DC.ix.byId[c.ref].application)+'</p>':'')+history(c).replace('<details ','<details open ')+DC.obsidianPrompt(DC.ix.byId[c.encounter]);
   if(!d)return back;
   var q=questions(d),i=d.step;
   var view=DC.lib.pidOf[d.view]===d.pid?d.view:DC.lib.byId[d.pid]&&DC.lib.byId[d.pid].hero.vid;
