@@ -7,7 +7,22 @@ DC.TWIST_W = {subtract:1, essence:1, filter:1, imagine:1};
 DC.DRAWING_TYPES = {plan:1, section:1, drawing:1};
 DC.PAIR_TYPES = {exterior:1, interior:1, detail:1, context:1};
 
-DC.plan = function(day, events, L, m){
+// Eligible observations for a comparison must be written, named and associated
+// with a different building. Retain IDs so a player can inspect the evidence.
+DC.exceptionPair = function(m){
+  var byLens=new Map();
+  for(var i=m.whys.length-1;i>=0;i--){
+    var e=m.whys[i], score=m.score[e.pid];
+    if(!e.text || !m.revealed[e.pid] || !score)continue;
+    for(var lens of e.lenses||[]){
+      var other=byLens.get(lens);
+      if(other && m.score[other.pid]*score<0)return [e,other];
+      byLens.set(lens,e);
+    }
+  }
+  return null;
+};
+DC.plan = function(day, events, L, m, studio){
   L = L || DC.lib; m = m || DC.model(events, L);
   var r = function(tag){return DC.rng(day+'|'+tag)};
   var today = DC.dayNum(day), wd = DC.weekday(day), month = day.slice(0,7);
@@ -41,6 +56,25 @@ DC.plan = function(day, events, L, m){
     var last6 = reads.slice(-6), caRecent = last6.filter(function(x){return L.byId[x.pid].region==='canada'}).length;
     var prairieRecent = reads.some(function(x){return today-DC.dayNum(x.day)<=14&&L.byId[x.pid].subregion==='prairies'});
     var lastRead = {}; reads.forEach(function(x){lastRead[x.pid]=DC.dayNum(x.day)});
+    if(studio){
+      var slot=r('curriculum')(), reason=slot<0.35?'discovery':slot<0.55?'affinity':slot<0.75?'challenge':slot<0.90?'exception':'revisit';
+      var eligible=live.filter(function(p){return m.read[p.id] && lastRead[p.id] && today-lastRead[p.id]>=21});
+      var evidence=DC.exceptionPair(m);
+      var candidates=[];
+      if(reason==='exception' && evidence){
+        candidates=eligible.filter(function(p){return evidence.some(function(e){return e.pid===p.id})});
+        if(candidates.length)plan.evidence=evidence.map(function(e){return e.id});
+      }
+      if(reason==='revisit')candidates=eligible;
+      if((reason==='affinity'||reason==='challenge') && m.canon.length>=10){
+        candidates=pool.filter(function(p){
+          var fit=p.ax.reduce(function(total,a,i){return total+a*m.axes[i]},0);
+          return reason==='affinity'?fit>0.25:fit< -0.25;
+        });
+      }
+      if(candidates.length){pool=candidates;plan.reason=reason}
+      else plan.reason=unread.length?'discovery':'revisit';
+    }
     var dom = +day.slice(8,10);
     var w = pool.map(function(p){
       var k = 1;
@@ -77,8 +111,14 @@ DC.plan = function(day, events, L, m){
   else {
     var bag = Object.keys(DC.TWIST_W).filter(function(t){return t!==lastTwist});
     var readP = readPid && L.byId[readPid];
+    if(studio){
+      var options=['defend','draw','inhabit'];
+      if(readP.views.filter(function(v){return DC.PAIR_TYPES[v.type]}).length>1)options.push('photo');
+      bag=bag.concat(options.filter(function(t){return t!==lastTwist}));
+      if(plan.evidence && lastTwist!=='exception')bag=['exception'];
+    }
     // Subtract without design-move chips falls back to a ring on the photo; make that rarer.
-    var tw = function(t){return t==='subtract' && !(readP && DC.subMoves(readP)) ? DC.TWIST_W.subtract*0.3 : DC.TWIST_W[t]};
+    var tw = function(t){return t==='subtract' && !(readP && DC.subMoves(readP)) ? DC.TWIST_W.subtract*0.3 : (DC.TWIST_W[t]||1)};
     plan.twist = DC.pickWeighted(bag, bag.map(tw), r('twist'));
   }
   // After the reveal (never before it): an optional elevation drill when the read building has one,
@@ -151,7 +191,7 @@ DC.findDue = function(day, events, m){
   if(lastRead && today-DC.dayNum(lastRead) < DC.FIND_GAP) return null;
   var c = finds.filter(function(e){
     var pid = 'f_'+e.fid, r = (m.finds||{})[pid];
-    return !del[e.fid] && DC.findPhotos[e.fid] && !(r && r.revealed) && today-DC.dayNum(e.day) >= DC.FIND_DUE;
+    return !del[e.fid] && DC.findPhotos[e.fid] && !(r && r.revealed) && today-DC.dayNum(e.day) >= (e.project?90:DC.FIND_DUE);
   }).sort(function(a,b){return a.t<b.t?-1:a.t>b.t?1:(a.fid<b.fid?-1:1)});
   return c.length ? {pid:'f_'+c[0].fid, fid:c[0].fid, saved:c[0].day} : null;
 };

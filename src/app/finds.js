@@ -139,7 +139,7 @@ DC.addFind = function(meta, img){
   return DC.idbPut(fid, img.url).then(function(){
     DC.findsOK = true;
     DC.findImgs[fid] = img.url; DC.findPhotos[fid] = 1; DC.findPhotosSave();
-    var e = DC.log('find', Object.assign({fid:fid, name:clean(meta.name), arch:clean(meta.arch), year:clean(meta.year, 20), place:clean(meta.place), caught:clean(meta.caught, 200), w:img.w, h:img.h}, (typeof meta.p==='number' && meta.p>=-3 && meta.p<=3) ? {p:meta.p} : {}));
+    var e = DC.log('find', Object.assign({fid:fid, project:meta.project==='yes', name:clean(meta.name), arch:clean(meta.arch), year:clean(meta.year, 20), place:clean(meta.place), caught:clean(meta.caught, 200), w:img.w, h:img.h}, (typeof meta.p==='number' && meta.p>=-3 && meta.p<=3) ? {p:meta.p} : {}));
     DC.save(); DC.findsRegister(); DC.M = DC.model(DC.store.events, DC.lib);
     return e;
   });
@@ -218,6 +218,7 @@ DC.findsHtml = function(st){
       '<input type="file" id="findfile" accept="image/*" class="sr" aria-hidden="true" tabindex="-1">'+
       '<button class="btn ghost" data-act="findpick">'+(st.findImg?'Choose another photo':'Choose a photo')+'</button>'+
       (st.findErr?'<p class="small" style="color:var(--warn)">'+esc(st.findErr)+'</p>':'')+
+      '<label class="small">Blind return<select class="field" data-in="ff-project"><option value="no">Find · 21 days</option><option value="yes"'+(ff.project==='yes'?' selected':'')+'>My own project · 90 days</option></select></label>'+
       '<input class="field" data-in="ff-caught" enterkeyhint="next" autocomplete="off" placeholder="What caught you? (one line)" value="'+esc(ff.caught||'')+'">'+
       '<div class="findgrid">'+
         '<input class="field" data-in="ff-name" autocomplete="off" placeholder="Name (optional)" value="'+esc(ff.name||'')+'">'+
@@ -237,7 +238,7 @@ DC.findsHtml = function(st){
   };
   // Waiting finds show no photo and no name: they are meant to come back blind.
   var wait = waiting.length ? '<ul class="journal small findwait">'+waiting.map(function(e){
-    var due = DC.addDays(e.day, DC.FIND_DUE), left = DC.dayNum(due) - today;
+    var due = DC.addDays(e.day, e.project?90:DC.FIND_DUE), left = DC.dayNum(due) - today;
     return '<li><span>Saved '+esc(DC.fmtDay(e.day))+' · '+(left>0?'back from about '+esc(DC.fmtDay(due)):'due now')+(DC.findPhotos[e.fid]?'':' · photo not on this device')+'</span><span class="row">'+del(e)+'</span></li>'}).join('')+'</ul>' : '';
   var cards = back.length ? '<div class="cards" style="margin-top:12px">'+back.map(function(e){
     var pid = 'f_'+e.fid;
@@ -284,8 +285,9 @@ DC.findFileChosen = function(file){
 DC.act.findsave = function(){
   var st = DC.T.study; if(!st.findImg || st.findBusy) return;
   st.findBusy = true; DC.render();
+  var own=st.ff && st.ff.project==='yes';
   DC.addFind(st.ff||{}, st.findImg).then(function(){
-    st.findBusy = false; st.addFind = false; st.findImg = null; st.ff = {}; DC.toast('Saved. It comes back blind in about three weeks.'); DC.render();
+    st.findBusy = false; st.addFind = false; st.findImg = null; st.ff = {}; DC.toast(own?'Saved for a blind review in about 90 days.':'Saved. It comes back blind in about three weeks.'); DC.render();
   }, function(e){ st.findBusy = false; st.findErr = 'Couldn’t save the photo: '+(e&&e.message||e); DC.render(); });
 };
 DC.act.finddel = function(v){DC.T.study.confirmDel = v; DC.render()};

@@ -25,6 +25,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--shots', default='/tmp/shots')
 ap.add_argument('--chrome', default=os.environ.get('CHROME'))
 ap.add_argument('--file', default='index.html')
+ap.add_argument('--no-screenshots', action='store_true', help='Run all assertions without writing screenshots')
 ap.add_argument('--only', default=None, help='v42: run only the v4.2 checks (pins, finds, drills, timing)')
 args = ap.parse_args()
 os.makedirs(args.shots, exist_ok=True)
@@ -169,6 +170,8 @@ def leaks(page, revealed=()):
 
 def shot(page, name):
     page.wait_for_timeout(320)  # let the 180-220 ms fades finish
+    if args.no_screenshots:
+        return
     page.screenshot(path=os.path.join(args.shots, name + '.png'), full_page=False)
 
 
@@ -416,6 +419,7 @@ def do_twist(page):
 
 def pin_at(page, fx, fy):
     """Tap the visible photo of the Why gallery at a fraction of the photo itself."""
+    page.locator("#app .gal").first.scroll_into_view_if_needed()
     page.wait_for_timeout(350)
     b = page.evaluate('''() => { const t = document.querySelector('#app .gal-track'), i = Math.round(t.scrollLeft / t.clientWidth);
       const im = t.children[i].querySelector('img'), r = im.getBoundingClientRect(); return {x: r.left, y: r.top, w: r.width, h: r.height} }''')

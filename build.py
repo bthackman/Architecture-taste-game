@@ -36,7 +36,7 @@ SUBREGIONS = {'west', 'prairies', 'central', 'atlantic', 'north'}
 VIEW_TYPES = {'exterior', 'interior', 'plan', 'section', 'detail', 'context', 'model', 'drawing'}
 REQUIRED = ('id', 'name', 'arch', 'year', 'place', 'region', 'ax', 'views')
 APP_ORDER = ['util.js', 'store.js', 'model.js', 'schedule.js', 'insights_base.js', 'ui.js', 'session.js',
-             'drills.js', 'finds.js', 'tabs.js', 'offline.js', 'main.js']
+             'drills.js', 'finds.js', 'tabs.js', 'offline.js', 'studio.js', 'main.js']
 RAW_EXT = ('.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG')
 
 
@@ -445,6 +445,7 @@ def main():
     # The version hashes the page without the build time, so an unchanged build keeps its
     # version (and the service worker keeps its page cache).
     build = {'v': '4.4', 'built': '__BUILD_TIME__', 'phone': False, 'n': len(lib)}
+    build["imageBytes"] = sum(os.path.getsize(IMG + m["f"]) for m in man.values())
     html = tpl.replace('/*DATA*/', data_js(lib, web_imgs, gloss, build, elev)).replace('/*APP*/', app)
     ver = hashlib.sha1(html.encode()).hexdigest()[:10]
     html = html.replace('__BUILD_VERSION__', ver).replace('__BUILD_TIME__', now)
@@ -574,6 +575,8 @@ def report(lib, man, problems, missing, dropped, made, html, ph, gloss):
     gl = gloss.get("pairs") if isinstance(gloss, dict) else gloss
     print(f"  glossary        {(str(len(gl)) + ' entries') if isinstance(gl, list) else 'absent (built-in fallback pairs)'}")
     print(f"  elevations      {ELEV_STATS.get('n', 0)} drills (src/elevations.json)" + (f", {len(ELEV_STATS['problems'])} invalid" if ELEV_STATS.get('problems') else ''))
+    print('  opening views  ', dict(collections.Counter(v['type'] for p in lib for v in p['views'] if v.get('hero'))))
+    print('  critique check ', sum('worth stealing' in (p.get('take') or '').lower() for p in lib), 'use the same closing phrase')
     print(f'  insights.js     {"present" if os.path.exists(S + "insights.js") else "absent (base templates only)"}')
     print(f'  images          {made} processed this run, {imgbytes / 1e6:.1f} MB in img/ for this build')
     print(f'  index.html      {len(html.encode()) / 1024:.0f} KB')

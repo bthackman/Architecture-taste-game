@@ -501,13 +501,13 @@ const INSIGHTS_MODULE = (function () {
     T('memory-flash-consistency', 'memory', ctx => {
       const rows = ctx.later.filter(e => e.ctx === 'flash' && e.alt !== true && ctx.readByVid[e.view]).map(e => ({ e, r: ctx.readByVid[e.view] }));
       if (rows.length < 5) return null;
-      const k = rows.filter(x => Math.abs(x.e.p - x.r.p) <= 1.01).length;
+      const k = rows.filter(x => Math.abs(x.e.p - (x.e.orig ?? x.r.p)) <= 1.01).length;
       const ps = ctx.reads.map(r => Math.round(r.p)); let c = 0; for (const a of ps) for (const b of ps) if (Math.abs(a - b) <= 1) c++;
       return { n: rows.length, k, base: c / (ps.length * ps.length), ev: rows.flatMap(x => [x.e.id, x.r.ev]) };
     }, d => `On ${d.k} of ${d.n} hidden repeats your Pulse landed within one step of the first time. If both Pulses were drawn at random from your own usual spread, about ${pct(d.base)} would.`),
 
     T('memory-flash-direction', 'memory', ctx => {
-      const rows = ctx.later.filter(e => e.ctx === 'flash' && e.alt !== true && ctx.readByVid[e.view]).map(e => ({ e, d: e.p - ctx.readByVid[e.view].p, r: ctx.readByVid[e.view] })).filter(x => Math.abs(x.d) >= 0.5);
+      const rows = ctx.later.filter(e => e.ctx === 'flash' && e.alt !== true && ctx.readByVid[e.view]).map(e => ({ e, d: e.p - (e.orig ?? ctx.readByVid[e.view].p), r: ctx.readByVid[e.view] })).filter(x => Math.abs(x.d) >= 0.5);
       if (rows.length < 6) return null;
       const up = rows.filter(x => x.d > 0).length, k = Math.max(up, rows.length - up);
       if (k / rows.length < 0.7) return null;

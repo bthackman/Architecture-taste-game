@@ -41,7 +41,8 @@ DC.renderStudy = function(app){
     (p.yearNote?'<p class="small mute yearnote">'+esc(p.yearNote)+'</p>':'')+
     DC.ui.gallery(DC.ui.galViews(p, p.hero.vid), {key:'study', blind:false, h:'study', cap:true, lazy:true})+
     DC.studyFeelHtml(p, st)+
-    DC.studyPinsNote(p)+
+    DC.studyPinsNote(p)+DC.studioButton(p.id)+
+    (DC.counterpoints[p.id]?'<div class="sig"><p class="label">Counterpoint</p><p class="prose">'+esc(DC.counterpoints[p.id])+'</p></div>':'')+
     DC.studyDrillHtml(p, st)+
     (p.intent?'<p class="prose">'+esc(p.intent)+'</p>':'')+
     '<ul class="notes prose">'+all.map(function(n){return '<li><span class="label">'+esc(DC.LENS_LONG[n[0]]||n[0])+(n[2]?' · '+n[2]:'')+'</span>'+esc(n[1])+'</li>'}).join('')+
@@ -119,7 +120,13 @@ DC.renderTaste = function(app){
   if(unrevealed) canonHtml += '<p class="small mute">'+unrevealed+' more you’ve only seen blind count toward the axes, not this list.</p>';
   // axes
   var axes = DC.AXES.map(function(a,i){var v=m.axes[i];
-    return '<div class="axis"><div class="ends"><span class="'+(v<-.1?'on':'')+'">'+a[0]+'</span><span class="'+(v>.1?'on':'')+'">'+a[1]+'</span></div><div class="track"><i style="left:'+(50+v*50)+'%"></i></div></div>'}).join('');
+    var positive=m.canon.filter(function(c){return c.mean>0 && m.revealed[c.pid]});
+    var examples=a.map(function(label,j){
+      var items=positive.filter(function(c){return L.byId[c.pid].ax[i]*(j?1:-1)>0}).slice(0,2);
+      return items.length?esc(label)+' · '+items.map(function(c){return esc(L.byId[c.pid].name)}).join(', '):'';
+    }).filter(Boolean);
+    return '<div class="axis"><div class="ends"><span class="'+(v<-.1?'on':'')+'">'+a[0]+'</span><span class="'+(v>.1?'on':'')+'">'+a[1]+'</span></div><div class="track"><i style="left:'+(50+v*50)+'%"></i></div></div>'+
+      (examples.length?'<p class="small mute">'+examples.join('<br>')+'</p>':'')}).join('');
   // signals
   var pl = m.placement, cons = m.consistency, ind = m.independence, bl = m.blindness;
   var signals =
@@ -146,7 +153,7 @@ DC.renderTaste = function(app){
   app.innerHTML = '<div class="pad"><p class="label">Your taste · '+esc(DC.MONTHS[+DC.gameDay().slice(5,7)-1])+' '+DC.gameDay().slice(0,4)+'</p><h1 class="display">What you seem to like</h1>'+
     '<p class="mute">Descriptions of your own answers, against your own past. No grades: only Placement has a right answer.</p>'+
     statement+
-    '<div class="sig"><p class="label">Where you lean · from '+m.axesN+' looks and pairs</p>'+axes+'</div>'+
+    '<div class="sig"><p class="label">Where you lean · from '+m.axesN+' positive buildings and decided pairs</p><p class="small mute">A building can support both ends at different scales. Examples show positive ratings. Treat sparse patterns as tentative.</p>'+axes+'</div>'+
     '<div class="sig"><p class="label">Your canon · shrunk score, with n</p>'+canonHtml+'<p class="why">Ranked by the score in bold: your mean Pulse pulled toward zero while there are few looks (mean × n ÷ (n + 2)), so one strong reaction doesn’t top the list.</p></div>'+
     signals+
     '<div class="sig"><p class="label">Slow burn</p>'+slow+'</div>'+
@@ -174,7 +181,7 @@ DC.eyeHtml = function(m, bars){
     (pins.length>=5&&kind[top]?'<p class="why">So far your evidence is mostly in '+(top==='wide'?'wide views':top==='drawing'?'drawings':top+' photos')+'. That partly reflects which photos each building has.</p>':'');
 };
 // Session length: median and 90th percentile of visible time, and the step that takes longest on average.
-DC.PHASE_NAMES = {first:'First sight', quiet:'Quiet look', still:'Still there?', feel:'Feel', why:'Why', twist:'Twist', place:'Place it', reveal:'Reveal',
+DC.PHASE_NAMES = {first:'First sight', quiet:'Quiet look', still:'Still there?', feel:'Feel', why:'Why', revision:'Second observation', twist:'Twist', place:'Place it', reveal:'Reveal',
   move:'Your move', edit:'Spot the edit', thennow:'Then & now', flash:'Flash', pair:'Pair', look:'Look back'};
 DC.fmtSecs = function(s){s = Math.round(s); return Math.floor(s/60)+':'+DC.pad(s%60)};
 DC.timingStats = function(){
@@ -245,8 +252,8 @@ DC.act.stmtsave = function(){var t=document.querySelector('[data-in=stmt]');if(t
 // ------------------------------------------------------------------ Notebook
 DC.renderNotebook = function(app){
   var nb = DC.T.notebook, m = DC.M;
-  var seg = '<div class="seg" role="group">'+[['journal','Journal'],['words','Words']].map(function(s){return '<button data-act="nbseg" data-v="'+s[0]+'" aria-pressed="'+(nb.seg===s[0])+'">'+s[1]+'</button>'}).join('')+'</div>';
-  var body = nb.seg==='words' ? DC.wordsHtml(m) : DC.journalHtml(m, nb.lens);
+  var seg = '<div class="seg" role="group">'+[['journal','Journal'],['words','Words'],['principles','Principles']].map(function(s){return '<button data-act="nbseg" data-v="'+s[0]+'" aria-pressed="'+(nb.seg===s[0])+'">'+s[1]+'</button>'}).join('')+'</div>';
+  var body = nb.seg==='principles'?DC.principlesHtml(nb):nb.seg==='words' ? DC.wordsHtml(m) : DC.journalHtml(m, nb.lens);
   app.innerHTML = '<div class="pad"><p class="label">Notebook</p><h1 class="display" style="margin-bottom:14px">In your words</h1>'+seg+body+'</div>';
 };
 DC.journalHtml = function(m, lens){
@@ -267,6 +274,10 @@ DC.journalHtml = function(m, lens){
       if(e.pins&&e.pins.length)body+='<p class="small mute">Pinned details · '+e.pins.length+'</p>';
       var r=encounters.get(e.sid||e.id.replace(/-why$/,''));
       head+=' · '+esc(nm(e))+(r?' · '+DC.fmtPulse(r.blind.p)+(r.reveal?' → '+DC.fmtPulse(r.reveal.p):''):''); }
+    else if(e.k==='studio'&&e.text){
+      head+=' · '+esc(DC.TWISTS[e.exercise]||'Studio')+' · '+esc(nm(e));
+      body='<p class="small mute">'+esc(DC.STUDIO_PROMPTS[e.exercise]||'')+'</p><p class="t">'+esc(e.text)+'</p>';
+    }
     else if(e.k==='essence'&&e.text){ head+=' · six words · '+esc(nm(e)); body='<p class="t">'+esc(e.text)+'</p>'; }
     else if(e.k==='revisit'){ head+=' · then & now · '+esc(nm(e)); body=felt(e,'r')+'<p class="small mute">'+esc(DC.CHANGE_WORDS[e.change]||e.change||'')+'</p>'+(e.text?'<p class="t">'+esc(e.text)+'</p>':''); }
     else if(e.k==='subtract'&&(e.text||e.move)){ head+=' · subtract · '+esc(nm(e)); body='<p class="t">'+esc(e.move||e.text)+'</p>'; }
@@ -317,10 +328,14 @@ DC.act.copyjournal = function(){
 };
 
 // ------------------------------------------------------------------ Settings
+DC.act.curriculum=function(v){DC.store.settings.studio=v==='studio';DC.save();DC.render()};
 DC.renderSettings = function(app){
   var s = DC.store.settings, se = DC.T.settings, meta = DC.store.meta;
   var where = BUILD.phone ? 'the single-file version' : (DC.standalone() ? 'the Home Screen app' : 'this browser tab');
   app.innerHTML = '<div class="pad"><p class="label">Settings</p><h1 class="display" style="margin-bottom:6px">Settings</h1>'+
+    DC.collectionHtml()+
+    '<div class="sig"><p class="label">Daily selection</p>'+DC.ui.chips('curriculum',[['classic','Classic'],['studio','Studio']],s.studio?'studio':'classic')+
+    '<p class="why">Studio tries new questions and revisits exceptions to your preferences. Applies to the next new session.</p></div>'+
     '<div class="sig"><p class="label">Theme</p>'+DC.ui.chips('theme',[['auto','Follow system'],['light','Light'],['dark','Dark']], s.theme)+'</div>'+
     '<div class="sig"><p class="label">Quiet look</p>'+DC.ui.chips('quietlen',[['10','10 s'],['15','15 s'],['20','20 s'],['30','30 s']], String(s.quiet))+'<p class="why">You can tap to go on after 8 seconds.</p></div>'+
     '<div class="sig"><p class="label">Backup and sync</p><p class="small">Your answers live only in '+where+' ('+DC.store.events.length+' events). Export a backup now and then; import merges backups from other devices without duplicates. A Daily crit v2/v3 dump also imports.</p>'+
@@ -386,5 +401,5 @@ DC.act.reset = function(){DC.T.settings.reset=true;DC.render()};
 DC.act.resetcancel = function(){DC.T.settings.reset=false;DC.render()};
 DC.act.resetgo = function(){
   var t=document.querySelector('[data-in=reset]');if(!t||t.value.trim().toLowerCase()!=='reset')return;
-  DC.resetAll();DC.clearSession();DC.T.settings={msg:'Everything was deleted.'};DC.M=DC.model(DC.store.events,DC.lib);DC.S=null;DC.ensureSession();DC.render();
+  DC.resetAll();DC.clearSession();DC.T.notebook={seg:'journal',lens:null};DC.T.study={};DC.T.settings={msg:'Everything was deleted.'};DC.M=DC.model(DC.store.events,DC.lib);DC.S=null;DC.ensureSession();DC.render();
 };

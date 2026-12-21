@@ -9,7 +9,7 @@ DC.planAssets = function(plan){
   return Array.from(ids).filter(function(id){return IMG[id]}).map(function(id){return new URL(IMG[id],location.href).href});
 };
 DC.canCache = function(){return !BUILD.phone && 'serviceWorker' in navigator && /^https?:/.test(location.protocol)};
-DC.prepareImages = function(plan){
+DC.prepareImages = function(plan,urls){
   if(!DC.canCache())return Promise.resolve(false);
   return new Promise(function(resolve){
     var channel=new MessageChannel();
@@ -17,7 +17,7 @@ DC.prepareImages = function(plan){
     var timer=setTimeout(function(){finish(false)},45000);
     channel.port1.onmessage=function(e){finish(e.data===true)};
     navigator.serviceWorker.ready.then(function(reg){
-      reg.active.postMessage({type:'prefetch',urls:DC.planAssets(plan)},[channel.port2]);
+      reg.active.postMessage({type:'prefetch',urls:urls||DC.planAssets(plan)},[channel.port2]);
     }).catch(function(){finish(false)});
   });
 };
@@ -46,3 +46,33 @@ DC.checkOffline = function(){
   });
 };
 DC.act.retrycache=function(){DC.offlineState=null; DC.checkOffline()};
+
+// Settings offers an explicit bulk download. Batches keep cancellation bounded.
+DC.collectionHtml=function(){
+  if(!DC.canCache())return '';
+  var job=DC.collectionJob||{};
+  return '<div class="sig"><p class="label">Offline photographs</p>'+
+    '<p class="small">All published building views and the optional sort · up to '+Math.ceil(BUILD.imageBytes/1e6)+' MB. Your browser may later clear its cache.</p>'+
+    '<p id="cacheprogress" role="status">'+esc(job.message||'')+'</p>'+
+    '<button class="btn ghost" data-act="collection">'+(job.running?'Cancel download':'Download or verify collection')+'</button></div>';
+};
+DC.act.collection=async function(){
+  if(DC.collectionJob && DC.collectionJob.running){DC.collectionJob.cancel=true;return}
+  var views=[];
+  DC.lib.live.forEach(function(p){if(!p.find)p.views.forEach(function(v){views.push(v.vid)})});
+  var job=DC.collectionJob={running:true,message:'Checking photos…'};
+  var button=document.querySelector('[data-act=collection]');
+  if(button)button.textContent='Cancel download';
+  for(var i=0;i<views.length;i+=4){
+    var batch=views.slice(i,i+4);
+    var ok=await DC.prepareImages(null,batch.map(function(v){return new URL(IMG[v],location.href).href}));
+    job.message=!ok?'Download incomplete. Retry to resume.':job.cancel?'Stopped. Completed photos stay available.':
+      Math.min(i+4,views.length)+' of '+views.length+' photos available offline.';
+    var progress=document.getElementById('cacheprogress');
+    if(progress)progress.textContent=job.message;
+    if(!ok||job.cancel)break;
+  }
+  job.running=false;
+  button=document.querySelector('[data-act=collection]');
+  if(button)button.textContent='Download or verify collection';
+};

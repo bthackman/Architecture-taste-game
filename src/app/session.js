@@ -7,7 +7,7 @@ DC.S = null;
 DC.tmp = {};
 
 DC.newSession = function(day){
-  var m = DC.M, plan = DC.plan(day, DC.store.events, DC.lib, m);
+  var m = DC.M, plan = DC.plan(day, DC.store.events, DC.lib, m, DC.store.settings.studio);
   return {v:4, mode:'daily', day:day, salt:DC.randId(8), plan:plan, steps:DC.sessionSteps(plan), i:0, phase:null, cur:{}, t0:null, phases:{}};
 };
 DC.sessionSteps = function(plan){
@@ -45,6 +45,10 @@ DC.nextStep = function(){
 DC.renderToday = function(app){
   var S = DC.S;
   if(S.mode==='sort') return DC.renderSort(app);
+  if(DC.step()==='pair' && S.plan.pair && !DC.ix.byId[S.salt+'-seen']){
+    DC.logOnce('seen','exposure',{a:S.plan.pair.a,b:S.plan.pair.b});
+    DC.commit();
+  }
   var st = DC.step();
   var f = DC.renderStep[st];
   DC.phaseTick();
@@ -93,7 +97,11 @@ DC.renderStep.begin = function(S){
   var d = S.day, wd = DC.weekday(d);
   var look = S.plan.look && S.plan.look.length;
   var line = (S.plan.kind==='drawing' ? 'A drawing, read blind. Then one pair' : S.plan.kind==='find' ? 'One of your finds comes back, blind. Then one pair' : 'One look, one pair')+(look ? ', and a look back at your week.' : '.');
-  var hint = DC.offlineLabel();
+  var hint = DC.offlineLabel()+'<div><button class="link" data-act="justlook">Just look · no questions</button></div>';
+  if(!first && !m.n.sort)hint+='<button class="link" data-act="startsort">Try the optional taste sort</button>';
+  if(S.plan.kind==='find')hint=DC.offlineLabel();
+  if(S.cur.justLook)return '<div class="pad">'+DC.ui.stage(DC.ui.img(S.plan.read.view,{blind:true}),{fit:450})+
+    '<button class="link" data-act="justlook">Back to today</button></div>';
   if(!DC.standalone() && location.protocol!=='file:' && !DC.store.meta.installHintSeen)
     hint += '<p class="small mute">Tip: add this page to your Home Screen (Share → Add to Home Screen). Wait for offline readiness before disconnecting. Pick one place to play on each device; you can merge them with Export and Import.</p>';
   if(first){
@@ -207,8 +215,8 @@ DC.act = DC.act || {};
 // ---- evidence pins ("What do you see that makes you say that?"): once a lens is chosen, a tap on a
 // photo drops that lens's pin there (one pin per lens; tapping again moves it).
 DC.hasWhy=function(c){return !!((c.pins||[]).length || (c.lenses||[]).length || (c.text||'').trim())};
-DC.act.wordhelp=function(){DC.S.cur.help=!DC.S.cur.help;DC.render()};
-DC.act.clearpins=function(){DC.S.cur.pins=[];DC.render()};
+DC.act.wordhelp=function(){DC.S.cur.help=!DC.S.cur.help;DC.saveSession(DC.S);DC.render()};
+DC.act.clearpins=function(){DC.S.cur.pins=[];DC.saveSession(DC.S);DC.render()};
 DC.act.reflect=function(){
   var c=DC.S.cur;
   if(!(c.text||'').trim()){document.querySelector('[data-in=text]').focus(); DC.toast('Start with one observation.');return}
@@ -245,7 +253,7 @@ DC.pinRow = function(c){
       var has = pins.some(function(q){return q.lens===x}), on = x===act;
       return '<button type="button" class="chip sm pinlens'+(on?' on':'')+'" data-act="pinlens" data-v="'+esc(x)+'" aria-pressed="'+on+'">'+(has?'<i class="pindot" aria-hidden="true"></i>':'')+esc(DC.LENSES[x])+(has?'<span class="sr"> (pinned)</span>':'')+'</button>'}).join('')+'</div></div>';
 };
-DC.act.pinlens = function(v){DC.S.cur.pinLens = v; DC.render()};
+DC.act.pinlens = function(v){DC.S.cur.pinLens = v; DC.render(); window.scrollTo(0,0)};
 DC.act.pin = function(v, el, ev){
   var S = DC.S, c = S.cur; if(!ev || !c) return;
   var lens = DC.pinActive(c);
@@ -263,6 +271,7 @@ DC.act.pin = function(v, el, ev){
   c.pins = (c.pins||[]).filter(function(q){return q.lens!==lens}).concat([{lens:lens, vid:v, x:r3(x), y:r3(y)}]);
   c.pinLens = null;
   DC.ui.galSet('read', v);
+  DC.saveSession(S);
   DC.render();
 };
 // Pins drawn on the current screen: Why and the reveal of today's read.
@@ -318,6 +327,15 @@ DC.oppFor = function(lens){
 
 DC.renderTwist = function(S, vid, p, wrap, blindImg, gal){
   var c = S.cur, t = S.plan.twist;
+  if(DC.STUDIO_PROMPTS[t]){
+    var prompt=DC.STUDIO_PROMPTS[t], prior=S.plan.evidence;
+    var evidence=prior?prior.map(function(id){return DC.ix.byId[id]}).filter(Boolean).map(function(e){
+      return '<p class="small">'+esc(e.day)+' · '+esc(e.text)+'</p>';
+    }).join(''):'';
+    return wrap(gal('short'),'<p class="label">'+esc(DC.TWISTS[t])+'</p>'+evidence+
+      '<p class="q">'+esc(prompt)+'</p><textarea class="field" aria-label="Studio response" data-in="studio">'+esc(c.studio||'')+'</textarea>'+
+      '<div class="row end"><button class="link" data-act="twistskip">Skip</button>'+DC.ui.next('Next',true,'twist')+'</div>');
+  }
   if(t==='drawing'){
     var dq = DC.drawingQA(p, vid);
     return wrap(blindImg({fit:330}), '<p class="label">Read the drawing</p><p class="q">'+esc(dq.q||'How would you move through this, and where does the light come from?')+'</p>'+
@@ -499,13 +517,14 @@ DC.renderStep.pair = function(S){
 // Sunday: a look back at three of the week's whys, after the pair, so it never interrupts the blind read.
 DC.renderStep.look = function(S){
   var c = S.cur, ids = S.plan.look||[], lk = c.look||{};
+  var principles=DC.ev('principle'), principle=principles.length?principles[Math.floor(DC.dayNum(S.day)/7)%principles.length]:null;
   var items = ids.map(function(id){var e=DC.ix.byId[id];if(!e)return '';var pid=e.pid||DC.lib.pidOf[e.view];
     var th = e.view && DC.lib.view[e.view] && DC.M.revealed[pid] ? DC.ui.img(e.view,{lazy:true}) : '';
     return '<li><div class="th">'+th+'</div><div><p class="label">'+esc(DC.fmtDay(e.day))+' · '+esc(DC.ui.pname(pid))+'</p>'+
       (e.lenses&&e.lenses.length?'<p class="small mute" style="margin:2px 0">'+e.lenses.map(function(l){return esc(DC.LENSES[l]||l)}).join(', ')+'</p>':'')+
       (e.text?'<p class="t">“'+esc(e.text)+'”</p>':'')+'</div>'+
       DC.ui.chips('look', [['still','still true'],['changed','changed'],['unsure','not sure']].map(function(x){return [id+':'+x[0], x[1]]}), lk[id]?id+':'+lk[id]:null, {sm:true})+'</li>'}).join('');
-  return '<div class="pad sheet"><p class="label">Sunday · your week</p><p class="q">Three whys from this week. Still true?</p><ul class="journal lookback">'+items+'</ul>'+
+  return '<div class="pad sheet"><p class="label">Sunday · your week</p>'+(principle?'<p class="prose">'+esc(principle.application)+'</p><p class="small">Where might this principle fail?</p><textarea class="field" data-in="counter" aria-label="Counterexample">'+esc(c.counter||'')+'</textarea>':'')+'<p class="q">This week’s observations. Still true?</p><ul class="journal lookback">'+items+'</ul>'+
     '<div class="row end"><button class="link" data-act="lookskip">Skip</button>'+DC.ui.next('Next', true, 'lookdone')+'</div></div>';
 };
 
@@ -516,7 +535,7 @@ DC.renderStep.close = function(S){
   return '<div class="pad done-hero"><p class="label">'+esc(DC.DOW[DC.weekday(S.day)])+' '+esc(DC.fmtDay(S.day))+' · done'+(ins.early?' · early read':'')+'</p>'+
     '<p class="insight">'+esc(ins.text)+'</p>'+
     '<details class="more"><summary>Why does the app think this?</summary>'+refHtml+'</details>'+
-    DC.ui.monthDots(S.day)+
+    DC.studioButton((DC.ix.byId[S.salt+'-reveal']||{}).pid)+DC.ui.monthDots(S.day)+
     '<p class="serif" style="font-size:17px;margin:14px 0 6px">'+esc(S.tomorrow||'')+'</p>'+
     (S.day!==DC.gameDay()
       ? '<p class="small mute">That was '+esc(DC.DOW[DC.weekday(S.day)])+'’s session, finished after the day turned over.</p><div class="row"><button class="btn" data-act="newday">Start today’s</button></div>'
@@ -540,10 +559,10 @@ DC.finishDay = function(){
   DC.phaseTick();
   var ph = {}, tot = 0; Object.keys(S.phases||{}).forEach(function(k){ph[k] = Math.round(S.phases[k]*10)/10; tot += S.phases[k]});
   DC.logOnce('day', 'day', {complete:true, secs:S.t0?Math.round((Date.now()-S.t0)/1000):null, insight:S.insight.id, insightText:S.insight.text,
-    phases:ph, active:Math.round(tot), kind:S.plan.kind});
+    phases:ph, active:Math.round(tot), reason:S.plan.reason,kind:S.plan.kind});
   S.closed = true;
   DC.commit();
-  var tomorrow=DC.plan(DC.addDays(S.day,1), DC.store.events, DC.lib, DC.M);
+  var tomorrow=DC.plan(DC.addDays(S.day,1), DC.store.events, DC.lib, DC.M, DC.store.settings.studio);
   S.tomorrow = DC.tomorrowLine(S.day, DC.store.events, DC.lib, tomorrow);
   DC.saveSession(S);
   DC.prepareImages(tomorrow).catch(function(){});
@@ -570,6 +589,7 @@ DC.todayCtx = function(){
 // After a session, ask the service worker to cache the next 3 days' images.
 // Daily images are prepared by offline.js. Sort and Study are independent.
 DC.act = DC.act || {};
+DC.act.justlook=function(){DC.S.cur.justLook=!DC.S.cur.justLook;DC.render()};
 DC.act.begin = function(){var S=DC.S;S.t0=Date.now();DC.store.meta.installHintSeen=true;DC.nextStep()};
 DC.act.startsort = function(){DC.store.meta.sortOffered=true;DC.save();DC.S=DC.newSort();DC.saveSession(DC.S);DC.render()};
 DC.act.skipsort = function(){DC.store.meta.sortOffered=true;DC.store.meta.installHintSeen=true;DC.save();DC.S.t0=Date.now();DC.nextStep()};
@@ -642,6 +662,8 @@ DC.act.lens = function(v){
   // a pin belongs to a lens: unchoosing the lens takes its pin away
   c.pins = (c.pins||[]).map(function(q){return q.lens==='Detail' && i<0 ? Object.assign({},q,{lens:v}):q}).filter(function(q){return q.lens==='Detail'||l.indexOf(q.lens)>=0});
   if(c.pinLens && l.indexOf(c.pinLens)<0) c.pinLens = null;
+  DC.saveSession(DC.S);
+  if(i<0) window.scrollTo(0,0);
   DC.render();
 };
 DC.act.opp = function(v){
@@ -682,7 +704,10 @@ DC.act.im = function(v){var c=DC.S.cur,s=v.split(':');c.im=c.im||{};c.im[s[0]]=c
 DC.act.look = function(v){var c=DC.S.cur,s=v.split(':');c.look=c.look||{};c.look[s[0]]=s[1];DC.render()};
 DC.act.twistskip = function(){DC.S.cur.skipped=true;DC.act.twist()};
 DC.act.lookskip = function(){DC.logOnce('look','look',{week:DC.S.day, items:[], skipped:true});DC.nextStep()};
-DC.act.lookdone = function(){var c=DC.S.cur;DC.logOnce('look','look',{week:DC.S.day, items:Object.keys(c.look||{}).map(function(id){return {ref:id, verdict:c.look[id]}})});DC.nextStep()};
+DC.act.lookdone = function(){var c=DC.S.cur;
+  var ps=DC.ev('principle');
+  if(ps.length && (c.counter||'').trim())DC.logOnce('counter','counter',{ref:ps[Math.floor(DC.dayNum(DC.S.day)/7)%ps.length].id,text:c.counter.trim()});
+  DC.logOnce('look','look',{week:DC.S.day, items:Object.keys(c.look||{}).map(function(id){return {ref:id, verdict:c.look[id]}})});DC.nextStep()};
 DC.act.twist = function(){
   var S=DC.S, c=S.cur, r=S.plan.read, t=S.plan.twist, p=DC.lib.byId[r.pid], base={view:r.view, pid:r.pid};
   if(!c.skipped){
@@ -691,6 +716,8 @@ DC.act.twist = function(){
       if(moves) DC.logOnce('subtract','subtract',Object.assign({}, base, {move:c.subMove==='none'?null:moves[c.subMove], none:c.subMove==='none'}));
       else DC.logOnce('subtract','subtract',Object.assign({}, base, c.subNone?{none:true}:{x:c.sub.x, y:c.sub.y}, {text:(c.subtext||'').trim()}));
     }
+    if(DC.STUDIO_PROMPTS[t] && (c.studio||'').trim())
+      DC.logOnce('studio','studio',Object.assign({},base,{exercise:t,text:c.studio.trim(),refs:S.plan.evidence||[]}));
     if(t==='essence') DC.logOnce('essence','essence',Object.assign({}, base, {text:(c.ess||'').trim()}));
     if(t==='filter') DC.logOnce('filter','filter',Object.assign({}, base, {f:c.filter, resp:c.fresp}));
     if(t==='imagine') DC.logOnce('imagine','imagine',Object.assign({}, base, c.im||{}));

@@ -37,8 +37,10 @@ DC.model = function(events, L){
       case 'edit': if(pid&&L.byId[pid]) m.edits.push(e); break;
       case 'why': m.whys.push(e);(e.pins||[]).forEach(function(q){var v=L.view[q.vid];m.pins.push({lens:q.lens, vid:q.vid, type:v?v.type:null, day:e.day, id:e.id})});(e.lenses||[]).forEach(function(l){m.lensCount[l]=(m.lensCount[l]||0)+1});
         (e.terms||[]).forEach(function(t){m.termCount[t]=(m.termCount[t]||0)+1}); break;
+      case 'exposure':
       case 'pair':
         [e.a,e.b].forEach(function(v){var id=L.pidOf[v]; if(id && !DC.isFind(id)) m.seen[id]=1});
+        if(e.k==='exposure')break;
         m.pairs.push(e); if(e.lens)m.lensCount[e.lens]=(m.lensCount[e.lens]||0)+1; break;
       case 'place': m.places.push(e); break;
       case 'revisit': m.revisits.push(e); break;
@@ -62,7 +64,7 @@ DC.model = function(events, L){
   var axOver={}; events.forEach(function(e){if(e.k==='axis'&&L.byId[e.pid]){(axOver[e.pid]=axOver[e.pid]||{})[e.axis]=e.v}});
   var axOf=function(pid){var p=L.byId[pid];return p.ax.map(function(a,i){var o=axOver[pid];return o&&o[i]!=null?o[i]:a})};
   var sum=[0,0,0,0,0], w=0;
-  m.canon.forEach(function(c){if(!c.mean)return;axOf(c.pid).forEach(function(a,i){sum[i]+=a*c.mean});w+=Math.abs(c.mean)});
+  m.canon.forEach(function(c){if(c.mean<=0)return;axOf(c.pid).forEach(function(a,i){sum[i]+=a*c.mean});w+=Math.abs(c.mean)});
   m.pairs.forEach(function(e){
     var wv=e.win, lv=wv===e.a?e.b:e.a; if(!wv)return;
     var wp=L.pidOf[wv]||(L.byId[wv]&&wv), lp=L.pidOf[lv]||(L.byId[lv]&&lv); if(!wp||!lp)return;
@@ -70,7 +72,7 @@ DC.model = function(events, L){
     a.forEach(function(x,i){sum[i]+=k*(x-b[i])/2}); w+=k;
   });
   m.axes = sum.map(function(s){return w?Math.max(-1,Math.min(1,s/(w*2))):0});
-  m.axesN = m.canon.length + m.pairs.length;
+  m.axesN = m.canon.filter(function(c){return c.mean>0}).length + m.pairs.filter(function(p){return p.win}).length;
   // Placement (scored), unrecognised items only.
   var pl=m.places.filter(function(e){return !e.known&&e.errYears!=null});
   var last=pl.slice(-20);
@@ -83,7 +85,7 @@ DC.model = function(events, L){
   var fl=repeats.filter(function(e){return e.alt===false});
   var changed=repeats.filter(function(e){return e.alt===true});
   var held=fl.filter(function(e){return Math.abs(e.p-e.orig)<=1}).length;
-  var bl=m.pulses.filter(function(e){return e.ctx==='blind'||e.ctx==='sort'}).map(function(e){return e.p});
+  var bl=fl.map(function(e){return e.orig});
   var hist={}; bl.forEach(function(p){var k=Math.round(p);hist[k]=(hist[k]||0)+1});
   var tot=bl.length, chance=0;
   if(tot>1){Object.keys(hist).forEach(function(a){Object.keys(hist).forEach(function(b){if(Math.abs(a-b)<=1)chance+=hist[a]*(hist[b]-(a===b?1:0))})});chance/=tot*(tot-1)}
@@ -99,7 +101,7 @@ DC.model = function(events, L){
   m.encounters=[];
   m.pulses.forEach(function(e){
     if(!['blind','still','reveal'].includes(e.ctx)) return;
-    var id=e.pid||L.pidOf[e.view], legacy=/^([a-z0-9]{8})-(blind|still|re)$/i.exec(e.id||'');
+    var id=e.pid||L.pidOf[e.view]||e.view, legacy=/^([a-z0-9]{8})-(blind|still|re)$/i.exec(e.id||'');
     var key=JSON.stringify([id,e.day,e.sid || (legacy && legacy[1])]);
     if(!groups.has(key)) groups.set(key,{pid:id, order:[]});
     var g=groups.get(key);
@@ -109,6 +111,7 @@ DC.model = function(events, L){
   groups.forEach(function(r){
     var order=r.order.join(',');
     if(order!=='blind,still' && order!=='blind,still,reveal') return;
+    if(!L.byId[r.pid])return;
     m.encounters.push(r);
     m.slow.push({pid:r.pid,d:r.still.p-r.blind.p,blind:r.blind.p,still:r.still.p,day:r.blind.day});
     var fame=L.byId[r.pid].fame;

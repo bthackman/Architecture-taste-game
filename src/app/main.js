@@ -74,7 +74,10 @@ DC.toast = function(msg){
 // --- input fields write into the session or tab state without re-rendering
 DC.onInput = function(el){
   var k = el.getAttribute('data-in'), v = el.value, S = DC.S;
-  var sessionFields = {revision:1,text:1, dq:1, subtext:1, ess:1, tntext:1, flag:1};
+  if(k.indexOf('principle-')===0 && DC.T.notebook.draft){
+    DC.T.notebook.draft[k.slice(10)]=v;return;
+  }
+  var sessionFields = {counter:1,studio:1,revision:1,text:1, dq:1, subtext:1, ess:1, tntext:1, flag:1};
   if(sessionFields[k] && S){
     S.cur[k] = v;
     clearTimeout(DC.tmp.ss); DC.tmp.ss = setTimeout(function(){DC.saveSession(DC.S)}, 400);

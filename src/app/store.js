@@ -160,6 +160,11 @@ DC.cleanEvent = function(e){
         if(pins.length!==(Array.isArray(e.pins)?e.pins.length:-1)) e=Object.assign({},e,{pins:pins});
       }
       break;
+    case 'principle':
+      if(typeof e.pid!=='string'||typeof e.application!=='string'||!str(e.previous)||!str(e.whyId)||!str(e.view)||
+         !str(e.observation)||!str(e.mechanism)||!str(e.limit)||!str(e.test))return null;
+      break;
+    case 'studio': if(typeof e.exercise!=='string'||typeof e.text!=='string')return null;break;
     case 'revision': if(typeof e.whyId!=='string'||typeof e.question!=='string'||typeof e.text!=='string')return null; break;
     case 'find': if(typeof e.fid!=='string'||!/^[a-z0-9]{4,24}$/.test(e.fid)||!str(e.name)||!str(e.arch)||!str(e.place)||!str(e.year)||!str(e.caught)) return null; break;
     case 'find-del': if(typeof e.fid!=='string'||!e.fid) return null; break;
@@ -167,6 +172,7 @@ DC.cleanEvent = function(e){
     case 'edit': if(typeof e.pid!=='string') return null; if(e.skipped) break; if((e.built!=='a'&&e.built!=='b')||(e.pick!=null&&typeof e.pick!=='number')||!str(e.changed)) return null; break;
     case 'day': if(e.phases!=null&&(typeof e.phases!=='object'||Array.isArray(e.phases)||Object.keys(e.phases).some(function(k){return typeof e.phases[k]!=='number'||!isFinite(e.phases[k])})))
         e=Object.assign({},e,{phases:null}); break;
+    case 'exposure':
     case 'pair': if(!str(e.a)||!str(e.b)||(e.pick!=null&&typeof e.pick!=='number')) return null; break;
     case 'place': if((e.errYears!=null&&typeof e.errYears!=='number')||(e.decade!=null&&typeof e.decade!=='number')) return null; break;
     case 'look': if(!arr(e.items)) return null; break;

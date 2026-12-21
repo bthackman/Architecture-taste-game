@@ -13,7 +13,14 @@ DC.REGION_NAME = {}; DC.REGIONS.forEach(function(r){DC.REGION_NAME[r[0]]=r[1]});
 // Decade dial: value is the first year of the bucket; -1 = before 1750, 1750 = 1750-1899.
 DC.DECADES = [[-1,'pre-1750'],[1750,'1750–1899']].concat([1900,1910,1920,1930,1940,1950,1960,1970,1980,1990,2000,2010,2020].map(function(d){return [d,d+'s']}));
 DC.ERA_BANDS = [[1750,'before 1750'],[1900,'1750–1899'],[1945,'1900–1944'],[1976,'1945–1975'],[2000,'1976–1999'],[2020,'2000–2019'],[99999,'2020 on']];
-DC.TWISTS = {subtract:'Subtract', essence:'Essence in six', filter:'Filter', imagine:'Imagine being there'};
+DC.STUDIO_PROMPTS={
+  defend:'Defend the decision you question most. Who benefits from it?',
+  photo:'Swipe to another photograph. Which part of your response survives the change of view?',
+  exception:'These earlier observations share a lens but your reactions differed. What explains the difference? You can reject the comparison.',
+  draw:'Look away and sketch the section from memory. Which relationship was hardest to reconstruct?',
+  inhabit:'Would you admire this space, spend a day here, or design it yourself? Where do those answers differ?'
+};
+DC.TWISTS = {defend:'Defend the building',photo:'Change the photograph',exception:'Find the exception',draw:'Draw from memory',inhabit:'Admire or inhabit',subtract:'Subtract', essence:'Essence in six', filter:'Filter', imagine:'Imagine being there'};
 DC.FILTERS = {
   squint:{css:'blur(7px) contrast(1.15)', line:'Squint: detail gone, only mass and figure left.'},
   mono:{css:'grayscale(1) contrast(1.1)', line:'Mono: colour gone, only light, shadow and value.'},

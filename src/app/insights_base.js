@@ -149,8 +149,21 @@ DC.insightCtx = function(day, m, today){
 // settled ("Still there?") Pulse as ctx "blind", with `ms` and `knew`. Translate the log for it.
 DC.extCtx = function(day){
   if(typeof INSIGHTS_EXT_CTX!=='function') return null;
-  var known = {};
-  var ev = DC.store.events.map(function(e){
+  // External templates keep one read per view. Feed the first complete
+  // encounter only, so a later reveal cannot complete an abandoned read.
+  var known = {}, valid = new Set(), seen = new Set();
+  DC.M.encounters.forEach(function(r){
+    if(!r.reveal || seen.has(r.blind.view))return;
+    seen.add(r.blind.view);
+    [r.blind,r.still,r.reveal].forEach(function(e){valid.add(e.id)});
+  });
+  var ev = DC.store.events.filter(function(e){
+    if(DC.isFind(e.pid)||DC.isFind(e.view))return false;
+    if(e.k!=='pulse')return true;
+    if(e.ctx==='flash')return e.alt===false;
+    if(e.ctx==='sort')return !seen.has(e.view);
+    return ['blind','still','reveal'].indexOf(e.ctx)<0 || valid.has(e.id);
+  }).map(function(e){
     if(e.k!=='pulse') return e;
     var o = Object.assign({}, e);
     if(e.ctx==='blind'){o.ctx='first'; if(e.lat!=null)o.ms=Math.round(e.lat*1000); o.knew=!!e.known; known[e.view]=!!e.known}

@@ -74,5 +74,23 @@ with sync_playwright() as pw:
         return DC.cleanEvent(answer).pins.length===1 && rev.whyId===answer.id && DC.ev('day').length===1}""")
     assert not errors,errors
     print('PASS offline session, free pin, multiline draft, revision, journal and early finish')
+    click('nbseg')  # Journal
+    p.locator('[data-v=principles]').click()
+    p.locator('summary').first.click()
+    click('principle')
+    p.locator('[data-in=principle-application]').fill('Try a lower canopy.')
+    click('saveprinciple')
+    p.get_by_role('button',name='Revise',exact=True).first.click()
+    p.locator('[data-in=principle-limit]').fill('Retain sightlines.')
+    click('saveprinciple')
+    p.reload()
+    assert p.evaluate('''()=>{const v=DC.ev('principle');
+        return v.length===2 && v[1].previous===v[0].id && v[1].limit==='Retain sightlines.' &&
+          DC.importText(DC.exportText()).added===0}''')
+    p.locator('[data-tab=settings]:visible').first.click()
+    p.locator('[data-act=curriculum][data-v=studio]').click()
+    assert p.evaluate('DC.store.settings.studio')
+    assert not errors, errors
+    print('PASS principle versions, backup merge and curriculum toggle')
     browser.close()
 server.shutdown()
