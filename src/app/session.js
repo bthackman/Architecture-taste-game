@@ -690,6 +690,7 @@ DC.act.reveal = function(){
   var S=DC.S, c=S.cur, r=S.plan.read;
   DC.logOnce('re','pulse',{view:r.view, pid:r.pid, p:c.re, ctx:DC.readCtx('reveal')});
   if((c.flag||'').trim() && S.plan.kind!=='find') DC.logOnce('flag','correct',{pid:r.pid, view:r.view, text:c.flag.trim()});
+  if(S.plan.kind==='find' && c.keep) DC.logOnce('keep','findkeep',{fid:DC.lib.byId[r.pid].fid, pid:r.pid, verdict:c.keep});
   DC.nextStep();
 };
 DC.act.change = function(v){DC.S.cur.change=v;DC.render()};

@@ -25,6 +25,9 @@ Benjamin: the 3-minute limit is loose; early design phase; build the best protot
 - Tests: 234+ checks; `python3 tools/test_app.py --only v42` runs the v4.2 set alone. Python Playwright may need `pip install playwright` (Chromium at /opt/pw-browsers).
 - Monthly library task prompt now points at this repo (src/library, build.py, tests, PR to main).
 
+## Combined v4.2 (PR 1 + PR 2)
+- PR 2's v4.2 is the base. Ported from PR 1: an optional Pulse when saving a find (`find.p`), compared with the blind Pulse on its return, and "Still a keeper?" on the find's reveal (`findkeep` event, shown on the find's Study page).
+
 ## Open / next
 1. Benjamin turns on GitHub Pages (Settings > Pages > Deploy from branch: main, / root) and runs the on-device checklist in README.
 2. Not verified here: iOS service worker, Home Screen storage, share-sheet export, layout on a real phone.

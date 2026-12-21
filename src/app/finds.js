@@ -72,7 +72,7 @@ DC.findsRegister = function(){
   DC.findList().forEach(function(e){
     var pid = 'f_'+e.fid, yr = parseInt(e.year, 10);
     var v = {vid:pid, type:'exterior', hero:true, alt_blind:'A photo you saved', alt:e.name?'Your find: '+e.name:'Your find', w:e.w||1200, h:e.h||900, ph:[], photoQ:2};
-    var p = {id:pid, find:true, fid:e.fid, saved:e.day, savedT:e.t, name:e.name||'', arch:e.arch||'', year:isFinite(yr)?yr:null, yearText:e.year||'', place:e.place||'', caught:e.caught||'',
+    var p = {id:pid, find:true, fid:e.fid, saved:e.day, savedT:e.t, name:e.name||'', arch:e.arch||'', year:isFinite(yr)?yr:null, yearText:e.year||'', place:e.place||'', caught:e.caught||'', savedP:typeof e.p==='number'?e.p:null,
       views:[v], hero:v, ax:null, region:null, released:true};
     L.byId[pid] = p; L.view[pid] = v; L.pidOf[pid] = pid;
     IMG[pid] = DC.findImgs[e.fid] || DC.findPlaceholder(e.fid);
@@ -139,7 +139,7 @@ DC.addFind = function(meta, img){
   return DC.idbPut(fid, img.url).then(function(){
     DC.findsOK = true;
     DC.findImgs[fid] = img.url; DC.findPhotos[fid] = 1; DC.findPhotosSave();
-    var e = DC.log('find', {fid:fid, name:clean(meta.name), arch:clean(meta.arch), year:clean(meta.year, 20), place:clean(meta.place), caught:clean(meta.caught, 200), w:img.w, h:img.h});
+    var e = DC.log('find', Object.assign({fid:fid, name:clean(meta.name), arch:clean(meta.arch), year:clean(meta.year, 20), place:clean(meta.place), caught:clean(meta.caught, 200), w:img.w, h:img.h}, (typeof meta.p==='number' && meta.p>=-3 && meta.p<=3) ? {p:meta.p} : {}));
     DC.save(); DC.findsRegister(); DC.M = DC.model(DC.store.events, DC.lib);
     return e;
   });
@@ -185,16 +185,18 @@ DC.renderFindReveal = function(S, vid, p){
   var fw = c.feelNone ? '' : DC.feelWords({feels:c.feels, text:c.feelText});
   var blocks = [];
   if(p.caught) blocks.push({label:'When you saved it · '+DC.fmtDay(p.saved), text:p.caught, mine:true});
+  var then = p.savedP!=null ? '<p class="placeline">When you saved it: '+DC.fmtPulse(p.savedP)+' · blind today: '+DC.fmtPulse(blindP)+'</p>' : '';
   if(S.plan.twist==='essence' && c.ess) blocks.push({label:'Your six', text:c.ess, mine:true});
   var notes = blocks.map(function(b){return '<li class="mine"><span class="label">'+esc(b.label)+'</span>'+esc(b.text)+'</li>'}).join('');
   return '<div class="split">'+DC.ui.gallery(DC.ui.galViews(p, vid), {key:'read', blind:false, h:'tall'})+'<div class="sheet">'+
     '<p class="label">One of your finds · saved '+esc(DC.fmtDay(p.saved))+'</p>'+
     '<h1 class="display">'+esc(p.name || 'Your find')+'</h1>'+
     (bits.length ? '<p class="label who">'+bits.map(esc).join(' · ')+'</p>' : '')+
-    (c.text?'<p class="prose" style="margin:0 0 8px">Today you said: “'+esc(c.text)+'”</p>':'')+
+    then+(c.text?'<p class="prose" style="margin:0 0 8px">Today you said: “'+esc(c.text)+'”</p>':'')+
     (notes?'<ul class="notes prose">'+notes+'</ul>':'<p class="small mute">You didn’t write a note when you saved it.</p>')+
     '<div class="hr"></div><p class="label">Now that you know</p><p class="q" style="font-size:18px">Where are you?</p>'+DC.ui.pulse('pulse', c.re, blindP)+
     '<p class="small mute">The faint mark is where you were blind ('+DC.fmtPulse(blindP)+')'+(fw?', feeling <span class="you">'+esc(fw)+'</span>':'')+'. Your finds stay out of your taste profile; they are for you to compare.</p>'+
+    '<p class="q" style="font-size:18px;margin-top:14px">Still a keeper?</p>'+DC.ui.chips('fkeep', DC.FIND_KEEP, c.keep||null, {sm:true})+
     '<div class="row end"><span></span>'+DC.ui.next('Next', c.re!=null, 'reveal')+'</div></div></div>';
 };
 
@@ -223,6 +225,7 @@ DC.findsHtml = function(st){
         '<input class="field" data-in="ff-year" autocomplete="off" inputmode="numeric" placeholder="Year (optional)" value="'+esc(ff.year||'')+'">'+
         '<input class="field" data-in="ff-place" autocomplete="off" placeholder="Place (optional)" value="'+esc(ff.place||'')+'">'+
       '</div>'+
+      '<p class="small" style="margin:12px 0 6px">Where are you on it right now? <span class="mute">(optional, so you can compare later)</span></p>'+DC.ui.pulse('ffpulse', ff.p)+
       '<p class="small mute">It comes back blind in about three weeks, as a day’s read: no name, just the photo.</p>'+
       '<div class="row end" style="position:static;box-shadow:none"><button class="link" data-act="findcancel">Cancel</button><button class="btn" data-act="findsave"'+(st.findImg&&!st.findBusy?'':' disabled')+'>'+(st.findBusy?'Saving…':'Save find')+'</button></div></div>';
   }
@@ -250,12 +253,14 @@ DC.renderFind = function(app, st){
   if(!p){ st.find = null; return DC.renderStudy(app); }
   var bits = [p.arch, p.yearText, p.place].filter(function(x){return x && String(x).trim()});
   var line = function(l, t){return t ? '<li><span class="label">'+esc(l)+'</span>'+t+'</li>' : ''};
-  var why = r.why, pulses = [r.blind&&'first sight '+DC.fmtPulse(r.blind.p), r.still&&'after the quiet look '+DC.fmtPulse(r.still.p), r.reveal&&'once you knew '+DC.fmtPulse(r.reveal.p)].filter(Boolean);
+  var keep = DC.ev('findkeep').filter(function(e){return e.fid===st.find}).pop();
+  var why = r.why, pulses = [p.savedP!=null&&'when you saved it '+DC.fmtPulse(p.savedP), r.blind&&'first sight '+DC.fmtPulse(r.blind.p), r.still&&'after the quiet look '+DC.fmtPulse(r.still.p), r.reveal&&'once you knew '+DC.fmtPulse(r.reveal.p)].filter(Boolean);
   app.innerHTML = '<div class="pad"><button class="link" data-act="findback">← Study</button>'+
     '<h1 class="display">'+esc(p.name||'Untitled find')+'</h1>'+(bits.length?'<p class="label who">'+bits.map(esc).join(' · ')+'</p>':'')+
     DC.ui.gallery([pid], {key:'study', blind:false, h:'study', noopen:true})+
     '<ul class="notes prose">'+line('When you saved it · '+DC.fmtDay(p.saved), p.caught?esc(p.caught):'')+
       line('When it came back', pulses.length?esc(pulses.join(' · ')):'')+
+      line('Still a keeper?', keep&&keep.verdict?esc((DC.FIND_KEEP.filter(function(x){return x[0]===keep.verdict})[0]||[0,keep.verdict])[1]):'')+
       line('You felt', r.feel?'<span class="you">'+esc(DC.feelWords(r.feel))+'</span>':'')+
       line('You said', why?esc((why.lenses||[]).map(function(l){return DC.LENSES[l]}).join(', '))+(why.text?' — “'+esc(why.text)+'”':''):'')+'</ul>'+
     '<div class="sig"><p class="small mute">Your finds stay out of the taste profile, the pairs and the insights.</p>'+
@@ -266,6 +271,10 @@ DC.renderFind = function(app, st){
 };
 DC.act.findadd = function(){var st=DC.T.study; st.addFind=true; st.ff={}; st.findImg=null; st.findErr=null; DC.render()};
 DC.act.findcancel = function(){var st=DC.T.study; st.addFind=false; st.findImg=null; st.ff={}; DC.render()};
+DC.act.ffpulse = function(v){var st=DC.T.study; st.ff=st.ff||{}; st.ff.p = st.ff.p===+v ? null : +v; DC.render()};
+// "Still a keeper?" on a find's reveal (from PR 1): logged with the reveal Pulse as a findkeep event.
+DC.FIND_KEEP = [['keep','still a keeper'],['changed','for other reasons now'],['faded','it’s faded']];
+DC.act.fkeep = function(v){var c=DC.S.cur; c.keep = c.keep===v ? null : v; DC.render()};
 DC.act.findpick = function(){var f=document.getElementById('findfile'); if(f) f.click()};
 DC.findFileChosen = function(file){
   var st = DC.T.study; if(!file) return;

@@ -603,6 +603,7 @@ def v42(browser, new_page, errors):
     NAME, ARCH, NOTE = 'Zebra Pavilion', 'Quentin Testarch', 'the red stair against the snow'
     page.fill('[data-in="ff-caught"]', NOTE); page.fill('[data-in="ff-name"]', NAME); page.fill('[data-in="ff-arch"]', ARCH)
     page.fill('[data-in="ff-year"]', '1999'); page.fill('[data-in="ff-place"]', 'Lethbridge')
+    click_act(page, 'ffpulse', '2')
     shot(page, 'v42-light-10-finds-form'); TAPS.extend(f'finds form {x}' for x in page.evaluate(TAP_JS))
     click_act(page, 'findsave'); page.wait_for_function("DC.ev('find').length === 1", timeout=5000); page.wait_for_timeout(200)
     fe = page.evaluate("DC.ev('find')[0]")
@@ -649,8 +650,13 @@ def v42(browser, new_page, errors):
     check('finds: the reveal shows his name, details and the note he saved, with no Claude take and no undefined',
           NAME in rv and ARCH.lower() in rv.lower() and NOTE in rv and 'when you saved it' in rv.lower() and not page.evaluate(TAKE_JS) and not re.search(r'undefined|null|NaN', rv), str([NAME in rv, ARCH in rv, NOTE in rv, page.evaluate(TAKE_JS), re.findall(r'undefined|null|NaN', rv)]))
     check('finds: pins show on the find\'s reveal', page.locator('#app .gal .pin').count() == 1)
+    check('finds: the reveal compares the Pulse he gave when saving with today\'s blind one', 'when you saved it: +2' in rv.lower() and 'blind today' in rv.lower(), rv[:200])
+    check('finds: the reveal asks "Still a keeper?"', page.locator('[data-act="fkeep"]').count() == 3)
+    click_act(page, 'fkeep', 'keep')
     shot(page, 'v42-light-14-find-reveal'); fold(page, 'v42 find reveal')
     page.locator('.pulse button').nth(6).click(); click_act(page, 'reveal')
+    fk = page.evaluate("DC.ev('findkeep')[0] || null")
+    check('finds: "Still a keeper?" is logged with the find id', fk and fk['verdict'] == 'keep' and fk['fid'] == fe['fid'] and page.evaluate("DC.ev('find')[0].p") == 2, json.dumps(fk))
     play_rest(page, 'v42-find', [])
     mm = page.evaluate('''(pid) => ({ctxs: DC.ev('pulse').filter(e => e.pid === pid).map(e => e.ctx), inModel: DC.M.pulses.some(e => e.pid === pid),
       canon: DC.M.canon.some(c => c.pid === pid), whys: DC.M.whys.some(e => e.pid === pid), feels: DC.M.feelReads.some(r => r.pid === pid),
@@ -670,6 +676,7 @@ def v42(browser, new_page, errors):
     check('finds: a returned find appears in Study with its name', page.locator(f'[data-act="findopen"][data-v="{fe["fid"]}"]').count() == 1)
     page.locator(f'[data-act="findopen"][data-v="{fe["fid"]}"]').click(); page.wait_for_timeout(400)
     ft = page.inner_text('#app')
+    check('finds: the find page shows the saved Pulse and the keeper verdict', 'when you saved it +2' in ft.lower() and 'still a keeper' in ft.lower(), ft[:300])
     check('finds: the find page shows what he saved and what he said when it came back', NOTE in ft and 'when it came back' in ft.lower() and page.locator('#app .gal .pin').count() == 1, str([NOTE in ft, page.locator('#app .gal .pin').count()]))
     shot(page, 'v42-light-15-find-study')
     full = page.evaluate('DC.exportFullText()')
