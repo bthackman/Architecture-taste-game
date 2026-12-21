@@ -310,6 +310,17 @@ textarea.field{min-height:84px;resize:vertical;line-height:1.4}
 .timing .v{font-size:18px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.tabs,.top{display:none}}
+.ts-card{background:var(--accbg);padding:18px;margin:12px 0 28px;border-radius:6px}
+.ts-card p{max-width:56ch}
+.ts-page{max-width:850px;margin:auto}
+.ts-page label{display:block;margin:18px 0}
+.ts-page textarea{margin-top:8px}
+.ts-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100px,30%),1fr));gap:8px;margin:16px 0 24px}
+.ts-strip figure{margin:0;text-align:center;font-variant-numeric:tabular-nums}
+.ts-strip img,.ts-pair img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--stage);max-height:42vh}
+.ts-strip figcaption{padding:5px;font-size:14px}
+.ts-actions{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px}
+.ts-actions button{padding:8px}
 </style>
 </head>
 <body>

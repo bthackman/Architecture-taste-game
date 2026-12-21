@@ -5,13 +5,14 @@ DC.T = {study:{}, notebook:{seg:'journal', lens:null}, taste:{}, settings:{}};
 // ------------------------------------------------------------------ Study
 DC.renderStudy = function(app){
   var st = DC.T.study, m = DC.M;
+  if(st.ts)return DC.renderTasteStudy(app,st.ts);
   var met = DC.lib.all.filter(function(p){return m.revealed[p.id]});
   if(st.find) return DC.renderFind(app, st);
   if(st.id && st.dr && DC.lib.byId[st.id] && DC.elevFor(st.id)) return DC.renderStudyDrill(app, DC.lib.byId[st.id], st);
   if(!st.id){
     var drills = met.filter(function(p){return DC.elevFor(p.id)});
     var hidden = DC.lib.live.length - met.length;
-    app.innerHTML = '<div class="pad"><p class="label">Study</p><h1 class="display">Buildings you’ve met</h1>'+
+    app.innerHTML = '<div class="pad"><p class="label">Study</p>'+DC.tasteCard()+'<h1 class="display">Buildings you’ve met</h1>'+
       '<p class="mute">Every view, the full reading and the technical reads. Buildings join this list once you’ve met them by name, so Study never spoils a blind look.'+(hidden>0?' '+hidden+' more are still to come.':'')+'</p>'+
       (met.length?'<div class="cards" style="margin-top:16px">'+met.map(function(p){
         return '<button class="card" data-act="study" data-v="'+p.id+'">'+DC.ui.img(p.hero.vid,{lazy:true})+'<div class="nm">'+esc(p.name)+'</div><div class="small mute">'+esc(p.arch)+' · '+p.year+(p.views.length>1?' · '+p.views.length+' views':'')+(p.tech?' · '+p.tech.length+' read':'')+'</div></button>'}).join('')+'</div>'

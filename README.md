@@ -175,3 +175,9 @@ Each template is `{id, guard(ctx), text(ctx), refs(ctx) or why(ctx)}`, and `refs
 4. Settings > Back up progress: the share sheet should open, and "Save to Files" should work.
 5. Settings > Import that file: it should report 0 events added (nothing duplicated).
 6. Optional: open dist/daily-crit-phone.html from Files. If it says progress can't be saved there, use the Home Screen app as your main copy.
+
+## Periodic Taste Study
+
+Open **Study → Start Taste Study** anytime. Rate up to 30 anonymous alternate views. After six responses you can compare early. Up to three pairs of positively rated photographs invite you to consider which place you would visit, design or miss. Reflections are optional. Pause and resume in the same browser.
+
+Completed studies appear in **Study → Past studies** and travel with normal backups. They leave daily scheduling and scores unchanged. The 90-day return date is a suggestion. Each new study brings back up to six previous photographs for direct comparison, and other views can recur by chance. Run `node tools/test_taste_study.js` to check study history and isolation.

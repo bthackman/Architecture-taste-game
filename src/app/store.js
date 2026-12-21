@@ -151,6 +151,15 @@ DC.cleanEvent = function(e){
   var str=function(x){return x==null||typeof x==='string'};
   var arr=function(x){return x==null||Array.isArray(x)};
   switch(e.k){
+    case 'tasteStudy':
+      if(!Array.isArray(e.ratings)||!e.ratings.length||e.ratings.length>30||
+        e.ratings.some(function(x){return !x||typeof x.view!=='string'||!Number.isInteger(x.p)||Math.abs(x.p)>3})||
+        !Array.isArray(e.notes)||e.notes.length!==3||e.notes.some(function(x){return typeof x!=='string'})||
+        !Array.isArray(e.pairs)||e.pairs.length>3||e.pairs.some(function(p){
+          return !p||typeof p.a!=='string'||typeof p.b!=='string'||!Array.isArray(p.answers)||p.answers.length!==3||
+            p.answers.some(function(v){return ['A','B','–'].indexOf(v)<0});
+        }))return null;
+      break;
     case 'pulse': if(typeof e.p!=='number'||!isFinite(e.p)||e.p<-3||e.p>3||!str(e.ctx)||!str(e.view)) return null; break;
     case 'why': if(!arr(e.lenses)||!arr(e.terms)||!arr(e.textTerms)||!str(e.text)) return null;
       // evidence pins: keep only well-formed ones ({lens, vid, x, y} with x, y in 0..1 and a known lens)

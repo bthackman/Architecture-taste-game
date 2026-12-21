@@ -77,6 +77,7 @@ DC.onInput = function(el){
   if(k.indexOf('principle-')===0 && DC.T.notebook.draft){
     DC.T.notebook.draft[k.slice(10)]=v;return;
   }
+  if(k==='tsNote')return DC.tasteInput(el);
   var sessionFields = {counter:1,studio:1,revision:1,text:1, dq:1, subtext:1, ess:1, tntext:1, flag:1};
   if(sessionFields[k] && S){
     S.cur[k] = v;
