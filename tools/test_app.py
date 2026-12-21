@@ -176,6 +176,13 @@ def phase(page):
     return page.evaluate("() => DC.S ? (DC.S.mode + ':' + (DC.S.mode==='daily' ? DC.S.steps[DC.S.i] : 'sort') + ':' + (DC.S.phase||'')) : ''")
 
 
+def open_words(page):
+    page.wait_for_selector('[data-in=text]')
+    if not page.locator('[data-act=lens]').count():
+        page.locator('[data-act=wordhelp]').click()
+    page.wait_for_selector('[data-act=lens]')
+
+
 def click_act(page, act, v=None):
     sel = f'[data-act="{act}"]' + (f'[data-v="{v}"]' if v is not None else '')
     page.locator(sel).first.click()
@@ -217,14 +224,14 @@ def play_read(page, tag, leak_list, reload_at_why=False):
     shot(page, f'{tag}-035-feel')
     fold(page, f'{tag} feel')
     click_act(page, 'feelnext')
-    page.wait_for_selector('[data-act="lens"]')
+    open_words(page)
     fe = page.evaluate("(DC.ix.byId[DC.S.salt + '-feel'] || null)")
     check(f'{tag}: Feel logs a feel event', bool(fe) and fe['k'] == 'feel' and fe['feels'] == ['calm', 'curiosity'] and fe.get('pid') and fe.get('view'), json.dumps(fe)[:200])
     q = page.inner_text('#app .sheet .q')
     check(f'{tag}: Why quotes the feeling', 'calm and curiosity' in q and 'What in the building' in q, q)
     if reload_at_why:
         before = phase(page)
-        page.reload(); page.wait_for_selector('[data-act="lens"]', timeout=5000)
+        page.reload(); open_words(page)
         check('reload mid-session resumes at the same step', phase(page) == before, before + ' -> ' + phase(page))
     click_act(page, 'lens', 'light'); click_act(page, 'lens', 'tectonics')
     page.locator('[data-act="opp"]').first.click()
@@ -389,7 +396,7 @@ def to_why(page):
     page.wait_for_selector('.pulse button'); page.locator('.pulse button').nth(5).click()
     page.wait_for_selector('[data-act="still"]', timeout=6000); click_act(page, 'still')
     page.wait_for_selector('[data-act="feel"]'); click_act(page, 'feel', 'calm'); click_act(page, 'feelnext')
-    page.wait_for_selector('[data-act="lens"]')
+    open_words(page)
 
 
 def do_twist(page):
@@ -641,7 +648,7 @@ def v42(browser, new_page, errors):
     shot(page, 'v42-light-13-find-why')
     page.locator('[data-tab="study"]:visible').first.click(); page.wait_for_timeout(150)
     fl += page.evaluate(LEAKF, forb)
-    page.locator('[data-tab="today"]:visible').first.click(); page.wait_for_selector('[data-act="lens"]')
+    page.locator('[data-tab="today"]:visible').first.click(); open_words(page)
     click_act(page, 'why'); do_twist(page)
     page.wait_for_selector('h1.display')
     if page.locator('[data-act="dec"]').count(): fl.append('Place it shown')
@@ -859,12 +866,16 @@ with sync_playwright() as pw:
     page.wait_for_timeout(150)
     while ':look:' not in phase(page) and ':close:' not in phase(page):
         st = phase(page)
-        if ':pair:' in st:
+        if ':drill:' in st:
+            click_act(page, 'drillskip')
+        elif ':pair:' in st:
             click_act(page, 'pick', '1'); click_act(page, 'pair'); page.wait_for_selector('[data-act="pairnext"]'); click_act(page, 'pairnext')
         elif ':flash:' in st:
             page.locator('.pulse button').nth(3).click(); page.wait_for_selector('[data-act="flashnext"]'); click_act(page, 'flashnext')
         elif ':thennow:' in st:
             do_thennow(page)
+        else:
+            raise AssertionError('Unexpected Sunday step ' + st)
         page.wait_for_timeout(150)
     thumbs = page.locator('.lookback .th img').count()
     check('Sunday look-back shows thumbnails', thumbs >= 1, f'{thumbs} thumbnails')
@@ -892,7 +903,7 @@ with sync_playwright() as pw:
         page.wait_for_selector('.pulse button'); page.locator('.pulse button').nth(4).click()
         page.wait_for_selector('[data-act="still"]', timeout=5000); click_act(page, 'still')
         page.wait_for_selector('[data-act="feelnone"]'); click_act(page, 'feelnone')
-        page.wait_for_selector('[data-act="lens"]')
+        open_words(page)
         fe = page.evaluate("DC.ix.byId[DC.S.salt + '-feel']")
         check('Feel: "Nothing much" answers in one tap and logs none', fe and fe.get('none') and fe['feels'] == [], json.dumps(fe)[:160])
         check('Why without a feeling falls back to the Pulse', 'What did it?' in page.inner_text('#app .sheet .q'))
@@ -1011,7 +1022,7 @@ with sync_playwright() as pw:
     p5.evaluate("localStorage.setItem('__dc_now','2027-01-05T04:10:00')"); p5.reload(); p5.wait_for_selector('#app button')
     st = p5.evaluate('({day:DC.S.day, today:DC.gameDay(), pid:DC.S.plan.read.pid, step:DC.S.steps[DC.S.i]})')
     check('rollover: a session begun before 04:00 resumes after it', st['day'] == d0 and st['pid'] == pid and st['step'] == 'read' and st['today'] != d0, json.dumps(st))
-    click_act(p5, 'still'); p5.wait_for_selector('[data-act="feelnone"]'); click_act(p5, 'feelnone'); p5.wait_for_selector('[data-act="lens"]')
+    click_act(p5, 'still'); p5.wait_for_selector('[data-act="feelnone"]'); click_act(p5, 'feelnone'); open_words(p5)
     click_act(p5, 'lens', 'light'); click_act(p5, 'why'); p5.wait_for_timeout(150)
     if p5.locator('[data-act="twistskip"]').count():
         click_act(p5, 'twistskip')
@@ -1064,7 +1075,7 @@ with sync_playwright() as pw:
     dp.goto(URL); dp.wait_for_selector('#app button'); click_act(dp, 'skipsort'); dp.wait_for_selector('.pulse button')
     dp.keyboard.press('5'); dp.wait_for_selector('.quiet'); dp.wait_for_selector('[data-act="still"]', timeout=5000)
     dp.keyboard.press('Enter'); dp.wait_for_selector('[data-act="feel"]')
-    click_act(dp, 'feel', 'awe'); dp.keyboard.press('Enter'); dp.wait_for_selector('[data-act="lens"]')
+    click_act(dp, 'feel', 'awe'); dp.keyboard.press('Enter'); dp.wait_for_selector('[data-in=text]')
     shot(dp, 'desktop-why')
     check('desktop keyboard: 1-7 sets the Pulse and Enter advances', ':why' in phase(dp))
     dctx.close()

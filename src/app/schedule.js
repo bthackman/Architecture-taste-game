@@ -58,6 +58,10 @@ DC.plan = function(day, events, L, m){
     var pick = DC.pickWeighted(pool, w, r('read'));
     if(pick) plan.read = {pid:pick.id, view:pick.hero.vid};
   }
+  if(plan.kind==='read' && plan.read){
+    var building=L.byId[plan.read.pid];
+    if(building.phases) plan.read.phaseIndex=reads.filter(function(x){return x.pid===building.id}).length % building.phases.length;
+  }
   var readPid = plan.read && plan.read.pid;
 
   // --- twist (never the same as the last day's twist)
@@ -101,15 +105,14 @@ DC.plan = function(day, events, L, m){
     var rf=r('flash'); cand.forEach(function(c){c.tie=rf()});
     cand.sort(function(a,b){return b.over-a.over||a.tie-b.tie});
     var f=cand[0], p=L.byId[f.pid], view=f.view;
-    // A different photo of the same building when one exists (at 7 days too), so the repeat
-    // measures taste rather than memory of one picture. Exterior/interior views preferred.
+    // Short repeats control for photography. Later repeats explore a different view.
     var prevFlash = {}; m.byPid[f.pid].flash.forEach(function(e){prevFlash[e.view]=1});
     var alt=p.views.filter(function(v){return v.vid!==f.view&&!DC.DRAWING_TYPES[v.type]&&v.type!=='model'});
     var good=alt.filter(function(v){return (v.type==='exterior'||v.type==='interior')&&!prevFlash[v.vid]});
     var pickFrom = good.length ? good : (f.interval===60 ? alt : []);
-    if(pickFrom.length) view = DC.shuffle(pickFrom, r('flashalt'))[0].vid;
+    if(f.interval===60 && pickFrom.length) view = DC.shuffle(pickFrom, r('flashalt'))[0].vid;
     if(!L.view[view]) view = p.hero.vid;
-    plan.flash = {pid:f.pid, view:view, interval:f.interval, orig:f.orig, alt:view!==f.view};
+    plan.flash = {pid:f.pid, view:view, interval:f.interval, orig:f.orig, alt:view!==f.view, originalView:f.view, elapsed:f.over+f.interval};
     used[f.pid]=1;
   }
 
@@ -228,8 +231,8 @@ DC.sortPlan = function(seed, L){
   return {items:items, pairs:pairs};
 };
 
-DC.tomorrowLine = function(day, events, L){
-  var t = DC.addDays(day, 1), p = DC.plan(t, events, L);
+DC.tomorrowLine = function(day, events, L, predicted){
+  var p = predicted || DC.plan(DC.addDays(day, 1), events, L);
   var line = 'Tomorrow: ' + (p.kind==='drawing' ? 'a drawing to read' : p.kind==='find' ? 'one of your finds, back blind' : 'a new building');
   if(p.twist && p.twist!=='drawing') line += ', with ' + DC.TWISTS[p.twist];
   if(p.look) line += ', and a look back at your week';

@@ -37,7 +37,9 @@ DC.model = function(events, L){
       case 'edit': if(pid&&L.byId[pid]) m.edits.push(e); break;
       case 'why': m.whys.push(e);(e.pins||[]).forEach(function(q){var v=L.view[q.vid];m.pins.push({lens:q.lens, vid:q.vid, type:v?v.type:null, day:e.day, id:e.id})});(e.lenses||[]).forEach(function(l){m.lensCount[l]=(m.lensCount[l]||0)+1});
         (e.terms||[]).forEach(function(t){m.termCount[t]=(m.termCount[t]||0)+1}); break;
-      case 'pair': m.pairs.push(e); if(e.lens)m.lensCount[e.lens]=(m.lensCount[e.lens]||0)+1; break;
+      case 'pair':
+        [e.a,e.b].forEach(function(v){var id=L.pidOf[v]; if(id && !DC.isFind(id)) m.seen[id]=1});
+        m.pairs.push(e); if(e.lens)m.lensCount[e.lens]=(m.lensCount[e.lens]||0)+1; break;
       case 'place': m.places.push(e); break;
       case 'revisit': m.revisits.push(e); break;
       case 'day': if(e.complete)m.days[e.day]=e; break;
@@ -72,32 +74,49 @@ DC.model = function(events, L){
   // Placement (scored), unrecognised items only.
   var pl=m.places.filter(function(e){return !e.known&&e.errYears!=null});
   var last=pl.slice(-20);
-  var lastP=last.map(function(e){return L.byId[e.pid||L.pidOf[e.view]]}).filter(Boolean);
+  var lastP=last.map(function(e){var p=L.byId[e.pid||L.pidOf[e.view]];return p&&Number.isInteger(e.targetYear)?Object.assign({},p,{year:e.targetYear}):p}).filter(Boolean);
   m.placement = {n:pl.length, need:5, medianErr:DC.median(last.map(function(e){return e.errYears})),
     regionHits:last.filter(function(e){return e.regionHit}).length, of:last.length,
     base:DC.placeBaseline(L.live&&L.live.length?L.live:L.all, lastP)};
   // Consistency: flash Pulses within one step of the original blind Pulse, vs chance from his own Pulses.
-  var fl=m.pulses.filter(function(e){return e.ctx==='flash'&&e.orig!=null});
+  var repeats=m.pulses.filter(function(e){return e.ctx==='flash'&&e.orig!=null});
+  var fl=repeats.filter(function(e){return e.alt===false});
+  var changed=repeats.filter(function(e){return e.alt===true});
   var held=fl.filter(function(e){return Math.abs(e.p-e.orig)<=1}).length;
   var bl=m.pulses.filter(function(e){return e.ctx==='blind'||e.ctx==='sort'}).map(function(e){return e.p});
   var hist={}; bl.forEach(function(p){var k=Math.round(p);hist[k]=(hist[k]||0)+1});
   var tot=bl.length, chance=0;
   if(tot>1){Object.keys(hist).forEach(function(a){Object.keys(hist).forEach(function(b){if(Math.abs(a-b)<=1)chance+=hist[a]*(hist[b]-(a===b?1:0))})});chance/=tot*(tot-1)}
   else chance=19/49;
-  m.consistency = {n:fl.length, need:10, held:held, chance:chance};
+  m.consistency = {changedView:changed.length, unknown:repeats.length-fl.length-changed.length, n:fl.length, need:10, held:held, chance:chance};
   // Blindness: share of first-sight Pulses he didn't recognise.
   var blinds=m.pulses.filter(function(e){return e.ctx==='blind'});
   m.blindness = {n:blinds.length, unknown:blinds.filter(function(e){return !e.known}).length};
-  // Independence: does fame move him? (reveal − blind) for fame 3 minus fame 1, unrecognised only.
-  var shift={1:[],2:[],3:[]};
-  Object.keys(m.byPid).forEach(function(pid){var r=m.byPid[pid],p=L.byId[pid];
-    if(r.blind&&r.reveal&&!r.blind.known&&p.fame)shift[p.fame].push(r.reveal.p-r.blind.p)});
-  m.independence = {need:8, n3:shift[3].length, n1:shift[1].length, n2:shift[2].length,
-    gap:DC.mean(shift[3])-DC.mean(shift[1]), all:DC.mean(shift[1].concat(shift[2],shift[3])),
-    nAll:shift[1].length+shift[2].length+shift[3].length};
-  // Slow burn: the quiet look's change to the first-sight Pulse.
-  m.slow = Object.keys(m.byPid).map(function(pid){var r=m.byPid[pid];
-    return r.blind&&r.still?{pid:pid, d:r.still.p-r.blind.p, blind:r.blind.p, still:r.still.p, day:r.blind.day}:null}).filter(Boolean);
+  // Only compare ordered answers from one encounter. Old imports without session
+  // identifiers are eligible only when the day and building identify a unique read.
+  var groups=new Map(), shift={1:[],2:[],3:[]};
+  m.slow=[];
+  m.encounters=[];
+  m.pulses.forEach(function(e){
+    if(!['blind','still','reveal'].includes(e.ctx)) return;
+    var id=e.pid||L.pidOf[e.view], legacy=/^([a-z0-9]{8})-(blind|still|re)$/i.exec(e.id||'');
+    var key=JSON.stringify([id,e.day,e.sid || (legacy && legacy[1])]);
+    if(!groups.has(key)) groups.set(key,{pid:id, order:[]});
+    var g=groups.get(key);
+    g.order.push(e.ctx);
+    g[e.ctx]=e;
+  });
+  groups.forEach(function(r){
+    var order=r.order.join(',');
+    if(order!=='blind,still' && order!=='blind,still,reveal') return;
+    m.encounters.push(r);
+    m.slow.push({pid:r.pid,d:r.still.p-r.blind.p,blind:r.blind.p,still:r.still.p,day:r.blind.day});
+    var fame=L.byId[r.pid].fame;
+    if(r.reveal && !r.blind.known && shift[fame]) shift[fame].push(r.reveal.p-r.still.p);
+  });
+  var deltas=shift[1].concat(shift[2],shift[3]);
+  m.independence={need:8,n3:shift[3].length,n1:shift[1].length,n2:shift[2].length,
+    gap:DC.mean(shift[3])-DC.mean(shift[1]),all:DC.mean(deltas),nAll:deltas.length};
   // Exposure: what the game has shown him.
   var ex={region:{}, era:{}, type:{}, n:0, ca:0};
   Object.keys(m.seen).forEach(function(pid){var p=L.byId[pid];if(!p)return;ex.n++;if(p.region==='canada')ex.ca++;
@@ -134,15 +153,18 @@ DC.statementDraft = function(m, L){
   L=L||DC.lib; if(m.n.blind+m.n.sort<15)return null;
   var lines=[], ax=m.axes;
   var lean=ax.map(function(v,i){return {v:v,i:i}}).filter(function(x){return Math.abs(x.v)>=0.15}).sort(function(a,b){return Math.abs(b.v)-Math.abs(a.v)}).slice(0,2);
-  if(lean.length)lines.push('I lean '+lean.map(function(x){return DC.AXES[x.i][x.v>0?1:0].toLowerCase()}).join(' and ')+' over '+lean.map(function(x){return DC.AXES[x.i][x.v>0?0:1].toLowerCase()}).join(' and ')+'.');
+  if(lean.length && m.canon.some(function(c){return c.mean>0}))lines.push('I lean '+lean.map(function(x){return DC.AXES[x.i][x.v>0?1:0].toLowerCase()}).join(' and ')+' over '+lean.map(function(x){return DC.AXES[x.i][x.v>0?0:1].toLowerCase()}).join(' and ')+'.');
   var lens=Object.keys(m.lensCount).sort(function(a,b){return m.lensCount[b]-m.lensCount[a]}).slice(0,2);
   if(lens.length)lines.push('What reaches me first is '+lens.map(function(l){return DC.LENS_LONG[l].toLowerCase()}).join(', then ')+'.');
-  var top=m.canon.filter(function(c){return m.revealed[c.pid]}).slice(0,3).map(function(c){return L.byId[c.pid].name});
-  if(top.length)lines.push('Buildings that hold me: '+top.join(', ')+'.');
-  var grow=m.slow.filter(function(s){return s.d>=1}).length, fade=m.slow.filter(function(s){return s.d<=-1}).length;
-  if(m.slow.length>=5)lines.push(grow>fade?'I warm to buildings slowly; a second look usually helps.':fade>grow?'My first look is generous; a quiet look often cools it.':'My first look mostly holds.');
-  if(m.independence.nAll>=5)lines.push(Math.abs(m.independence.all)<0.3?'Knowing the name barely moves me.':m.independence.all>0?'Knowing the name pulls me up a little.':'Knowing the name makes me cooler, not warmer.');
-  while(lines.length<5)lines.push('…');
+  var top=m.canon.filter(function(c){return m.revealed[c.pid] && c.score>0}).slice(0,3);
+  if(top.length)lines.push('Positive responses: '+top.map(function(c){
+    return L.byId[c.pid].name+(c.n===1?' (one look)':'');
+  }).join(', ')+'.');
+  var grow=m.slow.filter(function(s){return s.d>0}).length, fade=m.slow.filter(function(s){return s.d<0}).length;
+  if(m.slow.length)lines.push('After a quiet look, '+(m.slow.length-grow-fade)+' held, '+grow+' rose and '+fade+' fell.');
+  var context=m.independence;
+  if(context.nAll>=5) lines.push('Across '+context.nAll+' unfamiliar reads, my average change from quiet look to reveal was '+context.all.toFixed(1)+' steps.');
+  if(!lines.length)return null;
   return lines.slice(0,5).join('\n');
 };
 
@@ -163,7 +185,7 @@ DC.placeBaseline = function(lib, placed){
     });
     return {n:ps.length, region:top, regionShare:c[top]/ps.length, decadeErr:best.err, decade:best.decade};
   };
-  var a=one(lib), b=one(placed);
+  var a=one(lib.map(function(p){return p.phases?Object.assign({},p,{year:p.phases[0].year}):p})), b=one(placed);
   if(!a) return b; if(!b||b.n<5) return a;
   return {n:b.n, region:b.regionShare>=a.regionShare?b.region:a.region, regionShare:Math.max(a.regionShare,b.regionShare),
     decadeErr:Math.min(a.decadeErr,b.decadeErr), decade:a.decadeErr<=b.decadeErr?a.decade:b.decade};

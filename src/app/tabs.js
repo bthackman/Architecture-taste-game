@@ -64,7 +64,7 @@ DC.studyPins = function(p){
 DC.studyPinsNote = function(p){
   var pins = DC.studyPins(p); if(!pins.length) return '';
   var w = DC.last(DC.ev('why').filter(function(e){return (e.pid||DC.lib.pidOf[e.view])===p.id && e.pins && e.pins.length}));
-  return '<p class="small mute">Your pins from '+esc(DC.fmtDay(w.day))+': '+esc(pins.map(function(q){return DC.LENSES[q.lens]}).join(', '))+' (swipe the photos to find them).</p>';
+  return '<p class="small mute">Your pins from '+esc(DC.fmtDay(w.day))+': '+esc(pins.map(function(q){return DC.LENSES[q.lens]||'Detail'}).join(', '))+' (swipe the photos to find them).</p>';
 };
 // Feel in Study: what he felt before (first look, revisits, earlier studies), and a fresh answer now.
 DC.studyFeelHtml = function(p, st){
@@ -126,10 +126,11 @@ DC.renderTaste = function(app){
     sig('Placement · scored', pl.n>=pl.need ? '<span class="num">median miss '+Math.round(pl.medianErr)+' years · region '+pl.regionHits+' of '+pl.of+'</span>' : '—',
       pl.n>=pl.need ? '<p class="why">Your last '+pl.of+' guesses on buildings you didn’t recognise. '+DC.placeBaseText(pl)+'</p>' : gate(pl.n, pl.need, 'unrecognised guesses'))+
     sig('Consistency', cons.n>=cons.need ? '<span class="num">held within one step on '+cons.held+' of '+cons.n+' repeats</span>' : '—',
-      cons.n>=cons.need ? '<p class="why">Chance, given how you use the scale: about '+Math.round(cons.chance*cons.n)+' of '+cons.n+'. Not a grade: taste is allowed to move.</p>' : gate(cons.n, cons.need, 'hidden repeats'))+
-    sig('Independence', (ind.n3>=ind.need&&ind.n1>=ind.need) ? '<span class="num">names move famous work '+(ind.gap>=0?'+':'−')+Math.abs(ind.gap).toFixed(1)+' more than lesser-known work</span>' : '—',
-      (ind.n3>=ind.need&&ind.n1>=ind.need) ? '<p class="why">Change after the reveal, famous minus lesser-known, unrecognised buildings only. Zero means names don’t steer you.</p>' : '<p class="why">'+ind.n3+' of 8 famous and '+ind.n1+' of 8 lesser-known unrecognised buildings so far.</p>')+
-    sig('Blindness', bl.n ? '<span class="num">'+bl.unknown+' of '+bl.n+' unrecognised at first sight</span>' : '—', '<p class="why">“I know this” takes a building out of Placement and Independence.</p>');
+      cons.n>=cons.need ? '<p class="why">Chance, given how you use the scale: about '+Math.round(cons.chance*cons.n)+' of '+cons.n+'. Not a grade: taste is allowed to move.</p>' : gate(cons.n, cons.need, 'same-photo repeats'))+
+    sig('Different photographs',cons.changedView+' alternate views','<p class="why">Only repeats of the same image count toward consistency. '+cons.unknown+' older repeats have no view comparison.</p>')+
+    sig('Response to context',ind.nAll?ind.all.toFixed(1)+' steps on average':'—',
+      '<p class="why">From quiet look to reveal across '+ind.nAll+' unrecognised reads. Additional photographs, reflection and project information may all contribute.</p>')+
+    sig('Blindness', bl.n ? '<span class="num">'+bl.unknown+' of '+bl.n+' unrecognised at first sight</span>' : '—', '<p class="why">“I know this” takes a building out of Placement and Response to context.</p>');
   // slow burn
   var grew = m.slow.filter(function(s){return s.d>=1&&m.revealed[s.pid]}).sort(function(a,b){return b.d-a.d});
   var faded = m.slow.filter(function(s){return s.d<=-1&&m.revealed[s.pid]}).sort(function(a,b){return a.d-b.d});
@@ -169,7 +170,7 @@ DC.eyeHtml = function(m, bars){
   var whys = {}; pins.forEach(function(q){whys[q.id] = 1});
   var top = Object.keys(kind).sort(function(a,b){return kind[b]-kind[a]})[0];
   return '<p class="small">'+pins.length+' pin'+(pins.length===1?'':'s')+' on '+Object.keys(whys).length+' look'+(Object.keys(whys).length===1?'':'s')+'. By kind of photo:</p>'+bars(kind)+
-    '<div style="height:12px"></div><p class="small">By lens:</p>'+bars(lens, DC.LENSES)+
+    '<div style="height:12px"></div><p class="small">By lens:</p>'+bars(lens, Object.assign({Detail:'Detail'},DC.LENSES))+
     (pins.length>=5&&kind[top]?'<p class="why">So far your evidence is mostly in '+(top==='wide'?'wide views':top==='drawing'?'drawings':top+' photos')+'. That partly reflects which photos each building has.</p>':'');
 };
 // Session length: median and 90th percentile of visible time, and the step that takes longest on average.
@@ -250,16 +251,22 @@ DC.renderNotebook = function(app){
 };
 DC.journalHtml = function(m, lens){
   var L = DC.lib, items = [], feltBy = {};
+  var revisions=new Map(DC.ev('revision').map(function(r){return [r.whyId,r]}));
+  var encounters=new Map(m.encounters.map(function(r){return [r.blind.sid||r.blind.id.replace(/-blind$/,''),r]}));
   // Feelings sit with the why (or the Then & now) of the same look; Study feelings get their own entry.
   DC.ev('feel').forEach(function(e){if(e.ctx!=='study'){var k=e.day+'|'+(e.pid||L.pidOf[e.view])+'|'+(e.ctx==='revisit'?'r':'w');feltBy[k]=e}});
   var felt = function(e, kind){var f=feltBy[e.day+'|'+(e.pid||L.pidOf[e.view])+'|'+kind];return f?'<p class="small">Felt <span class="you">'+esc(DC.feelWords(f))+'</span></p>':''};
   var nm = function(e){var pid=e.pid||(e.view&&L.pidOf[e.view]);return pid?DC.ui.pname(pid, m):''};
   DC.store.events.forEach(function(e){ try{
     var head = DC.fmtDay(e.day), body = '', lenses = [];
-    if(e.k==='why'){ if(!(e.text||(e.lenses&&e.lenses.length)||e.cantSay)) return; lenses=e.lenses||[];
+    if(e.k==='why'){ if(!(e.text||(e.pins||[]).length||(e.lenses&&e.lenses.length)||e.cantSay)) return; lenses=e.lenses||[];
       var terms=(e.terms||[]).map(function(t){var g=DC.glossary().term[t];return g?g.t.term:null}).filter(Boolean);
       body = felt(e,'w')+(lenses.length?'<p class="small mute">'+lenses.map(function(l){return DC.LENSES[l]}).join(', ')+(terms.length?' · '+esc(terms.join(', ')):'')+'</p>':'')+(e.text?'<p class="t">“'+esc(e.text)+'”</p>':'')+(e.cantSay?'<p class="small mute">Couldn’t say yet.</p>':'');
-      var r=m.byPid[e.pid||L.pidOf[e.view]]; head += ' · '+esc(nm(e))+(r&&r.blind?' · '+DC.fmtPulse(r.blind.p)+(r.reveal?' → '+DC.fmtPulse(r.reveal.p):''):''); }
+      var revision=revisions.get(e.id);
+      if(revision)body+='<p class="small mute">'+esc(revision.question)+'</p><p class="t">'+esc(revision.text)+'</p>';
+      if(e.pins&&e.pins.length)body+='<p class="small mute">Pinned details · '+e.pins.length+'</p>';
+      var r=encounters.get(e.sid||e.id.replace(/-why$/,''));
+      head+=' · '+esc(nm(e))+(r?' · '+DC.fmtPulse(r.blind.p)+(r.reveal?' → '+DC.fmtPulse(r.reveal.p):''):''); }
     else if(e.k==='essence'&&e.text){ head+=' · six words · '+esc(nm(e)); body='<p class="t">'+esc(e.text)+'</p>'; }
     else if(e.k==='revisit'){ head+=' · then & now · '+esc(nm(e)); body=felt(e,'r')+'<p class="small mute">'+esc(DC.CHANGE_WORDS[e.change]||e.change||'')+'</p>'+(e.text?'<p class="t">'+esc(e.text)+'</p>':''); }
     else if(e.k==='subtract'&&(e.text||e.move)){ head+=' · subtract · '+esc(nm(e)); body='<p class="t">'+esc(e.move||e.text)+'</p>'; }

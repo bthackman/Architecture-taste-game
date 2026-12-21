@@ -3,6 +3,7 @@
   "name": "Gare Maritime",
   "arch": "Neutelings Riedijk Architects (renovation with Bureau Bouwtechniek and JDMA)",
   "year": 2020,
+  "phases": [{"label": "original freight hall", "year": 1905}, {"label": "conversion of the hall", "year": 2020}],
   "yearNote": "Original freight station hall c. 1902–07; transformation completed 2020.",
   "place": "Brussels (Tour & Taxis)",
   "country": "Belgium",

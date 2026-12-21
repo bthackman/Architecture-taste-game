@@ -36,7 +36,7 @@ SUBREGIONS = {'west', 'prairies', 'central', 'atlantic', 'north'}
 VIEW_TYPES = {'exterior', 'interior', 'plan', 'section', 'detail', 'context', 'model', 'drawing'}
 REQUIRED = ('id', 'name', 'arch', 'year', 'place', 'region', 'ax', 'views')
 APP_ORDER = ['util.js', 'store.js', 'model.js', 'schedule.js', 'insights_base.js', 'ui.js', 'session.js',
-             'drills.js', 'finds.js', 'tabs.js', 'main.js']
+             'drills.js', 'finds.js', 'tabs.js', 'offline.js', 'main.js']
 RAW_EXT = ('.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG')
 
 
@@ -52,6 +52,10 @@ def validate(p, fname, seen_vids):
         e.append(f'id "{p["id"]}" does not match file name')
     if not isinstance(p['year'], int):
         e.append('year must be an integer (use yearNote for ranges)')
+    if 'phases' in p and (not isinstance(p['phases'],list) or not p['phases'] or
+            any(not isinstance(x,dict) or not isinstance(x.get('year'),int) or
+                not isinstance(x.get('label'),str) or not x['label'].strip() for x in p['phases'])):
+        e.append('phases must contain labels and integer years')
     if p['region'] not in REGIONS:
         e.append(f'region "{p["region"]}" not one of {sorted(REGIONS)}')
     if p.get('subregion') not in (None, *SUBREGIONS):
@@ -440,7 +444,7 @@ def main():
     web_imgs = {vid: ('img/' + m['f'], m['w'], m['h']) for vid, m in man.items()}
     # The version hashes the page without the build time, so an unchanged build keeps its
     # version (and the service worker keeps its page cache).
-    build = {'v': '4.2', 'built': '__BUILD_TIME__', 'phone': False, 'n': len(lib)}
+    build = {'v': '4.4', 'built': '__BUILD_TIME__', 'phone': False, 'n': len(lib)}
     html = tpl.replace('/*DATA*/', data_js(lib, web_imgs, gloss, build, elev)).replace('/*APP*/', app)
     ver = hashlib.sha1(html.encode()).hexdigest()[:10]
     html = html.replace('__BUILD_VERSION__', ver).replace('__BUILD_TIME__', now)

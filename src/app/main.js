@@ -11,7 +11,7 @@ DC.render = function(){
   DC.ui.notice();
   if(DC.tab!=='today'){ app.removeAttribute('data-painted'); DC.phaseTick(); }
   try{
-    if(DC.tab==='today') DC.renderToday(app);
+    if(DC.tab==='today'){DC.renderToday(app); DC.checkOffline()}
     else if(DC.tab==='study') DC.renderStudy(app);
     else if(DC.tab==='taste') DC.renderTaste(app);
     else if(DC.tab==='notebook') DC.renderNotebook(app);
@@ -74,12 +74,13 @@ DC.toast = function(msg){
 // --- input fields write into the session or tab state without re-rendering
 DC.onInput = function(el){
   var k = el.getAttribute('data-in'), v = el.value, S = DC.S;
-  var sessionFields = {text:1, dq:1, subtext:1, ess:1, tntext:1, flag:1};
+  var sessionFields = {revision:1,text:1, dq:1, subtext:1, ess:1, tntext:1, flag:1};
   if(sessionFields[k] && S){
     S.cur[k] = v;
     clearTimeout(DC.tmp.ss); DC.tmp.ss = setTimeout(function(){DC.saveSession(DC.S)}, 400);
     var nx = document.getElementById('next');
-    if(k==='text' && nx) nx.disabled = !((S.cur.lenses||[]).length || v.trim());
+    if(k==='text' && nx) nx.disabled = !DC.hasWhy(S.cur);
+    if(k==='revision' && nx)nx.disabled=!v.trim();
     if(k==='ess'){var n=DC.words(v), wc=document.getElementById('wc'); if(wc){wc.textContent=n+' of 6';wc.style.color=n>6?'var(--warn)':'var(--mute)'} if(nx) nx.disabled = n===0}
   }
   if(k==='feeltext' && S){

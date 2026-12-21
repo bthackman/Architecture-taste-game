@@ -147,6 +147,7 @@ DC.cleanEvent = function(e){
     var d=DC.gameDay(new Date(e.t)); if(!DC.DAY_RE.test(d)) return null;
     e=Object.assign({},e,{day:d});
   }
+  if(e.sid!=null && typeof e.sid!=='string') return null;
   var str=function(x){return x==null||typeof x==='string'};
   var arr=function(x){return x==null||Array.isArray(x)};
   switch(e.k){
@@ -154,11 +155,12 @@ DC.cleanEvent = function(e){
     case 'why': if(!arr(e.lenses)||!arr(e.terms)||!arr(e.textTerms)||!str(e.text)) return null;
       // evidence pins: keep only well-formed ones ({lens, vid, x, y} with x, y in 0..1 and a known lens)
       if(e.pins!=null){
-        var pins = (Array.isArray(e.pins)?e.pins:[]).filter(function(q){return q&&typeof q==='object'&&DC.LENSES[q.lens]&&typeof q.vid==='string'&&q.vid&&
+        var pins = (Array.isArray(e.pins)?e.pins:[]).filter(function(q){return q&&typeof q==='object'&&(q.lens==='Detail'||Object.prototype.hasOwnProperty.call(DC.LENSES,q.lens))&&typeof q.vid==='string'&&q.vid&&
           typeof q.x==='number'&&typeof q.y==='number'&&q.x>=0&&q.x<=1&&q.y>=0&&q.y<=1});
         if(pins.length!==(Array.isArray(e.pins)?e.pins.length:-1)) e=Object.assign({},e,{pins:pins});
       }
       break;
+    case 'revision': if(typeof e.whyId!=='string'||typeof e.question!=='string'||typeof e.text!=='string')return null; break;
     case 'find': if(typeof e.fid!=='string'||!/^[a-z0-9]{4,24}$/.test(e.fid)||!str(e.name)||!str(e.arch)||!str(e.place)||!str(e.year)||!str(e.caught)) return null; break;
     case 'find-del': if(typeof e.fid!=='string'||!e.fid) return null; break;
     case 'move': if(typeof e.pid!=='string') return null; if(e.skipped) break; if(typeof e.v!=='number'||!isFinite(e.v)||typeof e.actual!=='number'||!str(e.choice)) return null; break;

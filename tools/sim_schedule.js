@@ -104,8 +104,9 @@ for (let i = 0; i < days; i++, day = DC.addDays(day, 1)) {
   ev(day, 'pulse', { view: plan.read.view, pid: rp.id, p: Math.max(-3, Math.min(3, p + 1)), ctx: 'reveal' });
   if (plan.thennow) { stats.thennow++; ev(day, 'pulse', { view: plan.thennow.view, pid: plan.thennow.pid, p: 1, ctx: 'revisit' }); ev(day, 'revisit', { view: plan.thennow.view, pid: plan.thennow.pid, interval: plan.thennow.interval, change: 'same' }); }
   if (plan.flash) {
-    stats.flashes++; stats['flash' + plan.flash.interval]++; if (plan.flash.alt) stats.flashAlt++;
-    ev(day, 'pulse', { view: plan.flash.view, pid: plan.flash.pid, p: 0, ctx: 'flash', orig: plan.flash.orig, interval: plan.flash.interval });
+    stats.flashes++; stats['flash' + plan.flash.interval]++; if (plan.flash.interval===60 && plan.flash.alt) stats.flashAlt++;
+    if(plan.flash.interval===7 && plan.flash.alt) fails.push(day+': short repeat changed photo');
+    ev(day, 'pulse', { view: plan.flash.view, pid: plan.flash.pid, p: 0, ctx: 'flash', orig: plan.flash.orig, alt:plan.flash.alt, interval: plan.flash.interval });
   }
   if (plan.pair) { stats.pairs++; const pick = Math.round(r() * 4) - 2; ev(day, 'pair', { a: plan.pair.a, b: plan.pair.b, pick, win: pick < 0 ? plan.pair.a : pick > 0 ? plan.pair.b : null, margin: Math.abs(pick), cls: plan.pair.cls }); }
   ev(day, 'day', { complete: true });
