@@ -9,7 +9,7 @@ DC.render = function(){
   var d = DC.gameDay();
   document.getElementById('dateline').textContent = DC.DOW[DC.weekday(d)]+' '+DC.fmtDay(d);
   DC.ui.notice();
-  if(DC.tab!=='today') app.removeAttribute('data-painted');
+  if(DC.tab!=='today'){ app.removeAttribute('data-painted'); DC.phaseTick(); }
   try{
     if(DC.tab==='today') DC.renderToday(app);
     else if(DC.tab==='study') DC.renderStudy(app);
@@ -90,6 +90,7 @@ DC.onInput = function(el){
   if(k==='sfeeltext'){DC.T.study.feelText = v; var sb=document.querySelector('[data-act=sfeelsave]'); if(sb) sb.disabled = !((DC.T.study.feels||[]).length || v.trim())}
   var m = /^tq(\d+)$/.exec(k); if(m){DC.T.study.ans = DC.T.study.ans||{}; DC.T.study.ans[m[1]] = v}
   if(k==='stmt') DC.T.taste.text = v;
+  var fm = /^ff-(\w+)$/.exec(k); if(fm){DC.T.study.ff = DC.T.study.ff||{}; DC.T.study.ff[fm[1]] = v}
 };
 
 DC.bind = function(){
@@ -106,7 +107,11 @@ DC.bind = function(){
     var a = t.getAttribute('data-act'), f = DC.act[a];
     if(f && !t.disabled){ev.preventDefault(); f(t.getAttribute('data-v'), t, ev)}
   });
-  document.addEventListener('input', function(ev){if(ev.target.hasAttribute&&ev.target.hasAttribute('data-in'))DC.onInput(ev.target)});
+  document.addEventListener('input', function(ev){
+    if(!ev.target.hasAttribute) return;
+    if(ev.target.hasAttribute('data-in')) DC.onInput(ev.target);
+    else if(ev.target.hasAttribute('data-range')) DC.onRange(ev.target);
+  });
   document.addEventListener('keydown', function(ev){
     var tag = (ev.target.tagName||'').toLowerCase();
     var V = DC.tmp.viewer;
@@ -145,7 +150,12 @@ DC.bind = function(){
   document.addEventListener('scroll', DC.ui.galScroll, true);
   window.addEventListener('resize', function(){clearTimeout(DC.tmp.rz); DC.tmp.rz = setTimeout(function(){DC.ui.galInit(document.getElementById('app'))}, 150)});
   document.addEventListener('contextmenu', function(ev){if(ev.target.closest&&ev.target.closest('.stage,.quiet,.pair,.gal,.viewer'))ev.preventDefault()});
-  document.addEventListener('visibilitychange', function(){if(!document.hidden&&DC.rollover())DC.render()});
+  document.addEventListener('visibilitychange', function(){
+    DC.phaseTick();   // pause (or resume) the step timer
+    if(document.hidden){ if(DC.S && DC.S.mode==='daily') DC.saveSession(DC.S); return; }
+    if(DC.rollover()) DC.render();
+  });
+  window.addEventListener('pagehide', function(){DC.phaseTick(); if(DC.S && DC.S.mode==='daily') DC.saveSession(DC.S)});
   if(window.matchMedia) try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change', DC.applyTheme)}catch(e){}
 };
 // A new game day (04:00) replaces a finished or unstarted session.
@@ -158,14 +168,20 @@ DC.rollover = function(){
 DC.boot = function(){
   DC.load();
   DC.indexLibrary(LIB, IMG, DC.gameDay().slice(0,7));
+  DC.elevIndex(typeof ELEV!=='undefined' ? ELEV : null);
+  // Finds are registered from their events before the model, the plan and the session.
+  DC.findPhotosLoad();
+  DC.findsRegister();
   DC.M = DC.model(DC.store.events, DC.lib);
   DC.applyTheme();
   DC.onSaveError = function(){DC.ui.notice()};
   if(!DC.storageOK || !DC.store.events.length) {} else DC.save();
   DC.ensureSession();
+  if(DC.S){ DC.S.pk = null; DC.S.pt = null; }  // time while the page was closed doesn't count
   DC.bind();
   DC.render();
   DC.persist();
+  DC.findsLoad();
   if(!BUILD.phone && 'serviceWorker' in navigator && /^https?:/.test(location.protocol)){
     try{navigator.serviceWorker.register('./sw.js').catch(function(){})}catch(e){}
   }

@@ -88,9 +88,19 @@ DC.exportObj = function(){
   return {format:'dailycrit-export', v:4, exported:DC.now().toISOString(), device:DC.store.device, store:st};
 };
 DC.exportText = function(){return JSON.stringify(DC.exportObj())};
+// "Back up with photos": the same export plus finds:{fid: dataURL} (re-encoded at 1024 px, q0.7).
+DC.exportFullText = function(){
+  return (DC.findsExport ? DC.findsExport() : Promise.resolve({})).then(function(f){
+    var o = DC.exportObj(); if(f && Object.keys(f).length) o.finds = f; return JSON.stringify(o);
+  });
+};
 // Returns a promise resolving to 'shared' | 'downloaded' | 'copied' | 'shown'.
-DC.exportData = function(){
-  var txt=DC.exportText(), name='dailycrit-'+DC.gameDay()+'.json';
+DC.exportData = function(withPhotos){
+  if(withPhotos) return DC.exportFullText().then(function(t){return DC.exportSend(t, true)});
+  return DC.exportSend(DC.exportText(), false);
+};
+DC.exportSend = function(txt, withPhotos){
+  var name='dailycrit-'+DC.gameDay()+(withPhotos?'-photos':'')+'.json';
   var mark=function(how){DC.store.meta.lastExport=DC.now().toISOString();DC.store.meta.lastExportN=DC.store.events.length;DC.save();return how};
   var tryDownload=function(){
     try{
@@ -118,7 +128,8 @@ DC.exportData = function(){
 // --- import: merge by event id. Accepts a v4 export, a raw v4 store, or a raw v2 dump.
 DC.parseImport = function(text){
   var o=JSON.parse(text);
-  if(o&&o.format==='dailycrit-export'&&o.store&&Array.isArray(o.store.events))return {events:o.store.events, from:o.device||o.store.device||'?', kind:'v4 export'};
+  if(o&&o.format==='dailycrit-export'&&o.store&&Array.isArray(o.store.events))return {events:o.store.events, from:o.device||o.store.device||'?', kind:o.finds?'v4 export with photos':'v4 export',
+    finds:(o.finds&&typeof o.finds==='object'&&!Array.isArray(o.finds))?o.finds:null};
   if(o&&o.v===4&&Array.isArray(o.events))return {events:o.events, from:o.device||'?', kind:'v4 store'};
   if(o&&(o.ratings||o.pairs||o.days))return {events:DC.fromV2(o), from:'v2', kind:'v2 dump'};
   if(o&&o.store&&(o.store.ratings||o.store.pairs))return {events:DC.fromV2(o.store), from:'v2', kind:'v2 dump'};
@@ -140,7 +151,20 @@ DC.cleanEvent = function(e){
   var arr=function(x){return x==null||Array.isArray(x)};
   switch(e.k){
     case 'pulse': if(typeof e.p!=='number'||!isFinite(e.p)||e.p<-3||e.p>3||!str(e.ctx)||!str(e.view)) return null; break;
-    case 'why': if(!arr(e.lenses)||!arr(e.terms)||!arr(e.textTerms)||!str(e.text)) return null; break;
+    case 'why': if(!arr(e.lenses)||!arr(e.terms)||!arr(e.textTerms)||!str(e.text)) return null;
+      // evidence pins: keep only well-formed ones ({lens, vid, x, y} with x, y in 0..1 and a known lens)
+      if(e.pins!=null){
+        var pins = (Array.isArray(e.pins)?e.pins:[]).filter(function(q){return q&&typeof q==='object'&&DC.LENSES[q.lens]&&typeof q.vid==='string'&&q.vid&&
+          typeof q.x==='number'&&typeof q.y==='number'&&q.x>=0&&q.x<=1&&q.y>=0&&q.y<=1});
+        if(pins.length!==(Array.isArray(e.pins)?e.pins.length:-1)) e=Object.assign({},e,{pins:pins});
+      }
+      break;
+    case 'find': if(typeof e.fid!=='string'||!/^[a-z0-9]{4,24}$/.test(e.fid)||!str(e.name)||!str(e.arch)||!str(e.place)||!str(e.year)||!str(e.caught)) return null; break;
+    case 'find-del': if(typeof e.fid!=='string'||!e.fid) return null; break;
+    case 'move': if(typeof e.pid!=='string') return null; if(e.skipped) break; if(typeof e.v!=='number'||!isFinite(e.v)||typeof e.actual!=='number'||!str(e.choice)) return null; break;
+    case 'edit': if(typeof e.pid!=='string') return null; if(e.skipped) break; if((e.built!=='a'&&e.built!=='b')||(e.pick!=null&&typeof e.pick!=='number')||!str(e.changed)) return null; break;
+    case 'day': if(e.phases!=null&&(typeof e.phases!=='object'||Array.isArray(e.phases)||Object.keys(e.phases).some(function(k){return typeof e.phases[k]!=='number'||!isFinite(e.phases[k])})))
+        e=Object.assign({},e,{phases:null}); break;
     case 'pair': if(!str(e.a)||!str(e.b)||(e.pick!=null&&typeof e.pick!=='number')) return null; break;
     case 'place': if((e.errYears!=null&&typeof e.errYears!=='number')||(e.decade!=null&&typeof e.decade!=='number')) return null; break;
     case 'look': if(!arr(e.items)) return null; break;
@@ -162,7 +186,13 @@ DC.mergeEvents = function(events){
   DC.save();
   return {added:added, dup:dup, bad:bad};
 };
-DC.importText = function(text){var r=DC.parseImport(text);var m=DC.mergeEvents(r.events);m.from=r.from;m.kind=r.kind;return m};
+// Photos in a "with photos" backup are restored asynchronously: m.photos is a promise of the count.
+DC.importText = function(text){
+  var r=DC.parseImport(text);var m=DC.mergeEvents(r.events);m.from=r.from;m.kind=r.kind;
+  if(DC.findsRegister) DC.findsRegister();
+  m.photos = (r.finds && DC.findsRestore) ? DC.findsRestore(r.finds) : null;
+  return m;
+};
 
 // --- v2 -> v4 events. Ids are content hashes, so importing the same dump twice adds nothing.
 DC.OLD_LENS = {principles:'order',hierarchy:'order',emotion:'atmos',technical:'tectonics',material:'tectonics',context:'site'};

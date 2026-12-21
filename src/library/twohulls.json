@@ -1,0 +1,43 @@
+{
+  "id": "twohulls",
+  "name": "Two Hulls House",
+  "arch": "MacKay-Lyons Sweetapple Architects",
+  "year": 2011,
+  "yearNote": null,
+  "place": "South Shore, Nova Scotia",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "atlantic",
+  "ca": true,
+  "type": "house",
+  "scale": "small",
+  "era": "2000-2019",
+  "mv": "Atlantic Canadian modern regionalism",
+  "fame": 1,
+  "divisive": false,
+  "ax": [-1, 0, -2, -1, -1],
+  "intent": "A summer house on a rocky Atlantic shoreline made of two long timber-clad pavilions, one for living and one for sleeping, raised on concrete piers and cantilevered toward the sea. Because the site lies in a flood zone, the house is lifted clear of the beach, like two boats pulled up on shore.",
+  "ask": "Do the cantilevers feel like hovering boats to you, or like a structural show-off?",
+  "take": "Brian MacKay-Lyons at his most confident. Two plain wooden bars pushed out over rocks, with a slot between them that frames nothing but the sea: that gap is the best room in the house. The cantilevers are a real answer to flood risk, not just a pose, which I respect. My doubt is the interior, competent but a bit catalogue-modern after that exterior. Worth stealing: make the gap between two buildings the view.",
+  "bf": [
+    ["site", "The two pavilions are raised on concrete piers above a flood-prone beach, their ends hovering over the rocks."],
+    ["order", "One hull holds the living spaces, the other the bedrooms, with a covered gap between them."],
+    ["tectonics", "Vertical wood cladding over steel framing; the undersides are clad too, so the hulls read as solid vessels."]
+  ],
+  "cv": ["Fogo Island Inn", "another Atlantic building lifted off the rock on thin supports, facing the ocean"],
+  "idea": "Two boats pulled up on the shore, with the sea framed between them.",
+  "subtract": {"moves": ["Two separate hulls, not one house", "Cantilevered off concrete piers", "The slot framing the sea", "Wood cladding wrapping even the undersides"], "moveViews": ["twohulls_4", "twohulls_5", "twohulls_3", "twohulls_5"], "text": "The site is in a flood zone, so the pavilions sit on concrete piers and cantilever past them, keeping the living floors above storm surges.", "src": "https://www.archdaily.com/455878/two-hulls-mackay-lyons-sweetapple-architects"},
+  "sources": [
+    {"label": "ArchDaily: Two Hulls / MacKay-Lyons Sweetapple Architects", "url": "https://www.archdaily.com/455878/two-hulls-mackay-lyons-sweetapple-architects", "kind": "magazine"},
+    {"label": "Architectural Record: Two Hulls House", "url": "https://www.architecturalrecord.com/articles/8805-two-hulls-house", "kind": "magazine"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "twohulls", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Two Hulls House", "alt_blind": "From the rocks below, two long timber-clad boxes with glazed ends project out on concrete supports above a granite shoreline, under streaked clouds.", "credit": {"author": "Greg Richardson / James Brittain, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/455878/two-hulls-mackay-lyons-sweetapple-architects"}, "ph": [["form", "Two parallel bars, each glazed at the end, shoot out toward the viewer."], ["site", "Bare granite boulders below; the buildings float above the rock rather than touching it."], ["tectonics", "Warm wood cladding wraps the boxes, including the soffits seen from below."]]},
+    {"vid": "twohulls_2", "type": "interior", "hero": false, "photoQ": 3, "alt": "Two Hulls House: Living room at the seaward end", "alt_blind": "A tall white living room with a full-height glass wall onto the sea, orange leather armchairs, a white fireplace with stacked logs, and a diagonal steel brace.", "credit": {"author": "Greg Richardson, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/455878/two-hulls-mackay-lyons-sweetapple-architects"}, "caption": "Living room at the seaward end", "ph": [["light", "Full-height glazing floods the room and fills it with sea light."], ["tectonics", "A diagonal steel brace is left exposed in the wall."]]},
+    {"vid": "twohulls_3", "type": "detail", "hero": false, "photoQ": 3, "alt": "Two Hulls House: The gap between the two pavilions", "alt_blind": "A narrow gap between two wood-clad walls framing a slice of sea and sky, seen from a timber deck.", "credit": {"author": "Greg Richardson, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/455878/two-hulls-mackay-lyons-sweetapple-architects"}, "caption": "The gap between the two pavilions", "ph": [["site", "The slot between the hulls frames only the sea."], ["space", "An outdoor room defined by two walls and the horizon."]]},
+    {"vid": "twohulls_4", "type": "section", "hero": false, "photoQ": 2, "alt": "Two Hulls House: Longitudinal section", "alt_blind": "A long section of a raised building on posts over a black sloping ground mass, cantilevered at both ends.", "credit": {"author": "MacKay-Lyons Sweetapple Architects, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/455878/two-hulls-mackay-lyons-sweetapple-architects"}, "caption": "Longitudinal section", "ph": [["site", "The bar touches the ground only at a few supports and overhangs the slope."]], "q": "How does this section answer the problem of a beach that floods?", "a": "The house sits on a few concrete supports, with its floor well above the ground line and its ends cantilevered over the slope. Storm water can pass under it, and the living floor stays dry."},
+    {"vid": "twohulls_5", "type": "exterior", "hero": false, "photoQ": 3, "alt": "Two Hulls House: The cantilever from below", "alt_blind": "Looking up at the corner of a wood-clad box cantilevered high overhead, with a glazed and louvred end and a balcony, the underside also clad in wood.", "credit": {"author": "Greg Richardson, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/455878/two-hulls-mackay-lyons-sweetapple-architects"}, "caption": "The cantilever from below", "ph": [["tectonics", "Boards wrap the underside like a hull."]]}
+  ]
+}

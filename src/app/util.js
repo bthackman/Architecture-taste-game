@@ -131,3 +131,27 @@ DC.placeErr = function(year, d){
   if(year>=d&&year<d+10)return 0;
   return Math.abs(year-(d+5));
 };
+
+// ---- v4.2: finds and elevation drills (pure helpers, shared with tools/sim_schedule.js)
+// A find (a photo he brought himself) is registered under the pid/vid 'f_<fid>'. Finds live in
+// DC.lib.byId / view / pidOf (so the session can show them) but never in L.all or L.live, so pairs,
+// the sort and the library scheduler can't pick them, and the model keeps them apart (m.finds).
+DC.isFind = function(pid){return typeof pid==='string' && pid.slice(0,2)==='f_'};
+DC.FIND_DUE = 21;      // days after saving before a find comes back blind
+DC.FIND_GAP = 3;       // at most one find read every 3 days
+// Which finds have a photo on this device: a small synchronous set ({fid:1}) kept in localStorage,
+// so the plan (and so the schedule) is a pure function of the events plus this set.
+DC.findPhotos = {};
+// Elevation drills ("Your move", "Spot the edit"): src/elevations.json, inlined by the build as ELEV.
+DC.ELEV = {};
+DC.elevIndex = function(data){
+  DC.ELEV = {};
+  ((data && data.items) || []).forEach(function(it){ if(it && it.pid && it.move && it.els) DC.ELEV[it.pid] = it; });
+  return DC.ELEV;
+};
+DC.elevFor = function(pid){return (pid && !DC.isFind(pid) && DC.ELEV[pid]) || null};
+// Spot the edit: the other drawing moves the built value by edit.delta, up if that stays within max.
+DC.elevEdited = function(it){
+  var mv = it.move, d = (it.edit && it.edit.delta) || (mv.max-mv.min)/4;
+  return mv.actual + d <= mv.max + 1e-9 ? mv.actual + d : mv.actual - d;
+};

@@ -1,0 +1,45 @@
+{
+  "id": "saynatsalo",
+  "name": "Säynätsalo Town Hall",
+  "arch": "Alvar Aalto",
+  "year": 1952,
+  "yearNote": "Competition 1949; completed 1952.",
+  "place": "Säynätsalo (now Jyväskylä)",
+  "country": "Finland",
+  "region": "europe",
+  "subregion": null,
+  "ca": false,
+  "type": "civic",
+  "scale": "small",
+  "era": "1945-1975",
+  "mv": "Nordic humanist modernism",
+  "fame": 2,
+  "divisive": false,
+  "ax": [1, 0, 0, -1, 2],
+  "intent": "A small civic centre for an island industrial town: council chamber, offices, library and shops arranged around a raised grass courtyard. You climb to the court on grassy steps, and the council chamber rises as a tall brick block at one corner.",
+  "ask": "Does the small scale make civic life feel dignified to you, or modest?",
+  "take": "Proof that a civic building does not need to be big to be noble. Aalto raises a little courtyard a storey up, lines it with brick and lets the council chamber rise as the one tall thing, so the whole village has a centre. The grass steps are pure genius, half stair, half hillside. Some find the brick fussy; I find it alive. Worth stealing: give a public building one raised outdoor room and one tall room.",
+  "bf": [
+    ["tectonics", "Red brick laid slightly irregularly, with timber window frames and copper details; the council chamber roof is carried on fan-shaped timber trusses."],
+    ["space", "The courtyard sits a storey above the surrounding ground, so it feels like a protected outdoor room."],
+    ["site", "One set of entrance steps is made of turf held by timber, blending the building into the forest slope."],
+    ["order", "Rooms are grouped around the court like a small town around a square, with the council chamber as the tallest element."]
+  ],
+  "cv": ["Massey College", "Ron Thom’s brick court a decade later in Toronto, another inward-facing communal room"],
+  "moment": "Built in the post-war rebuilding of Finland, when Aalto turned from white modernism toward brick, wood and a more tactile, humane architecture.",
+  "idea": "The town hall as a hill town in miniature: democracy housed at the scale of a village square.",
+  "subtract": {"moves": ["The grass and timber steps", "The raised courtyard", "The tall brick council chamber", "The timber trusses in the chamber"], "moveViews": ["saynatsalo_3", "saynatsalo_5", "saynatsalo", "saynatsalo_4"], "text": "The council chamber is reached by a narrow brick stair that climbs in a slot lit by high clerestory windows, so arriving at the chamber is a slow ascent.", "src": "https://www.archdaily.com/783392/ad-classics-saynatsalo-town-hall-alvar-aalto"},
+  "sources": [
+    {"label": "ArchDaily: AD Classics: Säynätsalo Town Hall / Alvar Aalto", "url": "https://www.archdaily.com/783392/ad-classics-saynatsalo-town-hall-alvar-aalto", "kind": "magazine"},
+    {"label": "Alvar Aalto Foundation: Säynätsalo Town Hall", "url": "https://www.alvaraalto.fi/en/architecture/saynatsalo-town-hall/", "kind": "institution"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "saynatsalo", "type": "exterior", "hero": true, "photoQ": 2, "alt": "Säynätsalo Town Hall", "alt_blind": "A tall, almost windowless red-brick block with a sloping top rises behind a low wing with timber windows and climbing vines, among pines and birches.", "credit": {"author": "Flickr user, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/783392/ad-classics-saynatsalo-town-hall-alvar-aalto"}, "ph": [["form", "One tall brick mass dominates a cluster of low wings."], ["tectonics", "Red brick throughout, with timber window bands and a timber pergola."], ["site", "Forest close around; vines climb the walls."]]},
+    {"vid": "saynatsalo_2", "type": "interior", "hero": false, "photoQ": 2, "alt": "Säynätsalo Town Hall: The stair to the council chamber", "alt_blind": "A narrow brick-walled stair climbing toward a timber-ribbed ceiling with high windows letting in warm light.", "credit": {"author": "Jonathan Rieke, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/783392/ad-classics-saynatsalo-town-hall-alvar-aalto"}, "caption": "The stair to the council chamber", "ph": [["space", "A tight brick slot that rises toward the light."], ["tectonics", "Brick floors and walls, timber battens overhead, a timber handrail."]]},
+    {"vid": "saynatsalo_3", "type": "detail", "hero": false, "photoQ": 2, "alt": "Säynätsalo Town Hall: The grass steps to the courtyard", "alt_blind": "Wide steps of grass held by timber edges climbing between red-brick walls toward a courtyard.", "credit": {"author": "Flickr user, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/783392/ad-classics-saynatsalo-town-hall-alvar-aalto"}, "caption": "The grass steps to the courtyard", "ph": [["site", "The steps are turf held by timber, half stair and half hillside."]]},
+    {"vid": "saynatsalo_4", "type": "interior", "hero": false, "photoQ": 2, "alt": "Säynätsalo Town Hall: The council chamber roof", "alt_blind": "Black-and-white photo of a high brick room whose dark timber roof is held by struts radiating outward like the ribs of an open fan, with hanging lamps.", "credit": {"author": "Archival photo, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/783392/ad-classics-saynatsalo-town-hall-alvar-aalto"}, "caption": "The council chamber roof", "ph": [["tectonics", "Timber struts splay out from a central beam to carry the roof."]]},
+    {"vid": "saynatsalo_5", "type": "section", "hero": false, "photoQ": 2, "alt": "Säynätsalo Town Hall: Section through the court and chamber", "alt_blind": "A section through a cluster of low wings around a raised court, with one tall block rising at one side.", "credit": {"author": "Alvar Aalto, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/783392/ad-classics-saynatsalo-town-hall-alvar-aalto"}, "caption": "Section through the court and chamber", "ph": [["order", "Low wings around a raised court; one tall volume as the climax."]], "q": "Where is the courtyard level relative to the street, and why might that matter?", "a": "The courtyard is raised a storey above the surrounding ground, on top of the lower rooms. That lifts the civic court above passing traffic and makes it a protected outdoor room, reached by steps."}
+  ]
+}
