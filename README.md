@@ -181,3 +181,9 @@ Each template is `{id, guard(ctx), text(ctx), refs(ctx) or why(ctx)}`, and `refs
 Open **Study → Start Taste Study** anytime. Rate up to 30 anonymous alternate views. After six responses you can compare early. Up to three pairs of positively rated photographs invite you to consider which place you would visit, design or miss. Reflections are optional. Pause and resume in the same browser.
 
 Completed studies appear in **Study → Past studies** and travel with normal backups. They leave daily scheduling and scores unchanged. The 90-day return date is a suggestion. Each new study brings back up to six previous photographs for direct comparison, and other views can recur by chance. Run `node tools/test_taste_study.js` to check study history and isolation.
+
+## Continue the critique
+
+After a completed daily read or from a revealed building in Study, choose **Continue the critique**. Four local prompts explore one detail, a changed setting and different users. Open **Continue in ChatGPT** to review and copy a brief with your observations and current principles. Paste it manually if you want a conversation. The app sends nothing to a model.
+
+Use **Record an idea** or **Record outcome** to save an observation, propose a principle, or test an existing one. **Notebook → Principles** shows dated evidence across versions. Counts distinguish individual assessments from distinct projects. Unresolved observations stay open. Sunday review uses current versions. Drafts resume in the same browser. Completed critiques and versions travel in the standard backup. Run `node tools/test_dialogue.js` to check this workflow.

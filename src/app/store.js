@@ -169,6 +169,13 @@ DC.cleanEvent = function(e){
         if(pins.length!==(Array.isArray(e.pins)?e.pins.length:-1)) e=Object.assign({},e,{pins:pins});
       }
       break;
+    case 'critique':
+      if(typeof e.encounter!=='string'||typeof e.pid!=='string'||typeof e.ref!=='string'||
+         !str(e.view)||!str(e.whyId)||!['supports','challenges','mixed','open'].includes(e.verdict)||
+         !Array.isArray(e.turns)||e.turns.length>4||e.turns.some(function(t){
+           return !t||typeof t.q!=='string'||typeof t.a!=='string';
+         }))return null;
+      break;
     case 'principle':
       if(typeof e.pid!=='string'||typeof e.application!=='string'||!str(e.previous)||!str(e.whyId)||!str(e.view)||
          !str(e.observation)||!str(e.mechanism)||!str(e.limit)||!str(e.test))return null;

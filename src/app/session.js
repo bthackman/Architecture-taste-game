@@ -517,7 +517,7 @@ DC.renderStep.pair = function(S){
 // Sunday: a look back at three of the week's whys, after the pair, so it never interrupts the blind read.
 DC.renderStep.look = function(S){
   var c = S.cur, ids = S.plan.look||[], lk = c.look||{};
-  var principles=DC.ev('principle'), principle=principles.length?principles[Math.floor(DC.dayNum(S.day)/7)%principles.length]:null;
+  var principles=DC.activePrinciples(), principle=principles.length?principles[Math.floor(DC.dayNum(S.day)/7)%principles.length]:null;
   var items = ids.map(function(id){var e=DC.ix.byId[id];if(!e)return '';var pid=e.pid||DC.lib.pidOf[e.view];
     var th = e.view && DC.lib.view[e.view] && DC.M.revealed[pid] ? DC.ui.img(e.view,{lazy:true}) : '';
     return '<li><div class="th">'+th+'</div><div><p class="label">'+esc(DC.fmtDay(e.day))+' · '+esc(DC.ui.pname(pid))+'</p>'+
@@ -535,7 +535,7 @@ DC.renderStep.close = function(S){
   return '<div class="pad done-hero"><p class="label">'+esc(DC.DOW[DC.weekday(S.day)])+' '+esc(DC.fmtDay(S.day))+' · done'+(ins.early?' · early read':'')+'</p>'+
     '<p class="insight">'+esc(ins.text)+'</p>'+
     '<details class="more"><summary>Why does the app think this?</summary>'+refHtml+'</details>'+
-    DC.studioButton((DC.ix.byId[S.salt+'-reveal']||{}).pid)+DC.ui.monthDots(S.day)+
+    DC.dialogueButton(null,S.salt)+DC.studioButton((DC.ix.byId[S.salt+'-reveal']||{}).pid)+DC.ui.monthDots(S.day)+
     '<p class="serif" style="font-size:17px;margin:14px 0 6px">'+esc(S.tomorrow||'')+'</p>'+
     (S.day!==DC.gameDay()
       ? '<p class="small mute">That was '+esc(DC.DOW[DC.weekday(S.day)])+'’s session, finished after the day turned over.</p><div class="row"><button class="btn" data-act="newday">Start today’s</button></div>'
@@ -714,7 +714,7 @@ DC.act.look = function(v){var c=DC.S.cur,s=v.split(':');c.look=c.look||{};c.look
 DC.act.twistskip = function(){DC.S.cur.skipped=true;DC.act.twist()};
 DC.act.lookskip = function(){DC.logOnce('look','look',{week:DC.S.day, items:[], skipped:true});DC.nextStep()};
 DC.act.lookdone = function(){var c=DC.S.cur;
-  var ps=DC.ev('principle');
+  var ps=DC.activePrinciples();
   if(ps.length && (c.counter||'').trim())DC.logOnce('counter','counter',{ref:ps[Math.floor(DC.dayNum(DC.S.day)/7)%ps.length].id,text:c.counter.trim()});
   DC.logOnce('look','look',{week:DC.S.day, items:Object.keys(c.look||{}).map(function(id){return {ref:id, verdict:c.look[id]}})});DC.nextStep()};
 DC.act.twist = function(){

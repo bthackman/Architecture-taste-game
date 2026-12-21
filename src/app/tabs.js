@@ -42,7 +42,7 @@ DC.renderStudy = function(app){
     (p.yearNote?'<p class="small mute yearnote">'+esc(p.yearNote)+'</p>':'')+
     DC.ui.gallery(DC.ui.galViews(p, p.hero.vid), {key:'study', blind:false, h:'study', cap:true, lazy:true})+
     DC.studyFeelHtml(p, st)+
-    DC.studyPinsNote(p)+DC.studioButton(p.id)+
+    DC.studyPinsNote(p)+DC.dialogueButton(p.id)+DC.studioButton(p.id)+
     (DC.counterpoints[p.id]?'<div class="sig"><p class="label">Counterpoint</p><p class="prose">'+esc(DC.counterpoints[p.id])+'</p></div>':'')+
     DC.studyDrillHtml(p, st)+
     (p.intent?'<p class="prose">'+esc(p.intent)+'</p>':'')+
@@ -321,7 +321,7 @@ DC.wordsHtml = function(m){
   });
   return out;
 };
-DC.act.nbseg = function(v){DC.T.notebook.seg=v;DC.render()};
+DC.act.nbseg = function(v){DC.T.notebook.dialogue=null;DC.T.notebook.seg=v;DC.render()};
 DC.act.nblens = function(v){DC.T.notebook.lens=v||null;DC.render()};
 DC.act.copyjournal = function(){
   var el=document.querySelector('.journal');var t=el?el.innerText:'';
