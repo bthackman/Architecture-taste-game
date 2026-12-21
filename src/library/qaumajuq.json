@@ -1,0 +1,46 @@
+{
+  "id": "qaumajuq",
+  "name": "Qaumajuq, Winnipeg Art Gallery",
+  "arch": "Michael Maltzan Architecture with Cibinel Architecture",
+  "year": 2021,
+  "yearNote": null,
+  "place": "Winnipeg, Manitoba",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "prairies",
+  "ca": true,
+  "type": "art gallery",
+  "scale": "large",
+  "era": "2020-2026",
+  "mv": "Contemporary; sculpted stone volume",
+  "fame": 1,
+  "divisive": false,
+  "ax": [1, 1, 1, 0, -1],
+  "intent": "An Inuit art centre added beside Gustavo da Roza’s 1971 Winnipeg Art Gallery. A rippling skin of Bethel White granite wraps the upper galleries; at street level a three-storey glass Visible Vault shows thousands of carvings to people walking by.",
+  "ask": "Is the white rippling wall evocative of the North, or too literal?",
+  "take": "I think it is the best new building in Winnipeg, and it works because it is so blank. A white stone mass that billows and folds, lifted over a glass base, holds its own beside da Roza’s sharp wedge without copying it. The Visible Vault is a real idea: storage as the street front. Inside, the gallery under round skylights is calm, maybe too calm. Worth stealing: put what you protect where everyone can see it.",
+  "bf": [
+    ["light", "Circular skylights light Qilak, the double-height main gallery; the name of the centre means “it is bright, it is lit”."],
+    ["use", "The Visible Vault puts more than 4,500 carvings on view in glass shelving instead of a closed store."],
+    ["site", "It connects at every level to da Roza’s 1971 Tyndall-stone wedge, so two eras of Winnipeg gallery work as one building."],
+    ["tectonics", "The granite is set with white grout between the modules, which smooths the ripple into one continuous surface."]
+  ],
+  "cv": ["Winnipeg Art Gallery (Gustavo da Roza, 1971)", "the sharp-edged stone wedge it joins: same pale stone tone, opposite geometry"],
+  "moment": "Opened in March 2021, mid-pandemic, as the largest public collection of contemporary Inuit art and part of a wider move to centre Indigenous voices in Canadian museums.",
+  "idea": "Making storage the facade: the collection itself is the most visible thing on the street.",
+  "subtract": {"moves": ["The rippling white stone skin", "The glass vault on the street", "Round skylights over the main gallery", "Lifted over a glass base"], "moveViews": ["qaumajuq_3", "qaumajuq_4", "qaumajuq_2", "qaumajuq"], "text": "The three-storey Visible Vault at the street corner puts thousands of carvings in glass cases where they can be seen from outside.", "src": "https://www.azuremagazine.com/article/michael-maltzan-inuit-art-qaumajuq-winnipeg/"},
+  "sources": [
+    {"label": "Michael Maltzan Architecture: Qaumajuq at the Winnipeg Art Gallery", "url": "https://www.mmaltzan.com/projects/winnipeg-art-gallery-qaumajuq/", "kind": "architect"},
+    {"label": "Azure: Michael Maltzan’s Qaumajuq", "url": "https://www.azuremagazine.com/article/michael-maltzan-inuit-art-qaumajuq-winnipeg/", "kind": "magazine"},
+    {"label": "Canadian Architect: Letting the light out (Qaumajuq)", "url": "https://canadianarchitect.com/letting-the-light-out-qaumajuq-winnipeg-manitoba/", "kind": "magazine"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "qaumajuq", "type": "context", "hero": true, "photoQ": 3, "alt": "Qaumajuq, Winnipeg Art Gallery", "alt_blind": "At winter dusk on a snowy downtown street corner, a smooth white stone volume with gently rippling walls floats over a glowing glass ground floor, beside a pale angular stone building and apartment towers.", "credit": {"author": "Michael Maltzan Architecture", "lic": "personal study", "page": "https://www.mmaltzan.com/projects/winnipeg-art-gallery-qaumajuq/"}, "ph": [["form", "A single soft white mass with rippling, curtain-like folds, lifted above the street."], ["light", "The glazed base glows warmly against the cold blue dusk and snow."], ["site", "It meets an older angular stone building at the right, the soft against the sharp."]], "blur": [[0.45, 0.665, 0.485, 0.695], [0.195, 0.71, 0.225, 0.74], [0.686, 0.64, 0.705, 0.695]]},
+    {"vid": "qaumajuq_2", "type": "interior", "hero": false, "photoQ": 3, "alt": "Qaumajuq, Winnipeg Art Gallery: The main gallery under round skylights", "alt_blind": "A large white gallery with curving walls and many round skylights in the ceiling; visitors walk past paintings, a small grey house-like structure and a motorcycle on a plinth.", "credit": {"author": "Michael Maltzan Architecture", "lic": "personal study", "page": "https://www.mmaltzan.com/projects/winnipeg-art-gallery-qaumajuq/"}, "caption": "The main gallery under round skylights", "ph": [["light", "Dozens of round skylights of different sizes scatter daylight across the ceiling."], ["space", "Walls curve and flow, so the room has no hard corners."]]},
+    {"vid": "qaumajuq_3", "type": "detail", "hero": false, "photoQ": 3, "alt": "Qaumajuq, Winnipeg Art Gallery: The rippling stone skin", "alt_blind": "Looking up at a pale stone wall that billows in vertical curves against a deep blue sky, meeting a dark recessed volume.", "credit": {"author": "Michael Maltzan Architecture", "lic": "personal study", "page": "https://www.mmaltzan.com/projects/winnipeg-art-gallery-qaumajuq/"}, "caption": "The rippling stone skin", "ph": [["tectonics", "Small stone modules with pale joints read as one continuous, softly folded surface."]]},
+    {"vid": "qaumajuq_4", "type": "interior", "hero": false, "photoQ": 3, "alt": "Qaumajuq, Winnipeg Art Gallery: The glass vault of the collection", "alt_blind": "A tall cylinder of glass shelving full of small stone sculptures rising through a white lobby, with children and adults looking in.", "credit": {"author": "Michael Maltzan Architecture", "lic": "personal study", "page": "https://www.mmaltzan.com/projects/winnipeg-art-gallery-qaumajuq/"}, "caption": "The glass vault of the collection", "ph": [["use", "Storage becomes display: the collection is shelved in glass, visible from inside and the street."]], "blur": [[0.15, 0.45, 0.23, 0.505]]},
+    {"vid": "qaumajuq_p1", "type": "plan", "hero": false, "photoQ": 2, "alt": "Qaumajuq: Exhibition floor plan", "alt_blind": "A floor plan where a soft, wavy-walled new wing presses against the straight back wall of an older angular building, with round stair cores at its ends and curved display walls scattered inside.", "credit": {"author": "Cibinel Architecture", "lic": "personal study", "page": "https://cibinel.com/?p=362"}, "caption": "Exhibition floor plan, new wing against the existing building", "ph": [["form", "Soft, irregular curves meet a hard, straight older wall."], ["order", "Display walls curl like loose loops rather than forming rooms."]], "q": "How does the new wing meet the older building beside it?", "a": "It presses right up against the straight back wall of the older, triangular building and opens into its rooms on the same level, so the two read as one route. The new wall is soft and wavy wherever it faces the street, and goes straight only where it touches the old building."}
+  ]
+}

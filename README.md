@@ -1,10 +1,17 @@
-# Daily crit: architecture taste game (v4)
+# Daily crit: architecture taste game (v4.2)
 
 A personal, phone-first daily game for finding and putting words to your own architectural taste. Each day (about three minutes) shows one real building **blind**. You say where you are on it at first sight, look quietly, say whether that held, say how it makes you feel, say why through eight lenses, do one short "twist", guess when and where it was built (the only scored question), and then the building is revealed. A hidden repeat, an announced "Then & now" revisit and one blind pair follow when due, and the day ends with one observation about your own data.
 
 There are no grades on preference. Progress shows as descriptions of your own answers against your past self, each with a chance baseline.
 
 Readings are drafted by Claude; flag anything wrong in the game. Photos are credited in [CREDITS.md](CREDITS.md).
+
+
+New in v4.2 (from an outside review of other taste games):
+- **"What do you see that makes you say that?"** On Why, after choosing a lens, tap the photo to pin the evidence (one pin per lens, optional). Pins show at the reveal and in Study; the Taste tab sums up where your eye goes.
+- **Your finds.** Study → Your finds → Add a find: a photo of anything that caught you, plus an optional name and one line on why. About 21 days later it comes back blind as a day's read (never Saturday, at most one every 3 days), with no Place it and no Claude take: the reveal shows your own note. Finds stay out of the taste profile, pairs and insights. Photos live in the browser's IndexedDB (Home Screen app); the single file opened from Files can't keep them. Settings → Back up with photos prepares a file with them, then shares it.
+- **Your move and Spot the edit** (after the reveal, never before; optional). On buildings with an elevation in `src/elevations.json`, set one decision yourself (Farnsworth's floor height, Seagram's plaza depth, Kimbell's vault rise...), then see what was built and why. Spot the edit shows the built version beside one with that decision moved and asks which you prefer. Neither is scored; Taste only describes the direction you lean. Also in Study for any building you've met.
+- **Session length.** Each step's on-screen time is recorded; Taste shows median and 90th-percentile session length and the slowest step.
 
 ## Play
 
@@ -62,6 +69,10 @@ Screenshots of every step go to `--shots`.
 4. Run `python3 build.py`. Validation errors name the file and field.
 
 Set `drop: "YYYY-MM"` to hold a precedent back until that month.
+
+## Add an elevation drill
+
+Add an item to `src/elevations.json`: `pid` (a library id), `title`, `w`/`h` in metres (y up from the ground), `els` (ground, rect, line, poly, arc, rep; classes solid, mass, glass, void, roof, column, water, earth), one `move` (`q`, `v0`, `min`, `max`, `step`, `unit`, `actual`, `label`, `why`) and `edit.delta`. Any coordinate may be an expression in `v` using digits and `+ - * / ( )`. Mark approximate values in `src`. `build.py` checks the expressions and extents.
 
 ## Layout
 

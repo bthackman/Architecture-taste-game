@@ -11,7 +11,7 @@ DC.plan = function(day, events, L, m){
   L = L || DC.lib; m = m || DC.model(events, L);
   var r = function(tag){return DC.rng(day+'|'+tag)};
   var today = DC.dayNum(day), wd = DC.weekday(day), month = day.slice(0,7);
-  var plan = {day:day, kind:'read', read:null, twist:null, flash:null, thennow:null, pair:null, look:null, find:null};
+  var plan = {day:day, kind:'read', read:null, twist:null, flash:null, thennow:null, pair:null, look:null};
   var live = L.all.filter(function(p){return !p.drop || p.drop<=month});
   // recent reads, newest last
   var reads = m.pulses.filter(function(e){return e.ctx==='blind'&&e.day<day}).map(function(e){return {pid:e.pid||L.pidOf[e.view], day:e.day, view:e.view}})
@@ -25,6 +25,12 @@ DC.plan = function(day, events, L, m){
     var dv=[]; live.forEach(function(p){if(!m.revealed[p.id])return;p.views.forEach(function(v){
       if(DC.DRAWING_TYPES[v.type]&&!shownViews[v.vid]&&DC.drawingAnswer(p, v.vid))dv.push(v)})});
     if(dv.length){var v=DC.shuffle(dv, r('drawing'))[0];plan.kind='drawing';plan.read={pid:L.pidOf[v.vid], view:v.vid, reread:true}}
+  }
+  // --- one of his finds, back blind: due 21 days after he saved it, never on a Saturday, at most one
+  // every 3 days, oldest first, and only when its photo is on this device.
+  if(!plan.read && wd!==6){
+    var fd = DC.findDue(day, events, m);
+    if(fd){ plan.kind = 'find'; plan.read = {pid:fd.pid, view:fd.pid, find:true}; }
   }
   // --- the day's read
   if(!plan.read){
@@ -59,6 +65,11 @@ DC.plan = function(day, events, L, m){
   var lastTwist = prevT.length ? DC.last(prevT).twist : null;
   var weekWhys = m.whys.filter(function(e){return e.day<day && today-DC.dayNum(e.day)<=7 && ((e.lenses&&e.lenses.length)||e.text)});
   if(plan.kind==='drawing') plan.twist = 'drawing';
+  else if(plan.kind==='find'){
+    // A find has no design moves to subtract: essence, imagine or filter.
+    var fbag = ['essence','imagine','filter'].filter(function(t){return t!==lastTwist});
+    plan.twist = DC.pickWeighted(fbag, fbag.map(function(){return 1}), r('twist'));
+  }
   else {
     var bag = Object.keys(DC.TWIST_W).filter(function(t){return t!==lastTwist});
     var readP = readPid && L.byId[readPid];
@@ -66,6 +77,9 @@ DC.plan = function(day, events, L, m){
     var tw = function(t){return t==='subtract' && !(readP && DC.subMoves(readP)) ? DC.TWIST_W.subtract*0.3 : DC.TWIST_W[t]};
     plan.twist = DC.pickWeighted(bag, bag.map(tw), r('twist'));
   }
+  // After the reveal (never before it): an optional elevation drill when the read building has one,
+  // either "Your move" or "Spot the edit", never both on one day.
+  if(plan.kind==='read' && DC.elevFor(readPid)) plan.drill = r('drill')() < 0.6 ? 'move' : 'edit';
   // Sunday: a look back at three of the week's whys, as its own step after the pair (never mid-read).
   if(wd===0 && weekWhys.length) plan.look = DC.shuffle(weekWhys, r('look')).slice(0,3).map(function(e){return e.id});
 
@@ -117,9 +131,26 @@ DC.plan = function(day, events, L, m){
 
   // --- pair: same view type, photo quality within 1; prefer buildings he has already met
   plan.pair = DC.pickPair(day, live, m, L, used, readPid);
-  // --- one of his own finds, back blind after three weeks (finds.js; absent in the node sim)
-  if(DC.dueFind) plan.find = DC.dueFind(day, events);
   return plan;
+};
+
+// The find that comes back blind today, if any: {pid, fid, saved}. Pure function of the events and
+// DC.findPhotos (the synchronous "photo present" set), so the plan stays deterministic.
+DC.findDue = function(day, events, m){
+  var today = DC.dayNum(day), del = {}, finds = [];
+  events.forEach(function(e){
+    if(e.k==='find-del' && e.fid) del[e.fid] = 1;
+    else if(e.k==='find' && e.fid) finds.push(e);
+  });
+  if(!finds.length) return null;
+  var lastRead = null;
+  Object.keys(m.finds||{}).forEach(function(pid){var b = m.finds[pid].blind; if(b && b.day<day && (!lastRead || b.day>lastRead)) lastRead = b.day});
+  if(lastRead && today-DC.dayNum(lastRead) < DC.FIND_GAP) return null;
+  var c = finds.filter(function(e){
+    var pid = 'f_'+e.fid, r = (m.finds||{})[pid];
+    return !del[e.fid] && DC.findPhotos[e.fid] && !(r && r.revealed) && today-DC.dayNum(e.day) >= DC.FIND_DUE;
+  }).sort(function(a,b){return a.t<b.t?-1:a.t>b.t?1:(a.fid<b.fid?-1:1)});
+  return c.length ? {pid:'f_'+c[0].fid, fid:c[0].fid, saved:c[0].day} : null;
 };
 
 // A view may go in a pair if it is a photo type, and, for a building he hasn't met by name, if it
@@ -199,11 +230,10 @@ DC.sortPlan = function(seed, L){
 
 DC.tomorrowLine = function(day, events, L){
   var t = DC.addDays(day, 1), p = DC.plan(t, events, L);
-  var line = 'Tomorrow: ' + (p.kind==='drawing' ? 'a drawing to read' : 'a new building');
+  var line = 'Tomorrow: ' + (p.kind==='drawing' ? 'a drawing to read' : p.kind==='find' ? 'one of your finds, back blind' : 'a new building');
   if(p.twist && p.twist!=='drawing') line += ', with ' + DC.TWISTS[p.twist];
   if(p.look) line += ', and a look back at your week';
   if(p.flash||p.thennow) line += ', plus one you’ve seen before';
-  if(p.find) line += ', and one of your finds comes back';
   return line + '.';
 };
 

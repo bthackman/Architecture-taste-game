@@ -18,9 +18,10 @@
 --bg:#F6F4EF;--ink:#161614;--mute:#6B6963;--line:#DDD9D0;--acc:#2343D6;--accbg:#E7EBFF;--card:#EFECE5;--stage:#0D0D0C;--warn:#8A4B00;
 --serif:ui-serif,"New York","Iowan Old Style",Charter,Georgia,serif;
 --sans:-apple-system,system-ui,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+--pin:#2343D6;--pinbg:#E7EBFF;--paper:#FBFAF6;--el-solid:#E4E0D6;--el-mass:#CFC9BB;--el-glass:#CBD9E2;--el-water:#B7CCDA;--el-earth:#D9D1BF;
 --tabh:56px;--toph:65px;--safeb:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121211;--ink:#ECEAE4;--mute:#A19F98;--line:#34322E;--acc:#8EA0FF;--accbg:#1F2547;--card:#1B1B19;--warn:#E3A35A}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#121211;--ink:#ECEAE4;--mute:#A19F98;--line:#34322E;--acc:#8EA0FF;--accbg:#1F2547;--card:#1B1B19;--warn:#E3A35A}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121211;--ink:#ECEAE4;--mute:#A19F98;--line:#34322E;--acc:#8EA0FF;--accbg:#1F2547;--card:#1B1B19;--warn:#E3A35A;--pin:#8EA0FF;--pinbg:#1F2547;--paper:#1A1A18;--el-solid:#3A3833;--el-mass:#4B4840;--el-glass:#2B3A44;--el-water:#24394A;--el-earth:#3A342A;}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121211;--ink:#ECEAE4;--mute:#A19F98;--line:#34322E;--acc:#8EA0FF;--accbg:#1F2547;--card:#1B1B19;--warn:#E3A35A;--pin:#8EA0FF;--pinbg:#1F2547;--paper:#1A1A18;--el-solid:#3A3833;--el-mass:#4B4840;--el-glass:#2B3A44;--el-water:#24394A;--el-earth:#3A342A;}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:15px/1.45 var(--sans);-webkit-text-size-adjust:100%;overflow-x:hidden;padding-bottom:calc(var(--tabh) + var(--safeb))}
@@ -58,11 +59,6 @@ main{max-width:1180px;margin:0 auto}
 .stage.fit img{max-height:56vh;max-height:max(30vh,calc(100vh - var(--toph) - var(--tabh) - var(--safeb) - var(--fit,300px)))}
 .stage.short img{max-height:30vh}
 .stage.shorter img{max-height:26vh}
-.gal-img.tappable{cursor:crosshair}
-.mk{position:absolute;width:0;height:0;pointer-events:none;z-index:2}
-.mk i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;border:2px solid #fff;background:rgba(142,160,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.5)}
-.mk.on i{background:#8EA0FF;width:22px;height:22px;left:-11px;top:-11px}
-.mk b{position:absolute;left:12px;top:-10px;white-space:nowrap;font:600 11px/16px system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.6);padding:1px 5px;border-radius:2px}
 .stage .ring{position:absolute;width:44px;height:44px;margin:-22px;border:2px solid #8EA0FF;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.4);pointer-events:none}
 .stage img.f-flip{transform:rotate(180deg)}
 .credit{font-size:12.5px;color:var(--mute);padding:6px 16px 0}
@@ -257,6 +253,53 @@ textarea.field{min-height:84px;resize:vertical;line-height:1.4}
   .display{font-size:44px;line-height:48px}
   .pair img{aspect-ratio:4/3}
 }
+/* v4.2: evidence pins */
+.gal-img.pinnable{cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pin{position:absolute;width:0;height:0;pointer-events:none;z-index:2}
+.pin i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--pin);border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.45),0 1px 4px rgba(0,0,0,.4)}
+.pin b{position:absolute;left:12px;top:-10px;white-space:nowrap;font:600 11px/1 var(--sans);letter-spacing:.04em;color:#fff;background:rgba(13,13,12,.72);padding:4px 6px;border-radius:2px}
+.pin.flip b{left:auto;right:12px}
+.pindot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pin);margin-right:6px;vertical-align:1px}
+.pinrow .chip.on{border-color:var(--pin);color:var(--ink);background:var(--pinbg)}
+/* v4.2: elevation drills */
+.drillhead{padding-bottom:0}
+.drillhead .label{margin:4px 0 0}
+.elevbox{background:var(--paper);padding:10px 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.elev{display:block;width:100%;height:auto;max-height:34vh;margin:0 auto}
+.elevpair{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;background:var(--paper);padding:6px 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.elevpair.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.elevpair figure{margin:0}
+.elevpair figcaption{margin:0 0 2px}
+.elevpair .elev{max-height:19vh}
+.elevpair.cols .elev{max-height:26vh}
+.elev .e-ground{stroke:var(--ink);stroke-width:2}
+.elev .e-solid{fill:var(--el-solid);stroke:var(--ink);stroke-width:.8}
+.elev .e-mass{fill:var(--el-mass);stroke:var(--ink);stroke-width:.8}
+.elev .e-roof{fill:var(--el-mass);stroke:var(--ink);stroke-width:.8}
+.elev .e-glass{fill:var(--el-glass);stroke:var(--ink);stroke-width:.8}
+.elev .e-column{fill:var(--ink);stroke:var(--ink);stroke-width:.5}
+.elev .e-void{fill:var(--paper);stroke:var(--ink);stroke-width:.6}
+.elev .e-water{fill:var(--el-water);stroke:none}
+.elev .e-earth{fill:var(--el-earth);stroke:none}
+.elev .e-thin{fill:none;stroke:var(--ink);stroke-width:.7}
+.elev .e-thick{fill:none;stroke:var(--ink);stroke-width:2.2}
+.elev line.e-solid,.elev line.e-mass,.elev line.e-glass,.elev line.e-roof{stroke-width:1.2}
+.elev .e-ghost{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:6 4}
+.sliderrow{display:block;margin:4px 0 2px}
+.sliderrow b{font:600 17px/1.3 var(--sans);margin-left:6px}
+.slider{display:block;width:100%;height:44px;margin:4px 0 0;accent-color:var(--acc);cursor:pointer}
+.legend{display:inline-block;margin-right:12px}
+.legend::before{content:"";display:inline-block;width:22px;height:0;margin-right:6px;vertical-align:middle;border-top:2px solid var(--ink)}
+.legend.built-l::before{border-top:2px dashed var(--acc)}
+/* v4.2: finds */
+.findform{margin-top:8px;display:grid;gap:8px}
+.findform .btn{justify-self:start}
+.findprev{background:var(--stage);display:flex;justify-content:center}
+.findprev img{display:block;max-width:100%;max-height:30vh;object-fit:contain}
+.findgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.findwait li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}
+.findwait li>span:first-child{flex:1}
+.timing .v{font-size:18px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.tabs,.top{display:none}}
 </style>

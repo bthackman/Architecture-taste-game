@@ -1,0 +1,44 @@
+{
+  "id": "chicken",
+  "name": "Chicken Point Cabin",
+  "arch": "Olson Kundig (Tom Kundig)",
+  "year": 2002,
+  "yearNote": null,
+  "place": "Hayden Lake, Idaho",
+  "country": "USA",
+  "region": "usa",
+  "subregion": null,
+  "ca": false,
+  "type": "house",
+  "scale": "small",
+  "era": "2000-2019",
+  "mv": "Pacific Northwest contemporary; kinetic architecture",
+  "fame": 2,
+  "divisive": false,
+  "ax": [0, 1, -1, -1, 0],
+  "intent": "A lake cabin for a family in northern Idaho: a concrete-block and steel box under a broad timber roof, whose whole lake-facing wall is a steel-and-glass window about 20 by 30 feet that a hand crank and a train of gears swing up and open.",
+  "ask": "Is the giant window a gift to the people inside, or a stunt?",
+  "take": "The window is the whole argument, and I like it because it is a machine you work with your own arm, not a motor. Turning a crank to open a living room onto a lake makes weather into an event. The rest of the house is plain block, steel and plywood, and that restraint is what lets the gizmo sing. My doubt: it photographs better than it lives in a January wind. Worth stealing: give one element a mechanism the body operates.",
+  "bf": [
+    ["tectonics", "The window wall pivots open on a hand-cranked system of gears, chain and a large wheel; Kundig calls such devices gizmos."],
+    ["site", "The opened wall turns the living room into a covered porch facing the lake."],
+    ["order", "A tall living space under a lifted roof, with smaller block volumes for sleeping and service around it."]
+  ],
+  "cv": ["The Pierre", "the same office a decade later, burying a house in rock instead of throwing one wall open"],
+  "moment": "Built when Olson Kundig was becoming known for mechanised, hand-operated parts in houses, a line that runs through Delta Shelter (2005) and later work.",
+  "idea": "Little house, big window: one oversized move, made by hand, carries a modest building.",
+  "subtract": {"moves": ["The window wall that swings open", "The hand-crank gears on the wall", "The broad lifted timber roof", "Plain concrete block"], "moveViews": ["chicken_2", "chicken_3", "chicken", "chicken_5"], "text": "The pivoting window is roughly 20 by 30 feet and is opened by turning a hand wheel; gears and a counterweight let one person lift it.", "src": "https://www.archdaily.com/778809/chicken-point-cabin-olson-kundig"},
+  "sources": [
+    {"label": "ArchDaily: Chicken Point Cabin / Olson Kundig", "url": "https://www.archdaily.com/778809/chicken-point-cabin-olson-kundig", "kind": "magazine"},
+    {"label": "SAH Archipedia: Chicken Point Cabin", "url": "https://sah-archipedia.org/buildings/ID-01-055-0040", "kind": "reference"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "chicken", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Chicken Point Cabin", "alt_blind": "At dusk among tall conifers, a block-walled house with a broad, upturned timber roof over a two-storey wall of steel-framed glass.", "credit": {"author": "Benjamin Benschneider, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/778809/chicken-point-cabin-olson-kundig"}, "ph": [["form", "A wide, thin roof tilts up over the tall glazed wall, like a lifted lid."], ["tectonics", "Grey concrete block, black steel window frames and a warm timber soffit: three plain materials."], ["site", "Dark forest close around; the glazed face turns toward open water."]]},
+    {"vid": "chicken_2", "type": "interior", "hero": false, "photoQ": 3, "alt": "Chicken Point Cabin: The window wall swung open to the lake", "alt_blind": "A tall living room with red sofas whose whole end wall, a gridded steel and glass panel, is swung up and out, opening the room to water and hills at dusk.", "credit": {"author": "Benjamin Benschneider, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/778809/chicken-point-cabin-olson-kundig"}, "caption": "The window wall swung open to the lake", "ph": [["space", "With the wall raised, the room becomes a porch; inside and outside stop being separate."], ["tectonics", "A steel wheel and cables on the block wall at right are part of the lifting gear."]]},
+    {"vid": "chicken_3", "type": "detail", "hero": false, "photoQ": 3, "alt": "Chicken Point Cabin: The hand-crank gears that lift the window", "alt_blind": "A close view of a large steel wheel, sprockets, a chain and a geared crank bolted to a grey concrete-block wall.", "credit": {"author": "Benjamin Benschneider, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/778809/chicken-point-cabin-olson-kundig"}, "caption": "The hand-crank gears that lift the window", "ph": [["tectonics", "Exposed gears, chain and a crank wheel: the mechanism is shown, not hidden."], ["atmos", "It reads like a ship or a sawmill, a working machine in a living room."]]},
+    {"vid": "chicken_4", "type": "section", "hero": false, "photoQ": 2, "alt": "Chicken Point Cabin: North section", "alt_blind": "A long section through a two-level house set into a slope, with a stair rising along one side and a tall room at one end, drawn against pale trees.", "credit": {"author": "Olson Kundig, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/778809/chicken-point-cabin-olson-kundig"}, "caption": "North section", "ph": [["order", "A tall main room sits beside lower, two-storey bands of smaller rooms."]], "q": "Where in this section is the tallest space, and what do you think its end wall is for?", "a": "The tall living room at one end runs the full height of the cabin. Its end wall is the huge pivoting window, so the double height exists to make room for a wall that swings up and out over the terrace."},
+    {"vid": "chicken_5", "type": "interior", "hero": false, "photoQ": 3, "alt": "Chicken Point Cabin: Steel fireplace and block walls", "alt_blind": "A living area with a round blackened-steel fireplace drum, concrete-block walls, open timber joists and a red rug.", "credit": {"author": "Mark Darley, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/778809/chicken-point-cabin-olson-kundig"}, "caption": "Steel fireplace and block walls", "ph": [["tectonics", "Raw block, a steel fireplace drum and exposed timber joists: nothing is plastered over."]]}
+  ]
+}

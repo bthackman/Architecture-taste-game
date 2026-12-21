@@ -8,15 +8,18 @@ DC.tmp = {};
 
 DC.newSession = function(day){
   var m = DC.M, plan = DC.plan(day, DC.store.events, DC.lib, m);
+  return {v:4, mode:'daily', day:day, salt:DC.randId(8), plan:plan, steps:DC.sessionSteps(plan), i:0, phase:null, cur:{}, t0:null, phases:{}};
+};
+DC.sessionSteps = function(plan){
   var steps = ['begin'];
   if(plan.read) steps.push('read');
-  if(plan.find) steps.push('find');
+  if(plan.read && plan.drill) steps.push('drill');
   if(plan.thennow) steps.push('thennow');
   if(plan.flash) steps.push('flash');
   if(plan.pair) steps.push('pair');
   if(plan.look && plan.look.length) steps.push('look');
   steps.push('close');
-  return {v:4, mode:'daily', day:day, salt:DC.randId(8), plan:plan, steps:steps, i:0, phase:null, cur:{}, t0:null};
+  return steps;
 };
 DC.newSort = function(){
   var sp = DC.sortPlan(DC.store.device, DC.lib);
@@ -44,8 +47,10 @@ DC.renderToday = function(app){
   if(S.mode==='sort') return DC.renderSort(app);
   var st = DC.step();
   var f = DC.renderStep[st];
+  DC.phaseTick();
   DC.paint(app, f ? f(S) : '');
   DC.ui.galInit(app);
+  DC.ui.pinsDraw(app, DC.pinsShown(S));
   if(DC.after) {var a = DC.after; DC.after = null; a(app);}
 };
 // Put new HTML into #app. If everything outside the .sheet panels is unchanged (same image, same
@@ -57,7 +62,7 @@ DC.paint = function(app, html){
     tpl = document.createElement('template'); tpl.innerHTML = html;
     var shell = tpl.content.cloneNode(true);
     Array.prototype.forEach.call(shell.querySelectorAll('.sheet'), function(x){x.innerHTML=''});
-    var d = document.createElement('div'); d.appendChild(shell); key = d.innerHTML;
+    var d = document.createElement('div'); d.appendChild(shell); key = d.innerHTML.replace(/src="data:[^"]{64,}"/g, function(m){return 'src="#'+m.length+m.slice(-24)+'"'});
   }catch(e){key = null}
   var olds = app.querySelectorAll('.sheet');
   if(key!==null && key===DC.tmp.paintKey && app.getAttribute('data-painted')==='1' && tpl){
@@ -87,7 +92,7 @@ DC.renderStep.begin = function(S){
   var m = DC.M, first = !DC.store.events.length && !DC.store.meta.sortOffered;
   var d = S.day, wd = DC.weekday(d);
   var look = S.plan.look && S.plan.look.length;
-  var line = (S.plan.kind==='drawing' ? 'A drawing, read blind. Then one pair' : 'One look, one pair')+(look ? ', and a look back at your week.' : '.');
+  var line = (S.plan.kind==='drawing' ? 'A drawing, read blind. Then one pair' : S.plan.kind==='find' ? 'One of your finds comes back, blind. Then one pair' : 'One look, one pair')+(look ? ', and a look back at your week.' : '.');
   var hint = '';
   if(!DC.standalone() && location.protocol!=='file:' && !DC.store.meta.installHintSeen)
     hint = '<p class="small mute">Tip: add this page to your Home Screen (Share → Add to Home Screen). Progress is safer there, and it works offline. Pick one place to play on each device; you can merge them with Export and Import.</p>';
@@ -113,7 +118,11 @@ DC.renderStep.read = function(S){
   var c = S.cur, vid = DC.readView(), p = DC.readP(), ph = S.phase || 'first';
   var blindImg = function(o){return DC.ui.stage(DC.ui.img(vid,{blind:true, cls:o&&o.cls, style:o&&o.style}), o)};
   var wrap = function(stage, sheet){return '<div class="split">'+stage+'<div class="sheet">'+sheet+'</div></div>'};
-  var isDrawing = S.plan.kind==='drawing';
+  var isDrawing = S.plan.kind==='drawing', isFind = S.plan.kind==='find';
+  if(!p) return '<div class="pad"><p class="mute">Today’s read is no longer here.</p><div class="row"><button class="btn" data-act="newday">Start again</button></div></div>';
+  // A find's photo comes from IndexedDB after boot: never Pulse on the placeholder.
+  if(isFind && !DC.findImgs[p.fid] && (ph==='first'||ph==='quiet'||ph==='still'))
+    return '<div class="pad"><p class="label">One of your finds</p><p class="mute">Loading your photo…</p></div>';
   // After the gut check (first sight, quiet look, "Still there?" stay on the one photo), the deeper
   // steps show all of the building's views, blind. A Saturday drawing stays on the drawing until
   // the reveal, so the photos don't answer its question.
@@ -129,8 +138,8 @@ DC.renderStep.read = function(S){
       DC.tmp.shownKey = key; DC.tmp.shown = null;
       DC.after = function(app){var im=app.querySelector('.stage img');DC.tmp.shown=Date.now();if(im&&!im.complete)im.onload=function(){DC.tmp.shown=Date.now()}};
     }
-    return wrap(blindImg({fit:300}), '<p class="label">'+(isDrawing?'A drawing · first sight':'First sight')+'</p><p class="q">Where are you?</p>'+DC.ui.pulse('pulse', c.blind)+
-      '<div class="row" style="margin-top:12px">'+DC.ui.chips('known',[['1','I know this']], c.known?'1':null,{sm:true})+'<span class="spacer"></span><span class="small mute">Tap as soon as you feel it.</span></div>');
+    return wrap(blindImg({fit:300}), '<p class="label">'+(isDrawing?'A drawing · first sight':isFind?'One of your finds · first sight':'First sight')+'</p><p class="q">Where are you?</p>'+DC.ui.pulse('pulse', c.blind)+
+      '<div class="row" style="margin-top:12px">'+(isFind?'':DC.ui.chips('known',[['1','I know this']], c.known?'1':null,{sm:true}))+'<span class="spacer"></span><span class="small mute">Tap as soon as you feel it.</span></div>');
   }
   if(ph==='quiet'){
     var secs = DC.quietSecs();
@@ -141,7 +150,7 @@ DC.renderStep.read = function(S){
   }
   if(ph==='still'){
     return wrap(blindImg({fit:300}), '<p class="label">Still there?</p><p class="q">Move it if the longer look changed anything.</p>'+DC.ui.pulse('pulse', c.still!=null?c.still:c.blind)+
-      '<div class="row" style="margin-top:10px">'+DC.ui.chips('known',[['1','I know this']], c.known?'1':null,{sm:true})+'</div>'+
+      (isFind?'':'<div class="row" style="margin-top:10px">'+DC.ui.chips('known',[['1','I know this']], c.known?'1':null,{sm:true})+'</div>')+
       '<div class="row end"><span></span>'+DC.ui.next('Next', true, 'still')+'</div>');
   }
   if(ph==='feel'){
@@ -158,13 +167,9 @@ DC.renderStep.read = function(S){
           '<button type="button" class="chip'+(pick==='b'?' on':'')+'" data-act="opp" data-v="'+pr.id+':b" title="'+esc(pr.b.def)+'">'+esc(pr.b.term)+'</button></div>'+
           '<p class="small mute" style="margin:6px 0 0">'+esc((pick?pr[pick]:pr.a).def)+(pick?'':' · or: '+esc(pr.b.def))+'</p>';}
     }
-    var nm = Object.keys(c.marks||{}).length;
-    var hint = !lenses.length || isDrawing ? 'Up to three. Words are optional.'
-      : nm>=lenses.length ? 'Marked. Tap the photo again to move the '+esc(DC.LENSES[lenses[lenses.length-1]].toLowerCase())+' mark.'
-      : 'Show me: tap the photo where you see <b>'+esc(DC.LENSES[lenses[lenses.length-1]].toLowerCase())+'</b>. Swipe for other views.';
-    return wrap(gal('short', {tap:'point'}), '<p class="q">'+esc(DC.whyPrompt(c.still!=null?c.still:c.blind, c))+'</p>'+
-      DC.ui.chips('lens', Object.keys(DC.LENSES).map(function(k){return [k, DC.LENSES[k]]}), lenses)+oppRow+
-      '<p class="small mute pointhint" style="margin:12px 0 6px">'+hint+'</p>'+
+    return wrap(gal('short', {pin:true}), '<p class="q">'+esc(DC.whyPrompt(c.still!=null?c.still:c.blind, c))+'</p>'+
+      DC.ui.chips('lens', Object.keys(DC.LENSES).map(function(k){return [k, DC.LENSES[k]]}), lenses)+(isDrawing?'':DC.pinRow(c))+oppRow+
+      '<p class="small mute" style="margin:12px 0 6px">Up to three. Words are optional.</p>'+
       '<input class="field" data-in="text" enterkeyhint="done" autocomplete="off" placeholder="The thing I keep looking at is…" value="'+esc(c.text||'')+'">'+
       '<div class="row end"><button class="link" data-act="cantsay">I can’t say yet</button>'+DC.ui.next('Next', !!(lenses.length||(c.text||'').trim()), 'why')+'</div>');
   }
@@ -175,7 +180,7 @@ DC.renderStep.read = function(S){
       '<div style="height:6px"></div>'+DC.ui.chips('reg', DC.REGIONS, c.reg, {sm:true, grid:true, label:'Region'})+
       '<div class="row end"><span class="small mute">'+(c.known?'You said you know it, so this won’t count.':'')+'</span>'+DC.ui.next('Reveal', c.dec!=null&&!!c.reg, 'place')+'</div>');
   }
-  if(ph==='reveal') return DC.renderReveal(S, vid, p);
+  if(ph==='reveal') return isFind ? DC.renderFindReveal(S, vid, p) : DC.renderReveal(S, vid, p);
   return '';
 };
 
@@ -186,6 +191,72 @@ DC.whyPrompt = function(p, c){
   if(!f) return DC.ui.leanPhrase(p)+' What did it?';
   var lean = p==null ? 'You' : p>=1 ? 'You leaned in and' : p<=-1 ? 'You leaned back and' : 'You stayed flat and';
   return lean+' felt '+f+'. What in the building does that?';
+};
+
+DC.act = DC.act || {};
+// ---- evidence pins ("What do you see that makes you say that?"): once a lens is chosen, a tap on a
+// photo drops that lens's pin there (one pin per lens; tapping again moves it).
+DC.pinActive = function(c){
+  var l = c.lenses||[], pins = c.pins||[];
+  if(c.pinLens && l.indexOf(c.pinLens)>=0) return c.pinLens;
+  var free = l.filter(function(x){return !pins.some(function(q){return q.lens===x})});
+  return free[0] || l[0] || null;
+};
+DC.pinRow = function(c){
+  var l = c.lenses||[]; if(!l.length) return '';
+  var act = DC.pinActive(c), pins = c.pins||[];
+  return '<div class="pinrow"><p class="small" style="margin:10px 0 6px"><b>What do you see that makes you say that?</b> <span class="mute">Tap the photo to pin it (optional).</span></p>'+
+    '<div class="chips" role="group" aria-label="Pin for which lens">'+l.map(function(x){
+      var has = pins.some(function(q){return q.lens===x}), on = x===act;
+      return '<button type="button" class="chip sm pinlens'+(on?' on':'')+'" data-act="pinlens" data-v="'+esc(x)+'" aria-pressed="'+on+'">'+(has?'<i class="pindot" aria-hidden="true"></i>':'')+esc(DC.LENSES[x])+(has?'<span class="sr"> (pinned)</span>':'')+'</button>'}).join('')+'</div></div>';
+};
+DC.act.pinlens = function(v){DC.S.cur.pinLens = v; DC.render()};
+DC.act.pin = function(v, el, ev){
+  var S = DC.S, c = S.cur; if(!ev || !c) return;
+  var lens = DC.pinActive(c);
+  if(!lens){DC.toast('Pick a lens first, then tap what you see.'); return}
+  var tr = el.closest('.gal-track');
+  // ignore taps while the strip is still settling after a swipe, and taps on a slide not in view
+  if(tr && Date.now()-(tr.__scrollT||0) < 300) return;
+  var g = el.closest('.gal'), slide = el.closest('.gal-slide');
+  if(g && tr && tr.children[DC.ui.galIndex(g)]!==slide) return;
+  var img = el.querySelector('img'); if(!img) return;
+  var b = img.getBoundingClientRect(); if(!b.width || !b.height) return;
+  var x = (ev.clientX-b.left)/b.width, y = (ev.clientY-b.top)/b.height;
+  if(x<0 || x>1 || y<0 || y>1) return;  // the letterbox around the photo
+  var r3 = function(n){return Math.round(n*1000)/1000};
+  c.pins = (c.pins||[]).filter(function(q){return q.lens!==lens}).concat([{lens:lens, vid:v, x:r3(x), y:r3(y)}]);
+  c.pinLens = null;
+  DC.ui.galSet('read', v);
+  DC.render();
+};
+// Pins drawn on the current screen: Why and the reveal of today's read.
+DC.pinsShown = function(S){
+  if(!S || S.mode!=='daily' || DC.step()!=='read') return [];
+  return (S.phase==='why' || S.phase==='reveal') ? (S.cur.pins||[]) : [];
+};
+
+// ---- phase timing: visible time per step, paused while hidden or on another tab, each capped at
+// 10 minutes, kept in the session as it goes and logged on the day event.
+DC.PHASE_CAP = 600;
+DC.phaseKey = function(){
+  var S = DC.S; if(!S || S.mode!=='daily' || S.closed) return null;
+  var st = S.steps[S.i];
+  if(st==='begin' || st==='close' || !st) return null;
+  if(st==='read') return S.phase || 'first';
+  if(st==='drill') return S.plan.drill==='edit' ? 'edit' : 'move';
+  return st;
+};
+DC.phaseTick = function(){
+  var S = DC.S; if(!S) return;
+  var now = Date.now();
+  if(S.pk && S.pt){
+    S.phases = S.phases || {};
+    S.phases[S.pk] = Math.min(DC.PHASE_CAP, (S.phases[S.pk]||0) + Math.max(0, Math.min(DC.PHASE_CAP, (now-S.pt)/1000)));
+  }
+  var vis = typeof document==='undefined' || !document.hidden;
+  var k = (vis && DC.tab==='today') ? DC.phaseKey() : null;
+  S.pk = k; S.pt = k ? now : null;
 };
 
 DC.quietSecs = function(){var q=+DC.store.settings.quiet||15;return (typeof window!=='undefined'&&window.__DC_FAST)?1:q};
@@ -289,7 +360,6 @@ DC.renderReveal = function(S, vid, p){
   var dqa = S.plan.kind==='drawing' ? DC.drawingQA(p, vid) : {};
   if(dqa.a) blocks.unshift({label:'The drawing', text:dqa.a});
   if(S.plan.twist==='essence' && c.ess) blocks.push({label:'Your six', text:c.ess, mine:true});
-  var ml = DC.markList(c);
   if(p.intent) blocks.push({label:'Another reading: the intent', text:p.intent});
   var sub = p.subtract && (p.subtract.text || (typeof p.subtract==='string'?p.subtract:null));
   var subMv = S.plan.twist==='subtract' && c.subMove!=null && c.subMove!=='none' && (DC.subMoves(p)||[])[c.subMove];
@@ -313,7 +383,6 @@ DC.renderReveal = function(S, vid, p){
     '<p class="label who">'+esc(p.arch)+' · '+p.year+' · '+esc(p.place)+'</p>'+placeLine+
     (p.yearNote?'<p class="small mute yearnote">'+esc(p.yearNote)+'</p>':'')+
     (c.text?'<p class="prose" style="margin:0 0 8px">You: “'+esc(c.text)+'”</p>':'')+
-    (ml.length?'<p class="small mute" style="margin:0 0 8px">You pointed at <span class="you">'+esc(ml.map(function(m){return m.label.toLowerCase()}).join(', '))+'</span>, marked on the photos.</p>':'')+
     DC.ui.budget(blocks, budgetN)+
     '<div class="hr"></div><p class="label">Now that you know</p><p class="q" style="font-size:18px">Where are you?</p>'+DC.ui.pulse('pulse', c.re, blindP)+
     '<p class="small mute">The faint mark is where you were blind ('+DC.fmtPulse(blindP)+')'+
@@ -432,7 +501,10 @@ DC.finishDay = function(){
   var S = DC.S, m = DC.M;
   var today = DC.todayCtx();
   S.insight = DC.pickInsight(S.day, m, today);
-  DC.logOnce('day', 'day', {complete:true, secs:S.t0?Math.round((Date.now()-S.t0)/1000):null, insight:S.insight.id, insightText:S.insight.text});
+  DC.phaseTick();
+  var ph = {}, tot = 0; Object.keys(S.phases||{}).forEach(function(k){ph[k] = Math.round(S.phases[k]*10)/10; tot += S.phases[k]});
+  DC.logOnce('day', 'day', {complete:true, secs:S.t0?Math.round((Date.now()-S.t0)/1000):null, insight:S.insight.id, insightText:S.insight.text,
+    phases:ph, active:Math.round(tot), kind:S.plan.kind});
   S.closed = true;
   DC.commit();
   S.tomorrow = DC.tomorrowLine(S.day, DC.store.events, DC.lib);
@@ -442,6 +514,7 @@ DC.finishDay = function(){
 DC.todayCtx = function(){
   var S = DC.S, ids = S.ids||[], t = {ids:ids, day:S.day};
   ids.forEach(function(id){var e=DC.ix.byId[id];if(!e)return;
+    if(DC.isFind(e.pid)||DC.isFind(e.view)) return; // finds stay out of the insights
     if(e.k==='pulse'){
       if(e.ctx==='blind'||e.ctx==='drawing'){t.blind=e.p;t.latency=e.lat;t.known=!!e.known;t.pid=e.pid;t.view=e.view}
       if(e.ctx==='still'||e.ctx==='drawing-still')t.still=e.p;
@@ -464,14 +537,14 @@ DC.prefetch = function(day){
     var urls = {};
     for(var i=1;i<=3;i++){var p = DC.plan(DC.addDays(day,i), DC.store.events, DC.lib);
       var rp = p.read && DC.lib.byId[p.read.pid];
-      if(rp) rp.views.forEach(function(v){if(IMG[v.vid])urls[new URL(IMG[v.vid], location.href).href]=1});
-      [p.read&&p.read.view, p.flash&&p.flash.view, p.thennow&&p.thennow.view, p.pair&&p.pair.a, p.pair&&p.pair.b].forEach(function(v){if(v&&IMG[v])urls[new URL(IMG[v], location.href).href]=1})}
+      if(rp && !rp.find) rp.views.forEach(function(v){if(IMG[v.vid])urls[new URL(IMG[v.vid], location.href).href]=1});
+      [p.read&&!p.read.find&&p.read.view, p.flash&&p.flash.view, p.thennow&&p.thennow.view, p.pair&&p.pair.a, p.pair&&p.pair.b].forEach(function(v){if(v&&IMG[v])urls[new URL(IMG[v], location.href).href]=1})}
     navigator.serviceWorker.controller.postMessage({type:'prefetch', urls:Object.keys(urls)});
   }catch(e){}
 };
 
 // ------------------------------------------------------------------ actions
-DC.act = {};
+DC.act = DC.act || {};
 DC.act.begin = function(){var S=DC.S;S.t0=Date.now();DC.store.meta.installHintSeen=true;DC.nextStep()};
 DC.act.startsort = function(){DC.store.meta.sortOffered=true;DC.save();DC.S=DC.newSort();DC.saveSession(DC.S);DC.render()};
 DC.act.skipsort = function(){DC.store.meta.sortOffered=true;DC.store.meta.installHintSeen=true;DC.save();DC.S.t0=Date.now();DC.nextStep()};
@@ -505,6 +578,7 @@ DC.act.pulse = function(v){
 // ('drawing', 'drawing-still', 'drawing-reveal') so they don't count as the building's first sight,
 // its canon score or its reveal shift.
 DC.readCtx = function(base){
+  if(DC.S.plan.kind==='find') return base==='blind' ? 'find' : 'find-'+base;
   if(DC.S.plan.kind!=='drawing') return base;
   return base==='blind' ? 'drawing' : 'drawing-'+base;
 };
@@ -533,13 +607,16 @@ DC.act.feelnone = function(){
 };
 DC.act.feelnext = function(){
   var S=DC.S, c=S.cur, r=S.plan.read;
-  DC.logOnce('feel','feel',DC.feelPayload(c, {view:r.view, pid:r.pid}, S.plan.kind==='drawing'?'drawing':'read'));
+  DC.logOnce('feel','feel',DC.feelPayload(c, {view:r.view, pid:r.pid}, S.plan.kind==='drawing'?'drawing':S.plan.kind==='find'?'find':'read'));
   DC.go('why');
 };
 DC.act.lens = function(v){
   var c=DC.S.cur, l=c.lenses=c.lenses||[], i=l.indexOf(v);
-  if(i>=0){l.splice(i,1); if(i===0) c.opp={}; if(c.marks) delete c.marks[v];}
+  if(i>=0){l.splice(i,1); if(i===0) c.opp={};}
   else{ if(l.length>=3) l.shift(); l.push(v); }
+  // a pin belongs to a lens: unchoosing the lens takes its pin away
+  c.pins = (c.pins||[]).filter(function(q){return l.indexOf(q.lens)>=0});
+  if(c.pinLens && l.indexOf(c.pinLens)<0) c.pinLens = null;
   DC.render();
 };
 DC.act.opp = function(v){
@@ -551,30 +628,9 @@ DC.act.cantsay = function(){DC.S.cur.cantSay=true;DC.act.why()};
 DC.act.why = function(){
   var S=DC.S, c=S.cur, r=S.plan.read, g=DC.glossary(), terms=[];
   Object.keys(c.opp||{}).forEach(function(pid){var pr=g.pairs.filter(function(p){return p.id===pid})[0];if(pr)terms.push(pr[c.opp[pid]].id)});
-  var marks = DC.markList(c).map(function(m){return {lens:m.lens, vid:m.vid, x:m.x, y:m.y}});
-  DC.logOnce('why','why',Object.assign({view:r.view, pid:r.pid, lenses:c.lenses||[], terms:terms, text:(c.text||'').trim(), textTerms:DC.matchTerms(c.text), cantSay:!!c.cantSay}, marks.length?{marks:marks}:{}));
+  var pins = (c.pins||[]).filter(function(q){return (c.lenses||[]).indexOf(q.lens)>=0});
+  DC.logOnce('why','why',{view:r.view, pid:r.pid, lenses:c.lenses||[], terms:terms, text:(c.text||'').trim(), textTerms:DC.matchTerms(c.text), cantSay:!!c.cantSay, pins:pins});
   DC.go('twist');
-};
-// "What do you see that makes you say that?" On Why, a tap on the photo pins the newest lens there
-// (one mark per lens; a new tap moves it). With no lens chosen yet, a tap opens the viewer as usual.
-DC.markList = function(c){
-  var l = c.lenses||[], mk = c.marks||{};
-  return l.filter(function(k){return mk[k]}).map(function(k){return Object.assign({lens:k, label:DC.LENSES[k]}, mk[k])});
-};
-DC.act.point = function(v, el, ev){
-  var S = DC.S, c = S.cur, l = c.lenses||[];
-  if(!(S.mode==='daily' && DC.step()==='read' && S.phase==='why') || !l.length){var g = el.closest('.gal'); if(g) DC.ui.viewerOpen(g, +v||0); return}
-  var pos = DC.ui.tapPos(el, ev); if(!pos) return;
-  var sl = el.closest('.gal-slide'), vid = sl && sl.getAttribute('data-vid'); if(!vid) return;
-  c.marks = c.marks || {}; c.marks[l[l.length-1]] = {vid:vid, x:pos.x, y:pos.y};
-  DC.ui.galSet('read', vid);
-  DC.saveSession(S); DC.render();
-};
-DC.ui.marks = function(key){
-  var S = DC.S;
-  if(key!=='read' || !S || S.mode!=='daily' || DC.step()!=='read' || ['why','twist','place','reveal'].indexOf(S.phase)<0) return [];
-  var l = S.cur.lenses||[], last = l[l.length-1];
-  return DC.markList(S.cur).map(function(m){m.on = S.phase==='why' && m.lens===last; return m});
 };
 DC.act.ring = function(v, el, ev){
   var img = el.querySelector('img'); if(!img) return;
@@ -616,6 +672,7 @@ DC.act.twist = function(){
     if(t==='drawing' && (c.dq||'').trim()) DC.logOnce('dq','study',Object.assign({}, base, {mode:'drawing', answer:c.dq.trim()}));
   }
   DC.logOnce('twist','twist',{twist:t, skipped:!!c.skipped});
+  if(S.plan.kind==='find'){ DC.logOnce('reveal','reveal',{pid:r.pid, view:r.view}); DC.go('reveal'); return; }  // a find has no Place it
   DC.go('place');
 };
 DC.act.dec = function(v){DC.S.cur.dec=+v;DC.render()};
@@ -632,7 +689,7 @@ DC.act.flag = function(){var c=DC.S.cur;c.flagOpen=true;DC.render();var t=docume
 DC.act.reveal = function(){
   var S=DC.S, c=S.cur, r=S.plan.read;
   DC.logOnce('re','pulse',{view:r.view, pid:r.pid, p:c.re, ctx:DC.readCtx('reveal')});
-  if((c.flag||'').trim()) DC.logOnce('flag','correct',{pid:r.pid, view:r.view, text:c.flag.trim()});
+  if((c.flag||'').trim() && S.plan.kind!=='find') DC.logOnce('flag','correct',{pid:r.pid, view:r.view, text:c.flag.trim()});
   DC.nextStep();
 };
 DC.act.change = function(v){DC.S.cur.change=v;DC.render()};

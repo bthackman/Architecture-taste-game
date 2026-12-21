@@ -1,0 +1,43 @@
+{
+  "id": "ruinsstudio",
+  "name": "Ruins Studio",
+  "arch": "Lily Jencks Studio and Nathanael Dorent Architecture",
+  "year": 2016,
+  "yearNote": null,
+  "place": "Dumfriesshire, Scotland",
+  "country": "United Kingdom",
+  "region": "europe",
+  "subregion": null,
+  "ca": false,
+  "type": "house",
+  "scale": "small",
+  "era": "2000-2019",
+  "mv": "Contemporary British; ruin conversion",
+  "fame": 1,
+  "divisive": false,
+  "ax": [0, 1, 1, -1, 0],
+  "intent": "A small house and studio built inside the stone shell of an 18th-century farmhouse in the Scottish borders. Three layers sit one inside the other: the old rubble walls, a new black gabled envelope that follows the old outline, and inside it a smooth white tube that bulges, narrows and opens to frame views.",
+  "ask": "Does the soft white inner tube belong with the old stones, or fight them?",
+  "take": "The strongest thing here is the decision not to repair the ruin, but to slide a dark new house inside and beside it so the old stone stays broken and legible. From outside it is beautiful in a hard, farm-like way. The white inner tube is where I split: magical in the photos, slightly like a set inside. Worth stealing: keep the ruin as a ruin, and make the new layer clearly new.",
+  "bf": [
+    ["order", "Three layers: the stone ruin, a dark gabled envelope, and a white inner tube that carries the rooms."],
+    ["site", "Low on a hillside of fields and dry-stone walls, with long views across farmland."],
+    ["form", "Inside, the tube swells and narrows, framing views through oval openings."]
+  ],
+  "cv": ["Saint-Boniface Cathedral", "another new building set inside old walls that are left as they were"],
+  "idea": "Ruin, envelope, tube: three layers that each keep their own time.",
+  "subtract": {"moves": ["Kept the stone ruin unrestored", "The black gabled envelope", "The white inner tube", "Oval windows onto the fields"], "moveViews": ["ruinsstudio_3", "ruinsstudio", "ruinsstudio_2", "ruinsstudio_4"], "text": "The architects describe the house as three layers: the existing ruin, an envelope, and an inner shell, each read separately.", "src": "https://www.archdaily.com/881994/ruin-studio-lily-jencks-studio-plus-nathanael-dorent-architecture"},
+  "sources": [
+    {"label": "ArchDaily: Ruin Studio / Lily Jencks Studio + Nathanael Dorent Architecture", "url": "https://www.archdaily.com/881994/ruin-studio-lily-jencks-studio-plus-nathanael-dorent-architecture", "kind": "magazine"},
+    {"label": "Lily Jencks Studio: Ruins Studio", "url": "https://www.lilyjencksstudio.com/ljs-ruins-studio", "kind": "architect"}
+  ],
+  "drafted": "claude",
+  "drop": null,
+  "views": [
+    {"vid": "ruinsstudio", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Ruins Studio", "alt_blind": "At dusk on a green hillside, a long black gabled house with lit windows, its ends flanked by broken rubble-stone gables and low stone walls.", "credit": {"author": "Sergio Pirrone, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/881994/ruin-studio-lily-jencks-studio-plus-nathanael-dorent-architecture"}, "ph": [["form", "A plain black gabled volume, simple as a barn, with roof lights cut into it."], ["tectonics", "Rough rubble stone against a smooth, dark new skin; no attempt to blend them."], ["site", "Open fields, dry-stone walls and distant hills all round."]]},
+    {"vid": "ruinsstudio_2", "type": "interior", "hero": false, "photoQ": 3, "alt": "Ruins Studio: The white interior through the old walls", "alt_blind": "Seen through a gap between two rough stone wall ends, a bright white kitchen and living space under a pitched ceiling with roof lights, and a black wood stove.", "credit": {"author": "Sergio Pirrone, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/881994/ruin-studio-lily-jencks-studio-plus-nathanael-dorent-architecture"}, "caption": "The white interior through the old walls", "ph": [["space", "The old stone frames the new white room like a doorway."], ["light", "Roof lights and long windows fill the white surfaces with even light."]]},
+    {"vid": "ruinsstudio_3", "type": "detail", "hero": false, "photoQ": 3, "alt": "Ruins Studio: Old stone against the new dark envelope", "alt_blind": "A jagged rubble-stone wall, broken at the top, standing in front of a black-clad gabled wall with roof lights and a long horizontal window.", "credit": {"author": "Sergio Pirrone, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/881994/ruin-studio-lily-jencks-studio-plus-nathanael-dorent-architecture"}, "caption": "Old stone against the new dark envelope", "ph": [["tectonics", "Rubble stone with lime mortar in front of a dark, uniform new surface."], ["atmos", "The old wall is left broken; it reads as memory rather than structure."]]},
+    {"vid": "ruinsstudio_4", "type": "interior", "hero": false, "photoQ": 3, "alt": "Ruins Studio: An oval window in the inner tube", "alt_blind": "An oval window cut deep into a thick white wall, framing green fields, a stone wall and cattle grazing under a cloudy sky.", "credit": {"author": "Sergio Pirrone, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/881994/ruin-studio-lily-jencks-studio-plus-nathanael-dorent-architecture"}, "caption": "An oval window in the inner tube", "ph": [["site", "The oval frames the farmland like a picture."]]},
+    {"vid": "ruinsstudio_5", "type": "drawing", "hero": false, "photoQ": 2, "alt": "Ruins Studio: The three layers, exploded", "alt_blind": "An exploded drawing of a house in three layers: a black gabled shell on top, a twisted white inner tube in the middle, and broken wall fragments at the bottom.", "credit": {"author": "Lily Jencks Studio + Nathanael Dorent Architecture, via ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/881994/ruin-studio-lily-jencks-studio-plus-nathanael-dorent-architecture"}, "caption": "The three layers, exploded", "ph": [["order", "Each layer is a separate object: outer skin, inner tube, existing walls."]], "blur": [[0.09, 0.76, 0.29, 0.875]], "q": "Name the three layers in this drawing. Which is old, and which two are new?", "a": "Bottom: the existing stone ruin, the old layer. Top: a new black envelope that follows the old gabled outline. Middle: a new white inner tube that holds the rooms and opens to views. The architects keep all three readable."}
+  ]
+}
