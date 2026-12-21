@@ -1,6 +1,17 @@
 # Handoff: taste game redesign
 
-Updated: 2026-12-20 (America/Edmonton). Read this first if you are picking the work up.
+Updated: 2026-12-21 (America/Edmonton). Read this first if you are picking the work up.
+
+## After every critique · Obsidian
+
+End each architectural critique with a ready-to-paste Markdown entry and this reminder.
+
+> Save this entry in Obsidian → Daily-Crit.md → Critique log.
+
+- Start with `### YYYY-MM-DD · Project`. Keep the player’s reaction, a specific design decision and its effect, an alternative considered, and a next sketch or test.
+- Where relevant, link a working principle and record whether the project supports it, challenges it, depends on context or leaves the question open. Preserve earlier wording when revising a principle.
+- The player pastes the entry into their private vault. Copying a brief or saving a browser session does not sync it to Obsidian. Use the game’s JSON backup for restoring the app.
+- Keep the vault path, private notes, photos and personal exports out of GitHub.
 
 ## State: v4.0 shipped to main
 - Research: research/1-rubin.md, 2-library.md/.json (124 candidates), 4-academic.md
@@ -14,7 +25,7 @@ Updated: 2026-12-20 (America/Edmonton). Read this first if you are picking the w
 - Gut check (first sight, quiet look, Still there?, new Feel step "How does this make you feel?") stays on ONE hero photo; from Why on, a swipeable photo strip (precedent-study style). 317 views, every building 4+; subtract.moveViews links moves to photos.
 - "My take": Claude's first-person crit (`take`) shown after he responds.
 - Environment network is now unrestricted (he approved), so photos can come from architects' sites, ArchDaily, Divisare etc. Avoid Wikimedia (rate-limits this container). He doesn't care about citations; a simple credit is enough.
-- Later idea (after testing): push his results to GitHub automatically.
+- Personal results belong in the private Obsidian journal. See the handoff above.
 
 ## v4.2 (2026-12-20, from the outside review "Daily crit vs. other taste games")
 Benjamin: the 3-minute limit is loose; early design phase; build the best prototype.
