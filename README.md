@@ -1,11 +1,20 @@
-# Daily crit: architecture taste game (v4.2)
+# Daily Crit · architecture taste game (v4.4)
 
-A personal, phone-first daily game for finding and putting words to your own architectural taste. Each day (about three minutes) shows one real building **blind**. You say where you are on it at first sight, look quietly, say whether that held, say how it makes you feel, say why through eight lenses, do one short "twist", guess when and where it was built (the only scored question), and then the building is revealed. A hidden repeat, an announced "Then & now" revisit and one blind pair follow when due, and the day ends with one observation about your own data.
+A personal daily practice in architectural judgment. Start with a single unidentified building. Sit with the photograph, record your response, then explore additional views and explain what caught your attention. After the reveal, try carrying one decision into another building. Allow about 15 minutes for a deeper session or choose **Just look** for a quiet visit.
 
-There are no grades on preference. Progress shows as descriptions of your own answers against your past self, each with a chance baseline.
+## What changed
 
-Readings are drafted by Claude; flag anything wrong in the game. Photos are credited in [CREDITS.md](CREDITS.md).
+- **Why** starts with your own words. Type or dictate using the microphone on your device keyboard. The app receives text and stores no audio. Dictation availability and processing depend on your keyboard. Pin a detail before choosing a lens. Open **Help me find the words** to assign a lens, or **Ask me a follow-up** to save a second observation. Prompts run locally. Notebook keeps both attempts.
+- **Finish today without extra drills** appears after rating the reveal. It records a short session and leaves unanswered revisits due. The opening taste sort is optional.
+- **Taste** describes changes between the quiet look and reveal within a single encounter. Same-photo repeats and different views are counted separately. A low or neutral score cannot become a favourite just by ranking first.
+- **Settings → Daily selection → Studio** enables weighted discovery, affinity, challenge, exceptions and revisits from the next new session. The 35/20/20/15/10 mix is a target. Available evidence, due dates and exhausted collections affect the result. Classic is the default.
+- **Notebook → Principles** or **Study → Try a design transfer** opens an exercise about a new design brief. Record the mechanism, limits and next test. Saving a revision keeps the previous version. A Sunday review can ask for a counterexample.
+- **Study → Your finds** offers a 90-day return for a personal project alongside the usual 21-day find. Both stay outside the taste profile. Use **Back up with photos** to include images. Keep personal backups out of the public repository.
+- **Place it** names the target phase for Saint-Boniface and Gare Maritime. To add another, include a nonempty `phases` array of `{"label":"original hall","year":1905}` objects. Use documented representative years for ranges. The question cycles through phases on later reads.
 
+[Review](research/8-astra-review.md) · [Implementation plan](research/9-astra-implementation-plan.md) · [Photo credits](CREDITS.md)
+
+## Earlier features
 
 New in v4.2 (from an outside review of other taste games):
 - **"What do you see that makes you say that?"** On Why, after choosing a lens, tap the photo to pin the evidence (one pin per lens, optional). Pins show at the reveal and in Study; the Taste tab sums up where your eye goes.
@@ -15,7 +24,7 @@ New in v4.2 (from an outside review of other taste games):
 
 ## Play
 
-- **On a phone (main path):** open the GitHub Pages site in Safari and use Share → Add to Home Screen. It works offline after the first visit, and the Home Screen app's storage is safer than a Safari tab, which iOS may clear after 7 days without a visit.
+- **On a phone (main path):** open the GitHub Pages site in Safari and use Share → Add to Home Screen. Wait for the offline-ready message on the start screen. It covers today’s critique. For the optional sort and Study collection, use Settings → Download or verify collection before disconnecting. Retry after an interrupted download.
 - **Single file (backup):** `dist/daily-crit-phone.html` holds every building's main photo and up to 3 more views inline (no service worker). Open it from Files. If the viewer can't keep data, the game says so.
 - **Desktop:** open `index.html` from a static server (`python3 -m http.server`) or from Pages. Keys: `1`–`7` Pulse, `K` "I know this", `Enter` next, `Space` ends the quiet look; in pairs `1`–`5`, `A`, `B`, `T` (toss-up).
 - **Backups:** Settings → Export backup (share sheet, download or clipboard). Import merges by event id, so you can combine devices; importing the same file twice adds nothing. A v2/v3 data dump also imports.
@@ -46,7 +55,11 @@ The build:
 ```sh
 pip install playwright && python -m playwright install chromium   # or pass --chrome /path/to/chrome
 python3 build.py && python3 tools/test_app.py --shots /tmp/shots
+node tools/test_model.js
+node tools/test_insights.js
 node tools/sim_schedule.js 365 1 0.25     # days, seed, skip rate
+node tools/sim_schedule.js 365 3 0.25 --studio
+python3 tools/test_astra.py              # real service worker, offline and writing flows
 ```
 
 `tools/test_app.py` drives headless Chromium at 375×667, in light and dark. It covers the first-run taste sort, full sessions on days 1, 8 (flash) and 22 (Then & now), and every twist and the drawing flow. It also checks:
@@ -79,8 +92,8 @@ Add an item to `src/elevations.json`: `pid` (a library id), `title`, `w`/`h` in 
 | Path | What it is |
 |---|---|
 | `src/template.html` | Markup and CSS (system fonts, no external requests); `/*DATA*/` and `/*APP*/` are filled by the build |
-| `src/app/*.js` | App logic, concatenated in this order: `util`, `store`, `model`, `schedule`, `insights_base`, `ui`, `session`, `tabs`, `main` |
-| `src/sw.js` | Service-worker template (network-first page with a 3 s timeout, cache-first hashed images, prefetch of the next 3 days) |
+| `src/app/*.js` | App logic, concatenated in this order: `util`, `store`, `model`, `schedule`, `insights_base`, `ui`, `session`, `drills`, `finds`, `tabs`, `offline`, `studio`, `main` |
+| `src/sw.js` | Service-worker template (network-first page with a 3 s timeout, cache-first hashed images, verified current session and tomorrow’s forecast) |
 | `src/library/<id>.json` | One precedent per file |
 | `src/glossary.json` | Paired opposites (`{pairs:[{id, lens, a:{id,term,def}, b:{id,term,def}, note, src, aliases:{a,b}}]}`); optional, with a built-in fallback |
 | `src/insights.js` | Extra insight templates; optional (see "Insights") |
@@ -162,3 +175,15 @@ Each template is `{id, guard(ctx), text(ctx), refs(ctx) or why(ctx)}`, and `refs
 4. Settings > Back up progress: the share sheet should open, and "Save to Files" should work.
 5. Settings > Import that file: it should report 0 events added (nothing duplicated).
 6. Optional: open dist/daily-crit-phone.html from Files. If it says progress can't be saved there, use the Home Screen app as your main copy.
+
+## Periodic Taste Study
+
+Open **Study → Start Taste Study** anytime. Rate up to 30 anonymous alternate views. After six responses you can compare early. Up to three pairs of positively rated photographs invite you to consider which place you would visit, design or miss. Reflections are optional. Pause and resume in the same browser.
+
+Completed studies appear in **Study → Past studies** and travel with normal backups. They leave daily scheduling and scores unchanged. The 90-day return date is a suggestion. Each new study brings back up to six previous photographs for direct comparison, and other views can recur by chance. Run `node tools/test_taste_study.js` to check study history and isolation.
+
+## Continue the critique
+
+After a completed daily read or from a revealed building in Study, choose **Continue the critique**. Four local prompts explore one detail, a changed setting and different users. Open **Continue in ChatGPT** to review and copy a brief with your observations and current principles. Paste it manually if you want a conversation. The app sends nothing to a model.
+
+Use **Record an idea** or **Record outcome** to save an observation, propose a principle, or test an existing one. **Notebook → Principles** shows dated evidence across versions. Counts distinguish individual assessments from distinct projects. Unresolved observations stay open. Sunday review uses current versions. Drafts resume in the same browser. Completed critiques and versions travel in the standard backup. Run `node tools/test_dialogue.js` to check this workflow.

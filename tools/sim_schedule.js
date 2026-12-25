@@ -27,6 +27,7 @@ DC.findPhotos = {};
 const r = DC.rng('sim|' + seed);
 const events = []; let n = 0;
 const ev = (day, k, o) => { const e = Object.assign({ id: 'e' + (n++), t: day + 'T12:' + String(n % 60).padStart(2, '0') + ':00.000Z', day, k }, o); events.push(e); return e; };
+const studio=process.argv.includes('--studio'), reasons={};
 const fails = []; const finds = []; let lastFindDay = null; const stats = { finds: 0, findReads: 0, drills: {},  played: 0, flashes: 0, flash7: 0, flash60: 0, flashAlt: 0, thennow: 0, pairs: 0, reads: 0, rereads: 0, ca: 0, twists: {}, drawings: 0, readPids: new Set() };
 let lastTwist = null, lastPlayed = null;
 let day = '2027-01-04';
@@ -35,8 +36,11 @@ for (let i = 0; i < days; i++, day = DC.addDays(day, 1)) {
   if (r() < 0.06) { const fid = 'fake' + finds.length; ev(day, 'find', { fid, name: 'My find ' + finds.length, arch: '', year: '', place: '', caught: 'the light' }); finds.push({ fid, day }); stats.finds++; if (r() > 0.125) DC.findPhotos[fid] = 1; }
   if (r() < skipRate) continue;
   let plan;
-  try { plan = DC.plan(day, events, L); } catch (e) { fails.push(day + ': plan threw ' + e.stack); continue; }
+  try { plan = DC.plan(day, events, L, null, studio); } catch (e) { fails.push(day + ': plan threw ' + e.stack); continue; }
   stats.played++;
+  const reason=plan.reason||plan.kind;
+  reasons[reason]=(reasons[reason]||0)+1;
+  if(plan.twist==='exception' && (!plan.evidence||plan.evidence.length!==2))fails.push(day+': missing evidence');
   if (!plan.read) { fails.push(day + ': no read'); continue; }
   if (plan.kind === 'find') {
     const fid = plan.read.pid.slice(2), f = finds.find(x => x.fid === fid);
@@ -104,8 +108,9 @@ for (let i = 0; i < days; i++, day = DC.addDays(day, 1)) {
   ev(day, 'pulse', { view: plan.read.view, pid: rp.id, p: Math.max(-3, Math.min(3, p + 1)), ctx: 'reveal' });
   if (plan.thennow) { stats.thennow++; ev(day, 'pulse', { view: plan.thennow.view, pid: plan.thennow.pid, p: 1, ctx: 'revisit' }); ev(day, 'revisit', { view: plan.thennow.view, pid: plan.thennow.pid, interval: plan.thennow.interval, change: 'same' }); }
   if (plan.flash) {
-    stats.flashes++; stats['flash' + plan.flash.interval]++; if (plan.flash.alt) stats.flashAlt++;
-    ev(day, 'pulse', { view: plan.flash.view, pid: plan.flash.pid, p: 0, ctx: 'flash', orig: plan.flash.orig, interval: plan.flash.interval });
+    stats.flashes++; stats['flash' + plan.flash.interval]++; if (plan.flash.interval===60 && plan.flash.alt) stats.flashAlt++;
+    if(plan.flash.interval===7 && plan.flash.alt) fails.push(day+': short repeat changed photo');
+    ev(day, 'pulse', { view: plan.flash.view, pid: plan.flash.pid, p: 0, ctx: 'flash', orig: plan.flash.orig, alt:plan.flash.alt, interval: plan.flash.interval });
   }
   if (plan.pair) { stats.pairs++; const pick = Math.round(r() * 4) - 2; ev(day, 'pair', { a: plan.pair.a, b: plan.pair.b, pick, win: pick < 0 ? plan.pair.a : pick > 0 ? plan.pair.b : null, margin: Math.abs(pick), cls: plan.pair.cls }); }
   ev(day, 'day', { complete: true });
@@ -124,11 +129,11 @@ if (m) {
   if (dueLeft.length) fails.push(dueLeft.length + ' finds with photos never came back within 90 days');
 }
 // determinism: the same day and log always give the same plan
-{ const d = DC.addDays(day, 1), a = JSON.stringify(DC.plan(d, events, L)), b = JSON.stringify(DC.plan(d, events, L)); if (a !== b) fails.push('plan is not deterministic'); }
+{ const d = DC.addDays(day, 1), a = JSON.stringify(DC.plan(d, events, L, null, studio)), b = JSON.stringify(DC.plan(d, events, L, null, studio)); if (a !== b) fails.push('plan is not deterministic'); }
 const out = {
   library: lib.length, days, skipRate, played: stats.played, newReads: stats.reads, reReads: stats.rereads,
   canadianShareOfReads: +(stats.ca / Math.max(1, stats.played)).toFixed(2), flashes: stats.flashes, flash7: stats.flash7, flash60: stats.flash60,
-  flash60AltView: stats.flashAlt, findsSaved: stats.finds, findReads: stats.findReads, drills: stats.drills, thenNow: stats.thennow, pairs: stats.pairs, drawings: stats.drawings, twists: stats.twists, events: events.length, failures: fails.length,
+  studio, reasons, flash60AltView: stats.flashAlt, findsSaved: stats.finds, findReads: stats.findReads, drills: stats.drills, thenNow: stats.thennow, pairs: stats.pairs, drawings: stats.drawings, twists: stats.twists, events: events.length, failures: fails.length,
 };
 console.log(JSON.stringify(out, null, 1));
 if (fails.length) { console.log(fails.slice(0, 20).join('\n')); process.exit(1); }

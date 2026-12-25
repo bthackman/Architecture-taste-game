@@ -3,6 +3,7 @@
   "name": "Saint-Boniface Cathedral",
   "arch": "Étienne Gaboury and Denis Lussier",
   "year": 1972,
+  "phases": [{"label": "surviving stone façade", "year": 1906}, {"label": "new church behind the façade", "year": 1972}],
   "yearNote": "The 1906 cathedral burned in July 1968; the new church was built behind and within its surviving walls.",
   "place": "Winnipeg (Saint-Boniface), Manitoba",
   "country": "Canada",
