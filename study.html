@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Does Daily Crit make you a better architect?</title>
+<meta name="description" content="A study of what the game trains, what it doesn't, and what to change.">
+<meta name="theme-color" content="#F6F4EF">
+<link rel="icon" href="icon-192.png">
+<style>
+/* Colours and type match the game (src/template.html). */
+:root{color-scheme:light;--bg:#F6F4EF;--ink:#161614;--mute:#6B6963;--line:#DDD9D0;--acc:#2343D6;
+--serif:ui-serif,"New York","Iowan Old Style",Charter,Georgia,serif;
+--sans:-apple-system,system-ui,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121211;--ink:#ECEAE4;--mute:#A19F98;--line:#34322E;--acc:#8EA0FF}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--serif);-webkit-text-size-adjust:100%}
+header,main{max-width:720px;margin:0 auto;padding:0 16px}
+header{padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--line)}
+header a{display:inline-flex;align-items:center;min-height:44px;margin:8px 0;font:15px/1 var(--sans)}
+main{padding-bottom:64px}
+h1{font-size:32px;line-height:36px;font-weight:500;margin:32px 0 6px;text-wrap:balance}
+h2{font-size:23px;line-height:1.2;font-weight:500;margin:44px 0 10px;text-wrap:balance}
+p,li{margin:0 0 .75em}
+ul,ol{padding-left:1.3em;margin:0 0 1em}
+a{color:var(--acc);text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.date{font:15px/1.4 var(--sans);color:var(--mute);margin-bottom:20px}
+.scroll{overflow-x:auto}
+table{margin-bottom:16px;border-collapse:collapse;width:100%;font:15px/1.45 var(--sans)}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+.num td:not(:first-child),.num th:not(:first-child){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:600px){
+.goals thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.goals tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+.goals th,.goals td{display:block;border:0;padding:2px 0}
+.goals td::before{content:attr(data-l);display:block;color:var(--mute);margin-top:6px}
+}
+</style>
+</head>
+<body>
+<header><a href="./">Back to Daily Crit</a></header>
+<main>
+<h1>Does Daily Crit make you a better architect?</h1>
+<p class="date">December 25, 2026 · Written by Claude</p>
+
+<p><strong>Not yet.</strong> Daily Crit is a very good tool for learning to look and to say why. It is not yet a tool for learning to design, and the study found no evidence that it will make you faster or improve how you deliver projects. The missing piece is making: you judge other people’s buildings, and drawing your own response is never a regular step.</p>
+<p>The game works best as a 10-minute warm-up that feeds an hour of drawing. No perfect taste-training tool turned up, and none should replace drawing, critique from people, site visits and seeing your own work built.</p>
+
+<h2>Verdict on four goals</h2>
+<table class="goals">
+<thead><tr><th>Goal</th><th>What the game does today</th><th>Evidence for this kind of practice</th><th>What would change it</th></tr></thead>
+<tbody>
+<tr><th scope="row">Skill: seeing, naming, reasoning</th><td data-l="Today">Likely helps</td><td data-l="Evidence">Moderate for recognition and vocabulary, weak for anything further away</td><td data-l="What would change it">Ask for a cause and a cost as well as a feeling</td></tr>
+<tr><th scope="row">Design quality</th><td data-l="Today">Little direct effect</td><td data-l="Evidence">Weak to moderate, and strongest when judging leads straight into making</td><td data-l="What would change it">A regular drawing session</td></tr>
+<tr><th scope="row">Productivity</th><td data-l="Today">None shown. It costs time</td><td data-l="Evidence">Weak and indirect</td><td data-l="What would change it">A short list of tested principles might settle some choices sooner. Unproven</td></tr>
+<tr><th scope="row">Product delivery</th><td data-l="Today">None shown</td><td data-l="Evidence">None found for taste</td><td data-l="What would change it">Leave it out of the game</td></tr>
+</tbody></table>
+<p>The ratings are a judgement. The study found no research on a game like this with architects.</p>
+
+<h2>What it already does well</h2>
+<ul>
+<li><strong>The blind first look.</strong> You commit before a famous name can sway you. Protect this above everything else.</li>
+<li><strong>Feeling first, reasons second.</strong> This looks like the safer order. In one older study, people who analysed their reasons for a choice <a href="https://scilit.com/publications/25573b5fd3e6a13c56135878bdd9372b">were less happy with it weeks later</a>.</li>
+<li><strong>Mixed examples.</strong> People who saw painters’ work shuffled rather than grouped were better at naming the artist of new paintings, <a href="https://www.gwern.net/docs/spaced-repetition/2008-kornell.pdf">about 60% against 36%</a>. That is recognising a hand, not judging quality, and most architects appear only once in this library.</li>
+<li><strong>No scores on taste.</strong> After a semester of training, 62 architecture and design students <a href="https://irf.fhnw.ch/entities/publication/2c87a115-63ec-4118-bf9d-469bba0de60e/full">showed no convergence on what appealed to them</a>. That fits the idea that taste is personal.</li>
+<li><strong>Solid software.</strong> All 238 of its own checks passed.</li>
+</ul>
+
+<h2>The strongest case against it</h2>
+<p><strong>It may only train looking.</strong> Practice reliably improves the thing practised, and claims that it spreads further have often failed. A large review of brain-training games found <a href="https://www.psychologicalscience.org/publications/brain-training.html">very little evidence of everyday benefit</a>. Judging buildings is closer to design than those games are, but the warning stands.</p>
+<p>The best evidence in favour is narrow. In a study of 550 undergraduates, those who spent 20 minutes comparing earlier problem statements <a href="https://link.springer.com/10.1007/s10798-020-09639-1">then wrote better ones than a control group</a>. That was writing, not building design, and they judged the same kind of thing they were about to make.</p>
+<p><strong>It shows photos, and architects work in drawings.</strong> Of 72 opening images, 59 are exteriors. Of 380 images, 51 are plans or sections. The study found no wall section or construction detail.</p>
+<p><strong>It skips consequences.</strong> Of 20 entries read closely, 17 explain what a decision achieved. Seven name a trade-off, three mention climate, three mention failure, and none of the 20 gives the building’s cost. Those are the parts where design gets hard.</p>
+<p><strong>Its critic has one voice.</strong> All 72 opinions contain the phrase “Worth stealing”. They are Claude’s drafts, written as if by someone with a history with the buildings. Read enough of them and you may learn Claude’s taste instead of yours.</p>
+
+<h2>Don’t trust the taste profile yet</h2>
+<p>The game turns ratings into statements such as “I lean geometric and monumental.” To test this, the study used simulated players whose likes had nothing to do with the game’s five taste scales. It should tell them nothing.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="How often each version claims a lean"><table class="num">
+<thead><tr><th>Claims a lean anyway</th><th>1st sort</th><th>30 days</th><th>90 days</th></tr></thead>
+<tbody>
+<tr><td>v4.2, generous raters</td><td>92%</td><td>64%</td><td>37%</td></tr>
+<tr><td>v4.2, neutral raters</td><td>78%</td><td>33%</td><td>7%</td></tr>
+<tr><td>v4.4, generous raters</td><td>97%</td><td>90%</td><td>54%</td></tr>
+<tr><td>v4.4, neutral raters</td><td>94%</td><td>63%</td><td>29%</td></tr>
+<tr><td>A trial fix, either kind</td><td>15–16%</td><td>13–16%</td><td>15–19%</td></tr>
+</tbody></table></div>
+<p>There are two causes. The bar for claiming a lean is too low for so few ratings, and the library itself leans geometric, so someone who likes most things is told they like geometric buildings. Version 4.4 is worse because it ignores the buildings a player disliked.</p>
+<p>The profile isn’t useless. When a simulated player did have a clear taste, v4.2 named the right direction 87% of the time after one sort and 95% after 90 days. The trouble is that you can’t tell a real lean from a false one. The trial fix isn’t finished either: its false claims don’t fade with time, and by day 180 it made more of them than v4.2.</p>
+<p>For now, treat your written words as the better record.</p>
+
+<h2>What v4.4 changes</h2>
+<p>When this was written, v4.4 was waiting in <a href="https://github.com/bthackman/architecture-taste-game/pull/3">pull request 3</a>. It heads the right way: your words come first, you can test design principles against later buildings, and there is a “just look” option.</p>
+<p>It narrows the main gap without closing it:</p>
+<ul>
+<li>“Try a design transfer” is five text boxes with no place for a drawing.</li>
+<li>You can save your own project to return after 90 days, and an optional mode asks you to sketch from memory. Nothing links a brief, your drawing and a later critique.</li>
+<li>Every building except the Kimbell gets the same brief: a neighbourhood library entrance in winter.</li>
+<li>Only 12 of 72 buildings have their own opposing question.</li>
+</ul>
+
+<h2>The changes that matter most, in order</h2>
+<ol>
+<li><strong>Hide the lean, then merge v4.4.</strong> Take it off the sort’s end screen, the taste sliders, the early insight and the statement draft. Repair the calculation afterwards.</li>
+<li><strong>Draw once a week, on paper.</strong> Pick one decision from the week’s buildings. Spend 30 to 45 minutes on three different answers to a small brief. This needs no code. In a small study, designers who made several versions before getting feedback <a href="https://hci.stanford.edu/publications/2010/parallel-prototyping/ParallelPrototyping2010-submitted.pdf">beat those who worked one at a time</a>. They were novices making web ads, so it’s a good bet, not proof.</li>
+<li><strong>Bring in a person.</strong> Once a month, judge the same five pairs as an experienced architect, including one of your own drawings, and compare reasons.</li>
+<li><strong>Add consequences.</strong> For each building: what it cost, what went wrong and how it handles January. Start with the Canadian ones, then add about 15 good ordinary buildings, such as a school, a clinic and an infill walk-up. Open with more plans, sections and interiors.</li>
+<li><strong>Otherwise, stop adding features for six weeks.</strong> Play it, then keep only what you used.</li>
+</ol>
+<p>The risk in this list is the drawing. It could turn a pleasant 10-minute habit into homework you drop. That is why it starts on paper, and why it should only go into the game if you keep doing it.</p>
+<p>These are tracked as <a href="https://github.com/bthackman/architecture-taste-game/issues">issues on GitHub</a>.</p>
+
+<h2>What the game should leave alone</h2>
+<ul>
+<li><strong>Project delivery.</strong> In an Ontario survey, subcontractors rated design documents <a href="https://www.acec.ca/files/Board2022/1ImpactsPreProjectQBS.pdf">66% complete on average</a>, and design issues ranked as the top contributor to delay and cost overrun. The roots cited were weak owner planning, low fees, short design time and poor coordination. Those improve through practice on real projects.</li>
+<li><strong>Taste scores, streaks and leaderboards.</strong> They reward playing, not designing.</li>
+</ul>
+
+<h2>How to tell if it’s working</h2>
+<p>Give it six weeks, and decide now what would change your mind.</p>
+<ol>
+<li><strong>Before you start,</strong> write a 10-minute critique of a building you don’t know, then spend 45 minutes sketching a small brief. Put both away.</li>
+<li><strong>Each week,</strong> play three to five short sessions and draw once. Note any decision in your own work that changed because of something you saved.</li>
+<li><strong>After six weeks,</strong> repeat step 1 with a new building and a brief of similar difficulty. Remove the dates, shuffle them, and ask an experienced architect which critique and which sketch are stronger, and why.</li>
+</ol>
+<p><strong>Keep going</strong> if you can point to three real design decisions it changed and the reviewer prefers the later work. <strong>Cut the game to once a week and draw instead</strong> if you can point to one or none. In between, adjust it.</p>
+<p>This is a personal check, not proof. You would improve somewhat from ordinary practice anyway.</p>
+
+<h2>How the study was done</h2>
+<p>Claude read the project history, earlier reviews and code, ran the checks on both versions, and played 30 simulated days at phone size. The table uses 120 simulated players per case, playing daily. The content check covered 20 entries and 30 facts: 24 were right, two looked wrong, three were doubtful and one couldn’t be confirmed. An independent Claude reviewer challenged the draft before it was finished.</p>
+<p>For several studies only the abstract was available, and nothing was tested on a real iPhone. The study can’t say whether any one player has improved.</p>
+</main>
+<script>
+// Older copies of the game's service worker save any page opened on this site as the offline game.
+// Re-reading the game's own page puts the right copy back.
+addEventListener('load', function(){ setTimeout(function(){ fetch('./index.html').catch(function(){}); }, 500); });
+</script>
+</body>
+</html>

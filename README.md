@@ -13,6 +13,10 @@ New in v4.2 (from an outside review of other taste games):
 - **Your move and Spot the edit** (after the reveal, never before; optional). On buildings with an elevation in `src/elevations.json`, set one decision yourself (Farnsworth's floor height, Seagram's plaza depth, Kimbell's vault rise...), then see what was built and why. Spot the edit shows the built version beside one with that decision moved and asks which you prefer. Neither is scored; Taste only describes the direction you lean. Also in Study for any building you've met.
 - **Session length.** Each step's on-screen time is recorded; Taste shows median and 90th-percentile session length and the slowest step.
 
+## Study: does it work?
+
+[Does Daily Crit make you a better architect?](https://bthackman.github.io/Architecture-taste-game/study.html) covers what the game trains, what it doesn't, and what to change (`study.html`, hand-written, not touched by the build).
+
 ## Play
 
 - **On a phone (main path):** open the GitHub Pages site in Safari and use Share → Add to Home Screen. It works offline after the first visit, and the Home Screen app's storage is safer than a Safari tab, which iOS may clear after 7 days without a visit.
