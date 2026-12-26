@@ -33,7 +33,8 @@ self.addEventListener('fetch', function(e){
   }
   if(req.mode==='navigate' || /\/(index\.html)?$/.test(url.pathname)){
     e.respondWith(timeout(3000, fetch(req)).then(function(r){
-      if(r.ok){var copy=r.clone();caches.open(PAGES).then(function(c){c.put('./index.html', copy)})}
+      // only the game itself: another page on the site must never replace the offline copy
+      if(r.ok && /\/(index\.html)?$/.test(url.pathname)){var copy=r.clone();caches.open(PAGES).then(function(c){c.put('./index.html', copy)})}
       return r;
     }).catch(function(){return caches.match('./index.html').then(function(hit){return hit||caches.match(req)})}));
     return;
