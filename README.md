@@ -6,8 +6,8 @@ A personal daily practice in architectural judgment. Start with a single unident
 
 - **Why** starts with your own words. Type or dictate using the microphone on your device keyboard. The app receives text and stores no audio. Dictation availability and processing depend on your keyboard. Pin a detail before choosing a lens. Open **Help me find the words** to assign a lens, or **Ask me a follow-up** to save a second observation. Prompts run locally. Notebook keeps both attempts.
 - **Finish today without extra drills** appears after rating the reveal. It records a short session and leaves unanswered revisits due. The opening taste sort is optional.
-- **Taste** describes changes between the quiet look and reveal within a single encounter. Same-photo repeats and different views are counted separately. A low or neutral score cannot become a favourite just by ranking first.
-- **Settings → Daily selection → Studio** enables weighted discovery, affinity, challenge, exceptions and revisits from the next new session. The 35/20/20/15/10 mix is a target. Available evidence, due dates and exhausted collections affect the result. Classic is the default.
+- **Taste** describes changes between the quiet look and reveal within a single encounter. Same-photo repeats and different views are counted separately. A low or neutral score cannot become a favourite just by ranking first. A lean on one of the five axes (light or massive, restrained or expressive...) is stated only when it passes a shuffle test, and then with its count and examples. Otherwise the game says there is no reliable lean yet. Tap a pair of words to see what they mean.
+- **Settings → Daily selection → Studio** enables weighted discovery, affinity, challenge, exceptions and revisits from the next new session. The 35/20/20/15/10 mix is a target. Available evidence, due dates and exhausted collections affect the result. Affinity and challenge wait for a supported lean on an axis; until then those days are discovery. Classic is the default.
 - **Notebook → Principles** or **Study → Try a design transfer** opens an exercise about a new design brief. Record the mechanism, limits and next test. Saving a revision keeps the previous version. A Sunday review can ask for a counterexample.
 - **Study → Your finds** offers a 90-day return for a personal project alongside the usual 21-day find. Both stay outside the taste profile. Use **Back up with photos** to include images. Keep personal backups out of the public repository.
 - **Place it** names the target phase for Saint-Boniface and Gare Maritime. To add another, include a nonempty `phases` array of `{"label":"original hall","year":1905}` objects. Use documented representative years for ranges. The question cycles through phases on later reads.
@@ -61,6 +61,7 @@ pip install playwright && python -m playwright install chromium   # or pass --ch
 python3 build.py && python3 tools/test_app.py --shots /tmp/shots
 node tools/test_model.js
 node tools/test_insights.js
+node tools/sim_taste.js                   # how often simulated players are told a lean, and whether it is true
 node tools/sim_schedule.js 365 1 0.25     # days, seed, skip rate
 node tools/sim_schedule.js 365 3 0.25 --studio
 python3 tools/test_astra.py              # real service worker, offline and writing flows
@@ -165,7 +166,8 @@ The session lives in `localStorage["dailycrit.v4.session"]`.
 The close card shows one observation a day, never repeating a template within 7 days. Templates come from two places:
 
 - **`src/app/insights_base.js`** (built in). These get `ctx = {day, m, today, events, L, fmt, lensName, name, revealed, topLens, topAxis}`, where:
-  - `m` is the model from `model.js` (pulses, canon, axes, placement, consistency, independence, blindness, slow, exposure, articulation, feels, feelCount, feelReads (each feel joined to that look's settled Pulse and Why lenses), n);
+  - `m` is the model from `model.js` (pulses, canon, lean, placement, consistency, independence, blindness, slow, exposure, articulation, feels, feelCount, feelReads (each feel joined to that look's settled Pulse and Why lenses), n);
+  - `m.lean` is where he leans on the five axes, worked out only when asked for. Each building gets one score: its blind ratings against the ratings around them, plus its pairs. All five axes are fitted together, with region, housing, worship and period held level, and the scores are then shuffled across the buildings. An axis is `claimed` only when it beats the strongest axis in at least 98% of shuffles, from 20 buildings or more. No other template may claim an axis lean;
   - `today` holds today's `blind`, `still`, `reveal`, `latency`, `known`, `flash`, `feel` and `ids`.
 - **`src/insights.js`** (optional). It is used through its own `buildInsightCtx`. The engine passes it the log translated to its conventions: first-sight is `ctx:"first"` with `ms` and `knew`, and the settled Pulse is `ctx:"blind"`.
 

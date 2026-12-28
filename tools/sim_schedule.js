@@ -40,6 +40,7 @@ for (let i = 0; i < days; i++, day = DC.addDays(day, 1)) {
   stats.played++;
   const reason=plan.reason||plan.kind;
   reasons[reason]=(reasons[reason]||0)+1;
+  if((plan.reason==='affinity'||plan.reason==='challenge') && !DC.model(events, L).lean.claimed.length)fails.push(day+': '+plan.reason+' pick without a supported lean');
   if(plan.twist==='exception' && (!plan.evidence||plan.evidence.length!==2))fails.push(day+': missing evidence');
   if (!plan.read) { fails.push(day + ': no read'); continue; }
   if (plan.kind === 'find') {
