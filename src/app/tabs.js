@@ -48,6 +48,7 @@ DC.renderStudy = function(app){
     (p.intent?'<p class="prose">'+esc(p.intent)+'</p>':'')+
     '<ul class="notes prose">'+all.map(function(n){return '<li><span class="label">'+esc(DC.LENS_LONG[n[0]]||n[0])+(n[2]?' · '+n[2]:'')+'</span>'+esc(n[1])+'</li>'}).join('')+
     (p.cv&&p.cv[0]?'<li><span class="label">In conversation with</span>'+esc(p.cv[0])+(p.cv[1]?': '+esc(p.cv[1]):'')+'</li>':'')+'</ul>'+
+    (DC.consequences(p).length?'<div class="sig"><p class="label">Consequences</p><ul class="notes prose">'+DC.consequences(p).map(function(x){return '<li><span class="label">'+esc(x.label)+'</span>'+esc(x.text)+' <a class="small" href="'+esc(x.src)+'" target="_blank" rel="noopener">source</a></li>'}).join('')+'</ul></div>':'')+
     (p.take?'<div class="sig">'+DC.ui.take(p.take)+'</div>':'')+
     (p.ask?'<div class="sig"><p class="label">A question</p><p class="serif" style="font-size:18px">'+esc(p.ask)+'</p></div>':'')+
     tech+

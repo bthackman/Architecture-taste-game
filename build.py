@@ -104,6 +104,14 @@ def validate(p, fname, seen_vids):
                 e.append(f'{tag}: blur box {b} must be [x0,y0,x1,y1] in 0..1')
     if heroes and len(heroes[0].get('ph') or []) < 2:
         e.append('hero view needs at least 2 "ph" notes')
+    con = p.get('consequence')
+    if con is not None:
+        if not isinstance(con, dict) or not con or set(con) - {'cost', 'trouble', 'winter'}:
+            e.append('consequence may only hold cost, trouble and winter')
+        else:
+            for k, c in con.items():
+                if not (isinstance(c, dict) and (c.get('text') or '').strip() and str(c.get('src') or '').startswith('http')):
+                    e.append(f'consequence.{k} needs text and a source URL')
     for t in p.get('tech') or []:
         if not (t.get('q') and t.get('a')):
             e.append('tech entries need q and a')

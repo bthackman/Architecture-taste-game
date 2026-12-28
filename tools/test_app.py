@@ -26,11 +26,15 @@ ap.add_argument('--shots', default='/tmp/shots')
 ap.add_argument('--chrome', default=os.environ.get('CHROME'))
 ap.add_argument('--file', default='index.html')
 ap.add_argument('--no-screenshots', action='store_true', help='Run all assertions without writing screenshots')
-ap.add_argument('--only', default=None, help='v42: run only the v4.2 checks (pins, finds, drills, timing)')
+ap.add_argument('--only', default=None, choices=['main', 'rest', 'v42'], help='run one independent part (tools/test_all.sh runs all three at once)')
 args = ap.parse_args()
 os.makedirs(args.shots, exist_ok=True)
 
 RESULTS = []
+
+
+def part(name):
+    return args.only in (None, name)
 
 
 def check(name, ok, detail=''):
@@ -741,348 +745,342 @@ with sync_playwright() as pw:
         pg.goto(URL); pg.wait_for_selector('#app button')
         return ctx, pg
 
-    if args.only == 'v42':
-        v42(browser, new_page, errors)
-        check('tap targets at least 44 px tall', not TAPS, '; '.join(sorted(set(TAPS)))[:600])
-        check('primary action above the fold at 375x667', not FOLD, '; '.join(FOLD)[:600])
-        check('no page errors', not errors, '; '.join(errors)[:400])
-        browser.close(); srv.shutdown()
-        passed = sum(1 for r in RESULTS if r[1])
-        print(f'\n{passed}/{len(RESULTS)} checks passed (v4.2 only). Screenshots in {args.shots}')
-        sys.exit(0 if passed == len(RESULTS) else 1)
-
-    # ---- light: first-run sort, then the day's session
-    ctx, page = new_page('light')
-    leak_list = []
-    shot(page, 'light-00-welcome')
-    t0 = time.time()
-    click_act(page, 'startsort')
-    n_items = page.evaluate('DC.S.items.length'); n_pairs = page.evaluate('DC.S.pairs.length')
-    for i in range(n_items):
-        page.wait_for_selector('.pulse button')
-        if i == 0:
-            shot(page, 'light-sort-01-pulse')
-            gal(page, 'sort pulse', None)
+    if part('main'):
+        # ---- light: first-run sort, then the day's session
+        ctx, page = new_page('light')
+        leak_list = []
+        shot(page, 'light-00-welcome')
+        t0 = time.time()
+        click_act(page, 'startsort')
+        n_items = page.evaluate('DC.S.items.length'); n_pairs = page.evaluate('DC.S.pairs.length')
+        for i in range(n_items):
+            page.wait_for_selector('.pulse button')
+            if i == 0:
+                shot(page, 'light-sort-01-pulse')
+                gal(page, 'sort pulse', None)
+            leak_list += leaks(page)
+            page.locator('.pulse button').nth((i * 3) % 7).click()
+        for i in range(n_pairs):
+            page.wait_for_selector('.five button')
+            if i == 0:
+                shot(page, 'light-sort-02-pair')
+                gal(page, 'sort pair', None)
+            leak_list += leaks(page)
+            page.locator('.five button').nth((i * 2) % 5).click()
+        page.wait_for_selector('[data-act="sortdone"]')
+        shot(page, 'light-sort-03-done')
         leak_list += leaks(page)
-        page.locator('.pulse button').nth((i * 3) % 7).click()
-    for i in range(n_pairs):
-        page.wait_for_selector('.five button')
-        if i == 0:
-            shot(page, 'light-sort-02-pair')
-            gal(page, 'sort pair', None)
-        leak_list += leaks(page)
-        page.locator('.five button').nth((i * 2) % 5).click()
-    page.wait_for_selector('[data-act="sortdone"]')
-    shot(page, 'light-sort-03-done')
-    leak_list += leaks(page)
-    m = page.evaluate('({sort:DC.M.n.sort, pairs:DC.M.pairs.length, revealed:Object.keys(DC.M.revealed).length})')
-    check('first-run sort logs pulses and pairs, reveals nothing', m['sort'] == n_items and m['pairs'] == n_pairs and m['revealed'] == 0, json.dumps(m))
-    click_act(page, 'sortdone')
-    play_read(page, 'light', leak_list, reload_at_why=True)
-    close = play_rest(page, 'light', leak_list)
-    check('light: session reaches the close card with a Tomorrow line', 'Tomorrow:' in close)
-    check('no name or architect before reveal (light, sort + session)', not leak_list, '; '.join(sorted(set(leak_list)))[:300])
-    day_ev = page.evaluate("DC.ev('day').filter(e=>e.complete).length")
-    check('day event logged once', day_ev == 1, str(day_ev))
-    page.reload(); page.wait_for_selector('.insight')
-    check('after reload the finished day shows the done card (hard stop)', ':close:' in phase(page))
-    tabs(page, 'light')
+        m = page.evaluate('({sort:DC.M.n.sort, pairs:DC.M.pairs.length, revealed:Object.keys(DC.M.revealed).length})')
+        check('first-run sort logs pulses and pairs, reveals nothing', m['sort'] == n_items and m['pairs'] == n_pairs and m['revealed'] == 0, json.dumps(m))
+        click_act(page, 'sortdone')
+        play_read(page, 'light', leak_list, reload_at_why=True)
+        close = play_rest(page, 'light', leak_list)
+        check('light: session reaches the close card with a Tomorrow line', 'Tomorrow:' in close)
+        check('no name or architect before reveal (light, sort + session)', not leak_list, '; '.join(sorted(set(leak_list)))[:300])
+        day_ev = page.evaluate("DC.ev('day').filter(e=>e.complete).length")
+        check('day event logged once', day_ev == 1, str(day_ev))
+        page.reload(); page.wait_for_selector('.insight')
+        check('after reload the finished day shows the done card (hard stop)', ':close:' in phase(page))
+        tabs(page, 'light')
 
-    # ---- export -> import into an empty store
-    exp = page.evaluate('DC.exportText()')
-    ids = sorted(e['id'] for e in json.loads(exp)['store']['events'])
-    ctx2, p2 = new_page('light')
-    r1 = p2.evaluate('(t) => DC.importText(t)', exp)
-    ids2 = sorted(p2.evaluate('DC.store.events.map(e=>e.id)'))
-    check('export -> import into empty store gives the same event set', ids == ids2 and r1['added'] == len(ids), f"{len(ids)} events, added {r1['added']}")
-    r2 = p2.evaluate('(t) => DC.importText(t)', exp)
-    check('importing the same backup twice adds 0', r2['added'] == 0 and r2['dup'] == len(ids), json.dumps(r2))
-    p2.reload(); p2.wait_for_selector('#app button')
-    check('imported events persist after reload', p2.evaluate('DC.store.events.length') == len(ids))
-    v2 = {'days': {'2026-11-01': True}, 'ratings': {'salk': {'r': 5, 'lenses': ['light', 'principles'], 'text': 'the channel', 'date': '2026-11-01', 'r2': 4,
-                                                             'revisits': [{'date': '2026-11-20', 'r': 4, 'text': 'still'}]}},
-          'pairs': [{'win': 'salk', 'lose': 'kimbell', 'lens': 'material', 'text': 'x', 'date': '2026-11-01'}], 'notes': {'salk': 'fix'}, 'place': {'salk': {'0': 1}},
-          'deep': {}, 'tech': {}, 'defend': []}
-    ctx3, p3 = new_page('light')
-    a = p3.evaluate('(t) => DC.importText(t)', json.dumps(v2))
-    b = p3.evaluate('(t) => DC.importText(t)', json.dumps(v2))
-    blind = p3.evaluate("DC.store.events.filter(e=>e.k==='pulse'&&e.ctx==='blind')[0].p")
-    check('raw v2 dump imports (rating 5 -> Pulse +3), and twice adds 0', a['added'] >= 8 and b['added'] == 0 and blind == 3, f"added {a['added']} then {b['added']}")
-    ctx2.close(); ctx3.close()
+        # ---- export -> import into an empty store
+        exp = page.evaluate('DC.exportText()')
+        ids = sorted(e['id'] for e in json.loads(exp)['store']['events'])
+        ctx2, p2 = new_page('light')
+        r1 = p2.evaluate('(t) => DC.importText(t)', exp)
+        ids2 = sorted(p2.evaluate('DC.store.events.map(e=>e.id)'))
+        check('export -> import into empty store gives the same event set', ids == ids2 and r1['added'] == len(ids), f"{len(ids)} events, added {r1['added']}")
+        r2 = p2.evaluate('(t) => DC.importText(t)', exp)
+        check('importing the same backup twice adds 0', r2['added'] == 0 and r2['dup'] == len(ids), json.dumps(r2))
+        p2.reload(); p2.wait_for_selector('#app button')
+        check('imported events persist after reload', p2.evaluate('DC.store.events.length') == len(ids))
+        v2 = {'days': {'2026-11-01': True}, 'ratings': {'salk': {'r': 5, 'lenses': ['light', 'principles'], 'text': 'the channel', 'date': '2026-11-01', 'r2': 4,
+                                                                 'revisits': [{'date': '2026-11-20', 'r': 4, 'text': 'still'}]}},
+              'pairs': [{'win': 'salk', 'lose': 'kimbell', 'lens': 'material', 'text': 'x', 'date': '2026-11-01'}], 'notes': {'salk': 'fix'}, 'place': {'salk': {'0': 1}},
+              'deep': {}, 'tech': {}, 'defend': []}
+        ctx3, p3 = new_page('light')
+        a = p3.evaluate('(t) => DC.importText(t)', json.dumps(v2))
+        b = p3.evaluate('(t) => DC.importText(t)', json.dumps(v2))
+        blind = p3.evaluate("DC.store.events.filter(e=>e.k==='pulse'&&e.ctx==='blind')[0].p")
+        check('raw v2 dump imports (rating 5 -> Pulse +3), and twice adds 0', a['added'] >= 8 and b['added'] == 0 and blind == 3, f"added {a['added']} then {b['added']}")
+        ctx2.close(); ctx3.close()
 
-    # ---- a later day with history: flash / Then & now get exercised (day 8 after the first session)
-    page.evaluate("localStorage.setItem('__dc_now','2027-01-11T10:00:00')"); page.reload(); page.wait_for_selector('#app button')
-    plan = page.evaluate('({f:!!DC.S.plan.flash, t:!!DC.S.plan.thennow, steps:DC.S.steps})')
-    if page.locator('[data-act="begin"]').count():
-        click_act(page, 'begin')
-    revealed = page.evaluate('Object.keys(DC.M.revealed)')
-    l2 = []
-    play_read(page, 'light-day8', l2)
-    close = play_rest(page, 'light-day8', l2)
-    check('day 8: session with a flash completes', 'Tomorrow:' in close and plan['f'], json.dumps(plan))
+        # ---- a later day with history: flash / Then & now get exercised (day 8 after the first session)
+        page.evaluate("localStorage.setItem('__dc_now','2027-01-11T10:00:00')"); page.reload(); page.wait_for_selector('#app button')
+        plan = page.evaluate('({f:!!DC.S.plan.flash, t:!!DC.S.plan.thennow, steps:DC.S.steps})')
+        if page.locator('[data-act="begin"]').count():
+            click_act(page, 'begin')
+        revealed = page.evaluate('Object.keys(DC.M.revealed)')
+        l2 = []
+        play_read(page, 'light-day8', l2)
+        close = play_rest(page, 'light-day8', l2)
+        check('day 8: session with a flash completes', 'Tomorrow:' in close and plan['f'], json.dumps(plan))
 
-    # ---- day 22: Then & now is due for the first day's building
-    page.evaluate("localStorage.setItem('__dc_now','2027-01-26T10:00:00')"); page.reload(); page.wait_for_selector('#app button')
-    plan = page.evaluate('({t:!!DC.S.plan.thennow, steps:DC.S.steps})')
-    if page.locator('[data-act="begin"]').count():
-        click_act(page, 'begin')
-    play_read(page, 'light-day22', l2)
-    close = play_rest(page, 'light-day22', l2)
-    tnf = page.evaluate("DC.ev('feel').filter(e => e.ctx === 'revisit').length")
-    check('day 22: Then & now asks how it feels now and logs it', tnf >= 1 if plan['t'] else True, str(tnf))
-    check('day 22: Then & now appears and the session completes', plan['t'] and 'Tomorrow:' in close and page.evaluate("DC.ev('revisit').length") >= 1, json.dumps(plan))
+        # ---- day 22: Then & now is due for the first day's building
+        page.evaluate("localStorage.setItem('__dc_now','2027-01-26T10:00:00')"); page.reload(); page.wait_for_selector('#app button')
+        plan = page.evaluate('({t:!!DC.S.plan.thennow, steps:DC.S.steps})')
+        if page.locator('[data-act="begin"]').count():
+            click_act(page, 'begin')
+        play_read(page, 'light-day22', l2)
+        close = play_rest(page, 'light-day22', l2)
+        tnf = page.evaluate("DC.ev('feel').filter(e => e.ctx === 'revisit').length")
+        check('day 22: Then & now asks how it feels now and logs it', tnf >= 1 if plan['t'] else True, str(tnf))
+        check('day 22: Then & now appears and the session completes', plan['t'] and 'Tomorrow:' in close and page.evaluate("DC.ev('revisit').length") >= 1, json.dumps(plan))
 
-    # ---- every twist (and the Saturday drawing flow), forced one at a time
-    for i, tw in enumerate(['essence', 'filter', 'imagine', 'drawing', 'subtract', 'subtract-ring']):
-        page.evaluate("localStorage.setItem('__dc_now','2027-02-%02dT10:00:00')" % (i + 1)); page.reload(); page.wait_for_selector('#app button')
-        page.evaluate('''(tw) => { const S = DC.newSession(DC.gameDay()); S.plan.twist = tw === 'subtract-ring' ? 'subtract' : tw;
-            if (tw === 'drawing') { const p = DC.lib.all.find(p => DC.M.revealed[p.id] && p.views.some(v => DC.DRAWING_TYPES[v.type]))
-              || DC.lib.all.find(p => p.views.some(v => DC.DRAWING_TYPES[v.type]));
-              S.plan.kind = 'drawing'; S.plan.read = {pid: p.id, view: p.views.find(v => DC.DRAWING_TYPES[v.type]).vid, reread: true};
-              const used = {}; used[p.id] = 1; S.plan.pair = DC.pickPair(S.day, DC.lib.live, DC.M, DC.lib, used, p.id);
-              if (!S.plan.pair) S.steps = S.steps.filter(x => x !== 'pair'); }
-            if (tw === 'subtract-ring') { DC.__sub = DC.subMoves; DC.subMoves = () => null; }
-            S.i = 1; S.t0 = Date.now(); DC.S = S; DC.commit(); DC.render(); }''', tw)
+        # ---- every twist (and the Saturday drawing flow), forced one at a time
+        for i, tw in enumerate(['essence', 'filter', 'imagine', 'drawing', 'subtract', 'subtract-ring']):
+            page.evaluate("localStorage.setItem('__dc_now','2027-02-%02dT10:00:00')" % (i + 1)); page.reload(); page.wait_for_selector('#app button')
+            page.evaluate('''(tw) => { const S = DC.newSession(DC.gameDay()); S.plan.twist = tw === 'subtract-ring' ? 'subtract' : tw;
+                if (tw === 'drawing') { const p = DC.lib.all.find(p => DC.M.revealed[p.id] && p.views.some(v => DC.DRAWING_TYPES[v.type]))
+                  || DC.lib.all.find(p => p.views.some(v => DC.DRAWING_TYPES[v.type]));
+                  S.plan.kind = 'drawing'; S.plan.read = {pid: p.id, view: p.views.find(v => DC.DRAWING_TYPES[v.type]).vid, reread: true};
+                  const used = {}; used[p.id] = 1; S.plan.pair = DC.pickPair(S.day, DC.lib.live, DC.M, DC.lib, used, p.id);
+                  if (!S.plan.pair) S.steps = S.steps.filter(x => x !== 'pair'); }
+                if (tw === 'subtract-ring') { DC.__sub = DC.subMoves; DC.subMoves = () => null; }
+                S.i = 1; S.t0 = Date.now(); DC.S = S; DC.commit(); DC.render(); }''', tw)
+            lt = []
+            if tw == 'subtract':
+                check('subtract uses the design-move chips, without "nothing" or the ring', page.evaluate("!!DC.subMoves(DC.readP())"))
+            play_read(page, f'twist-{tw}', lt)
+            if tw == 'subtract':
+                ev = page.evaluate("DC.ev('subtract').slice(-1)[0]")
+                check('subtract logs the chosen move', bool(ev and ev.get('move')), json.dumps(ev)[:200])
+            if tw == 'subtract-ring':
+                page.evaluate("DC.subMoves = DC.__sub")
+            if tw == 'drawing':
+                ctxs = page.evaluate("DC.ev('pulse').filter(e => e.id.startsWith(DC.S.salt)).map(e => e.ctx)")
+                check('Saturday drawing Pulses are kept out of first-sight and canon contexts', 'blind' not in ctxs and 'drawing' in ctxs, json.dumps(ctxs))
+            close = play_rest(page, f'twist-{tw}', lt)
+            twn = 'subtract' if tw == 'subtract-ring' else tw
+            check(f'twist {tw}: plays through and logs its event', 'Tomorrow:' in close and page.evaluate("(tw) => DC.ev('twist').some(e => e.twist === tw)", twn))
+
+        # ---- Sunday: the look-back is its own step after the pair, with thumbnails
+        page.evaluate("localStorage.setItem('__dc_now','2027-02-07T10:00:00')"); page.reload(); page.wait_for_selector('#app button')
+        steps = page.evaluate('DC.S.steps')
+        check('Sunday: look-back comes after the pair, not inside the read', 'look' in steps and steps.index('look') > steps.index('read') and page.evaluate("DC.S.plan.twist") != 'look', json.dumps(steps))
+        if page.locator('[data-act="begin"]').count():
+            click_act(page, 'begin')
         lt = []
-        if tw == 'subtract':
-            check('subtract uses the design-move chips, without "nothing" or the ring', page.evaluate("!!DC.subMoves(DC.readP())"))
-        play_read(page, f'twist-{tw}', lt)
-        if tw == 'subtract':
-            ev = page.evaluate("DC.ev('subtract').slice(-1)[0]")
-            check('subtract logs the chosen move', bool(ev and ev.get('move')), json.dumps(ev)[:200])
-        if tw == 'subtract-ring':
-            page.evaluate("DC.subMoves = DC.__sub")
-        if tw == 'drawing':
-            ctxs = page.evaluate("DC.ev('pulse').filter(e => e.id.startsWith(DC.S.salt)).map(e => e.ctx)")
-            check('Saturday drawing Pulses are kept out of first-sight and canon contexts', 'blind' not in ctxs and 'drawing' in ctxs, json.dumps(ctxs))
-        close = play_rest(page, f'twist-{tw}', lt)
-        twn = 'subtract' if tw == 'subtract-ring' else tw
-        check(f'twist {tw}: plays through and logs its event', 'Tomorrow:' in close and page.evaluate("(tw) => DC.ev('twist').some(e => e.twist === tw)", twn))
-
-    # ---- Sunday: the look-back is its own step after the pair, with thumbnails
-    page.evaluate("localStorage.setItem('__dc_now','2027-02-07T10:00:00')"); page.reload(); page.wait_for_selector('#app button')
-    steps = page.evaluate('DC.S.steps')
-    check('Sunday: look-back comes after the pair, not inside the read', 'look' in steps and steps.index('look') > steps.index('read') and page.evaluate("DC.S.plan.twist") != 'look', json.dumps(steps))
-    if page.locator('[data-act="begin"]').count():
-        click_act(page, 'begin')
-    lt = []
-    play_read(page, 'sunday', lt)
-    page.wait_for_timeout(150)
-    while ':look:' not in phase(page) and ':close:' not in phase(page):
-        st = phase(page)
-        if ':drill:' in st:
-            click_act(page, 'drillskip')
-        elif ':pair:' in st:
-            click_act(page, 'pick', '1'); click_act(page, 'pair'); page.wait_for_selector('[data-act="pairnext"]'); click_act(page, 'pairnext')
-        elif ':flash:' in st:
-            page.locator('.pulse button').nth(3).click(); page.wait_for_selector('[data-act="flashnext"]'); click_act(page, 'flashnext')
-        elif ':thennow:' in st:
-            do_thennow(page)
-        else:
-            raise AssertionError('Unexpected Sunday step ' + st)
+        play_read(page, 'sunday', lt)
         page.wait_for_timeout(150)
-    thumbs = page.locator('.lookback .th img').count()
-    check('Sunday look-back shows thumbnails', thumbs >= 1, f'{thumbs} thumbnails')
-    close = play_rest(page, 'sunday', lt)
-    check('Sunday session completes and logs the look-back', 'Tomorrow:' in close and page.evaluate("DC.ev('look').length") >= 1)
+        while ':look:' not in phase(page) and ':close:' not in phase(page):
+            st = phase(page)
+            if ':drill:' in st:
+                click_act(page, 'drillskip')
+            elif ':pair:' in st:
+                click_act(page, 'pick', '1'); click_act(page, 'pair'); page.wait_for_selector('[data-act="pairnext"]'); click_act(page, 'pairnext')
+            elif ':flash:' in st:
+                page.locator('.pulse button').nth(3).click(); page.wait_for_selector('[data-act="flashnext"]'); click_act(page, 'flashnext')
+            elif ':thennow:' in st:
+                do_thennow(page)
+            else:
+                raise AssertionError('Unexpected Sunday step ' + st)
+            page.wait_for_timeout(150)
+        thumbs = page.locator('.lookback .th img').count()
+        check('Sunday look-back shows thumbnails', thumbs >= 1, f'{thumbs} thumbnails')
+        close = play_rest(page, 'sunday', lt)
+        check('Sunday session completes and logs the look-back', 'Tomorrow:' in close and page.evaluate("DC.ev('look').length") >= 1)
 
-    # ---- view gallery: subtract.moveViews narrows the chips and turns the gallery; the full-screen
-    # viewer stays blind; the reveal's notes follow the view shown
-    page.evaluate("localStorage.setItem('__dc_now','2027-02-09T10:00:00')"); page.reload(); page.wait_for_selector('#app button')
-    gi = page.evaluate('''() => {
-      const p = DC.lib.all.find(p => p.views.length >= 3 && p.subtract && !Array.isArray(p.subtract) && (DC.subMoves(p)||[]).length >= 3
-        && p.views.some(v => !v.hero && v.ph && v.ph.length));
-      if (!p) return null;
-      const others = p.views.filter(v => !v.hero), target = others.find(v => v.ph && v.ph.length), other = others.find(v => v.vid !== target.vid);
-      const moves = DC.subMoves(p);
-      p.subtract.moveViews = [other.vid, null, target.vid];
-      const S = DC.newSession(DC.gameDay()); S.plan.twist = 'subtract'; S.plan.kind = 'read'; S.plan.read = {pid: p.id, view: p.hero.vid};
-      const used = {}; used[p.id] = 1; S.plan.pair = DC.pickPair(S.day, DC.lib.live, DC.M, DC.lib, used, p.id);
-      if (!S.plan.pair) S.steps = S.steps.filter(x => x !== 'pair');
-      S.i = 1; S.t0 = Date.now(); DC.S = S; DC.commit(); DC.render();
-      return {pid: p.id, target: target.vid, other: other.vid, moves, tph: target.ph[0][1], hph: p.hero.ph[0][1]};
-    }''')
-    lg = []
-    if check('gallery test: a precedent with 3+ views, 3+ moves and notes on a second view exists', gi is not None):
-        page.wait_for_selector('.pulse button'); page.locator('.pulse button').nth(4).click()
-        page.wait_for_selector('[data-act="still"]', timeout=5000); click_act(page, 'still')
-        page.wait_for_selector('[data-act="feelnone"]'); click_act(page, 'feelnone')
-        open_words(page)
-        fe = page.evaluate("DC.ix.byId[DC.S.salt + '-feel']")
-        check('Feel: "Nothing much" answers in one tap and logs none', fe and fe.get('none') and fe['feels'] == [], json.dumps(fe)[:160])
-        check('Why without a feeling falls back to the Pulse', 'What did it?' in page.inner_text('#app .sheet .q'))
-        click_act(page, 'lens', 'form'); click_act(page, 'why')
-        page.wait_for_selector('[data-act="submove"]')
-        chips = page.locator('[data-act="submove"]').all_inner_texts()
-        check('subtract: with moveViews on 2+ moves, only those moves are offered', chips == [gi['moves'][0], gi['moves'][2]], json.dumps(chips))
-        page.locator('[data-act="submove"]').nth(1).click(); page.wait_for_timeout(900)
-        r = page.evaluate('''() => { const t = document.querySelector('#app .gal-track'), i = Math.round(t.scrollLeft / t.clientWidth);
-          return {gv: DC.S.cur.gv, shown: t.children[i].getAttribute('data-vid'), n: document.querySelector('#app .gal-n').textContent} }''')
-        check('subtract: choosing a move turns the gallery to the view that shows it', r['gv'] == gi['target'] and r['shown'] == gi['target'], json.dumps(r))
-        lg += leaks(page)
-        shot(page, 'gallery-01-subtract-jump')
-        fold(page, 'gallery subtract')
-        page.locator(f'#app .gal-slide[data-vid="{gi["target"]}"] .gal-img').click()
-        page.wait_for_selector('.viewer')
-        page.wait_for_timeout(250)
-        lg += leaks(page)
-        vw = page.evaluate('''() => ({alts: [...document.querySelectorAll('.viewer img')].map(i => i.alt), cap: !!document.querySelector('.viewer .vw-cap'),
-          n: document.querySelector('.vw-n').textContent})''')
-        shot(page, 'gallery-02-viewer-blind')
-        page.keyboard.press('Escape'); page.wait_for_timeout(150)
-        alts = page.evaluate("(pid) => DC.lib.byId[pid].views.map(v => v.alt_blind)", gi['pid'])
-        check('full-screen viewer opens on the tapped view, blind (alt_blind only, no captions), Escape closes',
-              sorted(vw['alts']) == sorted(alts) and not vw['cap'] and vw['n'].startswith(str(page.evaluate("(pid) => DC.lib.byId[pid].views.map(v=>v.vid)", gi['pid']).index(gi['target']) + 1))
-              and not page.locator('.viewer').count(), json.dumps(vw)[:200])
-        click_act(page, 'twist'); page.wait_for_selector('[data-act="dec"]')
-        page.locator('[data-act="dec"][data-v="1960"]').click(); click_act(page, 'reg', 'canada')
-        lg += leaks(page)
-        click_act(page, 'place'); page.wait_for_selector('h1.display'); page.wait_for_timeout(300)
-        notes = lambda: page.evaluate("document.querySelector('#app .sheet').textContent")
-        a = gi['tph'] in notes()
-        shot(page, 'gallery-03-reveal-second-view')
-        page.evaluate("(() => { const t = document.querySelector('#app .gal-track'); t.scrollLeft = 0; })()"); page.wait_for_timeout(600)
-        b = gi['hph'] in notes() and page.evaluate('DC.S.cur.gv') == page.evaluate("(pid) => DC.lib.byId[pid].hero.vid", gi['pid'])
-        shot(page, 'gallery-04-reveal-hero')
-        check('reveal: the notes follow the view the gallery shows', a and b, f'second view notes {a}, hero notes after swipe {b}')
-        credit = page.evaluate("!!document.querySelector('#app .gal figcaption .credit, #app .gal figcaption')")
-        check('reveal: gallery shows captions and credits once named', credit)
-        page.locator('.pulse button').nth(4).click(); click_act(page, 'reveal')
-        ev = page.evaluate("DC.ev('subtract').slice(-1)[0]")
-        check('subtract with moveViews logs the move by its text', ev and ev.get('move') == gi['moves'][2], json.dumps(ev)[:160])
-        play_rest(page, 'gallery', lg)
-        check('no name or architect before reveal (gallery, Subtract jump, full-screen viewer)', not lg, '; '.join(sorted(set(lg)))[:300])
-        page.evaluate("(pid) => { delete DC.lib.byId[pid].subtract.moveViews }", gi['pid'])
+        # ---- view gallery: subtract.moveViews narrows the chips and turns the gallery; the full-screen
+        # viewer stays blind; the reveal's notes follow the view shown
+        page.evaluate("localStorage.setItem('__dc_now','2027-02-09T10:00:00')"); page.reload(); page.wait_for_selector('#app button')
+        gi = page.evaluate('''() => {
+          const p = DC.lib.all.find(p => p.views.length >= 3 && p.subtract && !Array.isArray(p.subtract) && (DC.subMoves(p)||[]).length >= 3
+            && p.views.some(v => !v.hero && v.ph && v.ph.length));
+          if (!p) return null;
+          const others = p.views.filter(v => !v.hero), target = others.find(v => v.ph && v.ph.length), other = others.find(v => v.vid !== target.vid);
+          const moves = DC.subMoves(p);
+          p.subtract.moveViews = [other.vid, null, target.vid];
+          const S = DC.newSession(DC.gameDay()); S.plan.twist = 'subtract'; S.plan.kind = 'read'; S.plan.read = {pid: p.id, view: p.hero.vid};
+          const used = {}; used[p.id] = 1; S.plan.pair = DC.pickPair(S.day, DC.lib.live, DC.M, DC.lib, used, p.id);
+          if (!S.plan.pair) S.steps = S.steps.filter(x => x !== 'pair');
+          S.i = 1; S.t0 = Date.now(); DC.S = S; DC.commit(); DC.render();
+          return {pid: p.id, target: target.vid, other: other.vid, moves, tph: target.ph[0][1], hph: p.hero.ph[0][1]};
+        }''')
+        lg = []
+        if check('gallery test: a precedent with 3+ views, 3+ moves and notes on a second view exists', gi is not None):
+            page.wait_for_selector('.pulse button'); page.locator('.pulse button').nth(4).click()
+            page.wait_for_selector('[data-act="still"]', timeout=5000); click_act(page, 'still')
+            page.wait_for_selector('[data-act="feelnone"]'); click_act(page, 'feelnone')
+            open_words(page)
+            fe = page.evaluate("DC.ix.byId[DC.S.salt + '-feel']")
+            check('Feel: "Nothing much" answers in one tap and logs none', fe and fe.get('none') and fe['feels'] == [], json.dumps(fe)[:160])
+            check('Why without a feeling falls back to the Pulse', 'What did it?' in page.inner_text('#app .sheet .q'))
+            click_act(page, 'lens', 'form'); click_act(page, 'why')
+            page.wait_for_selector('[data-act="submove"]')
+            chips = page.locator('[data-act="submove"]').all_inner_texts()
+            check('subtract: with moveViews on 2+ moves, only those moves are offered', chips == [gi['moves'][0], gi['moves'][2]], json.dumps(chips))
+            page.locator('[data-act="submove"]').nth(1).click(); page.wait_for_timeout(900)
+            r = page.evaluate('''() => { const t = document.querySelector('#app .gal-track'), i = Math.round(t.scrollLeft / t.clientWidth);
+              return {gv: DC.S.cur.gv, shown: t.children[i].getAttribute('data-vid'), n: document.querySelector('#app .gal-n').textContent} }''')
+            check('subtract: choosing a move turns the gallery to the view that shows it', r['gv'] == gi['target'] and r['shown'] == gi['target'], json.dumps(r))
+            lg += leaks(page)
+            shot(page, 'gallery-01-subtract-jump')
+            fold(page, 'gallery subtract')
+            page.locator(f'#app .gal-slide[data-vid="{gi["target"]}"] .gal-img').click()
+            page.wait_for_selector('.viewer')
+            page.wait_for_timeout(250)
+            lg += leaks(page)
+            vw = page.evaluate('''() => ({alts: [...document.querySelectorAll('.viewer img')].map(i => i.alt), cap: !!document.querySelector('.viewer .vw-cap'),
+              n: document.querySelector('.vw-n').textContent})''')
+            shot(page, 'gallery-02-viewer-blind')
+            page.keyboard.press('Escape'); page.wait_for_timeout(150)
+            alts = page.evaluate("(pid) => DC.lib.byId[pid].views.map(v => v.alt_blind)", gi['pid'])
+            check('full-screen viewer opens on the tapped view, blind (alt_blind only, no captions), Escape closes',
+                  sorted(vw['alts']) == sorted(alts) and not vw['cap'] and vw['n'].startswith(str(page.evaluate("(pid) => DC.lib.byId[pid].views.map(v=>v.vid)", gi['pid']).index(gi['target']) + 1))
+                  and not page.locator('.viewer').count(), json.dumps(vw)[:200])
+            click_act(page, 'twist'); page.wait_for_selector('[data-act="dec"]')
+            page.locator('[data-act="dec"][data-v="1960"]').click(); click_act(page, 'reg', 'canada')
+            lg += leaks(page)
+            click_act(page, 'place'); page.wait_for_selector('h1.display'); page.wait_for_timeout(300)
+            notes = lambda: page.evaluate("document.querySelector('#app .sheet').textContent")
+            a = gi['tph'] in notes()
+            shot(page, 'gallery-03-reveal-second-view')
+            page.evaluate("(() => { const t = document.querySelector('#app .gal-track'); t.scrollLeft = 0; })()"); page.wait_for_timeout(600)
+            b = gi['hph'] in notes() and page.evaluate('DC.S.cur.gv') == page.evaluate("(pid) => DC.lib.byId[pid].hero.vid", gi['pid'])
+            shot(page, 'gallery-04-reveal-hero')
+            check('reveal: the notes follow the view the gallery shows', a and b, f'second view notes {a}, hero notes after swipe {b}')
+            credit = page.evaluate("!!document.querySelector('#app .gal figcaption .credit, #app .gal figcaption')")
+            check('reveal: gallery shows captions and credits once named', credit)
+            page.locator('.pulse button').nth(4).click(); click_act(page, 'reveal')
+            ev = page.evaluate("DC.ev('subtract').slice(-1)[0]")
+            check('subtract with moveViews logs the move by its text', ev and ev.get('move') == gi['moves'][2], json.dumps(ev)[:160])
+            play_rest(page, 'gallery', lg)
+            check('no name or architect before reveal (gallery, Subtract jump, full-screen viewer)', not lg, '; '.join(sorted(set(lg)))[:300])
+            page.evaluate("(pid) => { delete DC.lib.byId[pid].subtract.moveViews }", gi['pid'])
 
-    # ---- Place it chance baseline comes from the library (about half Canadian), not 1 in 8
-    b = page.evaluate("DC.placeBaseline(DC.lib.live, [])")
-    check('Place it baseline: best constant region from the library', b['region'] == 'canada' and 0.4 < b['regionShare'] < 0.6 and b['decadeErr'] > 0, json.dumps(b))
+        # ---- Place it chance baseline comes from the library (about half Canadian), not 1 in 8
+        b = page.evaluate("DC.placeBaseline(DC.lib.live, [])")
+        check('Place it baseline: best constant region from the library', b['region'] == 'canada' and 0.4 < b['regionShare'] < 0.6 and b['decadeErr'] > 0, json.dumps(b))
 
-    # ---- canon: sorted by the number it shows
-    page.locator('[data-tab="taste"]:visible').first.click(); page.wait_for_timeout(150)
-    vals = page.evaluate("[...document.querySelectorAll('.canon b')].map(b => parseFloat(b.textContent.replace('\u2212', '-')))")
-    check('canon list is sorted by the score it displays', len(vals) >= 2 and all(vals[i] >= vals[i + 1] for i in range(len(vals) - 1)), json.dumps(vals))
-    ft = page.evaluate("(() => { const s = [...document.querySelectorAll('#app .sig')].find(x => x.querySelector('.label').textContent === 'Feelings'); return s ? s.innerText : '' })()")
-    check('Taste tab: Feelings readout shows the most frequent feelings once there are enough', 'calm' in ft and 'mean Pulse' in ft, ft[:200])
-    page.evaluate("document.querySelectorAll('#app .sig')[[...document.querySelectorAll('#app .sig .label')].findIndex(l => l.textContent === 'Feelings')].scrollIntoView()")
-    shot(page, 'light-tab-taste-feelings')
-    page.locator('[data-tab="notebook"]:visible').first.click(); page.wait_for_timeout(150)
-    nbt = page.inner_text('#app')
-    check('Notebook: journal entries show feelings', 'Felt calm and curiosity' in nbt, nbt[:160])
-    shot(page, 'light-tab-notebook-feel')
-    page.locator('[data-tab="today"]:visible').first.click()
-    # feeling insights on a synthetic log: they fire with enough data, read cleanly, and stay silent on little data
-    fi = page.evaluate('''() => {
-      const ps = DC.lib.live.slice(0, 14), ev = [], day = i => '2027-03-' + String(i + 1).padStart(2, '0');
-      const FE = [['calm','stillness'],['calm'],['awe','calm'],['unease','curiosity'],['boredom'],['coldness'],['calm','warmth'],['tension','unease'],['calm','light'],['heaviness'],['calm','awe'],['unease'],['joy'],['calm','stillness']];
-      const P = [3, 2, 3, 2, -2, -1, 2, 1, 2, -2, 3, -1, 1, 2];
-      ps.forEach((p, i) => { const d = day(i), b = 'x' + i;
-        ev.push({id: b + '-blind', t: d + 'T10:00:00Z', day: d, k: 'pulse', ctx: 'blind', p: P[i], pid: p.id, view: p.hero.vid});
-        ev.push({id: b + '-still', t: d + 'T10:00:10Z', day: d, k: 'pulse', ctx: 'still', p: P[i], pid: p.id, view: p.hero.vid});
-        ev.push({id: b + '-feel', t: d + 'T10:00:20Z', day: d, k: 'feel', ctx: 'read', feels: FE[i].filter(f => DC.FEEL_V[f] != null), text: '', pid: p.id, view: p.hero.vid});
-        ev.push({id: b + '-why', t: d + 'T10:00:30Z', day: d, k: 'why', lenses: FE[i][0] === 'calm' ? ['light'] : ['form'], pid: p.id, view: p.hero.vid});
-        ev.push({id: b + '-rv', t: d + 'T10:01:00Z', day: d, k: 'reveal', pid: p.id, view: p.hero.vid}); });
-      const run = (evs, today) => { const m = DC.model(evs, DC.lib), c = DC.insightCtx('2027-03-20', m, today || {}), out = {};
-        DC.BASE_INSIGHTS.filter(t => t.id.startsWith('f-')).forEach(t => { if (t.guard(c)) out[t.id] = t.text(c) + ' |' + (t.refs(c) || []).length }); return out };
-      return {full: run(ev, {feel: ev[ev.length - 3]}), tiny: run(ev.slice(0, 10), {feel: ev[2]}), none: run([])};
-    }''')
-    txts = ' '.join(fi['full'].values())
-    check('feeling insights fire on enough data (high Pulses, lens, mixed, again) and read cleanly',
-          all(k in fi['full'] for k in ('f-high', 'f-lens', 'f-mixed', 'f-again')) and not re.search(r'NaN|undefined|null|\[object| \|0$', txts), json.dumps(fi['full'])[:600])
-    check('feeling insights stay silent with little data', not fi['tiny'] and not fi['none'], json.dumps(fi['tiny']) + json.dumps(fi['none']))
-    for k, v in fi['full'].items():
-        print('   ', k, '·', v)
-    check('no name before reveal (later days and forced twists)', not l2, '; '.join(sorted(set(l2)))[:300])
-    ctx.close()
+        # ---- canon: sorted by the number it shows
+        page.locator('[data-tab="taste"]:visible').first.click(); page.wait_for_timeout(150)
+        vals = page.evaluate("[...document.querySelectorAll('.canon b')].map(b => parseFloat(b.textContent.replace('\u2212', '-')))")
+        check('canon list is sorted by the score it displays', len(vals) >= 2 and all(vals[i] >= vals[i + 1] for i in range(len(vals) - 1)), json.dumps(vals))
+        ft = page.evaluate("(() => { const s = [...document.querySelectorAll('#app .sig')].find(x => x.querySelector('.label').textContent === 'Feelings'); return s ? s.innerText : '' })()")
+        check('Taste tab: Feelings readout shows the most frequent feelings once there are enough', 'calm' in ft and 'mean Pulse' in ft, ft[:200])
+        page.evaluate("document.querySelectorAll('#app .sig')[[...document.querySelectorAll('#app .sig .label')].findIndex(l => l.textContent === 'Feelings')].scrollIntoView()")
+        shot(page, 'light-tab-taste-feelings')
+        page.locator('[data-tab="notebook"]:visible').first.click(); page.wait_for_timeout(150)
+        nbt = page.inner_text('#app')
+        check('Notebook: journal entries show feelings', 'Felt calm and curiosity' in nbt, nbt[:160])
+        shot(page, 'light-tab-notebook-feel')
+        page.locator('[data-tab="today"]:visible').first.click()
+        # feeling insights on a synthetic log: they fire with enough data, read cleanly, and stay silent on little data
+        fi = page.evaluate('''() => {
+          const ps = DC.lib.live.slice(0, 14), ev = [], day = i => '2027-03-' + String(i + 1).padStart(2, '0');
+          const FE = [['calm','stillness'],['calm'],['awe','calm'],['unease','curiosity'],['boredom'],['coldness'],['calm','warmth'],['tension','unease'],['calm','light'],['heaviness'],['calm','awe'],['unease'],['joy'],['calm','stillness']];
+          const P = [3, 2, 3, 2, -2, -1, 2, 1, 2, -2, 3, -1, 1, 2];
+          ps.forEach((p, i) => { const d = day(i), b = 'x' + i;
+            ev.push({id: b + '-blind', t: d + 'T10:00:00Z', day: d, k: 'pulse', ctx: 'blind', p: P[i], pid: p.id, view: p.hero.vid});
+            ev.push({id: b + '-still', t: d + 'T10:00:10Z', day: d, k: 'pulse', ctx: 'still', p: P[i], pid: p.id, view: p.hero.vid});
+            ev.push({id: b + '-feel', t: d + 'T10:00:20Z', day: d, k: 'feel', ctx: 'read', feels: FE[i].filter(f => DC.FEEL_V[f] != null), text: '', pid: p.id, view: p.hero.vid});
+            ev.push({id: b + '-why', t: d + 'T10:00:30Z', day: d, k: 'why', lenses: FE[i][0] === 'calm' ? ['light'] : ['form'], pid: p.id, view: p.hero.vid});
+            ev.push({id: b + '-rv', t: d + 'T10:01:00Z', day: d, k: 'reveal', pid: p.id, view: p.hero.vid}); });
+          const run = (evs, today) => { const m = DC.model(evs, DC.lib), c = DC.insightCtx('2027-03-20', m, today || {}), out = {};
+            DC.BASE_INSIGHTS.filter(t => t.id.startsWith('f-')).forEach(t => { if (t.guard(c)) out[t.id] = t.text(c) + ' |' + (t.refs(c) || []).length }); return out };
+          return {full: run(ev, {feel: ev[ev.length - 3]}), tiny: run(ev.slice(0, 10), {feel: ev[2]}), none: run([])};
+        }''')
+        txts = ' '.join(fi['full'].values())
+        check('feeling insights fire on enough data (high Pulses, lens, mixed, again) and read cleanly',
+              all(k in fi['full'] for k in ('f-high', 'f-lens', 'f-mixed', 'f-again')) and not re.search(r'NaN|undefined|null|\[object| \|0$', txts), json.dumps(fi['full'])[:600])
+        check('feeling insights stay silent with little data', not fi['tiny'] and not fi['none'], json.dumps(fi['tiny']) + json.dumps(fi['none']))
+        for k, v in fi['full'].items():
+            print('   ', k, '·', v)
+        check('no name before reveal (later days and forced twists)', not l2, '; '.join(sorted(set(l2)))[:300])
+        ctx.close()
 
-    # ---- import validation: malformed events are repaired or rejected, and Notebook never crashes
-    ctx4, p4 = new_page('light')
-    bad = {'v': 4, 'events': [
-        {'id': 'nodaynoday', 'k': 'why', 't': '2027-01-01T18:00:00Z', 'text': 'hi'},
-        {'id': 'badday0001', 'k': 'why', 't': '2027-01-02T18:00:00Z', 'day': 'yesterday', 'text': 'bad day'},
-        {'id': 'notime0001', 'k': 'why', 'day': '2027-01-02', 'text': 'no time'},
-        {'id': 'pulsenop01', 'k': 'pulse', 't': '2027-01-02T18:00:00Z', 'day': '2027-01-02', 'ctx': 'blind'},
-        {'id': 'textobj001', 'k': 'why', 't': '2027-01-02T18:00:00Z', 'day': '2027-01-02', 'text': {'x': 1}},
-        {'id': 'feelgood01', 'k': 'feel', 't': '2027-01-02T18:00:00Z', 'day': '2027-01-02', 'pid': 'salk', 'view': 'salk', 'feels': ['calm', 'awe'], 'text': 'quiet', 'ctx': 'read'},
-        {'id': 'feelbad001', 'k': 'feel', 't': '2027-01-02T18:00:00Z', 'day': '2027-01-02', 'feels': 'calm'},
-        None, 7, 'x']}
-    r = p4.evaluate('(t) => DC.importText(t)', json.dumps(bad))
-    day = p4.evaluate("(DC.ix.byId['nodaynoday']||{}).day")
-    check('import: an event without a day gets one from its time; malformed ones are counted bad; feel events are accepted', r['added'] == 3 and r['bad'] == 7 and p4.evaluate("!!DC.ix.byId['feelgood01']") and day == '2027-01-01', json.dumps(r) + ' day=' + str(day))
-    p4.reload(); p4.wait_for_selector('#app button')
-    p4.locator('[data-tab="notebook"]:visible').first.click(); p4.wait_for_timeout(200)
-    txt = p4.inner_text('#app')
-    check('Notebook renders after a messy import (and after reload)', 'In your words' in txt and 'hi' in txt and 'went wrong' not in txt, txt[:120])
-    # a stored event that slipped past validation (written directly) still can't blank the Notebook
-    p4.evaluate("DC.store.events.push({id:'rawbad0001', k:'revisit', t:'x', day:undefined, change:'more'}); DC.render()")
-    check('Notebook survives a corrupt stored event', 'In your words' in p4.inner_text('#app'))
-    ctx4.close()
+    if part('rest'):
+        # ---- import validation: malformed events are repaired or rejected, and Notebook never crashes
+        ctx4, p4 = new_page('light')
+        bad = {'v': 4, 'events': [
+            {'id': 'nodaynoday', 'k': 'why', 't': '2027-01-01T18:00:00Z', 'text': 'hi'},
+            {'id': 'badday0001', 'k': 'why', 't': '2027-01-02T18:00:00Z', 'day': 'yesterday', 'text': 'bad day'},
+            {'id': 'notime0001', 'k': 'why', 'day': '2027-01-02', 'text': 'no time'},
+            {'id': 'pulsenop01', 'k': 'pulse', 't': '2027-01-02T18:00:00Z', 'day': '2027-01-02', 'ctx': 'blind'},
+            {'id': 'textobj001', 'k': 'why', 't': '2027-01-02T18:00:00Z', 'day': '2027-01-02', 'text': {'x': 1}},
+            {'id': 'feelgood01', 'k': 'feel', 't': '2027-01-02T18:00:00Z', 'day': '2027-01-02', 'pid': 'salk', 'view': 'salk', 'feels': ['calm', 'awe'], 'text': 'quiet', 'ctx': 'read'},
+            {'id': 'feelbad001', 'k': 'feel', 't': '2027-01-02T18:00:00Z', 'day': '2027-01-02', 'feels': 'calm'},
+            None, 7, 'x']}
+        r = p4.evaluate('(t) => DC.importText(t)', json.dumps(bad))
+        day = p4.evaluate("(DC.ix.byId['nodaynoday']||{}).day")
+        check('import: an event without a day gets one from its time; malformed ones are counted bad; feel events are accepted', r['added'] == 3 and r['bad'] == 7 and p4.evaluate("!!DC.ix.byId['feelgood01']") and day == '2027-01-01', json.dumps(r) + ' day=' + str(day))
+        p4.reload(); p4.wait_for_selector('#app button')
+        p4.locator('[data-tab="notebook"]:visible').first.click(); p4.wait_for_timeout(200)
+        txt = p4.inner_text('#app')
+        check('Notebook renders after a messy import (and after reload)', 'In your words' in txt and 'hi' in txt and 'went wrong' not in txt, txt[:120])
+        # a stored event that slipped past validation (written directly) still can't blank the Notebook
+        p4.evaluate("DC.store.events.push({id:'rawbad0001', k:'revisit', t:'x', day:undefined, change:'more'}); DC.render()")
+        check('Notebook survives a corrupt stored event', 'In your words' in p4.inner_text('#app'))
+        ctx4.close()
 
-    # ---- 04:00 rollover: a session begun at 03:50 and reopened at 04:10 resumes; no orphan blind Pulse
-    ctx5, p5 = new_page('light', '2027-01-05T03:50:00')
-    click_act(p5, 'skipsort'); p5.wait_for_selector('.pulse button')
-    d0 = p5.evaluate('DC.S.day'); pid = p5.evaluate('DC.S.plan.read.pid')
-    p5.locator('.pulse button').nth(5).click(); p5.wait_for_selector('[data-act="still"]', timeout=5000)
-    p5.evaluate("localStorage.setItem('__dc_now','2027-01-05T04:10:00')"); p5.reload(); p5.wait_for_selector('#app button')
-    st = p5.evaluate('({day:DC.S.day, today:DC.gameDay(), pid:DC.S.plan.read.pid, step:DC.S.steps[DC.S.i]})')
-    check('rollover: a session begun before 04:00 resumes after it', st['day'] == d0 and st['pid'] == pid and st['step'] == 'read' and st['today'] != d0, json.dumps(st))
-    click_act(p5, 'still'); p5.wait_for_selector('[data-act="feelnone"]'); click_act(p5, 'feelnone'); open_words(p5)
-    click_act(p5, 'lens', 'light'); click_act(p5, 'why'); p5.wait_for_timeout(150)
-    if p5.locator('[data-act="twistskip"]').count():
-        click_act(p5, 'twistskip')
-    else:
-        p5.evaluate("DC.S.cur.skipped=true; DC.act.twist()")
-    p5.wait_for_selector('[data-act="dec"]'); p5.locator('[data-act="dec"][data-v="1960"]').click(); click_act(p5, 'reg', 'canada'); click_act(p5, 'place')
-    p5.wait_for_selector('h1.display'); p5.locator('.pulse button').nth(4).click(); click_act(p5, 'reveal')
-    play_rest(p5, 'rollover', [])
-    orphans = p5.evaluate("Object.keys(DC.M.byPid).filter(pid => DC.M.byPid[pid].blind && !DC.M.revealed[pid]).length")
-    check('rollover: the resumed building is revealed (no orphan blind Pulse)', orphans == 0 and p5.evaluate(f"!!DC.M.revealed['{pid}']"), f'{orphans} orphans')
-    if p5.locator('[data-act="newday"]').count():
-        click_act(p5, 'newday')
-    check('rollover: after finishing, today gets its own new session', p5.evaluate('DC.S.day === DC.gameDay() && !DC.S.closed'))
-    ctx5.close()
+        # ---- 04:00 rollover: a session begun at 03:50 and reopened at 04:10 resumes; no orphan blind Pulse
+        ctx5, p5 = new_page('light', '2027-01-05T03:50:00')
+        click_act(p5, 'skipsort'); p5.wait_for_selector('.pulse button')
+        d0 = p5.evaluate('DC.S.day'); pid = p5.evaluate('DC.S.plan.read.pid')
+        p5.locator('.pulse button').nth(5).click(); p5.wait_for_selector('[data-act="still"]', timeout=5000)
+        p5.evaluate("localStorage.setItem('__dc_now','2027-01-05T04:10:00')"); p5.reload(); p5.wait_for_selector('#app button')
+        st = p5.evaluate('({day:DC.S.day, today:DC.gameDay(), pid:DC.S.plan.read.pid, step:DC.S.steps[DC.S.i]})')
+        check('rollover: a session begun before 04:00 resumes after it', st['day'] == d0 and st['pid'] == pid and st['step'] == 'read' and st['today'] != d0, json.dumps(st))
+        click_act(p5, 'still'); p5.wait_for_selector('[data-act="feelnone"]'); click_act(p5, 'feelnone'); open_words(p5)
+        click_act(p5, 'lens', 'light'); click_act(p5, 'why'); p5.wait_for_timeout(150)
+        if p5.locator('[data-act="twistskip"]').count():
+            click_act(p5, 'twistskip')
+        else:
+            p5.evaluate("DC.S.cur.skipped=true; DC.act.twist()")
+        p5.wait_for_selector('[data-act="dec"]'); p5.locator('[data-act="dec"][data-v="1960"]').click(); click_act(p5, 'reg', 'canada'); click_act(p5, 'place')
+        p5.wait_for_selector('h1.display'); p5.locator('.pulse button').nth(4).click(); click_act(p5, 'reveal')
+        play_rest(p5, 'rollover', [])
+        orphans = p5.evaluate("Object.keys(DC.M.byPid).filter(pid => DC.M.byPid[pid].blind && !DC.M.revealed[pid]).length")
+        check('rollover: the resumed building is revealed (no orphan blind Pulse)', orphans == 0 and p5.evaluate(f"!!DC.M.revealed['{pid}']"), f'{orphans} orphans')
+        if p5.locator('[data-act="newday"]').count():
+            click_act(p5, 'newday')
+        check('rollover: after finishing, today gets its own new session', p5.evaluate('DC.S.day === DC.gameDay() && !DC.S.closed'))
+        ctx5.close()
 
-    # ---- the single phone file opens from file:// with inlined images and no service worker
-    pctx = browser.new_context(viewport={'width': 375, 'height': 667}, timezone_id='America/Edmonton')
-    pctx.add_init_script(INIT % NOW)
-    pp = pctx.new_page(); perr = []
-    pp.on('pageerror', lambda e: perr.append(str(e)))
-    pp.goto('file://' + os.path.join(ROOT, 'dist/daily-crit-phone.html')); pp.wait_for_selector('#app button')
-    click_act(pp, 'skipsort'); pp.wait_for_selector('.pulse button')
-    info = pp.evaluate("({phone:BUILD.phone, data:document.querySelector('#app .gal img, #app .stage img').src.startsWith('data:image/jpeg'), sw:!!(navigator.serviceWorker&&navigator.serviceWorker.controller), leak:document.querySelector('#app .gal img, #app .stage img').alt})")
-    shot(pp, 'phone-file-first-sight')
-    pv = pp.evaluate("({imgs: Object.keys(IMG).length, n: LIB.length, multi: LIB.filter(p => p.views.filter(v => IMG[v.vid]).length > 1).length, max: Math.max(...LIB.map(p => p.views.filter(v => IMG[v.vid]).length))})")
-    check('phone file: several views per building for the gallery (at most 4)', pv['multi'] >= pv['n'] // 3 and pv['max'] <= 4, json.dumps(pv))
-    check('phone file: loads offline from file://, images inlined, no service worker, no errors', info['phone'] and info['data'] and not info['sw'] and not perr, json.dumps(info) + ' ' + '; '.join(perr)[:200])
-    pctx.close()
+        # ---- the single phone file opens from file:// with inlined images and no service worker
+        pctx = browser.new_context(viewport={'width': 375, 'height': 667}, timezone_id='America/Edmonton')
+        pctx.add_init_script(INIT % NOW)
+        pp = pctx.new_page(); perr = []
+        pp.on('pageerror', lambda e: perr.append(str(e)))
+        pp.goto('file://' + os.path.join(ROOT, 'dist/daily-crit-phone.html')); pp.wait_for_selector('#app button')
+        click_act(pp, 'skipsort'); pp.wait_for_selector('.pulse button')
+        info = pp.evaluate("({phone:BUILD.phone, data:document.querySelector('#app .gal img, #app .stage img').src.startsWith('data:image/jpeg'), sw:!!(navigator.serviceWorker&&navigator.serviceWorker.controller), leak:document.querySelector('#app .gal img, #app .stage img').alt})")
+        shot(pp, 'phone-file-first-sight')
+        pv = pp.evaluate("({imgs: Object.keys(IMG).length, n: LIB.length, multi: LIB.filter(p => p.views.filter(v => IMG[v.vid]).length > 1).length, max: Math.max(...LIB.map(p => p.views.filter(v => IMG[v.vid]).length))})")
+        check('phone file: several views per building for the gallery (at most 4)', pv['multi'] >= pv['n'] // 3 and pv['max'] <= 4, json.dumps(pv))
+        check('phone file: loads offline from file://, images inlined, no service worker, no errors', info['phone'] and info['data'] and not info['sw'] and not perr, json.dumps(info) + ' ' + '; '.join(perr)[:200])
+        pctx.close()
 
-    # ---- dark: skip the sort, play a full session, screenshot tabs
-    ctx, page = new_page('dark')
-    shot(page, 'dark-00-welcome')
-    click_act(page, 'skipsort')
-    ld = []
-    play_read(page, 'dark', ld)
-    close = play_rest(page, 'dark', ld)
-    check('dark: full session completes', 'Tomorrow:' in close)
-    check('no name or architect before reveal (dark)', not ld, '; '.join(sorted(set(ld)))[:300])
-    secs = page.evaluate("DC.ev('day')[0].secs")
-    tabs(page, 'dark')
-    ctx.close()
+        # ---- dark: skip the sort, play a full session, screenshot tabs
+        ctx, page = new_page('dark')
+        shot(page, 'dark-00-welcome')
+        click_act(page, 'skipsort')
+        ld = []
+        play_read(page, 'dark', ld)
+        close = play_rest(page, 'dark', ld)
+        check('dark: full session completes', 'Tomorrow:' in close)
+        check('no name or architect before reveal (dark)', not ld, '; '.join(sorted(set(ld)))[:300])
+        secs = page.evaluate("DC.ev('day')[0].secs")
+        tabs(page, 'dark')
+        ctx.close()
 
     # ---- v4.2: evidence pins, finds, Your move, Spot the edit, phase timing
-    v42(browser, new_page, errors)
+    if part('v42'):
+        v42(browser, new_page, errors)
 
-    # ---- desktop layout snapshot
-    dctx = browser.new_context(viewport={'width': 1280, 'height': 800}, timezone_id='America/Edmonton', service_workers='block')
-    dctx.add_init_script(INIT % NOW)
-    dp = dctx.new_page(); dp.on('pageerror', lambda e: errors.append(f'desktop: {e}'))
-    dp.goto(URL); dp.wait_for_selector('#app button'); click_act(dp, 'skipsort'); dp.wait_for_selector('.pulse button')
-    dp.keyboard.press('5'); dp.wait_for_selector('.quiet'); dp.wait_for_selector('[data-act="still"]', timeout=5000)
-    dp.keyboard.press('Enter'); dp.wait_for_selector('[data-act="feel"]')
-    click_act(dp, 'feel', 'awe'); dp.keyboard.press('Enter'); dp.wait_for_selector('[data-in=text]')
-    shot(dp, 'desktop-why')
-    check('desktop keyboard: 1-7 sets the Pulse and Enter advances', ':why' in phase(dp))
-    dctx.close()
+    if part('rest'):
+        # ---- desktop layout snapshot
+        dctx = browser.new_context(viewport={'width': 1280, 'height': 800}, timezone_id='America/Edmonton', service_workers='block')
+        dctx.add_init_script(INIT % NOW)
+        dp = dctx.new_page(); dp.on('pageerror', lambda e: errors.append(f'desktop: {e}'))
+        dp.goto(URL); dp.wait_for_selector('#app button'); click_act(dp, 'skipsort'); dp.wait_for_selector('.pulse button')
+        dp.keyboard.press('5'); dp.wait_for_selector('.quiet'); dp.wait_for_selector('[data-act="still"]', timeout=5000)
+        dp.keyboard.press('Enter'); dp.wait_for_selector('[data-act="feel"]')
+        click_act(dp, 'feel', 'awe'); dp.keyboard.press('Enter'); dp.wait_for_selector('[data-in=text]')
+        shot(dp, 'desktop-why')
+        check('desktop keyboard: 1-7 sets the Pulse and Enter advances', ':why' in phase(dp))
+        dctx.close()
 
     check('primary action above the fold at 375x667 on every session step', not FOLD, '; '.join(FOLD)[:600])
     check('view gallery: on Why, the twist, Place it and the reveal; not on first sight, the quiet look, Still there?, pairs or the sort; blind before the reveal; in Study',
@@ -1092,14 +1090,15 @@ with sync_playwright() as pw:
     browser.close()
 srv.shutdown()
 
-# ---- 365-day schedule simulation
-sim = subprocess.run(['node', os.path.join(ROOT, 'tools/sim_schedule.js'), '365', '7', '0.3'], capture_output=True, text=True)
-try:
-    sj = json.loads(sim.stdout[:sim.stdout.rindex('}') + 1])
-except Exception:
-    sj = {}
-check('365-day schedule simulation with skipped days', sim.returncode == 0,
-      f"played {sj.get('played')}, flashes {sj.get('flashes')}, Then & now {sj.get('thenNow')}, failures {sj.get('failures')}" + (sim.stdout[-300:] if sim.returncode else ''))
+if part('rest'):
+    # ---- 365-day schedule simulation
+    sim = subprocess.run(['node', os.path.join(ROOT, 'tools/sim_schedule.js'), '365', '7', '0.3'], capture_output=True, text=True)
+    try:
+        sj = json.loads(sim.stdout[:sim.stdout.rindex('}') + 1])
+    except Exception:
+        sj = {}
+    check('365-day schedule simulation with skipped days', sim.returncode == 0,
+          f"played {sj.get('played')}, flashes {sj.get('flashes')}, Then & now {sj.get('thenNow')}, failures {sj.get('failures')}" + (sim.stdout[-300:] if sim.returncode else ''))
 
 passed = sum(1 for r in RESULTS if r[1])
 print(f'\n{passed}/{len(RESULTS)} checks passed. Screenshots in {args.shots}')

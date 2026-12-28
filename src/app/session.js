@@ -413,6 +413,7 @@ DC.renderReveal = function(S, vid, p){
   var dqa = S.plan.kind==='drawing' ? DC.drawingQA(p, vid) : {};
   if(dqa.a) blocks.unshift({label:'The drawing', text:dqa.a});
   if(S.plan.twist==='essence' && c.ess) blocks.push({label:'Your six', text:c.ess, mine:true});
+  DC.consequences(p).forEach(function(x){blocks.push({label:x.label, text:x.text})});
   if(p.intent) blocks.push({label:'Another reading: the intent', text:p.intent});
   var sub = p.subtract && (p.subtract.text || (typeof p.subtract==='string'?p.subtract:null));
   var subMv = S.plan.twist==='subtract' && c.subMove!=null && c.subMove!=='none' && (DC.subMoves(p)||[])[c.subMove];

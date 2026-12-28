@@ -79,6 +79,13 @@ DC.takeSplit = function(text, max){
   s.forEach(function(x, i){ var w = DC.words(x); if(i===0 || (lead.length===i && n+w<=max)){lead.push(x); n+=w} });
   return {lead:lead.join(' '), rest:s.slice(lead.length).join(' ')};
 };
+// What a building cost, what went wrong and how it handles winter. Only sourced facts are stored,
+// so a missing line means unknown.
+DC.CONSEQUENCE = [['cost','What it cost'],['trouble','What went wrong'],['winter','In winter']];
+DC.consequences = function(p){
+  var c = p.consequence || {};
+  return DC.CONSEQUENCE.filter(function(x){return c[x[0]]}).map(function(x){return {label:x[1], text:c[x[0]].text, src:c[x[0]].src}});
+};
 DC.ui.take = function(text, max){
   var t = max ? DC.takeSplit(text, max) : {lead:text, rest:''};
   return '<div class="take"><p class="label">My take</p><p class="small mute takenote">Claude’s opinion: one reading, not the answer.</p>'+
