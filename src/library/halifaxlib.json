@@ -18,7 +18,7 @@
   "ax": [-1, 1, -2, 1, -1],
   "intent": "A downtown library on Spring Garden Road made of stacked glass volumes, each turned slightly, with the top one cantilevered out toward Citadel Hill. Extensive public forums shaped the design as it developed.",
   "ask": "Do the stacked, shifted boxes feel lively to you, or restless?",
-  "take": "Two buildings share this address. Outside is a stack of shifted boxes that wants to be recognised on a mug. Inside is a long skylit canyon crossed by white stairs, where a person on any floor can see where everyone else is going. I would trade the first for a little more of the second. To be fair, the public forums seem to have paid off: two million visits in the first year. My worry is noise. So open a room leaves readers few places to hide.",
+  "take": "The outside and the inside want different things. Outside is a stack of shifted boxes that wants to be recognised on a mug. Inside is a long skylit canyon crossed by white stairs, where a person on any floor can see where everyone else is going. I would trade the first for a little more of the second. To be fair, the public forums seem to have paid off: two million visits in the first year. My worry is noise. So open a room leaves readers few places to hide.",
   "bf": [
     ["space", "A skylit central atrium is crossed by zigzagging stairs and bridges that link the floors."],
     ["site", "The cantilevered top floor points north to Citadel Hill, with the other end turned toward the harbour."],

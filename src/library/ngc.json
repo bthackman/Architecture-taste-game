@@ -18,7 +18,7 @@
   "ax": [0, 1, -1, 2, 0],
   "intent": "A national institution that answers Parliament Hill across the river: a glass Great Hall that echoes the Library of Parliament, reached by a long, rising colonnade.",
   "ask": "Is the long approach a pleasure or a delay for you?",
-  "take": "Glass roofs over paintings, in Ottawa, opened in time for winter: the first cold snap brought condensation, and staff draped plastic over the art. That story deserves telling beside the praise, because the praise is deserved. The colonnade is a ramp with real ceremony, and the Great Hall points you straight at the Library of Parliament, then lets you sit down. Both are arrivals, though, and more memorable than the galleries they lead to. I’d study this one twice, once for the procession and once for the dew point.",
+  "take": "Glass roofs over paintings, in Ottawa. In the first winter, cold snaps brought condensation, and plastic sheets were hung over the art. That story deserves telling beside the praise, because the praise is deserved. The colonnade is a ramp with real ceremony, and the Great Hall points you straight at the Library of Parliament, then lets you sit down. Both are arrivals, though, and more memorable than the galleries they lead to. I’d study this one twice, once for the procession and once for the dew point.",
   "bf": [
     ["site", "The glass Great Hall echoes the Library of Parliament across the river."],
     ["space", "Visitors climb a long, gently ramping colonnade from the Sussex Drive entrance to reach the Great Hall, which is 140 feet high."],
