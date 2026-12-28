@@ -1,0 +1,266 @@
+{
+  "id": "centrevillage",
+  "name": "Centre Village",
+  "arch": "5468796 Architecture with Cohlmeyer Architecture",
+  "year": 2010,
+  "yearNote": "Empty since the end of 2021. The province gave the site to a non-profit in 2024, which said the buildings would be demolished.",
+  "place": "Winnipeg (Central Park), Manitoba",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "prairies",
+  "ca": true,
+  "type": "housing",
+  "scale": "medium",
+  "era": "2000-2019",
+  "mv": "Contemporary social housing",
+  "fame": 1,
+  "divisive": true,
+  "ax": [
+    0,
+    1,
+    -2,
+    -2,
+    0
+  ],
+  "intent": "Twenty-five small homes for newcomer families on an L-shaped lot zoned for six houses. Six three-storey blocks frame a lane and a shared courtyard, and every home has its own front door.",
+  "ask": "If the drawing is generous and the place still failed, who got it wrong?",
+  "take": "I find this one painful, because almost every idea in it is one I would defend: own front doors, windows on several sides, a courtyard instead of a corridor. Then I read the 2019 repair report, with its sagging cantilevers and corroded stairs, and I can’t blame everything on management. Rooms hung out over wood framing were the wrong place to spend a very tight budget. I still want the courtyard. I would have built it with plainer boxes and stairs under a roof.",
+  "bf": [
+    [
+      "use",
+      "Homes run from one to four bedrooms, spread over several floors so that even a small unit has some privacy."
+    ],
+    [
+      "order",
+      "Everything is assembled from 8 by 12 foot modules and larger cantilevered 14 by 12 foot rooms."
+    ],
+    [
+      "site",
+      "The lot was zoned for six houses; the blocks fit 25 homes around a through-lane and a courtyard."
+    ],
+    [
+      "use",
+      "It was planned as a co-op for newcomers who could not take interest-bearing mortgages. That model fell through, and Manitoba Housing took over in 2015."
+    ]
+  ],
+  "cv": [
+    "Habitat 67",
+    "small stacked modules again, promising a house’s privacy at apartment density, on a fraction of the budget"
+  ],
+  "notes": [
+    [
+      "tectonics",
+      "Stucco over wood framing: the cheapest wall there is, given depth by orange metal surrounds at the windows."
+    ],
+    [
+      "space",
+      "There is no back side; doors and windows face the street, the lane and the courtyard."
+    ]
+  ],
+  "subtract": {
+    "moves": [
+      "The orange window boxes",
+      "The cantilevered rooms",
+      "The outdoor stairs to each door",
+      "The shared courtyard"
+    ],
+    "text": "Each home is reached directly from outside, at grade or up its own stair, so no floor area goes to corridors. The same report that priced the repairs also named the stairs and the cantilevers.",
+    "src": "https://amp.cbc.ca/lite/story/1.6829631",
+    "moveViews": [
+      "centrevillage_3",
+      "centrevillage_4",
+      "centrevillage",
+      "centrevillage_p1"
+    ]
+  },
+  "consequence": {
+    "cost": {
+      "text": "It cost $3.7 million in public and non-profit money. By 2023 the city assessed it at $1.5 million.",
+      "src": "https://www.cbc.ca/lite/story/1.6823728"
+    },
+    "trouble": {
+      "text": "A 2019 report priced repairs at $1.3 to $1.8 million: sagging cantilevered rooms, heaving, corroded stairs. The last tenants were gone by the end of 2021.",
+      "src": "https://amp.cbc.ca/lite/story/1.6829631"
+    }
+  },
+  "sources": [
+    {
+      "label": "ArchDaily: Centre Village",
+      "url": "https://www.archdaily.com/385093/centre-village-5468796-architecture",
+      "kind": "magazine"
+    },
+    {
+      "label": "CBC: Demolition on the table for 13-year-old housing complex",
+      "url": "https://www.cbc.ca/lite/story/1.6823728",
+      "kind": "news"
+    },
+    {
+      "label": "CBC: Potential repair tab exceeds property value",
+      "url": "https://amp.cbc.ca/lite/story/1.6829631",
+      "kind": "news"
+    },
+    {
+      "label": "ConstructConnect: Centre Village redevelopment",
+      "url": "https://canada.constructconnect.com/?p=365947",
+      "kind": "news"
+    },
+    {
+      "label": "Winnipeg Architecture Foundation: Centre Village",
+      "url": "https://winnipegarchitecture.ca/centre-village/",
+      "kind": "reference"
+    }
+  ],
+  "drafted": "claude",
+  "views": [
+    {
+      "vid": "centrevillage",
+      "type": "exterior",
+      "hero": true,
+      "photoQ": 3,
+      "alt": "Centre Village: the courtyard",
+      "alt_blind": "White stucco blocks with orange-edged windows and dark steel outdoor stairs around a small paved courtyard with one tree and children playing.",
+      "credit": {
+        "author": "James Brittain (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/385093/centre-village-5468796-architecture"
+      },
+      "ph": [
+        [
+          "space",
+          "Blocks of different heights close in on a small courtyard with one tree, a planter and people using its edge."
+        ],
+        [
+          "tectonics",
+          "Rough white stucco, with thin orange frames that push the windows out from the wall."
+        ],
+        [
+          "use",
+          "Dark steel stairs run straight from the ground to doors on the second floor."
+        ]
+      ]
+    },
+    {
+      "vid": "centrevillage_2",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 2,
+      "caption": "A living room with a painted ceiling",
+      "alt": "Centre Village: a living room",
+      "alt_blind": "A small white living room with a glossy orange ceiling, a grey sofa, low tables and a bright corner window.",
+      "credit": {
+        "author": "5468796 Architecture (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/385093/centre-village-5468796-architecture"
+      },
+      "ph": [
+        [
+          "light",
+          "A corner window and one small square one light the room from two directions."
+        ],
+        [
+          "atmos",
+          "Plain white walls and a glossy orange ceiling; paint does the work here."
+        ]
+      ]
+    },
+    {
+      "vid": "centrevillage_3",
+      "type": "detail",
+      "hero": false,
+      "photoQ": 3,
+      "caption": "Window boxes in the stucco",
+      "alt": "Centre Village: window boxes",
+      "alt_blind": "Close view of white stucco walls meeting at a corner, with square windows set in projecting white boxes lined in orange.",
+      "credit": {
+        "author": "James Brittain (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/385093/centre-village-5468796-architecture"
+      },
+      "ph": [
+        [
+          "tectonics",
+          "Shallow metal boxes line each opening in orange and throw deep shadows on the stucco."
+        ],
+        [
+          "order",
+          "Windows of a few sizes are scattered rather than stacked."
+        ]
+      ]
+    },
+    {
+      "vid": "centrevillage_4",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 3,
+      "caption": "The through-lane between the blocks",
+      "alt": "Centre Village: the lane",
+      "alt_blind": "People walk down a paved lane between white blocks whose upper rooms and corner windows push out overhead.",
+      "credit": {
+        "author": "James Brittain (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/385093/centre-village-5468796-architecture"
+      },
+      "ph": [
+        [
+          "form",
+          "Upper rooms push out over the lane on both sides, so the space is narrower above than below."
+        ],
+        [
+          "use",
+          "Front doors open directly onto the lane under the overhangs."
+        ]
+      ]
+    },
+    {
+      "vid": "centrevillage_5",
+      "type": "context",
+      "hero": false,
+      "photoQ": 3,
+      "caption": "From the street, beside an older house",
+      "alt": "Centre Village: street view",
+      "alt_blind": "A row of white cubic blocks along a wide street, beside an older gabled wooden house and overhead power lines.",
+      "credit": {
+        "author": "James Brittain (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/385093/centre-village-5468796-architecture"
+      },
+      "ph": [
+        [
+          "site",
+          "The blocks sit close to the height of the old gabled house beside them."
+        ]
+      ]
+    },
+    {
+      "vid": "centrevillage_p1",
+      "type": "plan",
+      "hero": false,
+      "photoQ": 2,
+      "caption": "Ground-floor plan",
+      "alt": "Centre Village: ground-floor plan",
+      "alt_blind": "An L-shaped site plan with small numbered homes along a long lane and around a square courtyard.",
+      "credit": {
+        "author": "5468796 Architecture (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/385093/centre-village-5468796-architecture"
+      },
+      "ph": [
+        [
+          "order",
+          "Narrow homes line the edges of an L-shaped site, leaving a lane on one leg and a courtyard on the other."
+        ],
+        [
+          "form",
+          "Dashed outlines mark the rooms that hang out above."
+        ]
+      ]
+    }
+  ],
+  "tech": [
+    {
+      "vid": "centrevillage_p1",
+      "q": "What do the dashed rectangles outside the walls show, and why might they worry a builder?",
+      "a": "They are the upper rooms, cantilevered beyond the ground-floor walls. A 2019 report for the owner called cantilevers like these very undesirable in wood-framed structures and costed work to prop up the sagging rooms."
+    }
+  ]
+}
