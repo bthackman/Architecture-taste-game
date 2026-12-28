@@ -443,6 +443,7 @@ DC.renderReveal = function(S, vid, p){
     '<p class="small mute">Your earlier rating was ('+DC.fmtPulse(blindP)+')'+
       (fw?', feeling <span class="you">'+esc(fw)+'</span>':'')+'.'+(tk&&c.re==null?' Rate again to see Claude’s take.':'')+'</p>'+
     (tk&&c.re!=null?DC.ui.take(p.take, TAKE_LEAD):'')+
+    (c.re!=null?DC.wallOffer(p.id):'')+
     (c.flagOpen?'<label class="small">Note or correction (optional)<textarea class="field" data-in="flag" placeholder="What’s wrong or missing?">'+esc(c.flag||'')+'</textarea></label>':'<button class="link" data-act="flag">Flag a fact / disagree</button>')+
     DC.ui.finalActions(c,blindP)+
     (c.re!=null?'<button class="link" data-act="earlyfinish">Finish today without extra drills</button>':'')+

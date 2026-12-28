@@ -6,6 +6,7 @@ DC.T = {study:{}, notebook:{seg:'journal', lens:null}, taste:{}, settings:{}};
 DC.renderStudy = function(app){
   var st = DC.T.study, m = DC.M;
   if(st.ts)return DC.renderTasteStudy(app,st.ts);
+  if(st.wall)return DC.renderWall(app,st);
   var met = DC.lib.all.filter(function(p){return m.revealed[p.id]});
   if(st.find) return DC.renderFind(app, st);
   if(st.id && st.dr && DC.lib.byId[st.id] && DC.elevFor(st.id)) return DC.renderStudyDrill(app, DC.lib.byId[st.id], st);
@@ -19,7 +20,7 @@ DC.renderStudy = function(app){
         :'<p class="mute" style="margin-top:16px">Nothing yet. Play today’s session first.</p>')+
       (drills.length?'<div class="sig" style="margin-top:18px"><p class="label">Drills</p><p class="small mute">Your move and Spot the edit, on simple elevations of buildings you’ve met.</p><div class="chips">'+
         drills.map(function(p){return '<button class="chip sm" data-act="study" data-v="'+p.id+'" data-drill="1">'+esc(p.name)+'</button>'}).join('')+'</div></div>':'')+
-      DC.findsHtml(st)+'</div>';
+      DC.wallsHtml()+DC.findsHtml(st)+'</div>';
     var ff = document.getElementById('findfile');
     if(ff) ff.onchange = function(){DC.findFileChosen(ff.files && ff.files[0])};
     DC.ui.galInit(app);
