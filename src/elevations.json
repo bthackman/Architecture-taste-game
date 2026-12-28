@@ -103,7 +103,7 @@
     "unit": "m",
     "actual": 1.6,
     "label": "floor height",
-    "why": "Mies set the floor 5 ft 3 in (about 1.6 m) above the meadow, just over the highest flood then recorded on the Fox River, with the terrace stepping in halfway. That gap does more than keep the house dry: the white slabs read as floating, and the meadow runs on unbroken underneath."
+    "why": "Mies set the floor 5 ft 3 in (about 1.6 m) above the meadow because the Fox River floods here, with the terrace stepping in halfway. The gap makes the white slabs read as floating, and the meadow runs on underneath. It was not high enough: in 1954 water stood up to 4 ft over the floor, and in 1996 about 5 ft."
    },
    "edit": {
     "delta": 0.8
@@ -241,140 +241,6 @@
    },
    "edit": {
     "delta": 1.0
-   }
-  },
-  {
-   "pid": "exeter",
-   "title": "One fa\u00e7ade",
-   "w": 34,
-   "h": 24.5,
-   "src": "Approx., after published drawings (c. 33 m wide, c. 24 m high); bay count and pier widths are schematic.",
-   "els": [
-    {
-     "t": "ground"
-    },
-    {
-     "t": "rect",
-     "c": "mass",
-     "x": 0.4,
-     "y": 0,
-     "w": 1.6,
-     "h": 23.2
-    },
-    {
-     "t": "rect",
-     "c": "mass",
-     "x": 32,
-     "y": 0,
-     "w": 1.6,
-     "h": 23.2
-    },
-    {
-     "t": "rect",
-     "c": "solid",
-     "x": 2,
-     "y": 0,
-     "w": 30,
-     "h": 24
-    },
-    {
-     "t": "rep",
-     "n": 5,
-     "x": "5-(6-(1.4+v*1.333))/2",
-     "dx": 6.0,
-     "el": {
-      "t": "rect",
-      "c": "void",
-      "x": 0,
-      "y": 0,
-      "w": "6-(1.4+v*1.333)",
-      "h": 4.2
-     }
-    },
-    {
-     "t": "rep",
-     "n": 5,
-     "x": "5-(6-(1.4+v*1.0))/2",
-     "dx": 6.0,
-     "el": {
-      "t": "rect",
-      "c": "glass",
-      "x": 0,
-      "y": 5.0,
-      "w": "6-(1.4+v*1.0)",
-      "h": 3.2
-     }
-    },
-    {
-     "t": "rep",
-     "n": 5,
-     "x": "5-(6-(1.4+v*0.667))/2",
-     "dx": 6.0,
-     "el": {
-      "t": "rect",
-      "c": "glass",
-      "x": 0,
-      "y": 9.3,
-      "w": "6-(1.4+v*0.667)",
-      "h": 3.2
-     }
-    },
-    {
-     "t": "rep",
-     "n": 5,
-     "x": "5-(6-(1.4+v*0.333))/2",
-     "dx": 6.0,
-     "el": {
-      "t": "rect",
-      "c": "glass",
-      "x": 0,
-      "y": 13.6,
-      "w": "6-(1.4+v*0.333)",
-      "h": 3.2
-     }
-    },
-    {
-     "t": "rep",
-     "n": 5,
-     "x": "5-(6-(1.4+v*0.0))/2",
-     "dx": 6.0,
-     "el": {
-      "t": "rect",
-      "c": "glass",
-      "x": 0,
-      "y": 17.9,
-      "w": "6-(1.4+v*0.0)",
-      "h": 3.2
-     }
-    },
-    {
-     "t": "rep",
-     "n": 5,
-     "x": "5-(6-(1.4+v*0.0))/2",
-     "dx": 6.0,
-     "el": {
-      "t": "rect",
-      "c": "void",
-      "x": 0,
-      "y": 22.0,
-      "w": "6-(1.4+v*0.0)",
-      "h": 1.6
-     }
-    }
-   ],
-   "move": {
-    "q": "Set how much the brick piers thicken toward the ground.",
-    "v0": 0,
-    "min": 0,
-    "max": 2.4,
-    "step": 0.1,
-    "unit": "m",
-    "actual": 1.2,
-    "label": "pier taper",
-    "why": "Kahn made the load-bearing brick piers thicker at the bottom, where they carry the most weight, and slimmer at each row upward, so the windows widen as the building rises. The structure is written on the face: you can read the load gathering toward the ground, and the upper floors get the most light."
-   },
-   "edit": {
-    "delta": 0.8
    }
   },
   {
@@ -2101,8 +1967,8 @@
    "pid": "chicken",
    "title": "Lake elevation",
    "w": 15,
-   "h": 9,
-   "src": "Approx., after published drawings (30 x 20 ft pivoting window wall).",
+   "h": 10,
+   "src": "Approx., after the architects' text (window wall 23 ft tall x 18 ft wide); some publications give 20 x 30 ft. Wall and roof heights are schematic.",
    "els": [
     {
      "t": "ground"
@@ -2113,37 +1979,37 @@
      "x": 1,
      "y": 0,
      "w": 13,
-     "h": 7.6
+     "h": 8.9
     },
     {
      "t": "rect",
      "c": "mass",
      "x": 1,
      "y": 0,
-     "w": 1.95,
-     "h": 7.6
+     "w": 3.75,
+     "h": 7.0
     },
     {
      "t": "rect",
      "c": "mass",
-     "x": 12.05,
+     "x": 10.25,
      "y": 0,
-     "w": 1.95,
-     "h": 7.6
+     "w": 3.75,
+     "h": 7.0
     },
     {
      "t": "rect",
      "c": "glass",
-     "x": 2.95,
+     "x": 4.75,
      "y": 0.3,
-     "w": 9.1,
+     "w": 5.5,
      "h": "v"
     },
     {
      "t": "rep",
      "n": 3,
-     "x": 5.2,
-     "dx": 2.28,
+     "x": 6.06,
+     "dx": 1.375,
      "el": {
       "t": "rect",
       "c": "column",
@@ -2156,16 +2022,16 @@
     {
      "t": "rect",
      "c": "column",
-     "x": 2.95,
+     "x": 4.75,
      "y": "0.3+v",
-     "w": 9.1,
+     "w": 5.5,
      "h": 0.25
     },
     {
      "t": "rect",
      "c": "roof",
      "x": 0.2,
-     "y": 7.6,
+     "y": 8.9,
      "w": 14.6,
      "h": 0.45
     }
@@ -2174,12 +2040,12 @@
     "q": "Set the height of the lake window.",
     "v0": 2.7,
     "min": 2.4,
-    "max": 7.0,
+    "max": 8.2,
     "step": 0.1,
     "unit": "m",
-    "actual": 6.1,
+    "actual": 7.0,
     "label": "window height",
-    "why": "Tom Kundig made one window 30 by 20 ft (about 9 by 6 m), the full height of the living space, and hung it on a hand-cranked gear so the whole wall pivots open to the lake. Sizing the opening to the room rather than to a person turns the cabin into a frame for the water and trees, and when it is open the wall simply disappears."
+    "why": "Tom Kundig made one window about 23 ft tall and 18 ft wide (7 by 5.5 m), as tall as the living space, and geared it to a hand wheel so the whole wall pivots open to the lake. Sizing the opening to the room rather than to a person makes the cabin a frame for the water and trees, and turns the living room into a porch when it is open."
    },
    "edit": {
     "delta": 1.2

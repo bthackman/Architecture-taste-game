@@ -603,7 +603,7 @@ def v42(browser, new_page, errors):
               const bad = [...d.querySelectorAll('*')].some(x => ['x','y','width','height','cx','cy','r','points','d','x1','y1','x2','y2'].some(a => /NaN|undefined/.test(x.getAttribute(a) || '')));
               const n = d.querySelectorAll('rect,line,polygon,circle,path').length, g = d.querySelectorAll('.e-ghost').length; d.remove();
               return {pid, bad, n, g}; })''')
-            check('every elevation draws at min and max, with a ghost, and no NaN', len(el) == 12 and all(not x['bad'] and x['n'] > 4 and x['g'] > 0 for x in el), json.dumps(el)[:400])
+            check('every elevation draws at min and max, with a ghost, and no NaN', len(el) == 11 and all(not x['bad'] and x['n'] > 4 and x['g'] > 0 for x in el), json.dumps(el)[:400])
             ev = page.evaluate("DC.elevNum('v*2+1', 3) === 7 && DC.elevNum('alert(1)', 3) === 0 && DC.elevNum('constructor', 1) === 0")
             check('elevation expressions only allow digits, v and arithmetic', ev)
         ctx.close()

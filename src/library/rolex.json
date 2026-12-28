@@ -18,16 +18,19 @@
   "ax": [-2, -1, 1, 0, -1],
   "intent": "A single, gently undulating floor and roof, pierced by patios, holding a library and study spaces as one continuous landscape.",
   "ask": "Would you study here? What would you change?",
-  "take": "The idea is wonderful and the experience is a bit tiring. One floor that rises and falls like a landscape, with patios cut through it, sounds like freedom. In practice the slopes make furniture awkward and need inclined lifts, and a library wants flat ground more than it wants hills. I like it best from outside, walking under the curves. Worth stealing: let changes in floor level, not walls, separate one zone from the next.",
+  "take": "Hills are lovely to look at and awkward to study on. That’s my whole argument with this building, and it nearly loses, because the idea is so generous: no corridors, no departments, just a floor that swells and dips until you find a slope you like. Then comes the small print. Chairs want level ground. Wheelchairs want lifts and gentle ramps. Students want somewhere to lean. I suspect its best lesson is the space underneath, where the lifted floor turns a campus walkway into an arrival.",
+  "consequence": {
+    "cost": {"text": "It cost CHF 110 million, paid by the Swiss government and private sponsors.", "src": "https://en.wikipedia.org/wiki/Rolex_Learning_Center"}
+  },
   "bf": [
     ["tectonics", "The undulating slabs were cast in place in a precise sequence, a hard engineering feat."],
-    ["use", "A library and study spaces as one continuous landscape, with no doors between areas."]
+    ["use", "A library and study spaces as one continuous landscape, with few walls between areas."]
   ],
   "cv": ["21st Century Museum, Kanazawa", "SANAA’s earlier non-hierarchical plan"],
   "notes": [
     ["form", "The floor rises and dips so that parts of the building lift off the ground to let people walk underneath."],
     ["tectonics", "The shell-like slabs were cast in place in a precise sequence, a difficult engineering feat."],
-    ["order", "Rooms are replaced by topography: you find your place by slope and view, not by walls."],
+    ["order", "Slopes do much of the work of walls: areas are set apart by height and view."],
     ["atmos", "Light and dreamy to some; disorienting to others."]
   ],
   "subtract": {"moves": ["The undulating floor slab", "The circular patios", "The walk-under arches", "The single open floor"], "moveViews": ["rolex_2", "rolex_4", "rolex_3", "rolex_5"]},
@@ -40,6 +43,6 @@
     {"vid": "rolex_2", "type": "interior", "hero": false, "photoQ": 2, "alt": "Rolex Learning Center: Ramps over the rolling floor", "alt_blind": "A white interior where the floor rises and falls in gentle slopes, crossed by thin white ramps and stairs with handrails, under a curved glass wall.", "credit": {"author": "ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/53536/rolex-learning-center-sanaa-by-iwan-baan"}, "caption": "Ramps over the rolling floor", "ph": [["space", "The floor itself is the landscape: you walk up and down hills indoors."], ["tectonics", "Thin white rails and steps follow the slopes; everything is pale and light."]]},
     {"vid": "rolex_3", "type": "exterior", "hero": false, "photoQ": 2, "alt": "Rolex Learning Center: Under the lifted shell", "alt_blind": "From underneath a vast, low concrete shell lifted off the ground: a long arched opening frames a strip of glazed building and flat land beyond.", "credit": {"author": "ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/53536/rolex-learning-center-sanaa-by-iwan-baan"}, "caption": "Under the lifted shell", "ph": [["form", "Where the slab lifts, the ground continues under the building."], ["tectonics", "The shell spans long distances between few supports, like a bridge."]]},
     {"vid": "rolex_4", "type": "exterior", "hero": false, "photoQ": 2, "alt": "Rolex Learning Center: The roof and its patios", "alt_blind": "A vast pale roof with rounded, irregular holes cut through it, each a glazed courtyard, with a lake and mountains on the horizon.", "credit": {"author": "ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/53536/rolex-learning-center-sanaa-by-iwan-baan"}, "caption": "The roof and its patios", "ph": [["form", "Round patios are punched through the plan like holes in a slice of cheese."], ["light", "Each patio brings daylight and views deep into the single floor."]]},
-    {"vid": "rolex_5", "type": "interior", "hero": false, "photoQ": 2, "alt": "Rolex Learning Center: The library terraces", "alt_blind": "A wide, open white interior with study tables and lamps on gently sloped terraces, curved glass walls of a courtyard on one side.", "credit": {"author": "ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/53536/rolex-learning-center-sanaa-by-iwan-baan"}, "caption": "The library terraces", "ph": [["use", "Study, library, café and offices share one continuous floor with no walls."], ["space", "Slopes and patios separate zones instead of partitions."]]}
+    {"vid": "rolex_5", "type": "interior", "hero": false, "photoQ": 2, "alt": "Rolex Learning Center: The library terraces", "alt_blind": "A wide, open white interior with study tables and lamps on gently sloped terraces, curved glass walls of a courtyard on one side.", "credit": {"author": "ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/53536/rolex-learning-center-sanaa-by-iwan-baan"}, "caption": "The library terraces", "ph": [["use", "Study, library, café and offices share one continuous floor."], ["space", "Slopes and glazed patios separate one zone from the next."]]}
   ]
 }
