@@ -15,8 +15,8 @@ DC.BASE_INSIGHTS = [
     text:function(c){var t=c.today;return 'Your first sight said '+c.fmt(t.blind)+'; after looking longer you settled at '+c.fmt(t.still)+'. First crushes that cool on a second look are worth noticing too.'},
     refs:function(c){return c.today.ids}},
   {id:'b-name-moved', early:true, weight:2,
-    guard:function(c){var t=c.today;return t.blind!=null&&t.reveal!=null&&Math.abs(t.reveal-t.blind)>=1&&!t.known},
-    text:function(c){var t=c.today;return 'Knowing what it was moved you from '+c.fmt(t.blind)+' to '+c.fmt(t.reveal)+'. One day proves nothing; once there are 8 famous and 8 lesser-known buildings, the Taste tab compares how much names move you.'},
+    guard:function(c){var t=c.today;return t.still!=null&&t.reveal!=null&&Math.abs(t.reveal-t.still)>=1&&!t.known},
+    text:function(c){var t=c.today;return 'You went from '+c.fmt(t.still)+' after the quiet look to '+c.fmt(t.reveal)+' at the reveal. Which detail changed your reading?'},
     refs:function(c){return c.today.ids}},
   {id:'b-known', early:true,
     guard:function(c){return c.m.blindness.n>=4&&c.m.blindness.unknown<c.m.blindness.n},
@@ -44,7 +44,7 @@ DC.BASE_INSIGHTS = [
     refs:function(c){return c.m.whys.filter(function(e){return e.cantSay}).map(function(e){return e.id})}},
   {id:'b-flash', weight:3,
     guard:function(c){return c.today.flash!=null},
-    text:function(c){var f=c.today.flash;var held=Math.abs(f.p-f.orig)<=1;return 'The quick one was a building you’d seen '+f.interval+' days ago at '+c.fmt(f.orig)+'; today you gave it '+c.fmt(f.p)+'. '+(held?'That is within one step of last time.':'A move of more than one step: did the building change, or did you?')},
+    text:function(c){var f=c.today.flash;if(f.alt)return 'A different view of the same building. What changed in the photograph?';var held=Math.abs(f.p-f.orig)<=1;return 'The quick one was a building you’d seen '+f.interval+' days ago at '+c.fmt(f.orig)+'; today you gave it '+c.fmt(f.p)+'. '+(held?'That is within one step of last time.':'A move of more than one step: did the building change, or did you?')},
     refs:function(c){return c.today.flash.ids}},
   {id:'b-toss-up',
     guard:function(c){return c.m.pairs.length>=5&&c.m.pairs.filter(function(e){return e.pick===0}).length>=2},
@@ -149,8 +149,21 @@ DC.insightCtx = function(day, m, today){
 // settled ("Still there?") Pulse as ctx "blind", with `ms` and `knew`. Translate the log for it.
 DC.extCtx = function(day){
   if(typeof INSIGHTS_EXT_CTX!=='function') return null;
-  var known = {};
-  var ev = DC.store.events.map(function(e){
+  // External templates keep one read per view. Feed the first complete
+  // encounter only, so a later reveal cannot complete an abandoned read.
+  var known = {}, valid = new Set(), seen = new Set();
+  DC.M.encounters.forEach(function(r){
+    if(!r.reveal || seen.has(r.blind.view))return;
+    seen.add(r.blind.view);
+    [r.blind,r.still,r.reveal].forEach(function(e){valid.add(e.id)});
+  });
+  var ev = DC.store.events.filter(function(e){
+    if(DC.isFind(e.pid)||DC.isFind(e.view))return false;
+    if(e.k!=='pulse')return true;
+    if(e.ctx==='flash')return e.alt===false;
+    if(e.ctx==='sort')return !seen.has(e.view);
+    return ['blind','still','reveal'].indexOf(e.ctx)<0 || valid.has(e.id);
+  }).map(function(e){
     if(e.k!=='pulse') return e;
     var o = Object.assign({}, e);
     if(e.ctx==='blind'){o.ctx='first'; if(e.lat!=null)o.ms=Math.round(e.lat*1000); o.knew=!!e.known; known[e.view]=!!e.known}

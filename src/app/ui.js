@@ -167,6 +167,26 @@ DC.ui.galViews = function(p, first){
 };
 // o: {key, blind, h ('short' | 'shorter' | 'tall'), cap (captions + credits, only when not blind),
 //     imgStyle(vid) -> {cls, style}, noopen, attrs}
+DC.ui.photoNav = function(n, full){
+  if(n<2) return '';
+  var button = function(d, label){
+    return '<button type="button" data-act="photoStep" data-v="'+d+'" aria-label="'+(d<0?'Previous':'Next')+' photo">'+label+'</button>';
+  };
+  return '<div class="photo-nav" role="group" aria-label="Photos">'+button(-1,'‹ Previous')+
+    '<span class="'+(full?'vw-n':'gal-n')+'" aria-live="polite" aria-atomic="true">1/'+n+'</span>'+button(1,'Next photo ›')+'</div>';
+};
+DC.ui.photoCount = function(root,i,n){
+  var nav=root.querySelector('.photo-nav'); if(!nav)return;
+  var label=nav.querySelector('span'), value=(i+1)+'/'+n;
+  if(label.textContent!==value) label.textContent=value;
+  nav.firstElementChild.disabled=i===0;
+  nav.lastElementChild.disabled=i===n-1;
+};
+DC.ui.finalActions = function(c, previous){
+  var prompt=c.re==null?'<span class="rate-hint">Choose a final rating or</span><button type="button" class="keep-rating" data-act="keepRating">Keep '+DC.fmtPulse(previous)+'</button>':
+    '<span class="small">Final rating <b>'+DC.fmtPulse(c.re)+'</b></span>';
+  return '<div class="row end">'+prompt+DC.ui.next('Next', c.re!=null, 'reveal')+'</div>';
+};
 DC.ui.gallery = function(vids, o){
   o = o || {};
   var blind = !!o.blind, n = vids.length;
@@ -177,11 +197,8 @@ DC.ui.gallery = function(vids, o){
     return '<figure class="gal-slide" data-vid="'+esc(vid)+'"><div class="gal-img'+(o.pin?' pinnable':o.noopen?'':' pressable')+'"'+acts+'>'+
       DC.ui.img(vid, {blind:blind, cls:st.cls, style:st.style, lazy:o.lazy&&i>0})+'</div>'+cap+'</figure>';
   }).join('');
-  var dots = '';
-  for(var i=0;i<n;i++) dots += '<i'+(i===0?' class="on"':'')+'></i>';
-  var pill = n>1 ? '<div class="gal-pill" aria-hidden="true"><span class="gal-n">1/'+n+'</span><span class="gal-dots">'+dots+'</span></div>' : '';
   return '<div class="gal gal-'+(o.h||'short')+'" data-gal="'+esc(o.key||'g')+'" data-blind="'+(blind?1:0)+'"'+(o.attrs||'')+'>'+
-    '<div class="gal-track" aria-label="'+(n>1?n+' photos, swipe for more':'Photo')+'">'+slides+'</div>'+pill+'</div>';
+    DC.ui.photoNav(n,false)+'<div class="gal-track" aria-label="'+(n>1?n+' photos, swipe for more':'Photo')+'">'+slides+'</div></div>';
 };
 // Evidence pins over gallery photos, drawn after a paint so the gallery's HTML (and its scroll
 // position) never changes when a pin moves. Positions are fractions of the photo itself, placed
@@ -226,9 +243,7 @@ DC.ui.galIndex = function(g){
   return Math.max(0, Math.min(t.children.length-1, Math.round(t.scrollLeft / t.clientWidth)));
 };
 DC.ui.galPill = function(g, i){
-  var n = g.querySelector('.gal-n'), d = g.querySelectorAll('.gal-dots i'), t = g.querySelector('.gal-track');
-  if(n) n.textContent = (i+1)+'/'+t.children.length;
-  Array.prototype.forEach.call(d, function(x, j){x.className = j===i ? 'on' : ''});
+  DC.ui.photoCount(g,i,g.querySelector('.gal-track').children.length);
 };
 // After a paint: show the remembered slide (instantly) and sync the counter.
 DC.ui.galInit = function(root){
@@ -253,7 +268,13 @@ DC.ui.galGo = function(key, vid){
 };
 DC.ui.galStep = function(g, d){
   var t = g.querySelector('.gal-track'), i = Math.max(0, Math.min(t.children.length-1, DC.ui.galIndex(g)+d));
-  DC.ui.galGo(g.getAttribute('data-gal'), t.children[i].getAttribute('data-vid'));
+  var key=g.getAttribute('data-gal'), vid=t.children[i].getAttribute('data-vid');
+  t.scrollLeft=i*t.clientWidth;
+  DC.ui.galPill(g,i);
+  if(DC.ui.galGet(key)!==vid){
+    DC.ui.galSet(key,vid);
+    if(DC.onGalChange) DC.onGalChange(key,vid);
+  }
 };
 // Scroll handler (bound once in main.js, capture phase): counter now, state when the swipe settles.
 DC.ui.galScroll = function(ev){
@@ -285,7 +306,7 @@ DC.ui.viewerOpen = function(g, start){
   });
   var v = document.createElement('div');
   v.className = 'viewer'; v.setAttribute('role','dialog'); v.setAttribute('aria-modal','true'); v.setAttribute('aria-label','Photos, full screen');
-  v.innerHTML = '<div class="vw-track"></div><div class="vw-top"><span class="vw-n"></span><button type="button" class="vw-x" aria-label="Close">&#x2715;&#xFE0E;</button></div>';
+  v.innerHTML = '<div class="vw-track"></div><div class="vw-top">'+DC.ui.photoNav(slides.length,true)+'<button type="button" class="vw-x" aria-label="Close">&#x2715;&#xFE0E;</button></div>';
   var tr = v.querySelector('.vw-track');
   slides.forEach(function(s){tr.appendChild(s)});
   document.body.appendChild(v);
@@ -303,7 +324,7 @@ DC.ui.viewerOpen = function(g, start){
     v.classList.toggle('zoomed', z.s>1);
   };
   var reset = function(){var im=cur(); if(im) im.style.transform=''; z={s:1,x:0,y:0}; v.classList.remove('zoomed')};
-  var count = function(){v.querySelector('.vw-n').textContent = slides.length>1 ? (idx()+1)+' / '+slides.length : ''};
+  var count = function(){DC.ui.photoCount(v,idx(),slides.length)};
   tr.scrollLeft = start*W(); count();
   var last = start;
   tr.addEventListener('scroll', function(){var i=idx(); if(i!==last){Array.prototype.forEach.call(tr.querySelectorAll('img'), function(im){im.style.transform=''}); z={s:1,x:0,y:0}; v.classList.remove('zoomed'); last=i} count()});

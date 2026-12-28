@@ -303,7 +303,7 @@ const INSIGHTS_MODULE = (function () {
     }, (d, ctx) => {
       const head = `${early(ctx)}among buildings you didn't recognise, canonical ones averaged ${sg(d.mx)} (n=${d.nx}) and little-known ones ${sg(d.my)} (n=${d.ny}).`;
       return d.p <= 0.15 && Math.abs(d.mx - d.my) >= 0.6
-        ? `${head} Unseen reputation still showing through? A gap this size turns up by chance ${chance(d.p)} of the time.`
+        ? `${head} Which design qualities might explain the difference? A gap this size turns up by chance ${chance(d.p)} of the time.`
         : `${head} Blind, the canon isn't standing out for you so far.`;
     }),
 
@@ -417,10 +417,10 @@ const INSIGHTS_MODULE = (function () {
       return { mx: mean(xs), my: mean(ys), nx: xs.length, ny: ys.length, p: permDiff(xs, ys), ev: hi.concat(lo).flatMap(r => [r.ev, r.reveal.id]) };
     }, d => {
       const gap = d.mx - d.my;
-      const head = `After the name appeared, canonical buildings moved ${sg(d.mx)} on average (n=${d.nx}) and little-known ones ${sg(d.my)} (n=${d.ny}).`;
+      const head = `From quiet look to reveal, canonical buildings moved ${sg(d.mx)} on average (n=${d.nx}) and little-known ones ${sg(d.my)} (n=${d.ny}).`;
       return d.p <= 0.15 && Math.abs(gap) >= 0.4
-        ? `${head} That ${sg(gap)}-step gap is your prestige shift; shuffled, a gap this size turns up ${chance(d.p)} of the time.`
-        : `${head} No clear prestige shift so far (a gap this size turns up by chance ${chance(d.p)} of the time).`;
+        ? `${head} That ${sg(gap)}-step gap is a difference in response to context; shuffled, a gap this size turns up ${chance(d.p)} of the time.`
+        : `${head} No clear difference between groups so far (a gap this size turns up by chance ${chance(d.p)} of the time).`;
     }),
 
     T('pattern-knew', 'pattern', ctx => {
@@ -499,15 +499,15 @@ const INSIGHTS_MODULE = (function () {
 
     // ===================== MEMORY (repeats and revisits) =====================
     T('memory-flash-consistency', 'memory', ctx => {
-      const rows = ctx.later.filter(e => e.ctx === 'flash' && ctx.readByVid[e.view]).map(e => ({ e, r: ctx.readByVid[e.view] }));
+      const rows = ctx.later.filter(e => e.ctx === 'flash' && e.alt !== true && ctx.readByVid[e.view]).map(e => ({ e, r: ctx.readByVid[e.view] }));
       if (rows.length < 5) return null;
-      const k = rows.filter(x => Math.abs(x.e.p - x.r.p) <= 1.01).length;
+      const k = rows.filter(x => Math.abs(x.e.p - (x.e.orig ?? x.r.p)) <= 1.01).length;
       const ps = ctx.reads.map(r => Math.round(r.p)); let c = 0; for (const a of ps) for (const b of ps) if (Math.abs(a - b) <= 1) c++;
       return { n: rows.length, k, base: c / (ps.length * ps.length), ev: rows.flatMap(x => [x.e.id, x.r.ev]) };
     }, d => `On ${d.k} of ${d.n} hidden repeats your Pulse landed within one step of the first time. If both Pulses were drawn at random from your own usual spread, about ${pct(d.base)} would.`),
 
     T('memory-flash-direction', 'memory', ctx => {
-      const rows = ctx.later.filter(e => e.ctx === 'flash' && ctx.readByVid[e.view]).map(e => ({ e, d: e.p - ctx.readByVid[e.view].p, r: ctx.readByVid[e.view] })).filter(x => Math.abs(x.d) >= 0.5);
+      const rows = ctx.later.filter(e => e.ctx === 'flash' && e.alt !== true && ctx.readByVid[e.view]).map(e => ({ e, d: e.p - (e.orig ?? ctx.readByVid[e.view].p), r: ctx.readByVid[e.view] })).filter(x => Math.abs(x.d) >= 0.5);
       if (rows.length < 6) return null;
       const up = rows.filter(x => x.d > 0).length, k = Math.max(up, rows.length - up);
       if (k / rows.length < 0.7) return null;
