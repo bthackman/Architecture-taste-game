@@ -16,7 +16,7 @@
   "fame": 3,
   "divisive": false,
   "ax": [2, 0, -2, 2, 1],
-  "intent": "A temple to all the gods whose rotunda holds a perfect sphere: the dome’s diameter equals the height to its oculus, about 43 metres.",
+  "intent": "A Roman temple, later a church, whose rotunda holds a perfect sphere: the dome’s diameter equals the height to its oculus, about 43 metres.",
   "ask": "Is there anything in this room you would change?",
   "take": "Rain comes in, and for nineteen centuries people have mostly decided that’s fine. I find that more radical than the dome. A sealed oculus would have made a better-kept room and a duller one; the hole lets the hour, the weather and the season into a fixed geometry. The porch is another matter. It collides with the drum behind, and no amount of scholarship makes the joint graceful. A great room can carry a clumsy front door. It rarely works the other way round.",
   "consequence": {

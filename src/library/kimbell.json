@@ -48,6 +48,6 @@
     {"vid": "kimbell_p1", "type": "plan", "hero": false, "photoQ": 2, "alt": "Kimbell Art Museum: Plans", "alt_blind": "Two floor plans of a U-shaped building of long parallel bays, with small courtyards cut into the bays.", "credit": {"author": "ArchDaily", "lic": "personal study", "page": "https://www.archdaily.com/123761/ad-classics-kimbell-art-museum-louis-kahn"}, "caption": "Plans", "ph": [["order", "Three wings of parallel vaults wrap the forecourt; small courts cut through the galleries."]]}
   ],
   "tech": [
-    {"vid": "kimbell_2", "q": "Daylight reaches the paintings here, but never direct sun. Looking at the vault, how do you think that works?", "a": "A narrow skylight slot runs along the crown of each concrete vault. Under it hangs a curved, perforated aluminium reflector. It blocks direct sun and bounces daylight up onto the curved concrete ceiling, which spreads it as a soft, silvery wash. Some light also passes through the perforations, so the reflector itself does not read as a dark shape."}
+    {"vid": "kimbell_2", "q": "Daylight reaches the paintings here, but not as direct sun. Looking at the vault, how do you think that works?", "a": "A narrow skylight slot runs along the crown of each concrete vault. Under it hangs a curved, perforated aluminium reflector. It blocks direct sun and bounces daylight up onto the curved concrete ceiling, which spreads it as a soft, silvery wash. Some light also passes through the perforations, so the reflector itself does not read as a dark shape."}
   ]
 }

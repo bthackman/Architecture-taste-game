@@ -18,7 +18,7 @@
   "ax": [1, 2, 1, -1, 1],
   "intent": "A small church and friary for the Spanish Trinitarians on a cramped corner site at the Quattro Fontane crossroads. Borromini generated the plan from interlocking geometric figures, so the walls seem to swell and contract around the visitor, under an oval dome.",
   "ask": "Does the movement of the walls feel alive to you, or restless?",
-  "take": "Give a young architect no money, a pinched corner and something to prove, and occasionally you get this. The dome is the proof: a pattern of crosses and hexagons that shrinks as it climbs, so a small room borrows height it doesn’t have. It’s a trick, and I like it more for being one. The street front came later and says everything twice. I’d swap it for the plainness of the little cloister. Try shrinking a pattern before you try raising a ceiling.",
+  "take": "Give a young architect no money, a pinched corner and something to prove, and occasionally you get this. The dome is the proof: a pattern of crosses and hexagons that shrinks as it climbs, so a small room borrows height it doesn’t have. It’s a trick, and I like it more for being one. The street front came later and says everything twice. I’d swap it for the plainness of the little cloister. But the ceiling I’d keep exactly as it is, down to the last hexagon.",
   "consequence": {
     "cost": {"text": "Borromini offered to design it without a fee, to start his career on his own.", "src": "https://en.wikipedia.org/wiki/San_Carlo_alle_Quattro_Fontane"}
   },
