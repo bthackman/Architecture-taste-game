@@ -102,4 +102,7 @@ const bad = [{ ...e, strongest: 4 }, { ...e, photos: ['x'] }, { ...e, brief: { i
 bad.forEach((x, i) => assert.equal(DC.cleanEvent(x), null, 'bad event ' + i));
 const cid = DC.checkState('2027-03-28').cid; DC.log('checkstop', { cid }); assert.equal(DC.checkState('2027-03-28').phase, 'none');
 DC.log('drawing-del', { did: e.did }); assert.equal(DC.drawings().length, 0); assert.equal(DC.drawPhotoKeys().length, 0);
+const ab = DC.lib.byId.applebyblue, mvs = DC.subMoveData(ab);
+mvs.forEach(x => assert.equal(DC.decisionView({ from: 'move', pid: ab.id, text: x.text }), x.vid || ab.hero.vid, 'a move comes with the photo that shows it'));
+assert.equal(DC.decisionView({ from: 'consequence', pid: ab.id, text: 'x' }), ab.hero.vid);
 console.log('PASS validation, double import, stop and delete');

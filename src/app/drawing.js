@@ -104,11 +104,16 @@ function decisionLabel(d){
   if(d.from==='own') return 'Your own words';
   return (FROM[d.from]||'From')+' '+(name(d.pid)||'a building you met');
 }
+// The photo for a decision: the one he pinned, else the one that shows the move, else the opening photo.
+DC.decisionView = function(d, pins){
+  var p = DC.lib.byId[d.pid], mv = d.from==='move' && (DC.subMoveData(p)||[]).filter(function(x){return x.text===d.text})[0];
+  var vid = pins && pins.length ? pins[0].vid : mv && mv.vid;
+  return vid && DC.lib.pidOf[vid]===d.pid ? vid : p.hero.vid;
+};
 function decisionHtml(d, ask){
   var said = d.from==='why', pic = '', w = d.ref && DC.ix.byId[d.ref];
   if(d.pid && name(d.pid)){
-    var pins = (w && w.k==='why' && w.pins) || [], vid = pins.length ? pins[0].vid : DC.lib.byId[d.pid].hero.vid;
-    if(DC.lib.pidOf[vid]!==d.pid) vid = DC.lib.byId[d.pid].hero.vid;
+    var pins = (w && w.k==='why' && w.pins) || [], vid = DC.decisionView(d, pins);
     pic = '<span class="dw-pic">'+DC.ui.img(vid,{})+pins.filter(function(q){return q.vid===vid}).map(function(q){return '<span class="pin" style="left:'+(q.x*100)+'%;top:'+(q.y*100)+'%"><i></i></span>'}).join('')+'</span>';
   }
   return '<div class="dw-src"><p class="label">'+esc(decisionLabel(d))+'</p><p class="dw-quote">'+(said?'“':'')+esc(d.text)+(said?'”':'')+'</p>'+pic+(ask&&ASK[d.from]?'<p class="small">'+esc(ASK[d.from])+'</p>':'')+'</div>';
