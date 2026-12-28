@@ -47,3 +47,31 @@ assert.equal(DC.findDue('2026-03-31',project,m(project)),null);
 assert.equal(DC.findDue('2026-04-01',project,m(project)).fid,'abcd');
 assert.equal(m([{k:'exposure',a:view,b:L.byId[lib[1].id].hero.vid}]).pairs.length,0);
 console.log('Studio evidence, exposure and 90-day review checks passed');
+
+// ---- where he leans. The full measurement is tools/sim_taste.js; this is a small fixed sample of it.
+{
+  const sim=require('./sim_taste.js');
+  const rate=(f,o={})=>L.all.slice(0,40).map((p,i)=>({k:'pulse',id:'r'+i,sid:o.sid||'s',day:'2026-12-21',ctx:'sort',pid:p.id,view:p.hero.vid,p:f(p,i)}));
+  const lean=es=>DC.leanFit(DC.leanRows(m(es),L),L);
+  const near=(a,b)=>a.forEach((x,i)=>assert(Math.abs(x.y-b[i].y)<1e-9));
+  const rows=es=>DC.leanRows(m(es),L);
+  const massive=p=>Math.max(-3,Math.min(3,p.ax[0]>0?1:-1)), names=x=>x.claimed.map(a=>a.pole).join();
+  // A good mood or a generous scale shifts a whole sitting and changes nothing.
+  near(rows(rate(massive)),rows(rate(p=>massive(p)+2)));
+  assert.equal(names(lean(rate(()=>3))),'');
+  // Low ratings are evidence: someone who only ever leans back still shows which end they mind less.
+  assert.equal(names(lean(rate(p=>massive(p)-2))),'Massive');
+  // The same pair answered again and again is still two buildings, not many.
+  const two=L.all.filter(p=>p.ax[0]===2).slice(0,1).concat(L.all.filter(p=>p.ax[0]===-2).slice(0,1));
+  const same=Array.from({length:60},(_,i)=>({k:'pair',id:'q'+i,day:'2026-12-21',a:two[0].hero.vid,b:two[1].hero.vid,pick:-2,win:two[0].hero.vid,margin:2}));
+  assert.equal(names(lean(rate((p,i)=>i*7%5-2).concat(same))),'');
+  assert.equal(lean(rate(massive).slice(0,19)).enough,false);
+  assert.equal(JSON.stringify(lean(rate(massive))),(DC.leanFit.key=null,JSON.stringify(lean(rate(massive)))));
+  // Simulated players: no taste on the axes stays at or under 5%; a clear taste is found by day 90.
+  const own=sim.load(), nulls=[2,3,4].map(i=>sim.runCase(own.DC,own.L,sim.NULLS[i][1],'t'+i,20,30));
+  [0,1].forEach(q=>assert(nulls.reduce((s,o)=>s+o.told[q],0)/60<=0.05,'false leans: '+JSON.stringify(nulls)));
+  const found=[1,2,9].map(i=>sim.runCase(own.DC,own.L,sim.TASTES[i][1],'t'+i,4,90));
+  assert(found.reduce((s,o)=>s+o.right[2],0)>=10,'missed leans: '+JSON.stringify(found));
+  assert.equal(found.reduce((s,o)=>s+o.wrong[2],0),0);
+  console.log('Lean checks passed');
+}

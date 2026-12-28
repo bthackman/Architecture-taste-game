@@ -147,7 +147,7 @@ DC.renderStep.read = function(S){
       DC.tmp.shownKey = key; DC.tmp.shown = null;
       DC.after = function(app){var im=app.querySelector('.stage img');DC.tmp.shown=Date.now();if(im&&!im.complete)im.onload=function(){DC.tmp.shown=Date.now()}};
     }
-    return wrap(blindImg({fit:300}), '<p class="label">'+(isDrawing?'A drawing · first sight':isFind?'One of your finds · first sight':'First sight')+'</p><p class="q">Where are you?</p>'+DC.ui.pulse('pulse', c.blind)+
+    return wrap(blindImg({fit:345}), '<p class="label">'+(isDrawing?'A drawing · first sight':isFind?'One of your finds · first sight':'First sight')+'</p><p class="q">Where are you?</p>'+DC.ui.pulse('pulse', c.blind)+DC.ui.pulseHelp()+
       '<div class="row" style="margin-top:12px">'+(isFind?'':DC.ui.chips('known',[['1','I know this']], c.known?'1':null,{sm:true}))+'<span class="spacer"></span><span class="small mute">Tap as soon as you feel it.</span></div>');
   }
   if(ph==='quiet'){
@@ -181,7 +181,7 @@ DC.renderStep.read = function(S){
       '<p class="small mute">Type or use keyboard dictation.'+(isDrawing?'':' Tap the photo to pin a detail.')+'</p>'+
       ((c.pins||[]).length?'<button class="link" data-act="clearpins">Clear pins</button>':'')+
       '<button class="link" aria-expanded="'+!!c.help+'" data-act="wordhelp">'+(c.help?'Hide vocabulary':'Help me find the words')+'</button>'+
-      (c.help?'<p class="small mute">Choose up to three lenses.</p>'+DC.ui.chips('lens',Object.keys(DC.LENSES).map(function(k){return [k,DC.LENSES[k]]}),lenses)+(isDrawing?'':DC.pinRow(c))+oppRow:'')+
+      (c.help?'<p class="small mute">Choose up to three lenses.</p>'+DC.ui.chips('lens',Object.keys(DC.LENSES).map(function(k){return [k,DC.LENSES[k]]}),lenses)+'<button class="link" aria-expanded="'+!!c.lensHelp+'" data-act="lenshelp">'+(c.lensHelp?'Hide meanings':'What do these mean?')+'</button>'+(c.lensHelp?DC.ui.lensHelp():'')+(isDrawing?'':DC.pinRow(c))+oppRow:'')+
       '<div><button class="link" data-act="reflect">Ask me a follow-up</button></div>'+
       '<div class="row end"><button class="link" data-act="cantsay">I can’t say yet</button>'+DC.ui.next('Next',DC.hasWhy(c),'why')+'</div>');
   }
@@ -216,6 +216,7 @@ DC.act = DC.act || {};
 // photo drops that lens's pin there (one pin per lens; tapping again moves it).
 DC.hasWhy=function(c){return !!((c.pins||[]).length || (c.lenses||[]).length || (c.text||'').trim())};
 DC.act.wordhelp=function(){DC.S.cur.help=!DC.S.cur.help;DC.saveSession(DC.S);DC.render()};
+DC.act.lenshelp=function(){DC.S.cur.lensHelp=!DC.S.cur.lensHelp;DC.saveSession(DC.S);DC.render()};
 DC.act.clearpins=function(){DC.S.cur.pins=[];DC.saveSession(DC.S);DC.render()};
 DC.act.reflect=function(){
   var c=DC.S.cur;
@@ -799,8 +800,8 @@ DC.renderSort = function(app){
   var S = DC.S, n = S.items.length, c = S.cur;
   if(S.phase==='pulse'){
     var it = S.items[S.i];
-    DC.paint(app, '<div class="split">'+DC.ui.stage(DC.ui.img(it.view,{blind:true}), {fit:300})+'<div class="sheet">'+
-      '<p class="label">Taste sort · '+(S.i+1)+' of '+n+'</p><p class="q">Where are you?</p>'+DC.ui.pulse('pulse', null)+
+    DC.paint(app, '<div class="split">'+DC.ui.stage(DC.ui.img(it.view,{blind:true}), {fit:345})+'<div class="sheet">'+
+      '<p class="label">Taste sort · '+(S.i+1)+' of '+n+'</p><p class="q">Where are you?</p>'+DC.ui.pulse('pulse', null)+DC.ui.pulseHelp()+
       '<div class="row" style="margin-top:12px">'+DC.ui.chips('known',[['1','I know this']], c.known?'1':null,{sm:true})+'<span class="spacer"></span><button class="link" data-act="sortend">Stop here</button></div></div></div>');
     return;
   }
@@ -813,10 +814,12 @@ DC.renderSort = function(app){
       '<div class="row end"><span></span><button class="link" data-act="sortend">Stop here</button></div></div>';
     return;
   }
-  var m = DC.M, a = DC.insightCtx(S.day, m).topAxis();
+  var m = DC.M, a = m.lean.claimed[0];
   app.removeAttribute('data-painted');
   app.innerHTML = '<div class="pad"><p class="label">Taste sort · done</p><h1 class="display">A first sketch.</h1>'+
-    '<div class="prose"><p>'+m.n.sort+' looks and '+m.pairs.length+' pairs, all blind.'+(a?' So far you lean <b>'+esc(a.pole.toLowerCase())+'</b> over '+esc(a.other.toLowerCase())+'.':' No clear lean yet, which is fine.')+'</p>'+
+    '<div class="prose"><p>'+m.n.sort+' looks and '+m.pairs.length+' pairs, all blind.'+'</p>'+
+    (a?'<p>So far you lean <b>'+esc(a.pole.toLowerCase())+'</b> over '+esc(a.other.toLowerCase())+': '+esc(DC.leanEvidence(a))+'. Expect it to shift as you meet more.</p>'+DC.ui.leanPhotos(m, a)
+      :'<p>'+esc(DC.leanNone(m.lean))+' That is normal after one sitting.</p>')+
     '<p>The names stay hidden: you’ll meet these buildings properly, one a day. The Taste tab shows the sketch and how it changes.</p></div>'+
     '<div class="row end"><button class="btn ghost" data-act="sketch">See the sketch</button><button class="btn" data-act="sortdone">Start today</button></div></div>';
 };

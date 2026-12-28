@@ -138,7 +138,7 @@ DC.model = function(events, L){
 // sort, or the nearest daily ones), so a generous scale or a good mood is not a lean. Repeat looks and
 // pairs of the same buildings are folded into one score per building, pulled toward zero when there is
 // little to go on. Low ratings count exactly as much as high ones.
-DC.LEAN = {min:20, side:5, alpha:0.02, perms:1499, gap:0.35, window:15, prior:2, pair:0.5};
+DC.LEAN = {min:20, side:5, alpha:0.02, perms:999, gap:0.35, window:15, prior:2, pair:0.5};
 DC.leanRows = function(m, L){
   var ix={}, pids=[], n=[], b=[], A, i, j, k;
   var at=function(pid){if(ix[pid]==null){ix[pid]=pids.length;pids.push(pid);n.push(0);b.push(0)}return ix[pid]};
@@ -217,6 +217,16 @@ DC.leanFit = function(rows, L, over){
   out.claimed.sort(function(a,b){return a.p-b.p||Math.abs(b.t)-Math.abs(a.t)});
   DC.leanFit.key=key; DC.leanFit.L=L.all; DC.leanFit.val=out;
   return out;
+};
+// The evidence for one claimed lean, in words. No building names: some may still be unmet.
+DC.leanEvidence = function(a){
+  return a.liked.agree+' of the '+a.liked.n+' more '+a.pole.toLowerCase()+' buildings sit above your own average, and '+
+    a.less.agree+' of the '+a.less.n+' more '+a.other.toLowerCase()+' ones sit below it';
+};
+// Why there is nothing to say yet, and what that is based on.
+DC.leanNone = function(f){
+  return f.enough ? 'No reliable lean yet, from '+f.n+' buildings. Any tilt so far is small enough to be chance.'
+    : 'No reliable lean yet: '+f.n+' building'+(f.n===1?'':'s')+' rated, and it takes at least '+f.need+' to start telling a lean from chance.';
 };
 DC.leanTest = function(rows, ax, L, out, C){
   var n=rows.length, i, j, q, k;

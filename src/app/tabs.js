@@ -119,16 +119,16 @@ DC.renderTaste = function(app){
   var canon = m.canon.filter(function(c){return m.revealed[c.pid]}).slice(0,12);
   var unrevealed = m.canon.filter(function(c){return !m.revealed[c.pid]}).length;
   var canonHtml = canon.length ? '<ol class="canon">'+canon.map(function(c){return '<li><span class="nm">'+esc(L.byId[c.pid].name)+'</span><span class="num small"><b>'+DC.fmtPulse(Math.round(c.score*10)/10)+'</b> <span class="mute">mean '+DC.fmtPulse(c.mean)+' · n '+c.n+'</span></span></li>'}).join('')+'</ol>' : '<p class="mute">Your canon fills in as you meet buildings by name.</p>';
-  if(unrevealed) canonHtml += '<p class="small mute">'+unrevealed+' more you’ve only seen blind count toward the axes, not this list.</p>';
+  if(unrevealed) canonHtml += '<p class="small mute">'+unrevealed+' more you’ve only seen blind count toward where you lean, not this list.</p>';
   // axes
-  var axes = DC.AXES.map(function(a,i){var v=m.axes[i];
-    var positive=m.canon.filter(function(c){return c.mean>0 && m.revealed[c.pid]});
-    var examples=a.map(function(label,j){
-      var items=positive.filter(function(c){return L.byId[c.pid].ax[i]*(j?1:-1)>0}).slice(0,2);
-      return items.length?esc(label)+' · '+items.map(function(c){return esc(L.byId[c.pid].name)}).join(', '):'';
-    }).filter(Boolean);
-    return '<div class="axis"><div class="ends"><span class="'+(v<-.1?'on':'')+'">'+a[0]+'</span><span class="'+(v>.1?'on':'')+'">'+a[1]+'</span></div><div class="track"><i style="left:'+(50+v*50)+'%"></i></div></div>'+
-      (examples.length?'<p class="small mute">'+examples.join('<br>')+'</p>':'')}).join('');
+  var lean = m.lean, met = function(rows, sign){return rows.filter(function(x){return x.y*sign>0&&m.revealed[x.pid]}).slice(0,3).map(function(x){return esc(L.byId[x.pid].name)}).join(', ')};
+  var axes = lean.axes.map(function(x,i){
+    var a=DC.AXES[i], on=x.claimed, gap=x.sides[1].mean-x.sides[0].mean, up=on&&met(x.liked.rows,1), dn=on&&met(x.less.rows,-1);
+    return '<div class="axis"><details class="more"><summary><span class="ends" style="display:inline-flex;width:calc(100% - 20px)"><span class="'+(on&&x.dir<0?'on':'')+'">'+a[0]+'</span><span class="'+(on&&x.dir>0?'on':'')+'">'+a[1]+'</span></span></summary>'+DC.ui.axisHelp(i)+'</details>'+
+      '<div class="track">'+(on?'<i style="left:'+(50+Math.max(-45,Math.min(45,gap*18)))+'%"></i>':'')+'</div></div>'+
+      (on?'<p class="small">You lean '+x.pole.toLowerCase()+': '+esc(DC.leanEvidence(x))+'.</p>'+
+        (up||dn?'<p class="small mute">'+[up&&x.pole+', rated high: '+up, dn&&x.other+', rated low: '+dn].filter(Boolean).join('<br>')+'</p>':'')
+        :'<p class="small mute">'+(lean.enough?'No reliable lean. ':'')+x.sides[0].n+' '+a[0].toLowerCase()+' and '+x.sides[1].n+' '+a[1].toLowerCase()+' buildings rated.</p>')}).join('');
   // signals
   var pl = m.placement, cons = m.consistency, ind = m.independence, bl = m.blindness;
   var signals =
@@ -155,7 +155,8 @@ DC.renderTaste = function(app){
   app.innerHTML = '<div class="pad"><p class="label">Your taste · '+esc(DC.MONTHS[+DC.gameDay().slice(5,7)-1])+' '+DC.gameDay().slice(0,4)+'</p><h1 class="display">What you seem to like</h1>'+
     '<p class="mute">Descriptions of your own answers, against your own past. No grades: only Placement has a right answer.</p>'+
     statement+
-    '<div class="sig"><p class="label">Where you lean · from '+m.axesN+' positive buildings and decided pairs</p><p class="small mute">A building can support both ends at different scales. Examples show positive ratings. Treat sparse patterns as tentative.</p>'+axes+'</div>'+
+    '<div class="sig"><p class="label">Where you lean · from '+lean.n+' building'+(lean.n===1?'':'s')+' and '+m.pairs.length+' pair'+(m.pairs.length===1?'':'s')+'</p><p class="small'+(lean.claimed.length?' mute':'')+'">'+
+      (lean.claimed.length?'A dot appears only where the pattern would turn up by chance at most 1 time in 50. Low ratings count as much as high ones.':esc(DC.leanNone(lean)))+' Tap a pair of words to see what they mean.</p>'+axes+'</div>'+
     '<div class="sig"><p class="label">Your canon · shrunk score, with n</p>'+canonHtml+'<p class="why">Ranked by the score in bold: your mean Pulse pulled toward zero while there are few looks (mean × n ÷ (n + 2)), so one strong reaction doesn’t top the list.</p></div>'+
     signals+
     '<div class="sig"><p class="label">Slow burn</p>'+slow+'</div>'+

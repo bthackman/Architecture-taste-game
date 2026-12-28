@@ -5,7 +5,7 @@
 // and tap noise on every answer (sd 1.2 steps), because the same photo rated twice does move.
 //   No taste on the axes: must be told a lean at most 5% of the time at every checkpoint.
 //   One clear taste (each end of each axis): how often it is found, and how often it is told wrong.
-// Cases run in parallel processes. Usage: node tools/sim_taste.js [players=100] [--json]
+// Cases run in parallel processes. Usage: node tools/sim_taste.js [players=60] [--json]
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), os = require('os');
 const root = path.join(__dirname, '..');
@@ -101,9 +101,9 @@ if (require.main === module) {
     process.stdout.write(JSON.stringify(Object.assign(o, { q })));
   } else {
     const { execFile } = require('child_process');
-    const N = +(process.argv[2] || 100), jobs = [], sum = {}, t0 = Date.now();
+    const N = +(process.argv[2] || 60), jobs = [], sum = {}, t0 = Date.now();
     // Players with a taste are only there to show power, so fewer of them will do.
-    all.forEach((c, q) => { let left = q < NULLS.length ? N : Math.ceil(N * 0.4), from = 0; while (left > 0) { const k = Math.min(20, left); jobs.push([q, from, k]); from += k; left -= k; } });
+    all.forEach((c, q) => { let left = q < NULLS.length ? N : Math.ceil(N * 0.35), from = 0; while (left > 0) { const k = Math.min(20, left); jobs.push([q, from, k]); from += k; left -= k; } });
     let live = 0; const bad = [];
     const report = () => {
       const pc = (a, n) => a.map(x => String(Math.round(1000 * x / n) / 10).padStart(5)).join(' ');

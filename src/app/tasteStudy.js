@@ -84,9 +84,9 @@ function play(d){
   var pause=button('studyback','Pause study','','link');
   if(d.phase==='look'&&d.views.length){
     var n=d.ratings.length;
-    return '<div class="split">'+DC.ui.stage(photo(d.views[0]),{fit:320})+'<div class="sheet"><p class="label">Taste Study · Instinct · '+d.views.length+' left</p>'+
+    return '<div class="split">'+DC.ui.stage(photo(d.views[0]),{fit:365})+'<div class="sheet"><p class="label">Taste Study · Instinct · '+d.views.length+' left</p>'+
       '<h1 class="display">Does it move you?</h1><p>Notice your reaction before you explain it.</p>'+
-      DC.ui.pulse('tsRate',null)+'<div class="row">'+button('tsRate','Skip photo','skip','link')+pause+'</div>'+
+      DC.ui.pulse('tsRate',null)+DC.ui.pulseHelp(d.ratings.length)+'<div class="row">'+button('tsRate','Skip photo','skip','link')+pause+'</div>'+
       (n>=6?button('tsCompare','Compare now','','btn ghost'):'')+'</div></div>';
   }
   var p=current(d);
@@ -100,23 +100,13 @@ function play(d){
     strip(top(d))+prompts.map(function(q,i){return '<label>'+q+'<textarea class="field" maxlength="2000" data-in="tsNote" data-v="'+i+'">'+esc(d.notes[i])+'</textarea></label>'}).join('')+
     '<div class="row">'+button('tsFinish','Save study')+pause+'</div></div>';
 }
-// Compare positive response rates on each side of an axis, including the denominators.
+// The same test as the Taste tab, on this one sitting: a lean is stated only when it passes.
 DC.tastePattern=function(rows){
-  var best=null;
-  DC.AXES.forEach(function(axis,i){
-    var groups=[[],[]];
-    rows.forEach(function(x){
-      var p=DC.lib.byId[DC.lib.pidOf[x.view]];
-      if(p&&p.ax[i])groups[p.ax[i]>0?1:0].push(x);
-    });
-    if(groups.some(function(g){return g.length<3}))return;
-    var yes=groups.map(function(g){return g.filter(function(x){return x.p>0}).length});
-    var delta=yes[1]/groups[1].length-yes[0]/groups[0].length;
-    if(Math.abs(delta)<0.25||(best&&best.gap>=Math.abs(delta)))return;
-    var a=delta>0?1:0,b=1-a;
-    best={gap:Math.abs(delta),text:'You leaned in on '+yes[a]+' of '+groups[a].length+' views tagged '+axis[a].toLowerCase()+' and '+yes[b]+' of '+groups[b].length+' tagged '+axis[b].toLowerCase()+'. Would that hold in another set?'};
-  });
-  return best?best.text:'No clear contrast across the building tags yet. Look at the photographs side by side. What connects them?';
+  var by={};
+  rows.forEach(function(x){var pid=DC.lib.pidOf[x.view];if(pid)(by[pid]=by[pid]||[]).push(x.p)});
+  var f=DC.leanFit(Object.keys(by).map(function(pid){return {pid:pid,y:DC.mean(by[pid])}}),DC.lib), a=f.claimed[0];
+  return a?'In this set you leaned '+a.pole.toLowerCase()+' over '+a.other.toLowerCase()+': '+DC.leanEvidence(a)+'. Would that hold in another set?'
+    :DC.leanNone(f)+' Look at the photographs side by side. What connects them?';
 };
 function result(e,prev){
   var matches=[];

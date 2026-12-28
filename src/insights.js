@@ -43,7 +43,6 @@ const INSIGHTS_MODULE = (function () {
 
   // ---------- constants ----------
   const LENS = { form: 'Form', order: 'Order', space: 'Space', light: 'Light', tectonics: 'Tectonics', site: 'Site', use: 'Use', atmos: 'Atmosphere' };
-  const AXES = [['Light', 'Massive'], ['Restrained', 'Expressive'], ['Geometric', 'Organic'], ['Intimate', 'Monumental'], ['Machined', 'Handmade']];
   const REGION = { canada: 'Canada', usa: 'the USA', latam: 'Latin America', europe: 'Europe', africa: 'Africa', mideast: 'the Middle East', asia: 'Asia', oceania: 'Oceania' };
   const GENERIC = ['nice', 'clean', 'cool', 'interesting', 'beautiful', 'striking', 'amazing', 'modern', 'simple'];
   const PRE = { sort: 1, first: 1, blind: 1 };
@@ -97,7 +96,6 @@ const INSIGHTS_MODULE = (function () {
     const y = yearOf(v); if (y == null) return null;
     return y < 1750 ? 'before 1750' : y < 1900 ? '1750\u20131899' : y < 1945 ? '1900\u20131944' : y < 1975 ? '1945\u20131974' : y < 2000 ? '1975\u20131999' : 'since 2000';
   }
-  const axEnd = (i, v) => v >= 1 ? AXES[i][1] : v <= -1 ? AXES[i][0] : null;
   const ADJ_TYPES = /^(sacred|civic|academic|religious|cultural|residential|commercial|industrial|institutional|educational|performing arts|public|mixed use|mixed-use)$/i;
   const MASS_TYPES = { housing: 'housing projects', infrastructure: 'infrastructure projects', worship: 'places of worship', landscape: 'landscapes', education: 'schools', transport: 'transport buildings', healthcare: 'healthcare buildings', 'social housing': 'social housing projects' };
   const ptype = t => MASS_TYPES[String(t).toLowerCase()] ? MASS_TYPES[String(t).toLowerCase()] : ADJ_TYPES.test(t) ? t + ' buildings' : /[^aeiou]y$/.test(t) ? t.slice(0, -1) + 'ies' : /(s|sh|ch|x)$/.test(t) ? t + 'es' : t + 's';
@@ -188,7 +186,6 @@ const INSIGHTS_MODULE = (function () {
   // traits a read can have (for top/bottom-5 analyses)
   function traitsOf(r) {
     const v = r.lib, t = []; if (!v) return t;
-    if (Array.isArray(v.ax)) v.ax.forEach((x, i) => { const e = axEnd(i, x); if (e) t.push('lean ' + e); });
     if (v.ca === true) t.push('are Canadian');
     const eb = eraBand(v); if (eb) t.push(eb === 'since 2000' ? 'date from after 2000' : 'date from ' + eb);
     if (v.vtype === 'interior') t.push('are interiors');
@@ -200,13 +197,16 @@ const INSIGHTS_MODULE = (function () {
     const sorted = [...rs].sort((a, b) => top ? b.p - a.p : a.p - b.p), pick = sorted.slice(0, 5);
     if (top ? pick[4].p < 1 : pick[4].p > -1) return null; // only if the five are genuinely leaning
     const all = {}; rs.forEach(r => traitsOf(r).forEach(t => all[t] = (all[t] || 0) + 1));
-    let best = null;
+    let best = null, looked = 0;
     for (const [t, K] of Object.entries(all)) {
+      if (K >= 4 && K < rs.length * 0.6) looked++;
       const k = pick.filter(r => traitsOf(r).includes(t)).length;
       if (k < 4 || K >= rs.length * 0.6) continue;
       const p = hyperTail(k, rs.length, K, 5);
       if (!best || p < best.p) best = { t, k, K, N: rs.length, p, pick };
     }
+    // The best of many traits was picked, so its chance is counted across all of them.
+    if (best) best.p = Math.min(1, best.p * looked);
     return best && best.p <= 0.1 ? best : null;
   }
 
@@ -233,50 +233,8 @@ const INSIGHTS_MODULE = (function () {
   const INSIGHTS = [
 
     // ===================== EARLY (work from the first-run sort) =====================
-    T('early-axis-split', 'early', ctx => {
-      let best = null;
-      for (let i = 0; i < 5; i++) {
-        const rs = libReads(ctx).filter(r => Array.isArray(r.lib.ax));
-        const hi = rs.filter(r => r.lib.ax[i] >= 1), lo = rs.filter(r => r.lib.ax[i] <= -1);
-        if (hi.length < 5 || lo.length < 5) continue;
-        const s = twoGroup(hi, lo); if (Math.abs(s.mx - s.my) < 0.8) continue;
-        if (!best || s.p < best.p) best = { i, hi, lo, ...s };
-      }
-      if (!best || best.p > 0.1) return null;
-      best.ev = best.hi.concat(best.lo).map(r => r.ev); return best;
-    }, (d, ctx) => {
-      const [l, r] = AXES[d.i];
-      return `${early(ctx)}the ${d.nx} views that lean ${r} averaged ${sg(d.mx)}; the ${d.ny} that lean ${l} averaged ${sg(d.my)}. Shuffling your Pulses across those same views gives a gap that wide ${chance(d.p)} of the time. ${l}\u2013${r} is your clearest split so far.`;
-    }),
-
-    T('early-axis-none', 'early', ctx => {
-      const rs = libReads(ctx).filter(r => Array.isArray(r.lib.ax)); if (rs.length < 20) return null;
-      let best = null;
-      for (let i = 0; i < 5; i++) {
-        const hi = rs.filter(r => r.lib.ax[i] >= 1), lo = rs.filter(r => r.lib.ax[i] <= -1);
-        if (hi.length < 4 || lo.length < 4) continue;
-        const s = twoGroup(hi, lo); if (!best || s.p < best.p) best = { i, ...s };
-      }
-      if (!best || best.p <= 0.2) return null;
-      return { ...best, n: rs.length, ev: rs.map(r => r.ev) };
-    }, (d, ctx) => `${early(ctx)}none of the five axes separates your ${d.n} Pulses yet. The biggest gap, ${AXES[d.i][0]} vs ${AXES[d.i][1]} at ${Math.abs(d.mx - d.my).toFixed(1)} steps, turns up by chance ${chance(d.p)} of the time. Your taste may be running on something the axes don't measure; the whys will show what.`),
-
-    T('early-pair-axis', 'early', ctx => {
-      const ps = ctx.pairs.filter(x => x.w && L(ctx, x.a) && L(ctx, x.b) && Array.isArray(L(ctx, x.a).ax) && Array.isArray(L(ctx, x.b).ax));
-      let best = null;
-      for (let i = 0; i < 5; i++) {
-        const rel = ps.filter(x => Math.abs(L(ctx, x.a).ax[i] - L(ctx, x.b).ax[i]) >= 2);
-        if (rel.length < 5) continue;
-        const up = rel.filter(x => L(ctx, x.win).ax[i] > L(ctx, x.lose).ax[i]).length, k = Math.max(up, rel.length - up);
-        const p = Math.min(1, 2 * binomTail(k, rel.length, 0.5));
-        if (k / rel.length < 0.75) continue;
-        if (!best || p < best.p) best = { i, n: rel.length, k, toHi: up >= rel.length - up, p, ev: rel.map(x => x.ev.id) };
-      }
-      return best && best.p <= 0.25 ? best : null;
-    }, (d, ctx) => {
-      const [l, r] = AXES[d.i];
-      return `${early(ctx)}in ${d.k} of ${d.n} pairs where the two buildings differed clearly on ${l}\u2013${r}, you picked the more ${(d.toHi ? r : l).toLowerCase()} one. A coin flip splits that unevenly ${chance(d.p)} of the time.`;
-    }),
+    // The five axes are judged in one place only, DC.leanFit in src/app/model.js. No template here
+    // may claim a lean on an axis.
 
     T('early-era', 'early', ctx => {
       const g = groupSplit(ctx, r => eraBand(r.lib), 4, 3);
@@ -333,10 +291,10 @@ const INSIGHTS_MODULE = (function () {
     }, (d, ctx) => `${early(ctx)}your strong first-sight Pulses (\u00b12 or \u00b13) came in a median ${(d.ms / 1000).toFixed(1)} s (n=${d.ns}); the mild ones took ${(d.mm / 1000).toFixed(1)} s (n=${d.nm}). ${d.ms < d.mm ? 'Your strongest reactions are also your fastest.' : 'You take longer over the ones that move you most.'}`),
 
     T('early-top-trait', 'early', ctx => { const b = extremeTrait(ctx, true); if (b) b.ev = b.pick.map(r => r.ev); return b; },
-      (d, ctx) => `${early(ctx)}${d.k} of your 5 highest Pulses ${d.t}. Across all ${d.N} views you've Pulsed, ${d.K} do; five picked at random would include ${d.k} or more ${chance(d.p)} of the time.`),
+      (d, ctx) => `${early(ctx)}${d.k} of your 5 highest Pulses ${d.t}. Across all ${d.N} views you've Pulsed, ${d.K} do; counting every trait checked, five picked at random would line up like this ${chance(d.p)} of the time.`),
 
     T('early-bottom-trait', 'early', ctx => { const b = extremeTrait(ctx, false); if (b) b.ev = b.pick.map(r => r.ev); return b; },
-      (d, ctx) => `${early(ctx)}${d.k} of the 5 you leaned furthest back from ${d.t}. Across all ${d.N} views, ${d.K} do; five picked at random would include ${d.k} or more ${chance(d.p)} of the time.`),
+      (d, ctx) => `${early(ctx)}${d.k} of the 5 you leaned furthest back from ${d.t}. Across all ${d.N} views, ${d.K} do; counting every trait checked, five picked at random would line up like this ${chance(d.p)} of the time.`),
 
     T('early-pair-vs-pulse', 'early', ctx => {
       const rel = ctx.pairs.filter(x => x.w && ctx.settled[x.a] != null && ctx.settled[x.b] != null && Math.abs(ctx.settled[x.a] - ctx.settled[x.b]) >= 1);
@@ -356,18 +314,19 @@ const INSIGHTS_MODULE = (function () {
       const by = {}; for (const u of ctx.uses) if (ctx.settled[u.vid] != null) ((by[u.term] = by[u.term] || {})[u.vid] = u.ev);
       const all = ctx.reads.filter(r => Math.abs(r.p) >= 0.5), base = all.filter(r => r.p > 0).length / (all.length || 1);
       if (all.length < 10) return null;
-      let best = null;
+      let best = null, looked = 0;
       for (const [term, vs] of Object.entries(by)) {
-        const vids = Object.keys(vs); if (vids.length < 4) continue;
+        const vids = Object.keys(vs); if (vids.length < 4) continue; looked++;
         const k = vids.filter(v => ctx.settled[v] > 0).length, n = vids.length;
         const p = binom2(k, n, base);
         if (!(k / n >= 0.8 || k / n <= 0.2)) continue;
         if (!best || p < best.p) best = { term, k, n, base, p, ev: Object.values(vs).concat(vids.map(v => ctx.readByVid[v].ev)) };
       }
+      if (best) best.p = Math.min(1, best.p * looked);
       return best && best.p <= 0.2 ? best : null;
     }, (d, ctx) => {
       const t = ctx.terms[d.term].term, inn = d.k / d.n >= 0.5;
-      return `You've leaned ${inn ? 'in' : 'back'} on ${inn ? d.k : d.n - d.k} of the ${d.n} views where you named "${t}". Your overall lean-in rate is ${pct(d.base)}, so a split this lopsided turns up by chance ${chance(d.p)} of the time.`;
+      return `You've leaned ${inn ? 'in' : 'back'} on ${inn ? d.k : d.n - d.k} of the ${d.n} views where you named "${t}". Your overall lean-in rate is ${pct(d.base)}, so among all the words you've used, a split this lopsided turns up by chance ${chance(d.p)} of the time.`;
     }),
 
     T('pattern-slow-burn', 'pattern', ctx => {
@@ -396,17 +355,18 @@ const INSIGHTS_MODULE = (function () {
       const ws = ctx.whys.filter(w => (w.lenses || []).length && ctx.settled[w.view] != null && Math.abs(ctx.settled[w.view]) >= 0.5);
       if (ws.length < 12) return null;
       const base = ws.filter(w => ctx.settled[w.view] > 0).length / ws.length;
-      let best = null;
+      let best = null, looked = 0;
       for (const l of Object.keys(LENS)) {
-        const lw = ws.filter(w => w.lenses.includes(l)); if (lw.length < 6) continue;
+        const lw = ws.filter(w => w.lenses.includes(l)); if (lw.length < 6) continue; looked++;
         const k = lw.filter(w => ctx.settled[w.view] > 0).length, p = binom2(k, lw.length, base);
         if (Math.abs(k / lw.length - base) < 0.2) continue;
         if (!best || p < best.p) best = { l, k, n: lw.length, base, p, ev: lw.map(w => w.id) };
       }
+      if (best) best.p = Math.min(1, best.p * looked);
       return best && best.p <= 0.2 ? best : null;
     }, d => {
       const inn = d.k / d.n > d.base;
-      return `You reach for ${LENS[d.l]} more when you lean ${inn ? 'in' : 'back'}: ${inn ? d.k : d.n - d.k} of ${d.n} whys that named it were lean-${inn ? 'ins' : 'backs'}, against ${pct(inn ? d.base : 1 - d.base)} across all your whys (chance of a split this uneven: ${chance(d.p)}).`;
+      return `You reach for ${LENS[d.l]} more when you lean ${inn ? 'in' : 'back'}: ${inn ? d.k : d.n - d.k} of ${d.n} whys that named it were lean-${inn ? 'ins' : 'backs'}, against ${pct(inn ? d.base : 1 - d.base)} across all your whys (chance of a split this uneven in any lens: ${chance(d.p)}).`;
     }),
 
     T('pattern-prestige', 'pattern', ctx => {

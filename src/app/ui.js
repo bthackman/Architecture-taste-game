@@ -23,6 +23,45 @@ DC.ui.pulse = function(name, val, tick){
   }
   return '<div class="pulse" role="group" aria-label="Where are you?">'+b+'</div><div class="pulse-ends"><span>◂ lean back</span><span>flat</span><span>lean in ▸</span></div>';
 };
+// What the Pulse means: said outright for the first few, then kept behind a small "What's this?".
+DC.ui.PULSE_HELP = '<b>Lean back</b>: it pushes you away. <b>Flat</b>: not much happens. <b>Lean in</b>: it draws you closer. Gut reaction, no right answer.';
+DC.ui.pulseHelp = function(before){
+  if(before==null) before = DC.ev('pulse').filter(function(e){return e.ctx==='sort'||e.ctx==='blind'}).length;
+  return before<3 ? '<p class="small mute" style="margin:6px 0 0">'+DC.ui.PULSE_HELP+'</p>'
+    : '<details class="more small"><summary>What’s this?</summary><p class="mute" style="margin:0 0 6px">'+DC.ui.PULSE_HELP+'</p></details>';
+};
+// The five axes in plain words: [first end, second end], each {def, ex: a building in the library}.
+DC.AXIS_HELP = [
+  [{def:'Looks thin and open: glass, slender frames, little visible weight. About weight, not daylight.', ex:'farnsworth'},
+   {def:'Looks heavy and solid: thick walls, deep openings, weight you can feel.', ex:'pantheon'}],
+  [{def:'Few moves, quietly made. The building holds back.', ex:'seagram'},
+   {def:'Bold shapes and strong gestures. The building performs.', ex:'sydney'}],
+  [{def:'Ruled by straight lines, grids and pure shapes.', ex:'savoye'},
+   {def:'Curved, bent or grown-looking; it follows land, body or flow more than a grid.', ex:'cmh'}],
+  [{def:'Sized and detailed for one person or a few; the body sets the measure.', ex:'barragan'},
+   {def:'Sized for a crowd, a city or the ages; it can make you feel small.', ex:'pantheon'}],
+  [{def:'Precise, factory-made parts: steel, glass, panels, repeated joints.', ex:'bio'},
+   {def:'Shows the hand: stone, brick, timber or rough concrete, with the marks of making.', ex:'thoronet'}]
+];
+DC.ui.axisHelp = function(i){
+  return DC.AXIS_HELP[i].map(function(h,j){var p=DC.lib.byId[h.ex];
+    return '<p class="small" style="margin:0 0 6px"><b>'+esc(DC.AXES[i][j])+'</b>: '+esc(h.def)+(p?' <span class="mute">Example: '+esc(p.name)+'.</span>':'')+'</p>'}).join('');
+};
+// Two photos each way behind a lean, still blind: the views he rated.
+DC.ui.leanPhotos = function(m, a){
+  var side=function(s, sign){return s.rows.filter(function(x){return x.y*sign>0&&m.byPid[x.pid]&&m.byPid[x.pid].all.length}).slice(0,2).map(function(x){
+    var e=m.byPid[x.pid].all[0];
+    return '<figure>'+DC.ui.img(e.view,{blind:true})+'<figcaption class="small">'+(sign>0?a.pole:a.other)+', '+DC.fmtPulse(e.p)+'</figcaption></figure>'}).join('')};
+  return '<div class="ts-strip" style="grid-template-columns:repeat(4,minmax(0,1fr))">'+side(a.liked,1)+side(a.less,-1)+'</div>';
+};
+// The eight lenses in plain words, for the Why step.
+DC.LENS_HELP = {form:'the overall shape and bulk, and how the volumes sit together', order:'what lines up, repeats or dominates, and how the parts are sized to each other',
+  space:'the rooms and voids, and how you would move from one to the next', light:'where daylight comes in and what it does to surfaces and mood',
+  tectonics:'what it is made of and how the pieces are put together, so you can read how it stands up', site:'how it meets the ground, the climate and its neighbours',
+  use:'who it is for, and what a day in it would be like', atmos:'the mood, and what it seems to stand for'};
+DC.ui.lensHelp = function(){
+  return '<ul class="notes small">'+Object.keys(DC.LENSES).map(function(k){return '<li><b>'+esc(DC.LENS_LONG[k])+'</b>: '+esc(DC.LENS_HELP[k])+'.</li>'}).join('')+'</ul>';
+};
 DC.ui.pulseWord = function(p){return ({'-3':'lean back, strongly','-2':'lean back','-1':'lean back a little','0':'flat','1':'lean in a little','2':'lean in','3':'lean in, strongly'})[String(p)]};
 DC.ui.leanPhrase = function(p){if(p==null)return '';if(p>=1)return 'You leaned in ('+DC.fmtPulse(p)+').';if(p<=-1)return 'You leaned back ('+DC.fmtPulse(p)+').';return 'You stayed flat (0).'};
 DC.ui.chips = function(act, items, sel, o){
