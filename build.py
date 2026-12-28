@@ -36,7 +36,7 @@ SUBREGIONS = {'west', 'prairies', 'central', 'atlantic', 'north'}
 VIEW_TYPES = {'exterior', 'interior', 'plan', 'section', 'detail', 'context', 'model', 'drawing'}
 REQUIRED = ('id', 'name', 'arch', 'year', 'place', 'region', 'ax', 'views')
 APP_ORDER = ['util.js', 'store.js', 'model.js', 'schedule.js', 'insights_base.js', 'ui.js', 'session.js',
-             'drills.js', 'finds.js', 'tabs.js', 'offline.js', 'studio.js', 'tasteStudy.js', 'dialogue.js', 'main.js']
+             'drills.js', 'finds.js', 'tabs.js', 'offline.js', 'studio.js', 'tasteStudy.js', 'dialogue.js', 'drawing.js', 'main.js']
 RAW_EXT = ('.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG')
 
 
@@ -380,7 +380,41 @@ def elevations(lib):
     return {'v': d.get('v', 1), 'items': out}, probs
 
 
-def data_js(lib, imgmap, gloss, build, elev=None):
+LENSES = ('form', 'order', 'space', 'light', 'tectonics', 'site', 'use', 'atmos')
+BRIEF_TEXT = ('id', 'title', 'site', 'need', 'constraint', 'size', 'draw')
+
+
+def briefs():
+    """src/briefs.json: small design briefs for the weekly drawing and the six-week check.
+    Invalid briefs are left out. Returns (data, problems)."""
+    f = S + 'briefs.json'
+    if not os.path.exists(f):
+        return None, []
+    try:
+        d = json.load(open(f, encoding='utf-8'))
+    except Exception as ex:
+        return None, [f'briefs.json is not valid JSON ({ex})']
+    out, probs, seen = [], [], set()
+    for i, b in enumerate(d.get('items') or []):
+        errs = [f'"{k}" must be text' for k in BRIEF_TEXT if not (isinstance(b.get(k), str) and b[k].strip())]
+        if not errs and not re.fullmatch(r'[a-z0-9-]{3,40}', b['id']):
+            errs.append('"id" must be lower-case letters, digits and hyphens')
+        if b.get('id') in seen:
+            errs.append('id appears twice')
+        ls = b.get('lenses')
+        if not (isinstance(ls, list) and ls and all(x in LENSES for x in ls)):
+            errs.append('"lenses" must list one or more of ' + ', '.join(LENSES))
+        if b.get('level') not in (1, 2, 3):
+            errs.append('"level" must be 1, 2 or 3')
+        if errs:
+            probs.append(f'briefs[{i}] {b.get("id")}: ' + '; '.join(errs))
+            continue
+        seen.add(b['id'])
+        out.append(b)
+    return {'v': d.get('v', 1), 'items': out}, probs
+
+
+def data_js(lib, imgmap, gloss, build, elev=None, brief=None):
     j = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
     slim = []
     for p in lib:
@@ -391,7 +425,7 @@ def data_js(lib, imgmap, gloss, build, elev=None):
             v.pop('blur', None)
         slim.append(q)
     return ('const LIB=' + j(slim) + ';\nconst IMG=' + j({k: v[0] for k, v in imgmap.items()}) +
-            ';\nconst GLOSS=' + j(gloss) + ';\nconst ELEV=' + j(elev) + ';\nconst BUILD=' + j(build) + ';\n' + insights_js())
+            ';\nconst GLOSS=' + j(gloss) + ';\nconst ELEV=' + j(elev) + ';\nconst BRIEFS=' + j(brief) + ';\nconst BUILD=' + j(build) + ';\n' + insights_js())
 
 
 def app_js():
@@ -444,6 +478,12 @@ def main():
         for x in elev_problems:
             print('  ' + x)
         problems['elevations.json'] = elev_problems
+    brief, brief_problems = briefs()
+    if brief_problems:
+        print('VALIDATION: src/briefs.json has problems (those briefs are left out):')
+        for x in brief_problems:
+            print('  ' + x)
+        problems['briefs.json'] = brief_problems
     now = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
     tpl = open(S + 'template.html', encoding='utf-8').read()
     app = app_js()
@@ -454,7 +494,7 @@ def main():
     # version (and the service worker keeps its page cache).
     build = {'v': '4.4', 'built': '__BUILD_TIME__', 'phone': False, 'n': len(lib)}
     build["imageBytes"] = sum(os.path.getsize(IMG + m["f"]) for m in man.values())
-    html = tpl.replace('/*DATA*/', data_js(lib, web_imgs, gloss, build, elev)).replace('/*APP*/', app)
+    html = tpl.replace('/*DATA*/', data_js(lib, web_imgs, gloss, build, elev, brief)).replace('/*APP*/', app)
     ver = hashlib.sha1(html.encode()).hexdigest()[:10]
     html = html.replace('__BUILD_VERSION__', ver).replace('__BUILD_TIME__', now)
     open(G + 'index.html', 'w', encoding='utf-8').write(html)
@@ -473,7 +513,7 @@ def main():
     pbuild = dict(build, phone=True)
 
     def phone_html(imgs):
-        h = tpl.replace('/*DATA*/', data_js(lib, imgs, gloss, pbuild, elev)).replace('/*APP*/', app)
+        h = tpl.replace('/*DATA*/', data_js(lib, imgs, gloss, pbuild, elev, brief)).replace('/*APP*/', app)
         h = h.replace('__BUILD_VERSION__', ver).replace('__BUILD_TIME__', now)
         h = re.sub(r'<link rel="icon"[^>]*>\s*', '', h)
         h = re.sub(r'<link rel="manifest"[^>]*>\s*', '', h)
@@ -494,7 +534,7 @@ def main():
     open(G + 'dist/daily-crit-phone.html', 'w', encoding='utf-8').write(ph)
 
     write_credits(lib)
-    report(lib, man, problems, missing, dropped, made, html, ph, gloss)
+    report(lib, man, problems, missing, dropped, made, html, ph, gloss, brief)
     if problems:
         sys.exit(2 if skip else 1)
 
@@ -557,7 +597,7 @@ def write_credits(lib):
     open(G + 'CREDITS.md', 'w', encoding='utf-8').write('\n'.join(rows) + '\n')
 
 
-def report(lib, man, problems, missing, dropped, made, html, ph, gloss):
+def report(lib, man, problems, missing, dropped, made, html, ph, gloss, brief):
     n = len(lib)
     ca = [p for p in lib if p['region'] == 'canada']
     prairie = [p for p in ca if p.get('subregion') == 'prairies']
@@ -583,6 +623,7 @@ def report(lib, man, problems, missing, dropped, made, html, ph, gloss):
     gl = gloss.get("pairs") if isinstance(gloss, dict) else gloss
     print(f"  glossary        {(str(len(gl)) + ' entries') if isinstance(gl, list) else 'absent (built-in fallback pairs)'}")
     print(f"  elevations      {ELEV_STATS.get('n', 0)} drills (src/elevations.json)" + (f", {len(ELEV_STATS['problems'])} invalid" if ELEV_STATS.get('problems') else ''))
+    print(f"  briefs          {len(brief['items']) if brief else 0} (src/briefs.json)")
     print('  opening views  ', dict(collections.Counter(v['type'] for p in lib for v in p['views'] if v.get('hero'))))
     print('  critique check ', sum('worth stealing' in (p.get('take') or '').lower() for p in lib), 'use the same closing phrase')
     print(f'  insights.js     {"present" if os.path.exists(S + "insights.js") else "absent (base templates only)"}')

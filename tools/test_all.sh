@@ -6,6 +6,7 @@ out=$(mktemp -d); pids=''
 run(){ name=$1; shift; ( "$@" >"$out/$name.log" 2>&1; echo $? >"$out/$name.code" ) & pids="$pids $!"; }
 for part in main rest v42; do run "app-$part" python3 tools/test_app.py --only $part --shots "$out/shots-$part" "$@"; done
 run astra python3 tools/test_astra.py "$@"
+run drawing python3 tools/test_drawing_app.py "$@"
 for t in tools/test_*.js; do run "$(basename "$t" .js)" node "$t"; done
 run sim-classic node tools/sim_schedule.js 365 1 0.25
 run sim-studio node tools/sim_schedule.js 365 3 0.25 --studio

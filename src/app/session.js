@@ -538,6 +538,7 @@ DC.renderStep.close = function(S){
     '<details class="more"><summary>Why does the app think this?</summary>'+refHtml+'</details>'+
     DC.dialogueButton(null,S.salt)+DC.studioButton((DC.ix.byId[S.salt+'-reveal']||{}).pid)+DC.ui.monthDots(S.day)+
     DC.obsidianPrompt(DC.ix.byId[S.salt+'-reveal']||DC.ev('reveal').find(function(e){return e.day===S.day}))+
+    DC.drawNudgeHtml(S.day)+
     '<p class="serif" style="font-size:17px;margin:14px 0 6px">'+esc(S.tomorrow||'')+'</p>'+
     (S.day!==DC.gameDay()
       ? '<p class="small mute">That was '+esc(DC.DOW[DC.weekday(S.day)])+'’s session, finished after the day turned over.</p><div class="row"><button class="btn" data-act="newday">Start today’s</button></div>'

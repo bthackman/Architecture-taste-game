@@ -3,7 +3,7 @@
 var VERSION = '__BUILD_VERSION__';
 var PAGES = 'dc-pages-' + VERSION, IMGS = 'dc-img-v1';
 var CURRENT = '__IMG_LIST__'; // hashed image names in this build (filled in by build.py)
-var SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-180.png'];
+var SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-180.png', './study.html'];
 
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(PAGES).then(function(c){return c.addAll(SHELL)}).then(function(){return self.skipWaiting()}));
@@ -36,7 +36,7 @@ self.addEventListener('fetch', function(e){
       // only the game itself: another page on the site must never replace the offline copy
       if(r.ok && /\/(index\.html)?$/.test(url.pathname)){var copy=r.clone();caches.open(PAGES).then(function(c){c.put('./index.html', copy)})}
       return r;
-    }).catch(function(){return caches.match('./index.html').then(function(hit){return hit||caches.match(req)})}));
+    }).catch(function(){return caches.match(/\/study\.html$/.test(url.pathname)?'./study.html':'./index.html').then(function(hit){return hit||caches.match(req)})}));
     return;
   }
   e.respondWith(caches.match(req).then(function(hit){return hit||fetch(req)}));
