@@ -352,7 +352,7 @@ DC.renderSettings = function(app){
       (se.exportText?'<textarea class="field small" readonly style="margin-top:10px;min-height:120px">'+esc(se.exportText)+'</textarea><p class="why">Select all and copy this text somewhere safe.</p>':'')+
       '<p class="why">'+(meta.lastExport?'Last export '+esc(meta.lastExport.slice(0,10))+'. ':'')+(meta.persisted?'The browser has agreed to keep this data.':'')+'</p></div>'+
     (!BUILD.phone&&!DC.standalone()?'<div class="sig"><p class="label">Install</p><p class="small">On iPhone: Share → Add to Home Screen. The Home Screen app keeps its own data, separate from Safari, and Safari may clear sites you haven’t visited for a week. Choose one place to play and use Export / Import to move between them.</p></div>':'')+
-    '<div class="sig"><p class="label">Start over</p><p class="small mute">Deletes every answer in '+where+'. Export first.</p>'+
+    '<div class="sig"><p class="label">Start over</p><p class="small mute">Deletes every answer and saved photo in '+where+'. Export first.</p>'+
       (se.reset?'<p class="small">Type <b>reset</b> to confirm.</p><input class="field" data-in="reset" autocomplete="off"><div class="row end"><button class="link" data-act="resetcancel">Cancel</button><button class="btn" data-act="resetgo">Delete everything</button></div>':'<button class="btn ghost" data-act="reset">Reset…</button>')+'</div>'+
     '<div class="sig"><p class="label">About</p><p class="small mute">Daily crit '+esc(BUILD.v)+', built '+esc(BUILD.built)+', '+DC.lib.all.length+' buildings. Readings are drafted by Claude; flag anything wrong.</p>'+
       DC.creditsHtml()+'</div>'+
@@ -406,5 +406,6 @@ DC.act.reset = function(){DC.T.settings.reset=true;DC.render()};
 DC.act.resetcancel = function(){DC.T.settings.reset=false;DC.render()};
 DC.act.resetgo = function(){
   var t=document.querySelector('[data-in=reset]');if(!t||t.value.trim().toLowerCase()!=='reset')return;
-  DC.resetAll();DC.clearSession();DC.T.notebook={seg:'journal',lens:null};DC.T.study={};DC.T.settings={msg:'Everything was deleted.'};DC.M=DC.model(DC.store.events,DC.lib);DC.S=null;DC.ensureSession();DC.render();
+  DC.resetAll();DC.clearSession();DC.T.notebook={seg:'journal',lens:null};DC.T.study={};DC.T.settings={msg:'Everything was deleted.'};DC.M=DC.model(DC.store.events,DC.lib);DC.S=null;DC.findsRegister();DC.ensureSession();DC.render();
+  DC.photosClear().then(function(ok){if(!ok){DC.T.settings.msg='Your answers were deleted, but the photos couldn’t be. Close the game, open it and try again.';DC.render()}});
 };

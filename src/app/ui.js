@@ -30,7 +30,7 @@ DC.ui.pulseHelp = function(before){
   return before<3 ? '<p class="small mute" style="margin:6px 0 0">'+DC.ui.PULSE_HELP+'</p>'
     : '<details class="more small"><summary>What’s this?</summary><p class="mute" style="margin:0 0 6px">'+DC.ui.PULSE_HELP+'</p></details>';
 };
-// The five axes in plain words: [first end, second end], each {def, ex: a building in the library}.
+// The five axes in plain words: [first end, second end], each {def, ex: a building in the library, named only once met}.
 DC.AXIS_HELP = [
   [{def:'Looks thin and open: glass, slender frames, little visible weight. About weight, not daylight.', ex:'farnsworth'},
    {def:'Looks heavy and solid: thick walls, deep openings, weight you can feel.', ex:'pantheon'}],
@@ -44,7 +44,7 @@ DC.AXIS_HELP = [
    {def:'Shows the hand: stone, brick, timber or rough concrete, with the marks of making.', ex:'thoronet'}]
 ];
 DC.ui.axisHelp = function(i){
-  return DC.AXIS_HELP[i].map(function(h,j){var p=DC.lib.byId[h.ex];
+  return DC.AXIS_HELP[i].map(function(h,j){var p=DC.M.revealed[h.ex]&&DC.lib.byId[h.ex];
     return '<p class="small" style="margin:0 0 6px"><b>'+esc(DC.AXES[i][j])+'</b>: '+esc(h.def)+(p?' <span class="mute">Example: '+esc(p.name)+'.</span>':'')+'</p>'}).join('');
 };
 // Two photos each way behind a lean, still blind: the views he rated.
