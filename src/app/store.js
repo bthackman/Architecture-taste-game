@@ -58,7 +58,7 @@ DC.log = function(k, payload, day){
 // In-memory indexes over the log, rebuilt on load/import.
 DC.ix = null;
 DC.reindex = function(){
-  DC.ix={byId:{}, byKind:{}};
+  DC.ix={byId:Object.create(null), byKind:Object.create(null)};   // no prototype: ids and kinds can come from an imported file
   DC.store.events.sort(function(a,b){return a.t<b.t?-1:a.t>b.t?1:0});
   DC.store.events.forEach(DC.indexEvent);
 };

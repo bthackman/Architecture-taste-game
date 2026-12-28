@@ -324,6 +324,23 @@ with sync_playwright() as pw:
     p2.locator('a[href="./study.html"]').click()
     p2.wait_for_selector('h1')
     assert 'better architect' in p2.inner_text('h1')
+
+    # --- a photo whose drawing was deleted here stays deleted after an import; "delete everything" takes the photos too
+    p2.goto(URL)
+    p2.wait_for_selector('#app button')
+    assert 'Example:' not in p2.evaluate("(DC.M.revealed={},[0,1,2,3,4].map(DC.ui.axisHelp).join(''))"), 'names an unmet building'
+    keys = "()=>DC.idb('readonly',s=>s.getAllKeys())"
+    did = p2.evaluate("DC.drawings().filter(e=>e.photos.length)[0].did")
+    p2.evaluate("did=>DC.act.dwdelyes(did)", did)
+    p2.wait_for_function("did=>DC.idb('readonly',s=>s.getAllKeys()).then(k=>!k.some(x=>x.includes(did)))", arg=did)
+    assert p2.evaluate(load, backup) == [0, 0, 0]
+    assert p2.evaluate(keys), 'other photos are still here'
+    p2.evaluate("()=>{DC.tab='settings';DC.act.reset()}")
+    p2.locator('[data-in=reset]').fill('reset')
+    p2.locator('[data-act=resetgo]').click()
+    p2.wait_for_function("DC.idb('readonly',s=>s.getAllKeys()).then(k=>!k.length)")
+    assert p2.evaluate("!DC.store.events.length&&!localStorage.getItem(DC.FKEY)")
+    print('PASS deleted photos stay deleted, and delete everything takes them all')
     assert not errors, errors
     print('PASS offline, and no page errors')
     browser.close()

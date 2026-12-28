@@ -132,6 +132,7 @@ function briefHtml(b, short){
 
 // ------------------------------------------------------------------ photos
 var IMGS = {};   // key -> data URL, once read
+DC.drawForget = function(){IMGS = {}};
 var SAFE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
 function photosOf(keys, cls){
   return keys.length ? '<div class="dw-photos'+(cls?' '+cls:'')+'">'+keys.map(function(k,i){return '<figure class="dw-photo" data-dkey="'+esc(k)+'"><img alt="Your sheet'+(keys.length>1?', photo '+(i+1):'')+'"></figure>'}).join('')+'</div>' : '';
@@ -193,7 +194,8 @@ DC.drawExport = function(out){
   }, Promise.resolve()).then(function(){return out}, function(){return out});
 };
 DC.drawRestore = function(files){
-  var keys = Object.keys(files||{}).filter(function(k){return DC.DRAW_KEY.test(k) && typeof files[k]==='string' && SAFE.test(files[k])}), n = 0;
+  var live = DC.drawPhotoKeys();   // a photo whose drawing was deleted here stays deleted
+  var keys = Object.keys(files||{}).filter(function(k){return live.indexOf(k)>=0 && DC.DRAW_KEY.test(k) && typeof files[k]==='string' && SAFE.test(files[k])}), n = 0;
   return keys.reduce(function(pr, k){
     return pr.then(function(){return DC.idbGet(k)}).then(function(had){
       if(had) return;   // the copy already here is the larger one
@@ -217,11 +219,12 @@ var take = function(c){return {from:c.from, text:c.text, pid:c.pid||'', ref:c.re
 function pickBrief(d, lenses){d.lenses=lenses; var m=DC.matchBriefs(lenses, d.did); d.brief = m.length ? snap(m[d.bi%m.length]) : null}
 DC.act.dwdecision = function(){
   var d=meta().drawDraft, all=DC.drawDecisions(DC.gameDay()); if(!d||!all.length)return;
+  if(d.decision.from==='own') d.own=d.decision.text;   // kept, so Write my own brings it back
   d.di = d.decision.from==='own' ? 0 : (d.di+1)%all.length; d.decision=take(all[d.di]);
   if(!d.briefSet) pickBrief(d, all[d.di].lenses);
   DC.save(); DC.render();
 };
-DC.act.dwown = function(){var d=meta().drawDraft; d.decision={from:'own', text:'', pid:'', ref:''}; DC.save(); DC.render(); var t=document.querySelector('[data-in=dw-own]'); if(t)t.focus()};
+DC.act.dwown = function(){var d=meta().drawDraft; d.decision={from:'own', text:d.own||'', pid:'', ref:''}; DC.save(); DC.render(); var t=document.querySelector('[data-in=dw-own]'); if(t)t.focus()};
 DC.act.dwbrief = function(){var d=meta().drawDraft; if(!d)return; d.bi++; d.briefSet=true; pickBrief(d, d.lenses||[]); DC.save(); DC.render()};
 DC.act.dwstep = function(v){
   var d=meta().drawDraft; if(!d)return;

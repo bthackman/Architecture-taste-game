@@ -43,6 +43,13 @@ DC.idbAll = function(){
     return {box:out};
   }).then(function(r){return (r && r.box) || {}});
 };
+// "Delete everything": every photo, finds and drawings alike, with their names in memory and localStorage.
+DC.photosClear = function(){
+  DC.findImgs = {}; DC.findPhotos = {};
+  try{localStorage.removeItem(DC.FKEY)}catch(e){}
+  if(DC.drawForget) DC.drawForget();
+  return DC.idb('readwrite', function(st){st.clear()}).then(function(){return true}, function(){return DC.findsOK===false});
+};
 DC.findsCheck = function(){
   if(typeof indexedDB==='undefined' || !indexedDB){ DC.findsOK = false; return Promise.resolve(false); }
   return DC.idb('readonly', function(){return true}).then(function(){DC.findsOK = true; return true}, function(){DC.findsOK = false; return false});
