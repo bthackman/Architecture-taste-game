@@ -114,7 +114,7 @@ Check the laps, the vapour side and the load path before the prose. `build.py` c
 | Path | What it is |
 |---|---|
 | `src/template.html` | Markup and CSS (system fonts, no external requests); `/*DATA*/` and `/*APP*/` are filled by the build |
-| `src/app/*.js` | App logic, concatenated in this order: `util`, `store`, `model`, `schedule`, `insights_base`, `ui`, `session`, `drills`, `walls`, `finds`, `tabs`, `offline`, `studio`, `main` |
+| `src/app/*.js` | App logic, concatenated in this order: `util`, `store`, `model`, `schedule`, `insights_base`, `ui`, `session`, `drills`, `walls`, `finds`, `tabs`, `offline`, `studio`, `tasteStudy`, `dialogue`, `drawing`, `main` |
 | `src/sw.js` | Service-worker template (network-first page with a 3 s timeout, cache-first hashed images, verified current session and tomorrow’s forecast) |
 | `src/library/<id>.json` | One precedent per file |
 | `src/glossary.json` | Paired opposites (`{pairs:[{id, lens, a:{id,term,def}, b:{id,term,def}, note, src, aliases:{a,b}}]}`); optional, with a built-in fallback |
@@ -205,6 +205,18 @@ Each template is `{id, guard(ctx), text(ctx), refs(ctx) or why(ctx)}`, and `refs
 Open **Study → Start Taste Study** anytime. Rate up to 30 anonymous alternate views. After six responses you can compare early. Up to three pairs of positively rated photographs invite you to consider which place you would visit, design or miss. Reflections are optional. Pause and resume in the same browser.
 
 Completed studies appear in **Study → Past studies** and travel with normal backups. They leave daily scheduling and scores unchanged. The 90-day return date is a suggestion. Each new study brings back up to six previous photographs for direct comparison, and other views can recur by chance. Run `node tools/test_taste_study.js` to check study history and isolation.
+
+## The weekly drawing
+
+**Study → Draw** sets up 30 to 45 minutes on paper: one decision from a building met this week (your own words, pins and principles come first) and one small brief. Draw three answers before judging any, mark the strongest, and write one line on what it costs. A photo of the sheet is optional. Drafts survive a reload. After 28 days the drawing comes back with the brief and photo only; answer what works, what it costs and what to redraw, then see both days side by side, turn it into a principle or draw it again. From the third session of a week without a drawing, the close card carries one line about it, and **Not this week** hides it until Monday.
+
+Drawings stay out of the taste profile, pairs and insights. Photos sit in the same IndexedDB store as finds, under `draw:` keys, and travel only in **Back up with photos**. Briefs live in `src/briefs.json`: `id`, `title`, `site`, `need`, `constraint`, `size`, `draw`, `lenses` (for matching) and `level` (1 to 3). The build checks them.
+
+## The six-week check
+
+**Study → Drawings and six-week check** holds a ten-minute critique of an unnamed building and a 45-minute sketch, both put away for 42 days. **Note a decision** logs real design decisions that changed, and which principle or building they came from. After six weeks you repeat both, then show an experienced architect two pairs marked X and Y, on screen, printed or as one saved HTML file with no dates. Three or more traced decisions and a preference for the later work means keep going; one or none means cut to once a week and draw instead; anything else means adjust. It is a personal check, not proof.
+
+Event kinds: `drawing`, `drawing-back`, `drawing-del`, `check`, `checkmark`, `checkstop`, `decision` (validated in `store.js`). Run `node tools/test_drawing.js` and `python3 tools/test_drawing_app.py`.
 
 ## Continue the critique
 

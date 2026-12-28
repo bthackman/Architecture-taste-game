@@ -78,6 +78,7 @@ DC.onInput = function(el){
     DC.T.notebook.draft[k.slice(10)]=v;return;
   }
   if(k==='critAnswer'||k==='critIdea'||k==='critTest')return DC.dialogueInput(el);
+  if(k.indexOf('dw-')===0)return DC.drawInput(el);
   if(k==='tsNote')return DC.tasteInput(el);
   var sessionFields = {counter:1,studio:1,revision:1,text:1, dq:1, subtext:1, ess:1, tntext:1, flag:1};
   if(sessionFields[k] && S){

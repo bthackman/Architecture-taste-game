@@ -88,7 +88,8 @@ DC.exportObj = function(){
   return {format:'dailycrit-export', v:4, exported:DC.now().toISOString(), device:DC.store.device, store:st};
 };
 DC.exportText = function(){return JSON.stringify(DC.exportObj())};
-// "Back up with photos": the same export plus finds:{fid: dataURL} (re-encoded at 1024 px, q0.7).
+// "Back up with photos": the same export plus finds:{fid: dataURL} (re-encoded at 1024 px, q0.7),
+// plus the drawings' photos under their own "draw:" keys.
 DC.exportFullText = function(){
   return (DC.findsExport ? DC.findsExport() : Promise.resolve({})).then(function(f){
     var o = DC.exportObj(); if(f && Object.keys(f).length) o.finds = f; return JSON.stringify(o);
@@ -185,6 +186,8 @@ DC.cleanEvent = function(e){
     case 'find': if(typeof e.fid!=='string'||!/^[a-z0-9]{4,24}$/.test(e.fid)||!str(e.name)||!str(e.arch)||!str(e.place)||!str(e.year)||!str(e.caught)) return null; break;
     case 'wall': e=DC.cleanWall(e); if(!e) return null; break;
     case 'find-del': if(typeof e.fid!=='string'||!e.fid) return null; break;
+    case 'drawing': case 'drawing-back': case 'drawing-del': case 'check': case 'checkmark': case 'checkstop': case 'decision':
+      if(!DC.cleanDrawing(e)) return null; break;
     case 'move': if(typeof e.pid!=='string') return null; if(e.skipped) break; if(typeof e.v!=='number'||!isFinite(e.v)||typeof e.actual!=='number'||!str(e.choice)) return null; break;
     case 'edit': if(typeof e.pid!=='string') return null; if(e.skipped) break; if((e.built!=='a'&&e.built!=='b')||(e.pick!=null&&typeof e.pick!=='number')||!str(e.changed)) return null; break;
     case 'day': if(e.phases!=null&&(typeof e.phases!=='object'||Array.isArray(e.phases)||Object.keys(e.phases).some(function(k){return typeof e.phases[k]!=='number'||!isFinite(e.phases[k])})))
@@ -197,6 +200,27 @@ DC.cleanEvent = function(e){
   }
   if(e.text!=null&&typeof e.text!=='string') return null;
   return e;
+};
+// The weekly drawing, its return, the six-week check and the log of real decisions (drawing.js).
+DC.DRAW_ID = /^[a-z0-9]{4,24}$/;
+DC.DRAW_KEY = /^draw:[a-z0-9]{4,24}:[a-z0-9]{1,8}$/;   // photo keys in the IndexedDB image store
+DC.cleanDrawing = function(e){
+  var S=function(x){return typeof x==='string'}, id=function(x){return S(x)&&DC.DRAW_ID.test(x)}, opt=function(x){return x==null||S(x)};
+  var one=function(x,list){return list.indexOf(x)>=0};
+  var brief=function(b){return !!b&&typeof b==='object'&&['id','title','site','need','constraint','size','draw'].every(function(k){return S(b[k])})};
+  var photos=function(a){return Array.isArray(a)&&a.length<=3&&a.every(function(k){return S(k)&&DC.DRAW_KEY.test(k)})};
+  switch(e.k){
+    case 'drawing': var d=e.decision;
+      return id(e.did)&&!!d&&typeof d==='object'&&S(d.text)&&S(d.from)&&opt(d.pid)&&opt(d.ref)&&brief(e.brief)&&photos(e.photos)&&one(e.strongest,[1,2,3])&&S(e.cost)&&(e.prev==null||id(e.prev));
+    case 'drawing-back': return id(e.did)&&S(e.works)&&S(e.cost)&&S(e.redraw);
+    case 'drawing-del': return id(e.did);
+    case 'check': return id(e.cid)&&id(e.did)&&one(e.side,['before','after'])&&
+      (e.piece==='critique'?S(e.pid)&&S(e.view)&&S(e.text):e.piece==='sketch'&&brief(e.brief)&&photos(e.photos)&&opt(e.text));
+    case 'checkmark': return id(e.cid)&&['critique','sketch'].every(function(p){return one(e[p],['before','after','same'])&&opt(e[p+'Why'])});
+    case 'checkstop': return id(e.cid);
+    case 'decision': return S(e.text)&&!!e.text.trim()&&opt(e.ref)&&opt(e.pid);
+  }
+  return false;
 };
 DC.mergeEvents = function(events){
   var added=0,dup=0,bad=0;

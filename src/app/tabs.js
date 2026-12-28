@@ -5,6 +5,7 @@ DC.T = {study:{}, notebook:{seg:'journal', lens:null}, taste:{}, settings:{}};
 // ------------------------------------------------------------------ Study
 DC.renderStudy = function(app){
   var st = DC.T.study, m = DC.M;
+  if(st.draw)return DC.renderDraw(app,st);
   if(st.ts)return DC.renderTasteStudy(app,st.ts);
   if(st.wall)return DC.renderWall(app,st);
   var met = DC.lib.all.filter(function(p){return m.revealed[p.id]});
@@ -13,14 +14,14 @@ DC.renderStudy = function(app){
   if(!st.id){
     var drills = met.filter(function(p){return DC.elevFor(p.id)});
     var hidden = DC.lib.live.length - met.length;
-    app.innerHTML = '<div class="pad"><p class="label">Study</p>'+DC.tasteCard()+'<h1 class="display">Buildings you’ve met</h1>'+
+    app.innerHTML = '<div class="pad"><p class="label">Study</p>'+DC.drawCard()+DC.tasteCard()+'<h1 class="display">Buildings you’ve met</h1>'+
       '<p class="mute">Every view, the full reading and the technical reads. Buildings join this list once you’ve met them by name, so Study never spoils a blind look.'+(hidden>0?' '+hidden+' more are still to come.':'')+'</p>'+
       (met.length?'<div class="cards" style="margin-top:16px">'+met.map(function(p){
         return '<button class="card" data-act="study" data-v="'+p.id+'">'+DC.ui.img(p.hero.vid,{lazy:true})+'<div class="nm">'+esc(p.name)+'</div><div class="small mute">'+esc(p.arch)+' · '+p.year+(p.views.length>1?' · '+p.views.length+' views':'')+(p.tech?' · '+p.tech.length+' read':'')+'</div></button>'}).join('')+'</div>'
         :'<p class="mute" style="margin-top:16px">Nothing yet. Play today’s session first.</p>')+
       (drills.length?'<div class="sig" style="margin-top:18px"><p class="label">Drills</p><p class="small mute">Your move and Spot the edit, on simple elevations of buildings you’ve met.</p><div class="chips">'+
         drills.map(function(p){return '<button class="chip sm" data-act="study" data-v="'+p.id+'" data-drill="1">'+esc(p.name)+'</button>'}).join('')+'</div></div>':'')+
-      DC.wallsHtml()+DC.findsHtml(st)+'</div>';
+      DC.wallsHtml()+DC.findsHtml(st)+DC.studyLink()+'</div>';
     var ff = document.getElementById('findfile');
     if(ff) ff.onchange = function(){DC.findFileChosen(ff.files && ff.files[0])};
     DC.ui.galInit(app);
@@ -343,8 +344,8 @@ DC.renderSettings = function(app){
     '<div class="sig"><p class="label">Theme</p>'+DC.ui.chips('theme',[['auto','Follow system'],['light','Light'],['dark','Dark']], s.theme)+'</div>'+
     '<div class="sig"><p class="label">Quiet look</p>'+DC.ui.chips('quietlen',[['10','10 s'],['15','15 s'],['20','20 s'],['30','30 s']], String(s.quiet))+'<p class="why">You can tap to go on after 8 seconds.</p></div>'+
     '<div class="sig"><p class="label">Backup and sync</p><p class="small">Your answers live only in '+where+' ('+DC.store.events.length+' events). Export a backup now and then; import merges backups from other devices without duplicates. A Daily crit v2/v3 dump also imports.</p>'+
-      '<div class="row" style="margin-top:8px"><button class="btn" data-act="export">Back up progress</button>'+(DC.findList().length&&DC.findsOK!==false?(DC.T.settings.full?'<button class="btn" data-act="exportfullsend">Share backup with photos</button>':'<button class="btn ghost" data-act="exportphotos">Back up with photos</button>'):'')+'<button class="btn ghost" data-act="importfile">Import a file</button><button class="btn ghost" data-act="importpaste">Paste</button></div>'+
-      (DC.findList().length?'<p class="why">“Back up progress” keeps your answers and your finds’ notes. “Back up with photos” adds your finds’ photos too (a bigger file).</p>':'')+
+      '<div class="row" style="margin-top:8px"><button class="btn" data-act="export">Back up progress</button>'+((DC.findList().length||DC.drawPhotoKeys().length)&&DC.findsOK!==false?(DC.T.settings.full?'<button class="btn" data-act="exportfullsend">Share backup with photos</button>':'<button class="btn ghost" data-act="exportphotos">Back up with photos</button>'):'')+'<button class="btn ghost" data-act="importfile">Import a file</button><button class="btn ghost" data-act="importpaste">Paste</button></div>'+
+      (DC.findList().length||DC.drawPhotoKeys().length?'<p class="why">“Back up progress” keeps your answers and notes. “Back up with photos” adds the photos of your finds and drawings too (a bigger file).</p>':'')+
       '<input type="file" id="importfile" accept="application/json,.json,text/plain" class="sr" aria-hidden="true" tabindex="-1">'+
       (se.paste?'<textarea class="field" data-in="paste" style="margin-top:10px" placeholder="Paste a backup here"></textarea><div class="row end"><span></span><button class="btn" data-act="importgo">Import</button></div>':'')+
       (se.msg?'<p class="small" style="margin-top:8px">'+esc(se.msg)+'</p>':'')+
@@ -368,7 +369,7 @@ DC.creditsHtml = function(){
 DC.doImport = function(text){
   var se = DC.T.settings;
   try{var r = DC.importText(text); se.msg = 'Added '+r.added+' events from '+r.kind+' ('+r.from+'); '+r.dup+' already here'+(r.bad?', '+r.bad+' unreadable':'')+'.'; se.paste=false;
-    if(r.photos) r.photos.then(function(n){se.msg += ' Restored '+n+' find photo'+(n===1?'':'s')+'.'; DC.M = DC.model(DC.store.events, DC.lib); DC.render()});}
+    if(r.photos) r.photos.then(function(n){se.msg += ' Restored '+n+' photo'+(n===1?'':'s')+'.'; DC.M = DC.model(DC.store.events, DC.lib); DC.render()});}
   catch(e){se.msg = 'Couldn’t import: '+(e.message||e);}
   DC.M = DC.model(DC.store.events, DC.lib); DC.render();
 };

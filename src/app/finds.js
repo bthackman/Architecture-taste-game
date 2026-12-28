@@ -34,11 +34,12 @@ DC.idb = function(mode, fn){
 DC.idbPut = function(fid, url){return DC.idb('readwrite', function(st){st.put(url, fid)})};
 DC.idbDel = function(fid){return DC.idb('readwrite', function(st){st.delete(fid)})};
 DC.idbGet = function(fid){return DC.idb('readonly', function(st){return st.get(fid)})};
+// Finds only: the drawings' photos (drawing.js) share this store under "draw:" keys and are read one at a time.
 DC.idbAll = function(){
   return DC.idb('readonly', function(st){
     var out = {};
     var c = st.openCursor();
-    c.onsuccess = function(){ var cur = c.result; if(cur){ out[cur.key] = cur.value; cur.continue(); } };
+    c.onsuccess = function(){ var cur = c.result; if(cur){ if(String(cur.key).indexOf('draw:')!==0) out[cur.key] = cur.value; cur.continue(); } };
     return {box:out};
   }).then(function(r){return (r && r.box) || {}});
 };
@@ -157,6 +158,9 @@ DC.deleteFind = function(fid){
 };
 // Restore photos from a "with photos" backup. Resolves to the number restored.
 DC.findsRestore = function(finds){
+  return DC.findsRestoreOwn(finds).then(function(n){return DC.drawRestore ? DC.drawRestore(finds).then(function(k){return n+k}) : n});
+};
+DC.findsRestoreOwn = function(finds){
   var fids = Object.keys(finds||{}).filter(function(fid){return /^[a-z0-9]{4,24}$/.test(fid) && typeof finds[fid]==='string' && /^data:image\//.test(finds[fid])});
   if(!fids.length) return Promise.resolve(0);
   var n = 0;
@@ -166,8 +170,11 @@ DC.findsRestore = function(finds){
     DC.findsOK = true; DC.findPhotosSave(); DC.findsRegister(); DC.findSwapImages(); return n;
   }, function(){ DC.findPhotosSave(); DC.findsRegister(); return n; });
 };
-// finds:{fid: dataURL} for the live finds, re-encoded at 1024 px, q0.7.
+// finds:{fid: dataURL} for the live finds, re-encoded at 1024 px, q0.7, and the drawings' photos.
 DC.findsExport = function(){
+  return DC.findsExportOwn().then(function(out){return DC.drawExport ? DC.drawExport(out) : out});
+};
+DC.findsExportOwn = function(){
   var out = {};
   if(DC.findsOK===false) return Promise.resolve(out);
   return DC.idbAll().then(function(all){
