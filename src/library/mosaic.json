@@ -1,0 +1,266 @@
+{
+  "id": "mosaic",
+  "name": "Mosaic Centre",
+  "arch": "Manasc Isaac Architects",
+  "year": 2015,
+  "yearNote": null,
+  "place": "Edmonton (Summerside), Alberta",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "prairies",
+  "ca": true,
+  "type": "office",
+  "scale": "medium",
+  "era": "2000-2019",
+  "mv": "Contemporary; low-energy timber office",
+  "fame": 1,
+  "divisive": false,
+  "ax": [
+    0,
+    1,
+    -1,
+    -1,
+    0
+  ],
+  "intent": "A three-storey suburban office built by the owners of a small engineering firm to show that a net-zero building could be done at close to an ordinary price. Two timber blocks meet at a stair hall wide enough to sit in.",
+  "ask": "Would you rather have this stair hall, or the extra desks that could fill it?",
+  "take": "What wins me over is the stair, not the energy story. Most suburban offices hide the exit stair and buy a reception desk; here the way up is also where people eat lunch. I’m less sure about the outside, where cedar, black solar panels, white metal and a leaning glass prow all want the microphone. One of them could have stayed home. Still, for a small firm’s building on a road of parking lots, it aims at the right thing: a room worth leaving your desk for.",
+  "bf": [
+    [
+      "order",
+      "The timber frame was split into two buildings so more trades could work at once, then joined by steel stairs and walkways."
+    ],
+    [
+      "tectonics",
+      "Glulam beams, columns and decking are left exposed, which saved drywall and other finishes."
+    ],
+    [
+      "use",
+      "It holds offices for about 110 people, a daycare, a restaurant and a wellness centre."
+    ],
+    [
+      "tectonics",
+      "A 213 kW solar array covers the roof and part of the walls, and 32 boreholes under the parking lot heat and cool the building."
+    ]
+  ],
+  "cv": [
+    "Brock Commons Tallwood House",
+    "a timber frame hidden behind gypsum board there, left out in the open here"
+  ],
+  "notes": [
+    [
+      "site",
+      "A new suburban subdivision in the city’s southwest, with parking to the north."
+    ],
+    [
+      "order",
+      "It was the first private building in Alberta built under one shared contract, where owner, designers and builders split the risk and the savings."
+    ]
+  ],
+  "subtract": {
+    "moves": [
+      "The bleacher stair",
+      "The black solar wall",
+      "The exposed timber ceiling",
+      "The split between the two blocks"
+    ],
+    "text": "Splitting the frame into two blocks was a cost idea from an early workshop: it let more trades work at once. The gap became the stair hall.",
+    "src": "https://canada.constructconnect.com/?p=236306",
+    "moveViews": [
+      "mosaic",
+      "mosaic_3",
+      "mosaic_4",
+      "mosaic_p1"
+    ]
+  },
+  "consequence": {
+    "cost": {
+      "text": "About $10.5 million for 30,000 square feet, reported as five per cent under budget and three months early.",
+      "src": "https://greenenergyfutures.ca/?p=360"
+    },
+    "trouble": {
+      "text": "Tenants who met the strict green standard were hard to find in a downturn. After 11 months the owners took a near fit and dropped one of the two certifications.",
+      "src": "https://www.cagbc.org/green-building-showcase/green-building-spotlight/case-studies/primed_mosaic_centre"
+    },
+    "winter": {
+      "text": "With so much south glass, the cooling has to run on a sunny February day at -10 °C. The solar panels make little power from November to March.",
+      "src": "https://cwc.ca/wp-content/uploads/2016/04/15-369_Mosaic-Centre-Case-Study_PROOF.pdf"
+    }
+  },
+  "sources": [
+    {
+      "label": "Canadian Wood Council: Mosaic Centre case study",
+      "url": "https://cwc.ca/wp-content/uploads/2016/04/15-369_Mosaic-Centre-Case-Study_PROOF.pdf",
+      "kind": "reference"
+    },
+    {
+      "label": "Green Energy Futures: Welcome to the Mosaic Centre",
+      "url": "https://greenenergyfutures.ca/?p=360",
+      "kind": "news"
+    },
+    {
+      "label": "Canada Green Building Council: priMED Mosaic Centre",
+      "url": "https://www.cagbc.org/green-building-showcase/green-building-spotlight/case-studies/primed_mosaic_centre",
+      "kind": "reference"
+    },
+    {
+      "label": "ConstructConnect: Alberta’s first net-zero building",
+      "url": "https://canada.constructconnect.com/?p=236306",
+      "kind": "news"
+    },
+    {
+      "label": "Fast + Epp: Mosaic Centre",
+      "url": "https://fastepp.com/?p=3117",
+      "kind": "architect"
+    }
+  ],
+  "drafted": "claude",
+  "views": [
+    {
+      "vid": "mosaic",
+      "type": "interior",
+      "hero": true,
+      "photoQ": 2,
+      "alt": "Mosaic Centre: the bleacher stair",
+      "alt_blind": "Wide wooden steps for sitting beside a glass-railed stair, with round woven lampshades hanging under a timber and dark steel ceiling.",
+      "credit": {
+        "author": "Fast + Epp",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://fastepp.com/?p=3117"
+      },
+      "ph": [
+        [
+          "use",
+          "Deep wooden steps make a place to sit, with a narrower flight for walking cut into them."
+        ],
+        [
+          "tectonics",
+          "A timber plank ceiling sits on timber columns, while the stairs behind are dark steel."
+        ],
+        [
+          "atmos",
+          "Low sun, plants and woven lampshades soften what is otherwise exposed pipe and steel."
+        ]
+      ]
+    },
+    {
+      "vid": "mosaic_2",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 2,
+      "caption": "The street front",
+      "alt": "Mosaic Centre: street front",
+      "alt_blind": "A three-storey office with a wood-clad base, black panels, a white metal band and a tall folded glass entrance in the middle.",
+      "credit": {
+        "author": "Fast + Epp",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://fastepp.com/?p=3117"
+      },
+      "ph": [
+        [
+          "form",
+          "A tall folded glass piece marks the entrance between two different wings."
+        ],
+        [
+          "tectonics",
+          "Wood boards at the base, black panels and white metal above: four materials on one front."
+        ]
+      ]
+    },
+    {
+      "vid": "mosaic_3",
+      "type": "detail",
+      "hero": false,
+      "photoQ": 3,
+      "caption": "Solar panels meet cedar at the corner",
+      "alt": "Mosaic Centre: solar cladding detail",
+      "alt_blind": "The corner of a building where dark blue solar panels, flush windows and pale wood boards meet in tight lines.",
+      "credit": {
+        "author": "Think Wood",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.thinkwood.com/projects/mosaic-center-conscious-community-commerce"
+      },
+      "ph": [
+        [
+          "tectonics",
+          "Solar panels are used as the cladding itself, lined up with the windows and stopping clean on the wood base."
+        ]
+      ]
+    },
+    {
+      "vid": "mosaic_4",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 2,
+      "caption": "Steel stairs crossing the hall",
+      "alt": "Mosaic Centre: stairs in the hall",
+      "alt_blind": "Looking up at timber-lined flights on dark steel beams crossing a tall bright hall, with a wall of climbing plants at the left.",
+      "credit": {
+        "author": "Fast + Epp",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://fastepp.com/?p=3117"
+      },
+      "ph": [
+        [
+          "space",
+          "Flights cross the tall hall in different directions, so people on them can see each other."
+        ],
+        [
+          "tectonics",
+          "Dark steel carries the stairs; timber lines their undersides and the ceilings."
+        ]
+      ]
+    },
+    {
+      "vid": "mosaic_p1",
+      "type": "plan",
+      "hero": false,
+      "photoQ": 2,
+      "caption": "The three floor plans",
+      "alt": "Mosaic Centre: floor plans",
+      "alt_blind": "Three stacked floor plans of a long building with two blocks and an angled stair hall between them, with numbered room lists.",
+      "credit": {
+        "author": "Manasc Isaac Architects (via Canadian Wood Council)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://cwc.ca/wp-content/uploads/2016/04/15-369_Mosaic-Centre-Case-Study_PROOF.pdf"
+      },
+      "ph": [
+        [
+          "order",
+          "Two simple blocks slide past each other; the stair hall fills the angled gap between them."
+        ],
+        [
+          "use",
+          "The ground floor is given to a restaurant, daycare and wellness centre, with offices above."
+        ]
+      ]
+    },
+    {
+      "vid": "mosaic_s1",
+      "type": "section",
+      "hero": false,
+      "photoQ": 2,
+      "caption": "Design-stage section through the stair hall",
+      "alt": "Mosaic Centre: design section",
+      "alt_blind": "A collage-like section drawing of a stair hall with stairs climbing past a planted shaft and one room pushed out at the top right.",
+      "credit": {
+        "author": "Manasc Isaac Architects",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://primedmosaiccentre.com/wp-content/uploads/2014/09/Mosaic-Centre-Design-Development-Report.pdf"
+      },
+      "ph": [
+        [
+          "space",
+          "The hall is cut open through all levels, with landings and stairs stepping past each other."
+        ]
+      ]
+    }
+  ],
+  "tech": [
+    {
+      "vid": "mosaic_p1",
+      "q": "Find the gap between the two blocks on the main floor. What happens there, and why split the building at all?",
+      "a": "The gap is the main atrium, with the stairs, the green wall and the bleacher seats. The team split the timber frame into two buildings so more trades could work at the same time, which shortened the job and cut cost."
+    }
+  ]
+}
