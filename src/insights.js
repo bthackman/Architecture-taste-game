@@ -1,7 +1,7 @@
 /* Daily crit v4: insight templates
  * ==================================
  * One insight is shown on the Close card each day (plus a list on the Taste tab).
- * Insights are OBSERVATIONS of Benjamin's own data, never verdicts or grades.
+ * Insights are OBSERVATIONS of the player's own data, never verdicts or grades.
  * Any statistical claim carries a chance baseline, and every guard has an n threshold.
  *
  * FORMAT
