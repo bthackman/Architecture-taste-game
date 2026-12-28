@@ -60,19 +60,11 @@ DC.model = function(events, L){
   }).filter(function(c){return c.n}).sort(function(a,b){return b.score-a.score||b.n-a.n});
   var score={}; m.canon.forEach(function(c){score[c.pid]=c.score});
   m.score = score;
-  // Axes: precedent axes weighted by his canon score, plus pairs; his own axis placements override.
+  // Where he leans on the five axes. Worked out only when something asks for it (Taste, the sort's last
+  // screen, an insight, a studio pick), never on every render. See DC.leanFit.
   var axOver={}; events.forEach(function(e){if(e.k==='axis'&&L.byId[e.pid]){(axOver[e.pid]=axOver[e.pid]||{})[e.axis]=e.v}});
-  var axOf=function(pid){var p=L.byId[pid];return p.ax.map(function(a,i){var o=axOver[pid];return o&&o[i]!=null?o[i]:a})};
-  var sum=[0,0,0,0,0], w=0;
-  m.canon.forEach(function(c){if(c.mean<=0)return;axOf(c.pid).forEach(function(a,i){sum[i]+=a*c.mean});w+=Math.abs(c.mean)});
-  m.pairs.forEach(function(e){
-    var wv=e.win, lv=wv===e.a?e.b:e.a; if(!wv)return;
-    var wp=L.pidOf[wv]||(L.byId[wv]&&wv), lp=L.pidOf[lv]||(L.byId[lv]&&lv); if(!wp||!lp)return;
-    var k=(e.margin===2?1.5:1)*(e.w||1), a=axOf(wp), b=axOf(lp);
-    a.forEach(function(x,i){sum[i]+=k*(x-b[i])/2}); w+=k;
-  });
-  m.axes = sum.map(function(s){return w?Math.max(-1,Math.min(1,s/(w*2))):0});
-  m.axesN = m.canon.filter(function(c){return c.mean>0}).length + m.pairs.filter(function(p){return p.win}).length;
+  var lean=null;
+  Object.defineProperty(m, 'lean', {enumerable:false, get:function(){return lean||(lean=DC.leanFit(DC.leanRows(m, L), L, axOver))}});
   // Placement (scored), unrecognised items only.
   var pl=m.places.filter(function(e){return !e.known&&e.errYears!=null});
   var last=pl.slice(-20);
@@ -138,6 +130,133 @@ DC.model = function(events, L){
   return m;
 };
 
+// ---- the five axes -------------------------------------------------------------------------------
+// A lean is claimed only when it would rarely turn up in someone whose taste has nothing to do with
+// the axes. tools/sim_taste.js measures how rarely, with the real library and scheduler.
+//
+// Step 1, one row per building. Every blind rating is read against the ratings around it (the whole
+// sort, or the nearest daily ones), so a generous scale or a good mood is not a lean. Repeat looks and
+// pairs of the same buildings are folded into one score per building, pulled toward zero when there is
+// little to go on. Low ratings count exactly as much as high ones.
+DC.LEAN = {min:20, side:5, alpha:0.02, perms:1499, gap:0.35, window:15, prior:2, pair:0.5};
+DC.leanRows = function(m, L){
+  var ix={}, pids=[], n=[], b=[], A, i, j, k;
+  var at=function(pid){if(ix[pid]==null){ix[pid]=pids.length;pids.push(pid);n.push(0);b.push(0)}return ix[pid]};
+  var sorts={}, daily=[];
+  m.pulses.forEach(function(e){
+    if(!DC.CANON_CTX[e.ctx]) return;
+    var pid=e.pid||L.pidOf[e.view];
+    if(e.ctx==='sort'){var s=e.sid||e.day;(sorts[s]=sorts[s]||[]).push([pid,e.p])}
+    else daily.push([pid,e.p]);
+  });
+  var add=function(pid,v){var q=at(pid);n[q]++;b[q]+=v};
+  Object.keys(sorts).forEach(function(s){
+    var mean=DC.mean(sorts[s].map(function(x){return x[1]}));
+    sorts[s].forEach(function(x){add(x[0],x[1]-mean)});
+  });
+  daily.forEach(function(x,q){
+    var near=daily.slice(Math.max(0,q-DC.LEAN.window),q+DC.LEAN.window+1);
+    add(x[0],x[1]-DC.mean(near.map(function(y){return y[1]})));
+  });
+  var pairs=[];
+  m.pairs.forEach(function(e){
+    var p=L.pidOf[e.a]||(L.byId[e.a]&&e.a), q=L.pidOf[e.b]||(L.byId[e.b]&&e.b);
+    if(!p||!q||p===q||!L.byId[p]||!L.byId[q]) return;
+    if(!e.win&&e.pick!==0) return;
+    pairs.push([at(p),at(q),e.win?(e.win===e.a?1:-1)*(e.margin===2?2:1):0,DC.LEAN.pair*(e.w||1)]);
+  });
+  var N=pids.length; if(!N) return [];
+  A=pids.map(function(_,q){var r=new Array(N).fill(0);r[q]=n[q]+DC.LEAN.prior;return r});
+  pairs.forEach(function(p){
+    var a=p[0], c=p[1], w=p[3];
+    A[a][a]+=w;A[c][c]+=w;A[a][c]-=w;A[c][a]-=w;b[a]+=w*p[2];b[c]-=w*p[2];
+  });
+  // Symmetric and positive definite, so plain elimination is safe.
+  for(k=0;k<N;k++) for(i=k+1;i<N;i++){
+    if(!A[i][k]) continue;
+    var f=A[i][k]/A[k][k]; for(j=k;j<N;j++) A[i][j]-=f*A[k][j]; b[i]-=f*b[k];
+  }
+  for(k=N-1;k>=0;k--){for(j=k+1;j<N;j++) b[k]-=A[k][j]*b[j]; b[k]/=A[k][k]}
+  return pids.map(function(pid,q){return {pid:pid, y:b[q], n:n[q]}});
+};
+// Things a building's axes tend to travel with in this library. They are held level, so a taste for
+// houses or for old buildings is not reported as a taste for the intimate or the handmade.
+DC.leanAlso = function(p){return [p.region==='canada'?1:0, /hous/.test(p.type||'')?1:0, p.type==='sacred'?1:0, p.year<1945?1:0, p.year>=2000?1:0]};
+// Step 2, the test. All five axes are fitted together, then the scores are shuffled across the
+// buildings many times. A lean must beat the strongest of the five in all but a few shuffles, which
+// pays for looking at five axes at once. Seeded, so the same answers always give the same result.
+// rows: [{pid, y}]. Returns {n, enough, axes:[{i, claimed, p, dir, pole, other, sides:[{n,mean,with,ex}]}], claimed:[...]}.
+DC.leanFit = function(rows, L, over){
+  L=L||DC.lib; var C=DC.LEAN;
+  rows=rows.filter(function(r){return L.byId[r.pid]&&L.byId[r.pid].ax}).sort(function(a,b){return a.pid<b.pid?-1:a.pid>b.pid?1:0});
+  var n=rows.length, key=JSON.stringify([rows.map(function(r){return [r.pid,Math.round(r.y*1e6)]}),over||0]);
+  if(DC.leanFit.key===key&&DC.leanFit.L===L.all) return DC.leanFit.val;
+  var ax=rows.map(function(r){var o=(over||{})[r.pid]||{};return L.byId[r.pid].ax.map(function(a,i){return o[i]!=null?o[i]:a})});
+  var mean=DC.mean(rows.map(function(r){return r.y}));
+  var out={n:n, need:C.min, enough:n>=C.min, claimed:[], axes:DC.AXES.map(function(names,i){
+    // sides[0] is the first-named end, sides[1] the second.
+    var sides=[-1,1].map(function(s){
+      var w=rows.map(function(r,q){return {pid:r.pid, y:r.y-mean, a:ax[q][i]*s}}).filter(function(x){return x.a>=1});
+      return {n:w.length, mean:DC.mean(w.map(function(x){return x.y})), rows:w};
+    });
+    return {i:i, claimed:false, p:1, dir:0, sides:sides, names:names};
+  })};
+  if(out.enough) DC.leanTest(rows, ax, L, out, C);
+  out.axes.forEach(function(a){
+    var gap=a.sides[1].mean-a.sides[0].mean;
+    a.claimed=a.p<=C.alpha&&a.sides[0].n>=C.side&&a.sides[1].n>=C.side&&gap*a.dir>=C.gap;
+    if(!a.claimed) return;
+    var hi=a.dir>0?1:0;
+    a.pole=a.names[hi]; a.other=a.names[1-hi];
+    a.liked=a.sides[hi]; a.less=a.sides[1-hi];
+    a.liked.agree=a.liked.rows.filter(function(x){return x.y>0}).length;
+    a.less.agree=a.less.rows.filter(function(x){return x.y<0}).length;
+    a.liked.rows.sort(function(x,y){return y.y-x.y}); a.less.rows.sort(function(x,y){return x.y-y.y});
+    out.claimed.push(a);
+  });
+  out.claimed.sort(function(a,b){return a.p-b.p||Math.abs(b.t)-Math.abs(a.t)});
+  DC.leanFit.key=key; DC.leanFit.L=L.all; DC.leanFit.val=out;
+  return out;
+};
+DC.leanTest = function(rows, ax, L, out, C){
+  var n=rows.length, i, j, q, k;
+  var dot=function(a,b){var s=0;for(var z=0;z<n;z++)s+=a[z]*b[z];return s};
+  var also=rows.map(function(r){return DC.leanAlso(L.byId[r.pid])});
+  // Orthonormal columns: the intercept and the held-level traits first, then the axes.
+  var Q=[], strip=function(v){for(var pass=0;pass<2;pass++)Q.forEach(function(u){var d=dot(u,v);for(var z=0;z<n;z++)v[z]-=d*u[z]});return v};
+  var push=function(v){strip(v);var s=Math.sqrt(dot(v,v));if(s<1e-6*Math.sqrt(n))return false;Q.push(v.map(function(x){return x/s}));return true};
+  push(rows.map(function(){return 1}));
+  for(j=0;j<also[0].length;j++) push(also.map(function(a){return a[j]}));
+  var y=strip(rows.map(function(r){return r.y}));
+  // For each axis: the part of it that nothing else explains. t is the pull of the scores along it.
+  var cols=DC.AXES.map(function(_,i){return ax.map(function(a){return a[i]})});
+  var uniq=cols.map(function(c,i){
+    var keep=Q; Q=keep.slice();
+    cols.forEach(function(o,j){if(j!==i)push(o.slice())});
+    var v=strip(c.slice()), s=Math.sqrt(dot(v,v)); Q=keep;
+    return s<1e-6*Math.sqrt(n)?null:v.map(function(x){return x/s});
+  });
+  cols.forEach(function(c){push(c.slice())});
+  var df=n-Q.length; if(df<8||!(dot(y,y)>1e-9)) return;
+  var flat=function(vs){var o=new Float64Array(vs.length*n);vs.forEach(function(u,g){if(u)for(var z=0;z<n;z++)o[g*n+z]=u[z]});return o};
+  var qs=flat(Q), us=flat(uniq), nq=Q.length, yy=dot(y,y), s=new Float64Array(5);
+  var stat=function(v){
+    var rss=yy, g, z, d;
+    for(g=0;g<nq;g++){for(d=0,z=0;z<n;z++)d+=qs[g*n+z]*v[z];rss-=d*d}
+    rss=Math.sqrt(Math.max(rss,1e-9)/df);
+    for(g=0;g<5;g++){for(d=0,z=0;z<n;z++)d+=us[g*n+z]*v[z];s[g]=d/rss}
+    return s;
+  };
+  var t=Array.from(stat(y)), over=[0,0,0,0,0], r=DC.rng('lean|'+n), v=Float64Array.from(y), most=C.alpha*(C.perms+1);
+  for(k=0;k<C.perms;k++){
+    for(i=n-1;i>0;i--){j=Math.floor(r()*(i+1));q=v[i];v[i]=v[j];v[j]=q}
+    stat(v); var top=0; for(i=0;i<5;i++) top=Math.max(top,Math.abs(s[i]));
+    var hope=false; for(i=0;i<5;i++){if(top>=Math.abs(t[i])-1e-9)over[i]++; if(over[i]<most)hope=true}
+    if(!hope){k++;break}   // no axis can pass any more, so stop shuffling
+  }
+  out.axes.forEach(function(a,i){a.t=t[i];a.dir=t[i]>0?1:-1;a.p=(over[i]+1)/(k+1)});
+};
+
 DC.feelReads = function(m, L){
   var whyBy = {};
   m.whys.forEach(function(e){var pid=e.pid||L.pidOf[e.view]; whyBy[e.day+'|'+pid] = e});
@@ -154,9 +273,8 @@ DC.feelReads = function(m, L){
 // Five-line statement draft from data (only offered once there is enough data).
 DC.statementDraft = function(m, L){
   L=L||DC.lib; if(m.n.blind+m.n.sort<15)return null;
-  var lines=[], ax=m.axes;
-  var lean=ax.map(function(v,i){return {v:v,i:i}}).filter(function(x){return Math.abs(x.v)>=0.15}).sort(function(a,b){return Math.abs(b.v)-Math.abs(a.v)}).slice(0,2);
-  if(lean.length && m.canon.some(function(c){return c.mean>0}))lines.push('I lean '+lean.map(function(x){return DC.AXES[x.i][x.v>0?1:0].toLowerCase()}).join(' and ')+' over '+lean.map(function(x){return DC.AXES[x.i][x.v>0?0:1].toLowerCase()}).join(' and ')+'.');
+  var lines=[], lean=m.lean.claimed.slice(0,2);
+  if(lean.length)lines.push('I lean '+lean.map(function(a){return a.pole.toLowerCase()+' over '+a.other.toLowerCase()}).join(', and ')+' (from '+m.lean.n+' buildings).');
   var lens=Object.keys(m.lensCount).sort(function(a,b){return m.lensCount[b]-m.lensCount[a]}).slice(0,2);
   if(lens.length)lines.push('What reaches me first is '+lens.map(function(l){return DC.LENS_LONG[l].toLowerCase()}).join(', then ')+'.');
   var top=m.canon.filter(function(c){return m.revealed[c.pid] && c.score>0}).slice(0,3);

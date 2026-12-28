@@ -66,10 +66,11 @@ DC.plan = function(day, events, L, m, studio){
         if(candidates.length)plan.evidence=evidence.map(function(e){return e.id});
       }
       if(reason==='revisit')candidates=eligible;
-      if((reason==='affinity'||reason==='challenge') && m.canon.length>=10){
+      // Only a lean that passes its test can steer a pick. Without one, the day stays a discovery.
+      if((reason==='affinity'||reason==='challenge') && m.canon.length>=DC.LEAN.min && m.lean.claimed.length){
         candidates=pool.filter(function(p){
-          var fit=p.ax.reduce(function(total,a,i){return total+a*m.axes[i]},0);
-          return reason==='affinity'?fit>0.25:fit< -0.25;
+          var fit=m.lean.claimed.reduce(function(total,a){return total+a.dir*p.ax[a.i]},0);
+          return reason==='affinity'?fit>=1:fit<=-1;
         });
       }
       if(candidates.length){pool=candidates;plan.reason=reason}
