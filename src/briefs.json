@@ -4,7 +4,7 @@
 {"id":"bus-shelter","title":"A bus shelter in January","lenses":["site","use","form"],"level":2,
  "site":"The north side of a six-lane arterial in Edmonton. Buses come from the east, wind comes from the northwest, and the plough leaves a bank of snow along the kerb.",
  "need":"Shelter for eight people, one of them in a wheelchair, for a wait of up to 15 minutes.",
- "constraint":"Everyone inside can see the bus coming, and there is one clear, level way through the snow bank to its front door.",
+ "constraint":"Everyone inside can see the bus coming, and there is one clear, level way through the snow bank to the bus's front door.",
  "size":"1.8 m deep by 5 m long, on a sidewalk 4.5 m wide.",
  "draw":"A section from the kerb to the back of the sidewalk at 1:50, with people in it, and a small sketch of the approach on foot."},
 {"id":"walkup-stair","title":"The stair in a walk-up","lenses":["space","light","use"],"level":2,
@@ -16,7 +16,7 @@
 {"id":"west-reading-room","title":"A west-facing reading room","lenses":["light","atmos","space"],"level":2,
  "site":"A branch library in Calgary. The long wall faces west across a street to two-storey houses about 20 m away.",
  "need":"A room for twenty readers, some at tables and some in armchairs.",
- "constraint":"At three on a December afternoon the low sun warms the room but reaches nobody's eyes, and readers can still see the street. No motorized blinds.",
+ "constraint":"At six on a late March evening the low sun warms the room but reaches nobody's eyes, and readers can still see the street. No motorized blinds.",
  "size":"7 m deep by 9 m long, ceiling up to 3.6 m.",
  "draw":"A section through the west wall and one seated reader at 1:50, with the sun drawn on it."},
 {"id":"clinic-vestibule","title":"A vestibule for a clinic","lenses":["use","space","site"],"level":2,
@@ -70,7 +70,7 @@
 {"id":"main-street-canopy","title":"A canopy on Main Street","lenses":["form","order","site"],"level":2,
  "site":"A two-storey brick shopfront in a small prairie town, from about 1912, facing west. Its cornice and upper windows are intact.",
  "need":"Shelter for the door and for a table outside a bakery that opens at seven.",
- "constraint":"Nothing touches the cornice, meltwater never drips where people walk, and morning light still reaches the counter.",
+ "constraint":"Nothing touches the cornice, meltwater never drips where people walk, and daylight still reaches the counter.",
  "size":"Shopfront 9 m wide, first floor 4.2 m high. The canopy reaches out 1.5 m at most.",
  "draw":"A section through canopy, door and sidewalk at 1:50, and the elevation at 1:100."}
 ]
