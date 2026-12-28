@@ -1,8 +1,17 @@
-# Daily Crit · architecture taste game (v4.4)
+# Daily Crit · architecture taste game (v5.0)
 
 A personal daily practice in architectural judgment. Start with a single unidentified building. Sit with the photograph, record your response, then explore additional views and explain what caught your attention. After the reveal, try carrying one decision into another building. Allow about 15 minutes for a deeper session or choose **Just look** for a quiet visit.
 
-## What changed
+## New in v5.0
+
+- **Draw.** A weekly session on paper: one decision from a building you met, one small brief, three answers. It comes back blind after 28 days.
+- **Six-week check.** A before-and-after critique and sketch, with a log of real decisions that changed.
+- **Honest taste profile.** A lean is stated only when it passes a shuffle test. Simulated players with no such taste are told one about 1% of the time at each check.
+- **Consequences.** What a building cost, what went wrong and how it handles winter, each with a source. Unknowns are left out.
+- **15 ordinary Canadian buildings** (87 in total), and almost half of the first looks now open on an interior or section.
+- **Nine wall sections** in Study. They are generic teaching details, not any building's real construction.
+
+## New in v4.4
 
 - **Why** starts with your own words. Type or dictate using the microphone on your device keyboard. The app receives text and stores no audio. Dictation availability and processing depend on your keyboard. Pin a detail before choosing a lens. Open **Help me find the words** to assign a lens, or **Ask me a follow-up** to save a second observation. Prompts run locally. Notebook keeps both attempts.
 - **Finish today without extra drills** appears after rating the reveal. It records a short session and leaves unanswered revisits due. The opening taste sort is optional.

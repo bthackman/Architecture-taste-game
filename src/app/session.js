@@ -424,7 +424,7 @@ DC.renderReveal = function(S, vid, p){
   if(p.cv && p.cv[0]) blocks.push({label:'In conversation with', text:p.cv[0]+(p.cv[1]?': '+p.cv[1]:'')});
   var pl = c.placeRes, placeLine = '';
   if(pl){
-    placeLine = '<p class="placeline">'+(pl.label?esc(pl.label)+' · ':'')+(pl.year||p.year)+' — you said '+esc(DC.decadeLabel(c.dec))+' · '+(pl.errYears===0?'right decade':'off by '+pl.errYears+' years')+' · region '+(pl.regionHit?'✓':'✗ ('+esc(DC.REGION_NAME[p.region])+')')+(c.known?' · <span class="mute">recognised, not counted</span>':'')+'</p>';
+    placeLine = '<p class="placeline">'+(pl.label?esc(pl.label)+' · ':'')+(pl.year||p.year)+' · you said '+esc(DC.decadeLabel(c.dec))+' · '+(pl.errYears===0?'right decade':'off by '+pl.errYears+' years')+' · region '+(pl.regionHit?'✓':'✗ ('+esc(DC.REGION_NAME[p.region])+')')+(c.known?' · <span class="mute">recognised, not counted</span>':'')+'</p>';
   }
   var blindP = c.still!=null?c.still:c.blind;
   var fw = c.feelNone ? '' : DC.feelWords({feels:c.feels, text:c.feelText});
@@ -536,11 +536,10 @@ DC.renderStep.close = function(S){
   var ins = S.insight, refs = (ins.refs||[]).map(function(id){return DC.ix.byId[id]}).filter(Boolean);
   var refHtml = refs.length ? '<ul class="journal small">'+refs.map(DC.describeEvent).join('')+'</ul>' : '<p class="small mute">This one comes from the overall counts on the Taste tab rather than particular answers.</p>';
   return '<div class="pad done-hero"><p class="label">'+esc(DC.DOW[DC.weekday(S.day)])+' '+esc(DC.fmtDay(S.day))+' · done'+(ins.early?' · early read':'')+'</p>'+
-    '<p class="insight">'+esc(ins.text)+'</p>'+
+    '<p class="insight">'+esc(ins.text)+'</p>'+DC.drawNudgeHtml(S.day)+
     '<details class="more"><summary>Why does the app think this?</summary>'+refHtml+'</details>'+
     DC.dialogueButton(null,S.salt)+DC.studioButton((DC.ix.byId[S.salt+'-reveal']||{}).pid)+DC.ui.monthDots(S.day)+
     DC.obsidianPrompt(DC.ix.byId[S.salt+'-reveal']||DC.ev('reveal').find(function(e){return e.day===S.day}))+
-    DC.drawNudgeHtml(S.day)+
     '<p class="serif" style="font-size:17px;margin:14px 0 6px">'+esc(S.tomorrow||'')+'</p>'+
     (S.day!==DC.gameDay()
       ? '<p class="small mute">That was '+esc(DC.DOW[DC.weekday(S.day)])+'’s session, finished after the day turned over.</p><div class="row"><button class="btn" data-act="newday">Start today’s</button></div>'

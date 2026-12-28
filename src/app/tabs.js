@@ -3,6 +3,13 @@ DC.tab = 'today';
 DC.T = {study:{}, notebook:{seg:'journal', lens:null}, taste:{}, settings:{}};
 
 // ------------------------------------------------------------------ Study
+// Buildings he has met, latest first; past 12 the rest fold away so Study stays short.
+DC.metCards = function(met, card){
+  var at = {}; DC.ev('reveal').concat(DC.ev('pulse').filter(function(e){return e.ctx==='reveal'})).forEach(function(e){if(!at[e.pid]||e.t>at[e.pid])at[e.pid]=e.t||''});
+  var list = met.slice().sort(function(a,b){var x=at[a.id]||'',y=at[b.id]||'';return x<y?1:x>y?-1:0}).map(card);
+  var grid = function(a){return '<div class="cards" style="margin-top:16px">'+a.join('')+'</div>'};
+  return grid(list.slice(0,12))+(list.length>12?'<details class="more"><summary>'+(list.length-12)+' more</summary>'+grid(list.slice(12))+'</details>':'');
+};
 DC.renderStudy = function(app){
   var st = DC.T.study, m = DC.M;
   if(st.draw)return DC.renderDraw(app,st);
@@ -14,14 +21,14 @@ DC.renderStudy = function(app){
   if(!st.id){
     var drills = met.filter(function(p){return DC.elevFor(p.id)});
     var hidden = DC.lib.live.length - met.length;
-    app.innerHTML = '<div class="pad"><p class="label">Study</p>'+DC.drawCard()+DC.tasteCard()+'<h1 class="display">Buildings you’ve met</h1>'+
+    app.innerHTML = '<div class="pad"><p class="label">Study</p>'+DC.drawCard()+DC.wallsHtml()+DC.tasteCard()+'<h1 class="display">Buildings you’ve met</h1>'+
       '<p class="mute">Every view, the full reading and the technical reads. Buildings join this list once you’ve met them by name, so Study never spoils a blind look.'+(hidden>0?' '+hidden+' more are still to come.':'')+'</p>'+
-      (met.length?'<div class="cards" style="margin-top:16px">'+met.map(function(p){
-        return '<button class="card" data-act="study" data-v="'+p.id+'">'+DC.ui.img(p.hero.vid,{lazy:true})+'<div class="nm">'+esc(p.name)+'</div><div class="small mute">'+esc(p.arch)+' · '+p.year+(p.views.length>1?' · '+p.views.length+' views':'')+(p.tech?' · '+p.tech.length+' read':'')+'</div></button>'}).join('')+'</div>'
+      (met.length?DC.metCards(met, function(p){
+        return '<button class="card" data-act="study" data-v="'+p.id+'">'+DC.ui.img(p.hero.vid,{lazy:true})+'<div class="nm">'+esc(p.name)+'</div><div class="small mute">'+esc(p.arch)+' · '+p.year+(p.views.length>1?' · '+p.views.length+' views':'')+(p.tech?' · '+p.tech.length+' read':'')+'</div></button>'})
         :'<p class="mute" style="margin-top:16px">Nothing yet. Play today’s session first.</p>')+
       (drills.length?'<div class="sig" style="margin-top:18px"><p class="label">Drills</p><p class="small mute">Your move and Spot the edit, on simple elevations of buildings you’ve met.</p><div class="chips">'+
         drills.map(function(p){return '<button class="chip sm" data-act="study" data-v="'+p.id+'" data-drill="1">'+esc(p.name)+'</button>'}).join('')+'</div></div>':'')+
-      DC.wallsHtml()+DC.findsHtml(st)+DC.studyLink()+'</div>';
+      DC.findsHtml(st)+DC.studyLink()+'</div>';
     var ff = document.getElementById('findfile');
     if(ff) ff.onchange = function(){DC.findFileChosen(ff.files && ff.files[0])};
     DC.ui.galInit(app);
