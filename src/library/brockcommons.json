@@ -18,9 +18,9 @@
   "ax": [0, -2, -2, 0, -1],
   "intent": "An 18-storey student residence described at its opening as the tallest mass-timber building in the world. Cross-laminated timber floors sit on glulam columns around two concrete cores, and the result looks like an ordinary, well-made residence.",
   "ask": "Should a structural first be visible, or is it better that it looks ordinary?",
-  "take": "I admire the engineering drawings far more than the building. Flat timber panels on a grid of columns, no beams, two floors a week: that is a real contribution. Then three or four layers of drywall go over it and printed wood grain goes on the outside, so the material appears where it is fake and vanishes where it is true. I understand why. Approval and speed mattered more here than expression. But I would have fought for one public room where the columns could be seen doing their work.",
+  "take": "I admire the structure far more than the building. Flat timber panels on a grid of columns, no beams, two floors a week: that is a real contribution. Then three or four layers of drywall go over it and printed wood grain goes on the outside, so the material appears where it is fake and vanishes where it is true. I understand why. Approval and speed came first. The top-floor lounge does leave its columns bare. I’d have fought for that on the ground floor, where passers-by could see it.",
   "bf": [
-    ["tectonics", "The timber is encapsulated in at least three layers of fire-rated gypsum board, so residents see little of it."],
+    ["tectonics", "The timber is encapsulated in at least three layers of fire-rated gypsum board, so residents see little of it. The 18th-floor amenity space leaves its columns exposed for demonstration."],
     ["order", "A regular grid of glulam columns supports flat CLT floor panels with no beams; the two concrete cores take lateral load."],
     ["use", "Timber and facade went up at an average of two floors a week, about two months faster than planned."],
     ["site", "One of many residences on the UBC campus, it was supported as a demonstration project for tall wood."]
@@ -33,6 +33,7 @@
   "sources": [
     {"label": "Wikipedia: Brock Commons Tallwood House", "url": "https://en.wikipedia.org/wiki/Brock_Commons_Tallwood_House", "kind": "reference"},
     {"label": "Acton Ostry Architects: Brock Commons Tallwood House", "url": "https://www.actonostry.ca/project/brock-commons-tallwood-house", "kind": "architect"},
+    {"label": "Architizer: Brock Commons Tallwood House", "url": "https://architizer.com/projects/brock-commons-tallwood-house", "kind": "magazine"},
     {"label": "UBC: Brock Commons performance overview, 2018", "url": "https://livinglabs.ubc.ca/sites/default/files/2022-08/%20Performance%20Overview%20%5B2018%5D.pdf", "kind": "institution"}
   ],
   "drafted": "claude",

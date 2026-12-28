@@ -18,7 +18,7 @@
   "ax": [-1, -1, -1, 0, 1],
   "intent": "A public library wrapped in frosted, glacier-green glass planks, with an inner layer of yellow birch slats: a cool glass box outside, wooden rooms inside.",
   "ask": "Does the shift from glass to wood make you want to go in?",
-  "take": "I keep going back to the wooden rooms. Thousands of birch slats turn book stacks into a warm lining, and a long table with a lamp becomes somewhere to spend a February afternoon. The green glass is harder to love: from the main corner it could belong to an office block, and in 2005 its panes began to shatter. Compared with Calgary’s library, which spends its drama at the entrance, this one saves it for the reader. I would take that order of priorities, and test the glass harder.",
+  "take": "The wooden rooms win me over. Thousands of birch slats turn book stacks into a warm lining, and a long table with a lamp becomes somewhere to spend a February afternoon. The green glass is harder to love: from the main corner it could belong to an office block, and in 2005 its panes began to shatter. Compared with Calgary’s library, which spends its drama at the entrance, this one saves it for the reader. I would take that order of priorities, and test the glass harder.",
   "bf": [
     ["tectonics", "The yellow birch slats form two “chambres de bois”, wooden rooms set inside the concrete and glass."],
     ["use", "The library connects directly to Berri–UQAM metro through the underground city, so it works as a covered public route as well as a library."]

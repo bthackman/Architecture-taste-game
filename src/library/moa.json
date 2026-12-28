@@ -3,7 +3,7 @@
   "name": "Museum of Anthropology",
   "arch": "Arthur Erickson",
   "year": 1976,
-  "yearNote": null,
+  "yearNote": "Great Hall taken down and rebuilt to look as it did; reopened June 2024.",
   "place": "Vancouver, British Columbia",
   "country": "Canada",
   "region": "canada",
@@ -16,28 +16,34 @@
   "fame": 2,
   "divisive": false,
   "ax": [1, 0, -1, 1, 0],
-  "intent": "A post-and-beam concrete frame that recalls the timber big houses of the Northwest Coast peoples, opening the Great Hall to the sea and mountains behind huge poles.",
+  "intent": "A post-and-beam concrete frame that recalls the timber big houses of the Northwest Coast peoples, with a glass-walled Great Hall for huge carved poles, looking out toward the sea and mountains.",
   "ask": "How do you feel about concrete standing in for timber?",
-  "take": "Erickson at his best, because the structure says one thing clearly. Concrete posts and beams, scaled up from the timber big houses, step toward a glass wall onto the sea, and the poles stand inside that frame as if it were built for them. It was. Away from the Great Hall the building is more ordinary. Worth stealing: size the frame to the objects it holds, not to the people walking past them.",
+  "take": "What do you keep when a masterpiece turns out to be unsafe? Vancouver’s answer was to take the Great Hall down and build it again, on isolators, without added braces, because empty space between frame and glass was the architecture. I agree. The frames themselves are superb: hollow beams stepping up in size until they can hold a pole. I am less easy with the borrowing. Concrete quoting a big house honours the source and speaks over it at once, and no seismic upgrade settles that.",
   "bf": [
-    ["site", "Inside, the Great Hall faces the sea and mountains from the cliffs of Point Grey."]
+    ["site", "The museum stands on the cliffs of Point Grey, on the site of a wartime gun battery whose foundations are part of the building."],
+    ["tectonics", "The Great Hall was rebuilt on seismic base isolators, with laminated glass panes 11.5 metres tall."],
+    ["site", "The reflecting pool was part of Erickson and Cornelia Oberlander’s intent for 1976, but was only permanently installed in 2010."]
   ],
   "cv": ["Simon Fraser University", "Erickson’s other great concrete frame"],
   "notes": [
-    ["site", "Sited on the cliffs of Point Grey, the Great Hall faces the water and mountains; the landscape is part of the exhibit."],
+    ["site", "The Great Hall opens toward the water and mountains, and carved poles and houses stand in the grounds outside: the landscape is part of the exhibit."],
     ["tectonics", "Massive cast-in-place concrete posts and beams, with very large glass panes held between them, scaled to the poles they shelter."],
     ["form", "Simple repeated frames that step up in height toward the Great Hall, like a procession of gateways."],
-    ["atmos", "The scale shift from low entry to the tall, glassy hall is a deliberate moment of awe."]
+    ["atmos", "You descend past carvings along a ramp before reaching the tall, glassy hall, so the change of scale lands hard."]
   ],
   "subtract": {"moves": ["The giant glass wall", "The stepped concrete frames", "The outdoor houses and poles", "The cliff-edge siting"], "moveViews": ["moa_2", "moa_4", "moa", null]},
+  "consequence": {"cost": {"text": "Rebuilding the Great Hall and its seismic upgrade cost $30.5 million, finished in 2024.", "src": "https://www.createastir.ca/articles/ubc-museum-of-anthropology-reopening"}, "trouble": {"text": "Rated a high seismic risk in 2017, mainly for its glass wall. The Great Hall was rebuilt on base isolators, and the whole museum closed for about 18 months.", "src": "https://www.createastir.ca/articles/ubc-museum-of-anthropology-reopening"}},
   "sources": [
-    {"label": "Wikipedia: Museum of Anthropology at UBC", "url": "https://en.wikipedia.org/wiki/Museum_of_Anthropology_at_UBC", "kind": "reference"}
+    {"label": "Wikipedia: Museum of Anthropology at UBC", "url": "https://en.wikipedia.org/wiki/Museum_of_Anthropology_at_UBC", "kind": "reference"},
+    {"label": "UBC: heritage statement of significance, Museum of Anthropology", "url": "https://planning.ubc.ca/sites/default/files/2019-12/HERITAGE_UBC_MOASOS.pdf", "kind": "institution"},
+    {"label": "UBC: Museum of Anthropology Great Hall renewal", "url": "https://planning.ubc.ca/museum-anthropology-great-hall-renewal", "kind": "institution"},
+    {"label": "Stir: Museum of Anthropology reopens after seismic upgrades", "url": "https://www.createastir.ca/articles/ubc-museum-of-anthropology-reopening", "kind": "news"}
   ],
   "drafted": "claude",
   "views": [
-    {"vid": "moa", "type": "exterior", "hero": true, "photoQ": 1, "alt": "Museum of Anthropology", "alt_blind": "A concrete-and-glass building at the edge of a dry meadow, with tall carved poles standing in the grass beyond.", "credit": {"author": "Xicotencatl", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:UBC_Museum_of_Anthropology_04.jpg"}, "ph": [["form", "A tall glazed hall framed by heavy concrete posts and beams, scaled up from the lower wing beside it."], ["site", "The poles and houses in the open field relate the building to the Northwest Coast landscape outside."], ["tectonics", "Deep concrete beams rest on square posts with very large glass panes between them."], ["atmos", "The dry grass and grey sky make this view austere; the building’s warmth is inside."]]},
-    {"vid": "moa_2", "type": "interior", "hero": false, "photoQ": 2, "alt": "Museum of Anthropology: Inside the Great Hall, poles against the glass wall", "alt_blind": "Inside a tall hall, carved poles stand in front of a glass wall held between massive concrete posts and beams.", "credit": {"author": "Leoboudv", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:UBC_MOA_interior_view_%282009%29.jpg"}, "caption": "Inside the Great Hall, poles against the glass wall"},
-    {"vid": "moa_3", "type": "detail", "hero": false, "photoQ": 3, "alt": "Museum of Anthropology: Beam detail", "alt_blind": "Deep concrete beams projecting past one another against a blue sky, lit warm on one side.", "credit": {"author": "Travis Zhang", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Museum_of_Anthropology_at_UBC_-_beam_detail.jpg"}, "caption": "Beam detail"},
-    {"vid": "moa_4", "type": "exterior", "hero": false, "photoQ": 3, "alt": "Museum of Anthropology: Reflected in the pond", "alt_blind": "A long concrete building with a series of stepped post-and-beam frames, mirrored in a still pond.", "credit": {"author": "Travis Zhang", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Museum_of_Anthropology_at_UBC_-_reflected_in_the_pond.jpg"}, "caption": "Reflected in the pond"}
+    {"vid": "moa", "type": "exterior", "hero": false, "photoQ": 1, "alt": "Museum of Anthropology", "alt_blind": "A concrete-and-glass building at the edge of a dry meadow, with tall carved poles standing in the grass beyond.", "credit": {"author": "Xicotencatl", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:UBC_Museum_of_Anthropology_04.jpg"}, "ph": [["form", "A tall glazed hall is framed by heavy concrete posts and beams that step down to the left."], ["site", "Carved poles and timber houses stand in the open field across from it, sharing the same upright rhythm."], ["tectonics", "Deep concrete beams rest on plain square posts, with very large glass panes between them."], ["atmos", "Dry grass and grey sky make this view austere."]]},
+    {"vid": "moa_2", "type": "interior", "hero": true, "photoQ": 2, "alt": "Museum of Anthropology: Inside the Great Hall, poles against the glass wall", "alt_blind": "Inside a tall hall, carved poles stand in front of a glass wall held between massive concrete posts and beams.", "credit": {"author": "Leoboudv", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:UBC_MOA_interior_view_%282009%29.jpg"}, "caption": "Inside the Great Hall, poles against the glass wall", "ph": [["space", "The ceiling climbs from left to right, so the hall grows taller as it reaches the largest poles."], ["light", "Glass fills the gaps between the posts from floor to beam, and the carvings stand against daylight and trees."], ["tectonics", "Deep concrete beams and square posts carry everything; the glass is held by small clips and glass fins, with almost no frame."]]},
+    {"vid": "moa_3", "type": "detail", "hero": false, "photoQ": 3, "alt": "Museum of Anthropology: Beam detail", "alt_blind": "Deep concrete beams projecting past one another against a blue sky, lit warm on one side.", "credit": {"author": "Travis Zhang", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Museum_of_Anthropology_at_UBC_-_beam_detail.jpg"}, "caption": "Beam detail", "ph": [["tectonics", "The beam ends are open: each one is a hollow channel, folded from thin concrete, rather than a solid block."], ["form", "Three beams step up and past each other, each overshooting its post."]]},
+    {"vid": "moa_4", "type": "exterior", "hero": false, "photoQ": 3, "alt": "Museum of Anthropology: Reflected in the pond", "alt_blind": "A long concrete building with a series of stepped post-and-beam frames, mirrored in a still pond.", "credit": {"author": "Travis Zhang", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Museum_of_Anthropology_at_UBC_-_reflected_in_the_pond.jpg"}, "caption": "Reflected in the pond", "ph": [["order", "The same post-and-beam frame repeats, taller each time, until it ends in the glass hall at the right."], ["site", "Still water doubles the frames, and a long low wing leads in from the left."]]}
   ]
 }
