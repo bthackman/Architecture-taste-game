@@ -183,6 +183,7 @@ DC.cleanEvent = function(e){
     case 'studio': if(typeof e.exercise!=='string'||typeof e.text!=='string')return null;break;
     case 'revision': if(typeof e.whyId!=='string'||typeof e.question!=='string'||typeof e.text!=='string')return null; break;
     case 'find': if(typeof e.fid!=='string'||!/^[a-z0-9]{4,24}$/.test(e.fid)||!str(e.name)||!str(e.arch)||!str(e.place)||!str(e.year)||!str(e.caught)) return null; break;
+    case 'wall': e=DC.cleanWall(e); if(!e) return null; break;
     case 'find-del': if(typeof e.fid!=='string'||!e.fid) return null; break;
     case 'move': if(typeof e.pid!=='string') return null; if(e.skipped) break; if(typeof e.v!=='number'||!isFinite(e.v)||typeof e.actual!=='number'||!str(e.choice)) return null; break;
     case 'edit': if(typeof e.pid!=='string') return null; if(e.skipped) break; if((e.built!=='a'&&e.built!=='b')||(e.pick!=null&&typeof e.pick!=='number')||!str(e.changed)) return null; break;

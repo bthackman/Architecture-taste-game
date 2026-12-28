@@ -61,6 +61,7 @@ pip install playwright && python -m playwright install chromium   # or pass --ch
 python3 build.py && python3 tools/test_app.py --shots /tmp/shots
 node tools/test_model.js
 node tools/test_insights.js
+node tools/test_walls.js                 # wall sections: geometry, links, events
 node tools/sim_schedule.js 365 1 0.25     # days, seed, skip rate
 node tools/sim_schedule.js 365 3 0.25 --studio
 python3 tools/test_astra.py              # real service worker, offline and writing flows
@@ -91,15 +92,32 @@ Set `drop: "YYYY-MM"` to hold a precedent back until that month.
 
 Add an item to `src/elevations.json`: `pid` (a library id), `title`, `w`/`h` in metres (y up from the ground), `els` (ground, rect, line, poly, arc, rep; classes solid, mass, glass, void, roof, column, water, earth), one `move` (`q`, `v0`, `min`, `max`, `step`, `unit`, `actual`, `label`, `why`) and `edit.delta`. Any coordinate may be an expression in `v` using digits and `+ - * / ( )`. Mark approximate values in `src`. `build.py` checks the expressions and extents.
 
+## Wall sections
+
+**Study → Wall sections** holds nine generic cold-climate details (base of a rainscreen wall, window sill, parapet, shelf angle, balcony slab with and without a thermal break, slab edge, CLT wall and floor, vented eave, curtain wall at a floor). Each asks one question about load, water, air or heat. Trace the path on the drawing or type a line, then **Compare** draws the path and says what it means, what usually goes wrong and what the detail does to what you see. Nothing is graded. They are teaching drawings, not any real building's detail and not for construction. Answers are saved as `wall {section, trace, text}` events (`trace` is up to 6 strokes of `[x, y]` from 0 to 1 across the drawing) and never reach the taste model. The reveal of a linked building may offer one as an extra, after the final rating.
+
+### Add a wall section
+
+Add an item to `src/walls.json`. Units are mm, x runs from outside to inside, y is up.
+
+- `id`, `title`, `kind` (`load`, `water`, `air`, `heat`), `assembly` (one line), `view` (`[x, y, width, height]`).
+- `els`: `r` (`x, y, w, h`), `p` (`pts`) and `l` (line, `pts`) with a material `m`, or `x` (text `s` at `x, y`). Materials are the `.w-*` and `.wl-*` classes in `src/template.html`. Layers may not overlap. Mark something that really passes through another layer `"over": 1`.
+- `key`: `[text, label x, label y, target x, target y]`, numbered in order and hidden until he has answered.
+- `q`, `answer` (`[{pts, arrow}]`, `arrow: 0` for a line without a head), optional `fault` paths (dashed, named by `faultLabel`) and `zone` (outlined, named by `zoneLabel`).
+- `why` (40 to 80 words), `wrong`, `design`, `links` (`[library id, view id, what to look for]`, shown only once that building has been met by name) and `sources` (`[label, https URL]`, pages you have opened).
+
+Check the laps, the vapour side and the load path before the prose. `build.py` checks the fields, `node tools/test_walls.js` the geometry and events. Then look at it at 375 px in light and dark.
+
 ## Layout
 
 | Path | What it is |
 |---|---|
 | `src/template.html` | Markup and CSS (system fonts, no external requests); `/*DATA*/` and `/*APP*/` are filled by the build |
-| `src/app/*.js` | App logic, concatenated in this order: `util`, `store`, `model`, `schedule`, `insights_base`, `ui`, `session`, `drills`, `finds`, `tabs`, `offline`, `studio`, `main` |
+| `src/app/*.js` | App logic, concatenated in this order: `util`, `store`, `model`, `schedule`, `insights_base`, `ui`, `session`, `drills`, `walls`, `finds`, `tabs`, `offline`, `studio`, `main` |
 | `src/sw.js` | Service-worker template (network-first page with a 3 s timeout, cache-first hashed images, verified current session and tomorrow’s forecast) |
 | `src/library/<id>.json` | One precedent per file |
 | `src/glossary.json` | Paired opposites (`{pairs:[{id, lens, a:{id,term,def}, b:{id,term,def}, note, src, aliases:{a,b}}]}`); optional, with a built-in fallback |
+| `src/walls.json` | Wall sections for Study (see "Add a wall section") |
 | `src/insights.js` | Extra insight templates; optional (see "Insights") |
 | `tools/migrate_v3.py` | One-off conversion of the v3 sources (now in `legacy/v3-src/`) into library files |
 | `tools/test_app.py`, `tools/sim_schedule.js` | Tests |
