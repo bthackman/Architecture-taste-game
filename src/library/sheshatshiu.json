@@ -1,0 +1,228 @@
+{
+  "id": "sheshatshiu",
+  "name": "Our Lady of the Snows Church",
+  "arch": "Woodford Sheppard Architecture",
+  "year": 2019,
+  "yearNote": "Published December 2019; the exact completion date is not confirmed.",
+  "place": "Sheshatshiu, Newfoundland and Labrador",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "atlantic",
+  "ca": true,
+  "type": "sacred",
+  "scale": "small",
+  "era": "2000-2019",
+  "mv": "Contemporary northern vernacular",
+  "fame": 1,
+  "divisive": false,
+  "ax": [
+    -1,
+    -2,
+    -1,
+    -1,
+    1
+  ],
+  "intent": "A wood church in the middle of an Innu community on Lake Melville, commissioned by the band council. A long low nave leads to a taller room at the end, meant for smaller gatherings, religious or not.",
+  "ask": "Is plywood a humble enough lining for a sacred room, or the right one?",
+  "take": "Plywood and knotty pine shouldn’t be able to do this much. The thick folded frame around the opening to the end room is what I’d show a client who thinks dignity needs stone: it is ordinary sheet material, cut with care, and it makes a threshold. My doubt is with the pointed windows. They tell you church a little too quickly, when the light and the tall room were already saying it. I also wonder how the seams between those sheets look after twenty winters of dry heat.",
+  "bf": [
+    [
+      "use",
+      "The long nave takes weddings, funerals and baptisms; the tall end room holds smaller parish gatherings and secular meetings."
+    ],
+    [
+      "site",
+      "The end room is turned toward the Mealy Mountains across the water."
+    ],
+    [
+      "tectonics",
+      "Wood does almost everything here: structure, cladding and finish."
+    ],
+    [
+      "order",
+      "The plain style follows the Moravian churches of the Labrador coast."
+    ]
+  ],
+  "cv": [
+    "St. Mary’s Church",
+    "another church shaped around its community: curved brick there, straight boards here"
+  ],
+  "notes": [
+    [
+      "use",
+      "The 14 Stations of the Cross were designed and made by the architects, with text in Innu-aimun and English."
+    ],
+    [
+      "order",
+      "At 422 square metres it is about the size of a small community hall."
+    ]
+  ],
+  "subtract": {
+    "moves": [
+      "The folded wood opening",
+      "The pointed windows",
+      "The tall end room",
+      "The plywood walls"
+    ],
+    "text": "The cladding and finishes were chosen from the few materials readily available in this remote region, so wood does nearly everything, inside and out.",
+    "src": "https://www.australiandesignreview.com/architecture/projects-architecture/woodford-sheppards-our-lady-of-the-snows-captures-the-first-nations-vernacular/",
+    "moveViews": [
+      "sheshatshiu",
+      "sheshatshiu_4",
+      "sheshatshiu_s1",
+      "sheshatshiu_3"
+    ]
+  },
+  "consequence": {
+    "trouble": {
+      "text": "The choice of cladding was narrowed by distance: only a limited number of materials are available in this remote part of Labrador.",
+      "src": "https://www.australiandesignreview.com/architecture/projects-architecture/woodford-sheppards-our-lady-of-the-snows-captures-the-first-nations-vernacular/"
+    }
+  },
+  "sources": [
+    {
+      "label": "Dezeen: Our Lady of the Snows Church by Woodford Sheppard Architecture",
+      "url": "https://www.dezeen.com/2019/12/01/our-lady-of-the-snows-church-wooford-sheppard/",
+      "kind": "magazine"
+    },
+    {
+      "label": "Australian Design Review: Woodford Sheppard’s Our Lady of the Snows",
+      "url": "https://www.australiandesignreview.com/architecture/projects-architecture/woodford-sheppards-our-lady-of-the-snows-captures-the-first-nations-vernacular/",
+      "kind": "magazine"
+    },
+    {
+      "label": "Archinect: Our Lady of the Snows, architects’ page",
+      "url": "https://archinect.com/woodfordsheppard/project/our-lady-of-the-snows",
+      "kind": "architect"
+    }
+  ],
+  "drafted": "claude",
+  "views": [
+    {
+      "vid": "sheshatshiu",
+      "type": "interior",
+      "hero": true,
+      "photoQ": 3,
+      "alt": "Our Lady of the Snows: the opening to the end room",
+      "alt_blind": "A symmetrical room lined in pale plywood, looking through a wide faceted wooden opening past a plain table with a small cross to tall pointed windows.",
+      "credit": {
+        "author": "Julian Parkinson (via Australian Design Review)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.australiandesignreview.com/architecture/projects-architecture/woodford-sheppards-our-lady-of-the-snows-captures-the-first-nations-vernacular/"
+      },
+      "ph": [
+        [
+          "space",
+          "A wide faceted frame marks the step from the low room to the taller one beyond."
+        ],
+        [
+          "tectonics",
+          "Plywood sheets with thin joint lines cover the walls, under a ceiling of knotty boards."
+        ],
+        [
+          "light",
+          "Two narrow pointed windows and side panes light the far room more brightly than the near one."
+        ]
+      ]
+    },
+    {
+      "vid": "sheshatshiu_2",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 3,
+      "caption": "At dusk in the snow",
+      "alt": "Our Lady of the Snows: at dusk",
+      "alt_blind": "A low long building joined to a taller block with a steep pyramid roof and tall glowing pointed windows, in blue evening snow.",
+      "credit": {
+        "author": "Julian Parkinson (via Australian Design Review)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.australiandesignreview.com/architecture/projects-architecture/woodford-sheppards-our-lady-of-the-snows-captures-the-first-nations-vernacular/"
+      },
+      "ph": [
+        [
+          "form",
+          "A long low wing runs into a taller block with a steep pyramid roof."
+        ],
+        [
+          "site",
+          "Small houses stand close by, and the snow comes right up to the walls."
+        ]
+      ]
+    },
+    {
+      "vid": "sheshatshiu_3",
+      "type": "detail",
+      "hero": false,
+      "photoQ": 3,
+      "caption": "Plywood panels between the windows",
+      "alt": "Our Lady of the Snows: wall panels and windows",
+      "alt_blind": "A plywood-lined wall with narrow pointed windows, small carved wood and red panels between them and a polished wood floor.",
+      "credit": {
+        "author": "Julian Parkinson (via Australian Design Review)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.australiandesignreview.com/architecture/projects-architecture/woodford-sheppards-our-lady-of-the-snows-captures-the-first-nations-vernacular/"
+      },
+      "ph": [
+        [
+          "tectonics",
+          "Raised plywood panels alternate with narrow windows; the wood grain is the only ornament on the wall."
+        ],
+        [
+          "light",
+          "Snow light comes in low from a row of narrow windows that nearly reach the floor."
+        ]
+      ]
+    },
+    {
+      "vid": "sheshatshiu_4",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 3,
+      "caption": "The tall end at sunrise or sunset",
+      "alt": "Our Lady of the Snows: the tall end",
+      "alt_blind": "A tall square building with narrow horizontal boards, a steep roof, small cross and glowing pointed windows above a snowbank under a pink sky.",
+      "credit": {
+        "author": "Julian Parkinson (via Australian Design Review)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.australiandesignreview.com/architecture/projects-architecture/woodford-sheppards-our-lady-of-the-snows-captures-the-first-nations-vernacular/"
+      },
+      "ph": [
+        [
+          "tectonics",
+          "Narrow horizontal boards cover the walls right to the corners, with almost no trim."
+        ]
+      ]
+    },
+    {
+      "vid": "sheshatshiu_s1",
+      "type": "section",
+      "hero": false,
+      "photoQ": 2,
+      "caption": "Design-stage sections",
+      "alt": "Our Lady of the Snows: sections",
+      "alt_blind": "Section drawings of a long low building with a taller steep-roofed room at the right end, and three smaller cross-sections below.",
+      "credit": {
+        "author": "Woodford Sheppard Architecture (via Archinect)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://archinect.com/woodfordsheppard/project/our-lady-of-the-snows"
+      },
+      "ph": [
+        [
+          "space",
+          "The long section stays low through the porch and nave, then jumps up in the last room."
+        ],
+        [
+          "order",
+          "A lower link separates the nave from the tall room, so each keeps its own roof."
+        ]
+      ]
+    }
+  ],
+  "tech": [
+    {
+      "vid": "sheshatshiu_s1",
+      "q": "Follow the floor and the roof from left to right. What changes just before the tall room?",
+      "a": "The roof drops at a short flat link and the floor rises by a small amount, so you pass through a low spot before the ceiling opens up. This is a design-stage drawing; the timber trusses and lattice windows it shows do not appear in the finished photographs."
+    }
+  ]
+}

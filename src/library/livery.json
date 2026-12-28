@@ -1,0 +1,270 @@
+{
+  "id": "livery",
+  "name": "The Livery Shop",
+  "arch": "Modern Office of Design + Architecture",
+  "year": 2019,
+  "yearNote": null,
+  "place": "Calgary (Inglewood), Alberta",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "prairies",
+  "ca": true,
+  "type": "retail / office",
+  "scale": "small",
+  "era": "2000-2019",
+  "mv": "Contemporary; industrial vernacular",
+  "fame": 1,
+  "divisive": false,
+  "ax": [
+    0,
+    1,
+    -2,
+    -1,
+    1
+  ],
+  "intent": "A two-storey shop and office on a leftover lot beside a rail line in Calgary’s oldest neighbourhood. The roof borrows from nearby industrial sheds, and an open steel frame stands beside the building like a shed without walls.",
+  "ask": "Is the empty steel frame a gift to the street or an expensive outline?",
+  "take": "The brick is the good part. Turning some out from the wall until a gable shows up as texture is a cheap trick in the best sense, and it needs a careful mason more than a big budget. I keep arguing with the steel frame. It was sold as a covered place for markets, yet mostly it dresses up a driveway. Without the canvas and the crowd it reads as a drawing of a building. I would take the money and make the shopfront deeper.",
+  "bf": [
+    [
+      "use",
+      "A shop fills the main floor and an office tenant the second."
+    ],
+    [
+      "site",
+      "The lot sits between a rail line, an army surplus store, an access road and a parking lot."
+    ],
+    [
+      "use",
+      "The frame hides the drive to the rear parking, and was designed to carry a tent-like cover for markets and music."
+    ],
+    [
+      "tectonics",
+      "Standing-seam metal wraps the long sides and roof; brick closes the north and south ends."
+    ]
+  ],
+  "cv": [
+    "The Bend",
+    "another prairie infill in dark metal beside old brick, also spending its extra steel outdoors"
+  ],
+  "notes": [
+    [
+      "order",
+      "The architects began with a catalogue of local shed types, then stretched the scale of one of them."
+    ],
+    [
+      "use",
+      "A glass garage door opens the shop to the side yard."
+    ]
+  ],
+  "subtract": {
+    "moves": [
+      "The turned-out bricks",
+      "The open steel frame",
+      "The double-peaked roof",
+      "The glass garage door"
+    ],
+    "text": "The architects give the frame two jobs: to disguise the drive that leads to the parking behind, and to hold a tent-like cover for outdoor events.",
+    "src": "https://architectures.jidipi.com/j00025174/en/the-livery-shop",
+    "moveViews": [
+      "livery_3",
+      "livery",
+      "livery_s1",
+      "livery_2"
+    ]
+  },
+  "sources": [
+    {
+      "label": "ArchDaily: The Livery Shop",
+      "url": "https://www.archdaily.com/926990/the-livery-shop-modern-office-of-design-plus-architecture",
+      "kind": "magazine"
+    },
+    {
+      "label": "Jidipi: The Livery Shop, architects’ text",
+      "url": "https://architectures.jidipi.com/j00025174/en/the-livery-shop",
+      "kind": "magazine"
+    },
+    {
+      "label": "Avenue Calgary: Inside The Livery Shop’s new store in Inglewood",
+      "url": "https://avenuecalgary.com/shopping-style/shopping-in-calgary/inside-the-livery-shop-in-inglewood",
+      "kind": "magazine"
+    }
+  ],
+  "drafted": "claude",
+  "views": [
+    {
+      "vid": "livery",
+      "type": "exterior",
+      "hero": true,
+      "photoQ": 3,
+      "alt": "The Livery Shop: street corner",
+      "alt_blind": "A small two-storey building with a brick gable of two sharp peaks and black ribbed metal sides, next to a tall open frame of black steel.",
+      "credit": {
+        "author": "Robert Lemermeyer (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/926990/the-livery-shop-modern-office-of-design-plus-architecture"
+      },
+      "ph": [
+        [
+          "form",
+          "Two sharp half-gables sit side by side, and an open steel frame finishes the roofline over empty ground."
+        ],
+        [
+          "tectonics",
+          "Brick on the short end, black ribbed metal down the long side; the change happens right at the corner."
+        ],
+        [
+          "order",
+          "The entrance is one wide opening cut low in the brick, with a single tall window above it."
+        ]
+      ],
+      "blur": [
+        [
+          0.205,
+          0.65,
+          0.236,
+          0.735
+        ],
+        [
+          0.3,
+          0.772,
+          0.322,
+          0.812
+        ],
+        [
+          0.412,
+          0.71,
+          0.48,
+          0.815
+        ]
+      ]
+    },
+    {
+      "vid": "livery_2",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 3,
+      "caption": "The shop floor and its glass garage door",
+      "alt": "The Livery Shop: shop interior",
+      "alt_blind": "A bright high-ceilinged store with a pale faceted counter, small gold and white pendant lamps, plants and a glass garage door on the left.",
+      "credit": {
+        "author": "Robert Lemermeyer (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/926990/the-livery-shop-modern-office-of-design-plus-architecture"
+      },
+      "ph": [
+        [
+          "light",
+          "Tall windows and a glazed garage door bring daylight in from two sides."
+        ],
+        [
+          "space",
+          "Low hanging lamps bring a high room down to the scale of the counter."
+        ]
+      ]
+    },
+    {
+      "vid": "livery_3",
+      "type": "detail",
+      "hero": false,
+      "photoQ": 3,
+      "caption": "Bricks turned out from the wall",
+      "alt": "The Livery Shop: brick detail",
+      "alt_blind": "Close view of a mixed-colour brick gable where rows of single bricks stick out from the wall under a sloping edge.",
+      "credit": {
+        "author": "Robert Lemermeyer (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/926990/the-livery-shop-modern-office-of-design-plus-architecture"
+      },
+      "ph": [
+        [
+          "tectonics",
+          "Single bricks turn out from the wall in regular rows, denser toward the top."
+        ],
+        [
+          "light",
+          "Each projecting brick casts its own small shadow, so the wall changes with the sun."
+        ]
+      ]
+    },
+    {
+      "vid": "livery_4",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 3,
+      "caption": "The upstairs office under the roof",
+      "alt": "The Livery Shop: upstairs office",
+      "alt_blind": "A white room with sloping ceiling, exposed grey beams and tie rods, a band of glass block up high and a small seating area.",
+      "credit": {
+        "author": "Robert Lemermeyer (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/926990/the-livery-shop-modern-office-of-design-plus-architecture"
+      },
+      "ph": [
+        [
+          "light",
+          "A high band of glass block lets in soft light without a view."
+        ],
+        [
+          "tectonics",
+          "Beams, tie rods and turnbuckles are painted the same pale grey and left in sight."
+        ]
+      ]
+    },
+    {
+      "vid": "livery_p1",
+      "type": "plan",
+      "hero": false,
+      "photoQ": 2,
+      "caption": "Ground-floor plan",
+      "alt": "The Livery Shop: ground-floor plan",
+      "alt_blind": "A floor plan of a building with one slanted end, a row of small columns down the middle and a line of posts standing outside along one side.",
+      "credit": {
+        "author": "Modern Office of Design + Architecture (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/926990/the-livery-shop-modern-office-of-design-plus-architecture"
+      },
+      "ph": [
+        [
+          "site",
+          "The rear wall is cut at a slant to follow the edge of the lot."
+        ],
+        [
+          "order",
+          "The posts of the outdoor frame line up with the columns inside."
+        ]
+      ]
+    },
+    {
+      "vid": "livery_s1",
+      "type": "section",
+      "hero": false,
+      "photoQ": 2,
+      "caption": "Cross-section",
+      "alt": "The Livery Shop: cross-section",
+      "alt_blind": "A cross-section with a basement, a tall ground floor, an upper floor under two sloped roof peaks and a light frame standing at the right.",
+      "credit": {
+        "author": "Modern Office of Design + Architecture (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/926990/the-livery-shop-modern-office-of-design-plus-architecture"
+      },
+      "ph": [
+        [
+          "form",
+          "Two single-slope roofs step across the section; the outdoor frame rises to complete the last peak."
+        ],
+        [
+          "space",
+          "The shop floor is taller than the office above it at the walls."
+        ]
+      ]
+    }
+  ],
+  "tech": [
+    {
+      "vid": "livery_s1",
+      "q": "Each roof peak has one vertical face. What does that shape let the upper floor do?",
+      "a": "The vertical faces take high windows, like the glass block band in the upstairs photo, so daylight comes in above eye level and the long walls below stay solid."
+    }
+  ]
+}
