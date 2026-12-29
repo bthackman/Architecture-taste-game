@@ -15,8 +15,8 @@ DC.BASE_INSIGHTS = [
     text:function(c){var t=c.today;return 'Your first sight said '+c.fmt(t.blind)+'; after looking longer you settled at '+c.fmt(t.still)+'. First crushes that cool on a second look are worth noticing too.'},
     refs:function(c){return c.today.ids}},
   {id:'b-name-moved', early:true, weight:2,
-    guard:function(c){var t=c.today;return t.blind!=null&&t.reveal!=null&&Math.abs(t.reveal-t.blind)>=1&&!t.known},
-    text:function(c){var t=c.today;return 'Knowing what it was moved you from '+c.fmt(t.blind)+' to '+c.fmt(t.reveal)+'. One day proves nothing; once there are 8 famous and 8 lesser-known buildings, the Taste tab compares how much names move you.'},
+    guard:function(c){var t=c.today;return t.still!=null&&t.reveal!=null&&Math.abs(t.reveal-t.still)>=1&&!t.known},
+    text:function(c){var t=c.today;return 'You went from '+c.fmt(t.still)+' after the quiet look to '+c.fmt(t.reveal)+' at the reveal. Which detail changed your reading?'},
     refs:function(c){return c.today.ids}},
   {id:'b-known', early:true,
     guard:function(c){return c.m.blindness.n>=4&&c.m.blindness.unknown<c.m.blindness.n},
@@ -26,11 +26,17 @@ DC.BASE_INSIGHTS = [
     guard:function(c){return c.m.whys.length>=3&&c.topLens()!=null},
     text:function(c){var l=c.topLens();return 'Early read: across '+c.m.whys.length+' whys, '+c.lensName(l[0]).toLowerCase()+' is what you name most ('+l[1]+' times). Not a verdict, just where your eye goes first so far.'},
     refs:function(c){var l=c.topLens()[0];return c.m.whys.filter(function(e){return (e.lenses||[]).indexOf(l)>=0}).map(function(e){return e.id})}},
-  {id:'b-axis-lean', early:true,
-    // A lean from a handful of buildings is a hint, not a finding: it needs a clearer tilt when n is small.
-    guard:function(c){var a=c.topAxis(), n=c.m.canon.length;return n>=6&&a!=null&&Math.abs(a.v)>=(n<15?0.3:0.2)},
-    text:function(c){var a=c.topAxis(), n=c.m.canon.length;return 'Early read from '+n+' buildings: so far you tilt '+(Math.abs(a.v)<0.45?'slightly ':'')+'toward '+a.pole.toLowerCase()+' over '+a.other.toLowerCase()+'. With this few, it can easily flip; expect it to wobble for a few weeks.'},
-    refs:function(c){return c.m.pulses.filter(function(e){return e.ctx==='blind'||e.ctx==='sort'}).map(function(e){return e.id})}},
+  // Only a lean that passes the shuffle test in model.js (DC.leanFit) is ever stated.
+  {id:'b-axis-lean', weight:2,
+    guard:function(c){return !!c.topAxis()},
+    text:function(c){var a=c.topAxis(), l=a.lean, nm=function(s){return s.rows.filter(function(x){return x.y*(s===l.liked?1:-1)>0&&c.revealed(x.pid)}).slice(0,2).map(function(x){return c.name(x.pid)})}, up=nm(l.liked), dn=nm(l.less);
+      return 'You lean '+a.pole.toLowerCase()+' over '+a.other.toLowerCase()+'. Of '+c.m.lean.n+' buildings, '+DC.leanEvidence(l)+'.'+
+        (up.length&&dn.length?' For example, '+DC.andList(up)+' on one side and '+DC.andList(dn)+' on the other.':'')+' Shuffling your ratings gives a tilt this strong at most 1 time in 50.'},
+    refs:function(c){return DC.leanRefs(c.m)}},
+  {id:'b-axis-none', early:true,
+    guard:function(c){return c.m.canon.length>=DC.LEAN.min&&c.m.lean.enough&&!c.topAxis()},
+    text:function(c){return DC.leanNone(c.m.lean)+' Your taste may be running on something the five axes don’t measure; your whys will show what.'},
+    refs:function(c){return DC.leanRefs(c.m)}},
   {id:'b-placement', early:true,
     guard:function(c){return c.m.placement.n>=3},
     text:function(c){var p=c.m.placement, b=p.base;
@@ -44,7 +50,7 @@ DC.BASE_INSIGHTS = [
     refs:function(c){return c.m.whys.filter(function(e){return e.cantSay}).map(function(e){return e.id})}},
   {id:'b-flash', weight:3,
     guard:function(c){return c.today.flash!=null},
-    text:function(c){var f=c.today.flash;var held=Math.abs(f.p-f.orig)<=1;return 'The quick one was a building you’d seen '+f.interval+' days ago at '+c.fmt(f.orig)+'; today you gave it '+c.fmt(f.p)+'. '+(held?'That is within one step of last time.':'A move of more than one step: did the building change, or did you?')},
+    text:function(c){var f=c.today.flash;if(f.alt)return 'A different view of the same building. What changed in the photograph?';var held=Math.abs(f.p-f.orig)<=1;return 'The quick one was a building you’d seen '+f.interval+' days ago at '+c.fmt(f.orig)+'; today you gave it '+c.fmt(f.p)+'. '+(held?'That is within one step of last time.':'A move of more than one step: did the building change, or did you?')},
     refs:function(c){return c.today.flash.ids}},
   {id:'b-toss-up',
     guard:function(c){return c.m.pairs.length>=5&&c.m.pairs.filter(function(e){return e.pick===0}).length>=2},
@@ -135,13 +141,16 @@ DC.feelAgain = function(c){
   return best;
 };
 
+// The ratings the axes are read from.
+DC.leanRefs = function(m){return m.pulses.filter(function(e){return DC.CANON_CTX[e.ctx]}).map(function(e){return e.id})};
+
 // Build the context passed to every insight template.
 DC.insightCtx = function(day, m, today){
   var c = {day:day, m:m, model:m, L:DC.lib, lib:DC.lib, events:DC.store?DC.store.events:[], today:today||{}, fmt:DC.fmtPulse,
     lensName:function(l){return DC.LENS_LONG[l]||l}, name:function(pid){var p=DC.lib.byId[pid];return p?p.name:pid},
     revealed:function(pid){return !!m.revealed[pid]}};
   c.topLens = function(){var k=Object.keys(m.lensCount).sort(function(a,b){return m.lensCount[b]-m.lensCount[a]});return k.length?[k[0],m.lensCount[k[0]]]:null};
-  c.topAxis = function(){var best=null;m.axes.forEach(function(v,i){if(Math.abs(v)>=0.15&&(!best||Math.abs(v)>Math.abs(best.v)))best={v:v,i:i,pole:DC.AXES[i][v>0?1:0],other:DC.AXES[i][v>0?0:1]}});return best};
+  c.topAxis = function(){var a=m.lean.claimed[0];return a?{i:a.i,pole:a.pole,other:a.other,lean:a}:null};
   return c;
 };
 
@@ -149,8 +158,21 @@ DC.insightCtx = function(day, m, today){
 // settled ("Still there?") Pulse as ctx "blind", with `ms` and `knew`. Translate the log for it.
 DC.extCtx = function(day){
   if(typeof INSIGHTS_EXT_CTX!=='function') return null;
-  var known = {};
-  var ev = DC.store.events.map(function(e){
+  // External templates keep one read per view. Feed the first complete
+  // encounter only, so a later reveal cannot complete an abandoned read.
+  var known = {}, valid = new Set(), seen = new Set();
+  DC.M.encounters.forEach(function(r){
+    if(!r.reveal || seen.has(r.blind.view))return;
+    seen.add(r.blind.view);
+    [r.blind,r.still,r.reveal].forEach(function(e){valid.add(e.id)});
+  });
+  var ev = DC.store.events.filter(function(e){
+    if(DC.isFind(e.pid)||DC.isFind(e.view))return false;
+    if(e.k!=='pulse')return true;
+    if(e.ctx==='flash')return e.alt===false;
+    if(e.ctx==='sort')return !seen.has(e.view);
+    return ['blind','still','reveal'].indexOf(e.ctx)<0 || valid.has(e.id);
+  }).map(function(e){
     if(e.k!=='pulse') return e;
     var o = Object.assign({}, e);
     if(e.ctx==='blind'){o.ctx='first'; if(e.lat!=null)o.ms=Math.round(e.lat*1000); o.knew=!!e.known; known[e.view]=!!e.known}

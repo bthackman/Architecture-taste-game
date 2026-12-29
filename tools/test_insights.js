@@ -72,7 +72,7 @@ function run(label, evs, today, expectSome) {
   return ctx;
 }
 
-run('stage 1 (taste sort only)', events, dayOf(0), { early: 6 });
+run('stage 1 (taste sort only)', events, dayOf(0), { early: 4 });
 
 // ---- stage 2: ~90 days of play ----
 const T = glossary.pairs;
@@ -128,12 +128,12 @@ if (M.runInsights(tiny).length) fails.push('tiny log fired insights');
   const flatTaste = [0, 1, -1, 0, 1, -1, 0, 0, 1, -1];
   precs.slice(0, 30).forEach((v, i) => {
     const day = dayOf(i);
-    mk(day, 'pulse', { view: v, p: flatTaste[i % 10], ctx: 'blind' });                                   // no axis signal -> early-axis-none
+    mk(day, 'pulse', { view: v, p: flatTaste[i % 10], ctx: 'blind' });
     mk(day, 'why', { view: v, lenses: ['light'], terms: [], text: '' });                                 // Light, no Light terms -> vocab-quiet-lens
     const y = lib[v].year; mk(day, 'place', { view: v, decade: 1960, region: 'europe', errYears: Math.abs(1965 - y), regionHit: false }); // old work missed most
     if (i < 10) mk(dayOf(i + 7), 'pulse', { view: v, p: flatTaste[i % 10] - 1, ctx: 'flash' });          // repeats run cooler
   });
-  const want = ['early-axis-none', 'vocab-quiet-lens', 'place-era-miss', 'memory-flash-direction'];
+  const want = ['vocab-quiet-lens', 'place-era-miss', 'memory-flash-direction'];
   const ctx = M.buildInsightCtx({ events: evs, lib, glossary, today: dayOf(40) });
   console.log('\n=== stage 4 (targeted) ===');
   for (const id of want) {

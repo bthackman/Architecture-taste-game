@@ -18,17 +18,20 @@
   "ax": [2, -1, -2, 2, 1],
   "intent": "Laboratories for Jonas Salk around a bare travertine plaza split by a thin channel of water that runs to the Pacific horizon.",
   "ask": "Is the empty plaza generous or cold?",
-  "take": "One of the few great outdoor rooms of the century, and great because of what isn’t there. The channel does all the work: one thin line, and the whole court points at the sea. Where I’m less convinced is the study towers, whose angled bays feel fussy against the calm of the plaza, a lot of geometry for a view. Worth stealing: decide what the empty space is for, then defend it from every good idea, including your own.",
+  "take": "Everyone wanted something in that courtyard, Kahn included. The best decision here was a colleague talking him out of the trees. What remains is stone, a thread of water and the horizon, and it takes more confidence than any amount of planting. Compare the towers either side: clever, angled so that each study gets its slice of sea, and a little talkative beside so much silence. I also wonder where you’d eat lunch. Emptiness this strict is glorious at sunset and hard on a hot Tuesday.",
+  "consequence": {
+    "trouble": {"text": "Weather, damp, fungus and insects wore down the 203 teak window walls. A four-year repair finished in 2017 and reused over two-thirds of the original teak.", "src": "https://www.salk.edu/news-release/getty-conservation-institute-salk-institute-announce-completion-major-conservation-efforts/"}
+  },
   "bf": [
     ["site", "The water channel runs down the middle of the plaza toward the Pacific horizon."],
     ["order", "Lab floors alternate with full-height service floors: served and servant spaces."]
   ],
   "cv": ["Kimbell Art Museum", "Kahn’s concrete with travertine, indoors"],
   "notes": [
-    ["order", "Kahn’s served and servant spaces: lab floors alternate with full-height service floors so labs can change freely."],
+    ["order", "Kahn’s served and servant spaces: lab floors alternate with full-height service floors so labs can change over time."],
     ["tectonics", "Concrete with a warm pozzolanic mix and visible form-tie holes, teak panels at the study towers."],
     ["site", "The plaza is a facade to the sky and sea; Luis Barragán advised leaving it empty."],
-    ["atmos", "Monumental, silent, and timeless; sunset on the water channel is famous."]
+    ["atmos", "Monumental and quiet; the sun setting in line with the water channel is a well-known sight."]
   ],
   "subtract": {"moves": ["The water channel", "The empty travertine plaza", "The teak window panels", "The angled study towers"], "text": "Kahn planned a garden of trees for the court. Luis Barragán told him to leave it empty, a facade to the sky, and Kahn did.", "src": "https://en.wikipedia.org/wiki/Salk_Institute_for_Biological_Studies", "moveViews": ["salk_2", "salk", "salk", "salk_3"]},
   "sources": [
@@ -36,12 +39,12 @@
   ],
   "drafted": "claude",
   "views": [
-    {"vid": "salk", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Salk Institute", "alt_blind": "A symmetrical view between two rows of concrete towers with warm timber panels, across a bare stone plaza.", "credit": {"author": "Daniel L. Lu (dllu)", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Salk_Institute_for_Biological_Studies_and_a_seagull_dllu.jpg"}, "ph": [["order", "Mirror symmetry: two rows of concrete study towers frame a bare travertine plaza."], ["tectonics", "Concrete with visible form-tie holes and joints, and warm teak panels inset in each tower."], ["space", "The emptiness of the plaza is the main event; only a seagull breaks it."]]},
+    {"vid": "salk", "type": "exterior", "hero": true, "photoQ": 3, "alt": "Salk Institute", "alt_blind": "Across a bare pale stone plaza, a row of matching concrete towers with warm timber panels stands under the sky, with a single gull in front.", "credit": {"author": "Daniel L. Lu (dllu)", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Salk_Institute_for_Biological_Studies_and_a_seagull_dllu.jpg"}, "ph": [["order", "A row of matching concrete towers, evenly spaced, faces the bare plaza."], ["tectonics", "Concrete with visible form-tie holes and joints, and warm timber panels set into each tower."], ["space", "The foreground is empty stone; a single gull is the main thing on it."]]},
     {"vid": "salk_2", "type": "exterior", "hero": false, "photoQ": 3, "alt": "Salk Institute: The water channel running west to the Pacific", "alt_blind": "A narrow water channel running across a stone plaza toward the sea horizon, between rows of concrete towers.", "credit": {"author": "Travis Zhang (Qi Zhang)", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Salk_Institute_courtyard_looking_west_to_the_Pacific.jpg"}, "caption": "The water channel running west to the Pacific"},
     {"vid": "salk_3", "type": "exterior", "hero": false, "photoQ": 2, "alt": "Salk Institute: Study towers stepping along the plaza", "alt_blind": "Angled concrete towers stepping away in a row under a deep blue sky, with trees in front.", "credit": {"author": "Carol M. Highsmith", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Salk_Institute_Highsmith.jpg"}, "caption": "Study towers stepping along the plaza"},
     {"vid": "salk_4", "type": "exterior", "hero": false, "photoQ": 2, "alt": "Salk Institute: Steps and a fountain at the end of the plaza", "alt_blind": "Concrete towers in warm evening light stepping down toward steps and a small fountain.", "credit": {"author": "Sam Felder", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Salk_Institute_%2820%29.jpg"}, "caption": "Steps and a fountain at the end of the plaza"}
   ],
   "tech": [
-    {"vid": "salk", "q": "Labs need lots of ducts and pipes, and they need to change often. How does Kahn keep the lab floors open?", "a": "Every lab floor has a full-height service floor above it, carried on deep Vierendeel trusses. Ducts and pipes run in that space and drop down wherever they are needed, so the labs below span without interior columns and can be rearranged freely. Kahn called these served and servant spaces."}
+    {"vid": "salk", "q": "Labs need lots of ducts and pipes, and they need to change often. How does Kahn keep the lab floors open?", "a": "Each lab floor has a full-height service floor above it, carried on deep Vierendeel trusses. Ducts and pipes run in that space and drop down wherever they are needed, so the labs below span without interior columns and can be rearranged freely. Kahn called these served and servant spaces."}
   ]
 }

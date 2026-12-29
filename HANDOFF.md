@@ -1,6 +1,6 @@
 # Handoff: taste game redesign
 
-Updated: 2026-12-21 (America/Edmonton). Read this first if you are picking the work up.
+Updated: 2026-12-28. Read this first if you are picking the work up.
 
 ## After every critique · Obsidian
 
@@ -12,6 +12,14 @@ End each architectural critique with a ready-to-paste Markdown entry and this re
 - Where relevant, link a working principle and record whether the project supports it, challenges it, depends on context or leaves the question open. Preserve earlier wording when revising a principle.
 - The player pastes the entry into their private vault. Copying a brief or saving a browser session does not sync it to Obsidian. Use the game’s JSON backup for restoring the app.
 - Keep the vault path, private notes, photos and personal exports out of GitHub.
+
+## v5.0 (2026-12-28, from the effectiveness study, issues #4 to #10)
+- Includes PR #3 (v4.4). New modules: `src/app/drawing.js` + `src/briefs.json`, `src/app/walls.js` + `src/walls.json`.
+- Taste lean: `m.lean` (`DC.leanFit` in model.js) replaces `m.axes`. After growing the library run `node tools/sim_taste.js` (about 2 minutes): no-taste players must stay at or under 5%.
+- Library: 87 buildings (47 Canadian, 17 Prairie), optional sourced `consequence` field. Library is now over half Canadian, so the next drops can favour work from elsewhere.
+- Tests: `tools/test_all.sh --chrome /path/to/chrome` runs every suite at once.
+- Still open: #7 is the player's six-week check (hold new features during it), #11 a second person's crit by hand. Not verified: a real iPhone (camera, share sheet, print, storage). The wall sections and the newest facts are Claude's drafts from cited sources.
+- The phone file is at its 14 MB budget; each new building pushes out another alternate photo. Pages is the main copy.
 
 ## State: v4.0 shipped to main
 - Research: research/1-rubin.md, 2-library.md/.json (124 candidates), 4-academic.md

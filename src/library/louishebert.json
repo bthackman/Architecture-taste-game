@@ -1,0 +1,253 @@
+{
+  "id": "louishebert",
+  "name": "Le Louis-Hébert",
+  "arch": "naturehumaine",
+  "year": 2021,
+  "yearNote": null,
+  "place": "Montréal (Rosemont–La Petite-Patrie), Quebec",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "central",
+  "ca": true,
+  "type": "housing",
+  "scale": "small",
+  "era": "2020-2026",
+  "mv": "Contemporary Montréal plex",
+  "fame": 1,
+  "divisive": false,
+  "ax": [
+    0,
+    0,
+    -1,
+    -1,
+    0
+  ],
+  "intent": "Six homes on two adjoining lots: a 1920s brick duplex, kept and given a third unit on top, and a new brick triplex filling the empty lot beside it. The front follows the street, and the back is freer.",
+  "ask": "Is it fair for a building to be polite in front and loud at the back?",
+  "take": "I like that the fun is on the alley. The street gets brick, stone lintels and good manners; the neighbours out back get two yellow spirals that look like someone enjoyed drawing them. Perforated metal and paint are not extravagant, and they carry more character than anything indoors, where the white walls and oak could be any renovation in the city. My worry is February. I’d ask who shovels the top landing, and whether the last unit up thinks the stair is a delight or a chore.",
+  "bf": [
+    [
+      "use",
+      "Six homes of 950 to 2,150 square feet, each with outdoor space."
+    ],
+    [
+      "site",
+      "It stands in a heritage area, and the borough asked for the features of the street to be respected."
+    ],
+    [
+      "form",
+      "The added floors on the old duplex are set back and clad in metal, so the original brick front still reads."
+    ],
+    [
+      "use",
+      "The project was designed to LEED Platinum criteria."
+    ]
+  ],
+  "cv": [
+    "The Bend",
+    "outdoor stairs do the work of corridors in both, one in Montréal yellow and one in bridge steel"
+  ],
+  "notes": [
+    [
+      "order",
+      "The new triplex stands next to the old duplex and picks up its window and lintel pattern in a different brick."
+    ],
+    [
+      "site",
+      "Curving outdoor stairs are common on Montréal alleys; these follow the type in ochre metal."
+    ]
+  ],
+  "subtract": {
+    "moves": [
+      "The yellow spiral stairs",
+      "The two bricks side by side",
+      "The set-back metal floor on top",
+      "The textured brick panels"
+    ],
+    "text": "The ochre appears at the front doors, on the added window frames and on the back stairs. That one colour ties the old duplex and the new triplex together.",
+    "src": "https://www.arch2o.com/?p=822718",
+    "moveViews": [
+      "louishebert_3",
+      "louishebert_2",
+      "louishebert_2",
+      "louishebert_5"
+    ]
+  },
+  "consequence": {
+    "winter": {
+      "text": "In Montréal, emergency exits such as back doors and fire escapes must be kept clear of snow at all times. Heavy snow on balconies is a collapse risk.",
+      "src": "https://montreal.ctvnews.ca/with-all-this-snow-a-reminder-to-clear-and-de-ice-emergency-exits-and-balconies-1.4810217"
+    }
+  },
+  "sources": [
+    {
+      "label": "ArchDaily: Le Louis-Hébert Housing",
+      "url": "https://www.archdaily.com/980467/le-louis-hebert-housing-naturehumaine",
+      "kind": "magazine"
+    },
+    {
+      "label": "Dezeen: Naturehumaine places sculptural outdoor stairs on Montreal apartment addition",
+      "url": "https://www.dezeen.com/?p=1798669",
+      "kind": "magazine"
+    },
+    {
+      "label": "Arch2O: Le Louis-Hébert Housing, architects’ text",
+      "url": "https://www.arch2o.com/?p=822718",
+      "kind": "magazine"
+    },
+    {
+      "label": "CTV Montreal: a reminder to clear emergency exits and balconies",
+      "url": "https://montreal.ctvnews.ca/with-all-this-snow-a-reminder-to-clear-and-de-ice-emergency-exits-and-balconies-1.4810217",
+      "kind": "news"
+    }
+  ],
+  "drafted": "claude",
+  "views": [
+    {
+      "vid": "louishebert",
+      "type": "exterior",
+      "hero": true,
+      "photoQ": 3,
+      "alt": "Le Louis-Hébert: from the alley",
+      "alt_blind": "The white rear of a three-storey building with two curling yellow metal stairs and balconies, behind a long wooden fence between brick houses.",
+      "credit": {
+        "author": "Ulysse Lemerise / OSA images (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/980467/le-louis-hebert-housing-naturehumaine"
+      },
+      "ph": [
+        [
+          "form",
+          "Two yellow stairs curl up the back, each a little different, against a flat white wall."
+        ],
+        [
+          "space",
+          "Every level has a balcony, and the stairs link them to the yard."
+        ],
+        [
+          "site",
+          "The building stays near the height of its neighbours; only the colour stands out."
+        ]
+      ]
+    },
+    {
+      "vid": "louishebert_2",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 3,
+      "caption": "The street front, new brick beside old",
+      "alt": "Le Louis-Hébert: street front",
+      "alt_blind": "A red brick building beside an older tan brick one with a curved parapet, metal stairs and balcony and a grey metal upper floor.",
+      "credit": {
+        "author": "Ulysse Lemerise / OSA images (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/980467/le-louis-hebert-housing-naturehumaine"
+      },
+      "ph": [
+        [
+          "site",
+          "New red brick meets old tan brick directly, and the window heights carry across."
+        ],
+        [
+          "form",
+          "The added top floor is grey metal, set back behind the old curved parapet."
+        ]
+      ]
+    },
+    {
+      "vid": "louishebert_3",
+      "type": "detail",
+      "hero": false,
+      "photoQ": 3,
+      "caption": "Perforated metal stair",
+      "alt": "Le Louis-Hébert: stair detail",
+      "alt_blind": "Close view from above of a yellow spiral stair with perforated metal treads and curved perforated guards.",
+      "credit": {
+        "author": "Ulysse Lemerise / OSA images (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/980467/le-louis-hebert-housing-naturehumaine"
+      },
+      "ph": [
+        [
+          "tectonics",
+          "Treads, risers and guards are all perforated metal in one colour, wrapped around a single post."
+        ],
+        [
+          "light",
+          "The small holes let light through, so a solid-looking guard turns to mesh up close."
+        ]
+      ]
+    },
+    {
+      "vid": "louishebert_4",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 3,
+      "caption": "Stair inside one of the homes",
+      "alt": "Le Louis-Hébert: interior stair",
+      "alt_blind": "A person walks down a white steel stair with wooden treads and glass guards in a tall white room.",
+      "credit": {
+        "author": "Ulysse Lemerise / OSA images (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/980467/le-louis-hebert-housing-naturehumaine"
+      },
+      "ph": [
+        [
+          "tectonics",
+          "A single white steel band carries thin wooden treads with open risers."
+        ]
+      ]
+    },
+    {
+      "vid": "louishebert_5",
+      "type": "detail",
+      "hero": false,
+      "photoQ": 3,
+      "caption": "Brick, stone lintel and yellow doorway",
+      "alt": "Le Louis-Hébert: brick detail",
+      "alt_blind": "Red brick wall with a panel of upright bricks between windows, a pale stone lintel and a ribbed yellow metal doorway.",
+      "credit": {
+        "author": "Ulysse Lemerise / OSA images (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/980467/le-louis-hebert-housing-naturehumaine"
+      },
+      "ph": [
+        [
+          "tectonics",
+          "Some bricks are stood on end and pushed in and out to make a textured panel between the windows."
+        ]
+      ]
+    },
+    {
+      "vid": "louishebert_p1",
+      "type": "plan",
+      "hero": false,
+      "photoQ": 2,
+      "caption": "Plan of both buildings at the main level",
+      "alt": "Le Louis-Hébert: plan of both buildings",
+      "alt_blind": "A plan of two narrow homes side by side with open living rooms at the rear, terraces, yards and parking behind.",
+      "credit": {
+        "author": "naturehumaine (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/980467/le-louis-hebert-housing-naturehumaine"
+      },
+      "ph": [
+        [
+          "order",
+          "Small rooms and entries face the street; kitchen, table and sofa share one open room at the back."
+        ],
+        [
+          "site",
+          "The two buildings have separate walls and yards but line up side by side."
+        ]
+      ]
+    }
+  ],
+  "tech": [
+    {
+      "vid": "louishebert_p1",
+      "q": "Which half is the old duplex, and how can you tell from the drawing?",
+      "a": "The lower half. Its outside walls are drawn much thicker and shaded grey, as old masonry often is, while the walls of the new building above it are thinner. The street photograph fits: the older brick front is on the right as you face it."
+    }
+  ]
+}

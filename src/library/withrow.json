@@ -1,0 +1,252 @@
+{
+  "id": "withrow",
+  "name": "Withrow Laneway House",
+  "arch": "Studio North",
+  "year": 2017,
+  "yearNote": null,
+  "place": "Calgary (Parkdale), Alberta",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "prairies",
+  "ca": true,
+  "type": "house",
+  "scale": "small",
+  "era": "2000-2019",
+  "mv": "Contemporary design-build infill",
+  "fame": 1,
+  "divisive": false,
+  "ax": [
+    -2,
+    0,
+    0,
+    -2,
+    1
+  ],
+  "intent": "A small house on a back alley, designed and built by two young designers behind an old house they were restoring. Cars park below, and 850 square feet of living space sits upstairs under one steep roof.",
+  "ask": "What would you give up to live well in 850 square feet?",
+  "take": "I could imagine a friend building this one. A sloped ceiling, two skylights, a ladder and a lot of white paint make a small upstairs feel roomy, and none of it needs a specialist. The reservation is downstairs: three cars get the ground, and the people get what is left over. I understand why, on that lane, in that city. Even so, one bay given to a workshop window would have done more for the alley than the cedar and the planters do.",
+  "bf": [
+    [
+      "use",
+      "The lower level parks three cars. The main living rooms, two bedrooms and their bathrooms are upstairs."
+    ],
+    [
+      "use",
+      "A sleeping loft, a fold-out table and a round opening for the dog are built into the walls."
+    ],
+    [
+      "tectonics",
+      "The skylights and the fire pole are second-hand."
+    ],
+    [
+      "site",
+      "The rent from the restored house in front was meant to carry most of the mortgage on the property."
+    ]
+  ],
+  "cv": [
+    "Moriyama House",
+    "also small dwellings facing a narrow lane, though in Calgary the car still gets the ground"
+  ],
+  "notes": [
+    [
+      "order",
+      "Two bathrooms and a powder room sit back to back between the bedrooms."
+    ],
+    [
+      "site",
+      "Houses that open to the alley are still rare in Calgary."
+    ]
+  ],
+  "subtract": {
+    "moves": [
+      "The skylights in the slope",
+      "The fire pole and planted stair",
+      "The cedar planter corner",
+      "The core of three small bathrooms"
+    ],
+    "text": "The skylights use salvaged glass and the pole was bought second-hand, so two of the most memorable things in the house were found instead of ordered.",
+    "src": "https://www.dezeen.com/2018/02/05/studio-north-withrow-laneway-house-dog-nook-firemans-pole-calgary-canada/amp/",
+    "moveViews": [
+      "withrow",
+      "withrow_4",
+      "withrow_3",
+      "withrow_p1"
+    ]
+  },
+  "consequence": {
+    "cost": {
+      "text": "About $250,000 to $300,000 to build, depending on the source. The designers put that at about $100,000 less than a new condo of similar size nearby.",
+      "src": "https://www.dezeen.com/2018/02/05/studio-north-withrow-laneway-house-dog-nook-firemans-pole-calgary-canada/amp/"
+    },
+    "trouble": {
+      "text": "Houses that open onto the alley are still rare in Calgary because they are difficult to get permitted.",
+      "src": "https://www.dwell.com/article/can-compact-laneway-houses-like-this-one-in-canada-transform-inner-city-neighborhoods-f3dcad01"
+    }
+  },
+  "sources": [
+    {
+      "label": "e-architect: Withrow Laneway House",
+      "url": "https://www.e-architect.com/canada/withrow-laneway-house-in-calgary",
+      "kind": "magazine"
+    },
+    {
+      "label": "Dezeen: Withrow Laneway House by Studio North",
+      "url": "https://www.dezeen.com/2018/02/05/studio-north-withrow-laneway-house-dog-nook-firemans-pole-calgary-canada/amp/",
+      "kind": "magazine"
+    },
+    {
+      "label": "Dwell: Can compact laneway houses transform inner-city neighborhoods?",
+      "url": "https://www.dwell.com/article/can-compact-laneway-houses-like-this-one-in-canada-transform-inner-city-neighborhoods-f3dcad01",
+      "kind": "magazine"
+    }
+  ],
+  "drafted": "claude",
+  "views": [
+    {
+      "vid": "withrow",
+      "type": "interior",
+      "hero": true,
+      "photoQ": 2,
+      "alt": "Withrow Laneway House: the kitchen under the roof",
+      "alt_blind": "A white kitchen and dining room under a steep sloped ceiling with two skylights, a rounded dark wood island and a ladder at the left.",
+      "credit": {
+        "author": "Mark Erickson (via e-architect)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.e-architect.com/canada/withrow-laneway-house-in-calgary"
+      },
+      "ph": [
+        [
+          "space",
+          "One tall slope covers the whole room, high at the ladder side and low over the long window."
+        ],
+        [
+          "light",
+          "Two skylights and a low side window light the table from above and beside."
+        ],
+        [
+          "use",
+          "Shelves, cupboards and a loft are cut into the wall, so the floor stays clear."
+        ]
+      ]
+    },
+    {
+      "vid": "withrow_2",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 2,
+      "caption": "The alley front",
+      "alt": "Withrow Laneway House: alley front",
+      "alt_blind": "A small white and black gabled house on a gravel alley with a dark garage door, a cedar-clad corner and planters above.",
+      "credit": {
+        "author": "Mark Erickson (via e-architect)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.e-architect.com/canada/withrow-laneway-house-in-calgary"
+      },
+      "ph": [
+        [
+          "form",
+          "A steep gable faces the alley, longer on one side than the other."
+        ],
+        [
+          "use",
+          "The garage doors take most of the ground floor; the front door is around the corner."
+        ],
+        [
+          "tectonics",
+          "White stucco, black boards and cedar each mark a different part of the volume."
+        ]
+      ]
+    },
+    {
+      "vid": "withrow_3",
+      "type": "detail",
+      "hero": false,
+      "photoQ": 2,
+      "caption": "Eave, dark boards and cedar planter",
+      "alt": "Withrow Laneway House: eave detail",
+      "alt_blind": "Close view of rough timber rafters under a metal roof edge, black boards and ferns in a yellow cedar planter.",
+      "credit": {
+        "author": "Mark Erickson (via e-architect)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.e-architect.com/canada/withrow-laneway-house-in-calgary"
+      },
+      "ph": [
+        [
+          "tectonics",
+          "Rough-sawn rafters run out past the wall and are left showing under the metal roof."
+        ]
+      ]
+    },
+    {
+      "vid": "withrow_4",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 2,
+      "caption": "The stair, with a pole for the way down",
+      "alt": "Withrow Laneway House: stair and pole",
+      "alt_blind": "A person slides down a steel pole beside a pale wood stair with a white mesh guard and potted plants.",
+      "credit": {
+        "author": "Mark Erickson (via e-architect)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.e-architect.com/canada/withrow-laneway-house-in-calgary"
+      },
+      "ph": [
+        [
+          "atmos",
+          "The mesh guard holds flowerpots and the pole invites play, so the stair is more than a way up."
+        ],
+        [
+          "use",
+          "The space under the stair is closed in with flush cupboard doors."
+        ]
+      ]
+    },
+    {
+      "vid": "withrow_5",
+      "type": "context",
+      "hero": false,
+      "photoQ": 2,
+      "caption": "Among the garages on the alley",
+      "alt": "Withrow Laneway House: from above",
+      "alt_blind": "A view from above of a gravel alley lined with garages, one small house with a dark metal roof among them and trees and a river beyond.",
+      "credit": {
+        "author": "Mark Erickson (via e-architect)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.e-architect.com/canada/withrow-laneway-house-in-calgary"
+      },
+      "ph": [
+        [
+          "site",
+          "It stands in a row of garages and is only a little taller than they are."
+        ]
+      ]
+    },
+    {
+      "vid": "withrow_p1",
+      "type": "plan",
+      "hero": false,
+      "photoQ": 1,
+      "caption": "Upper-floor plan",
+      "alt": "Withrow Laneway House: upper-floor plan",
+      "alt_blind": "A small floor plan with one long living room, two bedrooms at the corners, small bathrooms between them and an angled outdoor patio.",
+      "credit": {
+        "author": "Studio North (via e-architect)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.e-architect.com/canada/withrow-laneway-house-in-calgary"
+      },
+      "ph": [
+        [
+          "order",
+          "One long living room takes a full side; two bedrooms and their bathrooms take the other."
+        ]
+      ]
+    }
+  ],
+  "tech": [
+    {
+      "vid": "withrow_p1",
+      "q": "Why might the bathrooms all be in the middle of the plan?",
+      "a": "Three small wet rooms sit back to back between the bedrooms, so pipes can share walls and run a short way, and the bedrooms get the corners with windows. Keeping plumbing together is one of the cheapest savings in a small house."
+    }
+  ]
+}

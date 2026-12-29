@@ -3,10 +3,10 @@
 var VERSION = '__BUILD_VERSION__';
 var PAGES = 'dc-pages-' + VERSION, IMGS = 'dc-img-v1';
 var CURRENT = '__IMG_LIST__'; // hashed image names in this build (filled in by build.py)
-var SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-180.png'];
+var SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-180.png', './study.html'];
 
 self.addEventListener('install', function(e){
-  e.waitUntil(caches.open(PAGES).then(function(c){return c.addAll(SHELL).catch(function(){})}).then(function(){return self.skipWaiting()}));
+  e.waitUntil(caches.open(PAGES).then(function(c){return c.addAll(SHELL)}).then(function(){return self.skipWaiting()}));
 });
 self.addEventListener('activate', function(e){
   e.waitUntil(caches.keys().then(function(keys){
@@ -27,7 +27,7 @@ self.addEventListener('fetch', function(e){
   if(/\/img\/[0-9a-f]{12}\.jpg$/.test(url.pathname)){
     // hashed names never change content, so cache-first forever
     e.respondWith(caches.open(IMGS).then(function(c){return c.match(req).then(function(hit){
-      return hit || fetch(req).then(function(r){if(r.ok)c.put(req, r.clone());return r});
+      return hit || fetch(req).then(function(r){if(!r.ok)return r;return c.put(req,r.clone()).catch(function(){}).then(function(){return r})});
     })}));
     return;
   }
@@ -36,15 +36,32 @@ self.addEventListener('fetch', function(e){
       // only the game itself: another page on the site must never replace the offline copy
       if(r.ok && /\/(index\.html)?$/.test(url.pathname)){var copy=r.clone();caches.open(PAGES).then(function(c){c.put('./index.html', copy)})}
       return r;
-    }).catch(function(){return caches.match('./index.html').then(function(hit){return hit||caches.match(req)})}));
+    }).catch(function(){return caches.match(/\/study\.html$/.test(url.pathname)?'./study.html':'./index.html').then(function(hit){return hit||caches.match(req)})}));
     return;
   }
   e.respondWith(caches.match(req).then(function(hit){return hit||fetch(req)}));
 });
-// The page asks the worker to prefetch the next days' images after a session.
+// Only accept this build's image paths. Acknowledge after all writes finish.
 self.addEventListener('message', function(e){
-  var d=e.data||{};
-  if(d.type==='prefetch'&&Array.isArray(d.urls)){
-    caches.open(IMGS).then(function(c){d.urls.forEach(function(u){c.match(u).then(function(hit){if(!hit)fetch(u).then(function(r){if(r.ok)c.put(u,r)}).catch(function(){})})})});
-  }
+  var data=e.data||{}, port=e.ports[0];
+  if(data.type!=='prefetch'||!Array.isArray(data.urls)) return;
+  var allowed=new Set(CURRENT.map(function(name){return new URL('img/'+name,self.registration.scope).href}));
+  e.waitUntil((async function(){
+    try {
+      var cache=await caches.open(IMGS);
+      for(var url of data.urls){
+        if(!allowed.has(url)) throw Error('Unknown image');
+        var response=await cache.match(url);
+        if(!response){
+          response=await fetch(url);
+          if(!response.ok || !/^image\//.test(response.headers.get('content-type')||'')) throw Error('Image unavailable');
+          await cache.put(url,response);
+        }
+      }
+      var pages=await caches.open(PAGES);
+      if(!await pages.match('./index.html')) throw Error('Missing page');
+      for(var asset of data.urls) if(!await cache.match(asset)) throw Error('Missing image');
+      if(port) port.postMessage(true);
+    } catch(err){if(port) port.postMessage(false)}
+  })());
 });

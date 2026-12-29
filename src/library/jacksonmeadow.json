@@ -2,8 +2,8 @@
   "id": "jacksonmeadow",
   "name": "Jackson Meadow",
   "arch": "Salmela Architect with Coen + Partners",
-  "year": 2000,
-  "yearNote": null,
+  "year": 1998,
+  "yearNote": "Construction began in fall 1998; houses were added over the following years.",
   "place": "Marine on St. Croix, Minnesota",
   "country": "USA",
   "region": "usa",
@@ -11,14 +11,17 @@
   "ca": false,
   "type": "housing",
   "scale": "urban",
-  "era": "2000-2019",
+  "era": "1975-1999",
   "mv": "Midwestern modern regionalism",
   "fame": 1,
   "divisive": false,
   "ax": [-1, -2, -2, -2, 1],
   "intent": "A rural subdivision that clusters 64 houses so most of the land stays open prairie: narrow gabled houses no wider than 24 feet, with steep 12/12 roofs drawn from the nearby historic village.",
   "ask": "Is this what you want suburbs to be?",
-  "take": "One of the smartest pieces of planning on the list, and the houses matter less than the rule behind them. Cluster 64 houses, cap the width at 24 feet, use one steep roof, and the prairie stays open. The danger is that rules turn into a theme park of gables, and it brushes up against that. Worth stealing: a simple width limit and roof pitch, written down, can do more for a place than any single beautiful house.",
+  "take": "Could a rule be more beautiful than a house? This place makes me think so. Nothing wider than 24 feet, one roof pitch, white walls, garages set apart, and the prairie left alone. Any single house here is pleasant; together they look like somewhere. The risk is that agreement turns to costume, and at times the repeated gables come close to a stage set. It is also not cheap to live inside so much good taste. As town planning on half a page, though, it’s hard to beat.",
+  "consequence": {
+    "trouble": {"text": "After the first group of houses went up, building in the core slowed with the recession of the 2000s, and more moderately priced models were devised.", "src": "https://sah-archipedia.org/buildings/MN-01-163-0062"}
+  },
   "bf": [
     ["order", "Houses are capped at 24 feet wide and use 12/12 roofs drawn from the historic village nearby."],
     ["site", "Landscape architects Shane Coen and Jon Stumpf co-planned the site."]
@@ -32,9 +35,9 @@
   "drafted": "claude",
   "views": [
     {"vid": "jacksonmeadow", "type": "context", "hero": true, "photoQ": 2, "alt": "Jackson Meadow", "alt_blind": "A road through orange prairie grass toward a cluster of small white gabled houses, with a tall dark gabled tower in the foreground at dusk.", "credit": {"author": "© Peter Bastianelli-Kerze, via salmelaarchitect.com", "lic": "used for private study", "page": "https://www.salmelaarchitect.com/Jackson-Meadow"}, "ph": [["form", "A tall, narrow, dark timber tower with a steep gabled roof stands alone in the prairie."], ["site", "Open grassland in the foreground, houses clustered in the distance: the land is the main subject."], ["order", "The distant houses repeat one simple gabled shape, like a farmstead or village."]]},
-    {"vid": "jacksonmeadow_2", "type": "context", "hero": false, "photoQ": 3, "alt": "Jackson Meadow: Narrow houses across the prairie", "alt_blind": "Across tall golden prairie grass, a row of narrow, pale two-storey gabled houses with metal roofs and porches, with young trees between them.", "credit": {"author": "Salmela Architect", "lic": "personal study", "page": "https://www.salmelaarchitect.com/Jackson-Meadow"}, "caption": "Narrow houses across the prairie", "ph": [["form", "Every house is a narrow gabled bar, no wider than a barn."], ["site", "The houses cluster tightly so most of the land stays open prairie."]]},
-    {"vid": "jacksonmeadow_3", "type": "exterior", "hero": false, "photoQ": 3, "alt": "Jackson Meadow: White gables in winter", "alt_blind": "A cluster of white-sided buildings with steep metal roofs and a row of small sharp gables, on a snowy rise with dry grass and bare trees.", "credit": {"author": "Salmela Architect", "lic": "personal study", "page": "https://www.salmelaarchitect.com/Jackson-Meadow"}, "caption": "White gables in winter", "ph": [["form", "Steep gables repeat at different sizes: house, wing, garage."], ["tectonics", "White clapboard and standing-seam metal, from the local farm vocabulary."]]},
-    {"vid": "jacksonmeadow_4", "type": "exterior", "hero": false, "photoQ": 3, "alt": "Jackson Meadow: A detached garage", "alt_blind": "A small white clapboard building with a steep gable, a square window and two garage doors, beside spruce trees on a snowy slope.", "credit": {"author": "Salmela Architect", "lic": "personal study", "page": "https://www.salmelaarchitect.com/Jackson-Meadow"}, "caption": "A detached garage", "ph": [["use", "Garages are separate little barns, so the houses themselves stay narrow."], ["form", "Even the garage gets the full steep roof and crisp trim."]]},
-    {"vid": "jacksonmeadow_5", "type": "exterior", "hero": false, "photoQ": 3, "alt": "Jackson Meadow: A porch among birches", "alt_blind": "Through white birch trunks, the side of a white house with a long covered porch on thin posts and a few square windows, at dusk.", "credit": {"author": "Salmela Architect", "lic": "personal study", "page": "https://www.salmelaarchitect.com/Jackson-Meadow"}, "caption": "A porch among birches", "ph": [["site", "Native planting and birches come right up to the houses."], ["tectonics", "Thin white posts and deep porches give shade and a place between inside and out."]]}
+    {"vid": "jacksonmeadow_2", "type": "context", "hero": false, "photoQ": 3, "alt": "Jackson Meadow: Narrow houses across the prairie", "alt_blind": "Across tall golden prairie grass, a row of narrow, pale two-storey gabled houses with metal roofs and porches, with young trees between them.", "credit": {"author": "Salmela Architect", "lic": "personal study", "page": "https://www.salmelaarchitect.com/Jackson-Meadow"}, "caption": "Narrow houses across the prairie", "ph": [["form", "The houses in view are narrow gabled bars, with porches along their long sides."], ["site", "The houses stand in a loose row, with tall prairie grass running up to them."]]},
+    {"vid": "jacksonmeadow_3", "type": "exterior", "hero": false, "photoQ": 3, "alt": "Jackson Meadow: White gables in winter", "alt_blind": "A cluster of white-sided buildings with steep metal roofs and a row of small sharp gables, on a snowy rise with dry grass and bare trees.", "credit": {"author": "Salmela Architect", "lic": "personal study", "page": "https://www.salmelaarchitect.com/Jackson-Meadow"}, "caption": "White gables in winter", "ph": [["form", "Steep gables repeat at different sizes: house, wing, garage."], ["tectonics", "White siding and standing-seam metal roofs, a plain farm vocabulary."]]},
+    {"vid": "jacksonmeadow_4", "type": "exterior", "hero": false, "photoQ": 3, "alt": "Jackson Meadow: A detached garage", "alt_blind": "A small white clapboard building with a steep gable, a square window and two garage doors, beside spruce trees on a snowy slope.", "credit": {"author": "Salmela Architect", "lic": "personal study", "page": "https://www.salmelaarchitect.com/Jackson-Meadow"}, "caption": "A detached garage", "ph": [["use", "The garage is a separate little barn rather than part of a house."], ["form", "Even the garage gets the full steep roof and crisp trim."]]},
+    {"vid": "jacksonmeadow_5", "type": "exterior", "hero": false, "photoQ": 3, "alt": "Jackson Meadow: A porch among birches", "alt_blind": "Through white birch trunks, the side of a white house with a long covered porch on thin posts and a few square windows, at dusk.", "credit": {"author": "Salmela Architect", "lic": "personal study", "page": "https://www.salmelaarchitect.com/Jackson-Meadow"}, "caption": "A porch among birches", "ph": [["site", "Birches come right up to the houses."], ["tectonics", "Thin white posts and deep porches give shade and a place between inside and out."]]}
   ]
 }

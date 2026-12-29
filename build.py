@@ -36,7 +36,7 @@ SUBREGIONS = {'west', 'prairies', 'central', 'atlantic', 'north'}
 VIEW_TYPES = {'exterior', 'interior', 'plan', 'section', 'detail', 'context', 'model', 'drawing'}
 REQUIRED = ('id', 'name', 'arch', 'year', 'place', 'region', 'ax', 'views')
 APP_ORDER = ['util.js', 'store.js', 'model.js', 'schedule.js', 'insights_base.js', 'ui.js', 'session.js',
-             'drills.js', 'finds.js', 'tabs.js', 'main.js']
+             'drills.js', 'walls.js', 'finds.js', 'tabs.js', 'offline.js', 'studio.js', 'tasteStudy.js', 'dialogue.js', 'drawing.js', 'main.js']
 RAW_EXT = ('.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG')
 
 
@@ -52,6 +52,10 @@ def validate(p, fname, seen_vids):
         e.append(f'id "{p["id"]}" does not match file name')
     if not isinstance(p['year'], int):
         e.append('year must be an integer (use yearNote for ranges)')
+    if 'phases' in p and (not isinstance(p['phases'],list) or not p['phases'] or
+            any(not isinstance(x,dict) or not isinstance(x.get('year'),int) or
+                not isinstance(x.get('label'),str) or not x['label'].strip() for x in p['phases'])):
+        e.append('phases must contain labels and integer years')
     if p['region'] not in REGIONS:
         e.append(f'region "{p["region"]}" not one of {sorted(REGIONS)}')
     if p.get('subregion') not in (None, *SUBREGIONS):
@@ -100,6 +104,14 @@ def validate(p, fname, seen_vids):
                 e.append(f'{tag}: blur box {b} must be [x0,y0,x1,y1] in 0..1')
     if heroes and len(heroes[0].get('ph') or []) < 2:
         e.append('hero view needs at least 2 "ph" notes')
+    con = p.get('consequence')
+    if con is not None:
+        if not isinstance(con, dict) or not con or set(con) - {'cost', 'trouble', 'winter'}:
+            e.append('consequence may only hold cost, trouble and winter')
+        else:
+            for k, c in con.items():
+                if not (isinstance(c, dict) and (c.get('text') or '').strip() and str(c.get('src') or '').startswith('http')):
+                    e.append(f'consequence.{k} needs text and a source URL')
     for t in p.get('tech') or []:
         if not (t.get('q') and t.get('a')):
             e.append('tech entries need q and a')
@@ -368,7 +380,91 @@ def elevations(lib):
     return {'v': d.get('v', 1), 'items': out}, probs
 
 
-def data_js(lib, imgmap, gloss, build, elev=None):
+WALL_KINDS = {'load', 'water', 'air', 'heat'}
+
+
+def walls(lib):
+    """src/walls.json: the wall sections in Study. Checks ids, text, sources and links here (geometry is
+    checked by tools/test_walls.js). Returns (data or None, problems); sections with problems are left out."""
+    f = S + 'walls.json'
+    if not os.path.exists(f):
+        return None, []
+    try:
+        d = json.load(open(f, encoding='utf-8'))
+    except Exception as ex:
+        return None, [f'walls.json is not valid JSON ({ex})']
+    ids, out, probs, seen = {p['id']: p for p in lib}, [], [], set()
+    num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
+    pts = lambda q: isinstance(q, list) and len(q) >= 2 and all(isinstance(a, list) and len(a) == 2 and all(map(num, a)) for a in q)
+    for i, s in enumerate(d.get('items') or []):
+        errs = []
+        if not re.fullmatch(r'[a-z0-9-]{2,30}', str(s.get('id'))) or s.get('id') in seen:
+            errs.append('id must be short, lower case and unique')
+        if s.get('kind') not in WALL_KINDS:
+            errs.append(f'kind must be one of {sorted(WALL_KINDS)}')
+        for k in ('title', 'assembly', 'q', 'why', 'wrong', 'design'):
+            if not (isinstance(s.get(k), str) and s[k].strip()):
+                errs.append(f'needs text for "{k}"')
+        if not (isinstance(s.get('view'), list) and len(s['view']) == 4 and all(map(num, s['view'])) and s['view'][2] > 0 and s['view'][3] > 0):
+            errs.append('view must be [x, y, width, height] in mm')
+        for j, e in enumerate(s.get('els') or [{}]):
+            t = e.get('t')
+            if not ((t == 'r' and all(num(e.get(k)) for k in 'xywh') and e['w'] > 0 and e['h'] > 0 and e.get('m')) or
+                    (t in ('p', 'l') and pts(e.get('pts')) and e.get('m')) or (t == 'x' and e.get('s') and num(e.get('x')) and num(e.get('y')))):
+                errs.append(f'els[{j}] is not a valid r, p, l or x element')
+        if not s.get('answer') or not all(pts(a.get('pts')) for a in s['answer']) or not all(map(pts, s.get('fault') or [])):
+            errs.append('answer needs at least one path of points (and fault only paths)')
+        if not s.get('key') or not all(len(k) == 5 and isinstance(k[0], str) and all(map(num, k[1:])) for k in s['key']):
+            errs.append('key entries are [text, x, y, target x, target y]')
+        if not s.get('sources') or not all(len(q) == 2 and str(q[1]).startswith('https://') for q in s['sources']):
+            errs.append('needs at least one source [label, https URL]')
+        for q in s.get('links') or []:
+            if len(q) != 3 or not os.path.exists(LIB + str(q[0]) + '.json'):
+                errs.append(f'link {q[:1]} is not a library building with [id, view, note]')
+            elif q[0] in ids and q[1] not in {v['vid'] for v in ids[q[0]]['views']}:
+                errs.append(f'link view {q[1]} is not a view of {q[0]}')
+        if errs:
+            probs.append(f'walls[{i}] {s.get("id")}: ' + '; '.join(errs))
+            continue
+        seen.add(s['id'])
+        out.append(s)
+    return {'v': d.get('v', 1), 'items': out}, probs
+
+
+BRIEF_TEXT = ('id', 'title', 'site', 'need', 'constraint', 'size', 'draw')
+
+
+def briefs():
+    """src/briefs.json: small design briefs for the weekly drawing and the six-week check.
+    Invalid briefs are left out. Returns (data, problems)."""
+    f = S + 'briefs.json'
+    if not os.path.exists(f):
+        return None, []
+    try:
+        d = json.load(open(f, encoding='utf-8'))
+    except Exception as ex:
+        return None, [f'briefs.json is not valid JSON ({ex})']
+    out, probs, seen = [], [], set()
+    for i, b in enumerate(d.get('items') or []):
+        errs = [f'"{k}" must be text' for k in BRIEF_TEXT if not (isinstance(b.get(k), str) and b[k].strip())]
+        if not errs and not re.fullmatch(r'[a-z0-9-]{3,40}', b['id']):
+            errs.append('"id" must be lower-case letters, digits and hyphens')
+        if b.get('id') in seen:
+            errs.append('id appears twice')
+        ls = b.get('lenses')
+        if not (isinstance(ls, list) and ls and all(x in LENSES for x in ls)):
+            errs.append('"lenses" must list one or more of ' + ', '.join(sorted(LENSES)))
+        if b.get('level') not in (1, 2, 3):
+            errs.append('"level" must be 1, 2 or 3')
+        if errs:
+            probs.append(f'briefs[{i}] {b.get("id")}: ' + '; '.join(errs))
+            continue
+        seen.add(b['id'])
+        out.append(b)
+    return {'v': d.get('v', 1), 'items': out}, probs
+
+
+def data_js(lib, imgmap, gloss, build, elev=None, wall=None, brief=None):
     j = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
     slim = []
     for p in lib:
@@ -379,7 +475,7 @@ def data_js(lib, imgmap, gloss, build, elev=None):
             v.pop('blur', None)
         slim.append(q)
     return ('const LIB=' + j(slim) + ';\nconst IMG=' + j({k: v[0] for k, v in imgmap.items()}) +
-            ';\nconst GLOSS=' + j(gloss) + ';\nconst ELEV=' + j(elev) + ';\nconst BUILD=' + j(build) + ';\n' + insights_js())
+            ';\nconst GLOSS=' + j(gloss) + ';\nconst ELEV=' + j(elev) + ';\nconst WALLS=' + j(wall) + ';\nconst BRIEFS=' + j(brief) + ';\nconst BUILD=' + j(build) + ';\n' + insights_js())
 
 
 def app_js():
@@ -432,6 +528,19 @@ def main():
         for x in elev_problems:
             print('  ' + x)
         problems['elevations.json'] = elev_problems
+    wall, wall_problems = walls(lib)
+    if wall_problems:
+        print('VALIDATION: src/walls.json has problems (those sections are left out):')
+        for x in wall_problems:
+            print('  ' + x)
+        problems['walls.json'] = wall_problems
+    print(f"  wall sections   {len(wall['items']) if wall else 0} (src/walls.json)")
+    brief, brief_problems = briefs()
+    if brief_problems:
+        print('VALIDATION: src/briefs.json has problems (those briefs are left out):')
+        for x in brief_problems:
+            print('  ' + x)
+        problems['briefs.json'] = brief_problems
     now = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
     tpl = open(S + 'template.html', encoding='utf-8').read()
     app = app_js()
@@ -440,8 +549,9 @@ def main():
     web_imgs = {vid: ('img/' + m['f'], m['w'], m['h']) for vid, m in man.items()}
     # The version hashes the page without the build time, so an unchanged build keeps its
     # version (and the service worker keeps its page cache).
-    build = {'v': '4.2', 'built': '__BUILD_TIME__', 'phone': False, 'n': len(lib)}
-    html = tpl.replace('/*DATA*/', data_js(lib, web_imgs, gloss, build, elev)).replace('/*APP*/', app)
+    build = {'v': '5.0', 'built': '__BUILD_TIME__', 'phone': False, 'n': len(lib)}
+    build["imageBytes"] = sum(os.path.getsize(IMG + m["f"]) for m in man.values())
+    html = tpl.replace('/*DATA*/', data_js(lib, web_imgs, gloss, build, elev, wall, brief)).replace('/*APP*/', app)
     ver = hashlib.sha1(html.encode()).hexdigest()[:10]
     html = html.replace('__BUILD_VERSION__', ver).replace('__BUILD_TIME__', now)
     open(G + 'index.html', 'w', encoding='utf-8').write(html)
@@ -460,7 +570,7 @@ def main():
     pbuild = dict(build, phone=True)
 
     def phone_html(imgs):
-        h = tpl.replace('/*DATA*/', data_js(lib, imgs, gloss, pbuild, elev)).replace('/*APP*/', app)
+        h = tpl.replace('/*DATA*/', data_js(lib, imgs, gloss, pbuild, elev, wall, brief)).replace('/*APP*/', app)
         h = h.replace('__BUILD_VERSION__', ver).replace('__BUILD_TIME__', now)
         h = re.sub(r'<link rel="icon"[^>]*>\s*', '', h)
         h = re.sub(r'<link rel="manifest"[^>]*>\s*', '', h)
@@ -481,7 +591,7 @@ def main():
     open(G + 'dist/daily-crit-phone.html', 'w', encoding='utf-8').write(ph)
 
     write_credits(lib)
-    report(lib, man, problems, missing, dropped, made, html, ph, gloss)
+    report(lib, man, problems, missing, dropped, made, html, ph, gloss, brief)
     if problems:
         sys.exit(2 if skip else 1)
 
@@ -544,7 +654,7 @@ def write_credits(lib):
     open(G + 'CREDITS.md', 'w', encoding='utf-8').write('\n'.join(rows) + '\n')
 
 
-def report(lib, man, problems, missing, dropped, made, html, ph, gloss):
+def report(lib, man, problems, missing, dropped, made, html, ph, gloss, brief):
     n = len(lib)
     ca = [p for p in lib if p['region'] == 'canada']
     prairie = [p for p in ca if p.get('subregion') == 'prairies']
@@ -570,6 +680,9 @@ def report(lib, man, problems, missing, dropped, made, html, ph, gloss):
     gl = gloss.get("pairs") if isinstance(gloss, dict) else gloss
     print(f"  glossary        {(str(len(gl)) + ' entries') if isinstance(gl, list) else 'absent (built-in fallback pairs)'}")
     print(f"  elevations      {ELEV_STATS.get('n', 0)} drills (src/elevations.json)" + (f", {len(ELEV_STATS['problems'])} invalid" if ELEV_STATS.get('problems') else ''))
+    print(f"  briefs          {len(brief['items']) if brief else 0} (src/briefs.json)")
+    print('  opening views  ', dict(collections.Counter(v['type'] for p in lib for v in p['views'] if v.get('hero'))))
+    print('  critique check ', sum('worth stealing' in (p.get('take') or '').lower() for p in lib), 'use the same closing phrase')
     print(f'  insights.js     {"present" if os.path.exists(S + "insights.js") else "absent (base templates only)"}')
     print(f'  images          {made} processed this run, {imgbytes / 1e6:.1f} MB in img/ for this build')
     print(f'  index.html      {len(html.encode()) / 1024:.0f} KB')

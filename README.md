@@ -1,11 +1,29 @@
-# Daily crit: architecture taste game (v4.2)
+# Daily Crit · architecture taste game (v5.0)
 
-A personal, phone-first daily game for finding and putting words to your own architectural taste. Each day (about three minutes) shows one real building **blind**. You say where you are on it at first sight, look quietly, say whether that held, say how it makes you feel, say why through eight lenses, do one short "twist", guess when and where it was built (the only scored question), and then the building is revealed. A hidden repeat, an announced "Then & now" revisit and one blind pair follow when due, and the day ends with one observation about your own data.
+A personal daily practice in architectural judgment. Start with a single unidentified building. Sit with the photograph, record your response, then explore additional views and explain what caught your attention. After the reveal, try carrying one decision into another building. Allow about 15 minutes for a deeper session or choose **Just look** for a quiet visit.
 
-There are no grades on preference. Progress shows as descriptions of your own answers against your past self, each with a chance baseline.
+## New in v5.0
 
-Readings are drafted by Claude; flag anything wrong in the game. Photos are credited in [CREDITS.md](CREDITS.md).
+- **Draw.** A weekly session on paper: one decision from a building you met, one small brief, three answers. It comes back blind after 28 days.
+- **Six-week check.** A before-and-after critique and sketch, with a log of real decisions that changed.
+- **Honest taste profile.** A lean is stated only when it passes a shuffle test. Simulated players with no such taste are told one about 1% of the time at each check.
+- **Consequences.** What a building cost, what went wrong and how it handles winter, each with a source. Unknowns are left out.
+- **15 ordinary Canadian buildings** (87 in total), and almost half of the first looks now open on an interior or section.
+- **Nine wall sections** in Study. They are generic teaching details, not any building's real construction.
 
+## New in v4.4
+
+- **Why** starts with your own words. Type or dictate using the microphone on your device keyboard. The app receives text and stores no audio. Dictation availability and processing depend on your keyboard. Pin a detail before choosing a lens. Open **Help me find the words** to assign a lens, or **Ask me a follow-up** to save a second observation. Prompts run locally. Notebook keeps both attempts.
+- **Finish today without extra drills** appears after rating the reveal. It records a short session and leaves unanswered revisits due. The opening taste sort is optional.
+- **Taste** describes changes between the quiet look and reveal within a single encounter. Same-photo repeats and different views are counted separately. A low or neutral score cannot become a favourite just by ranking first. A lean on one of the five axes (light or massive, restrained or expressive...) is stated only when it passes a shuffle test, and then with its count and examples. Otherwise the game says there is no reliable lean yet. Tap a pair of words to see what they mean.
+- **Settings → Daily selection → Studio** enables weighted discovery, affinity, challenge, exceptions and revisits from the next new session. The 35/20/20/15/10 mix is a target. Available evidence, due dates and exhausted collections affect the result. Affinity and challenge wait for a supported lean on an axis; until then those days are discovery. Classic is the default.
+- **Notebook → Principles** or **Study → Try a design transfer** opens an exercise about a new design brief. Record the mechanism, limits and next test. Saving a revision keeps the previous version. A Sunday review can ask for a counterexample.
+- **Study → Your finds** offers a 90-day return for a personal project alongside the usual 21-day find. Both stay outside the taste profile. Use **Back up with photos** to include images. Keep personal backups out of the public repository.
+- **Place it** names the target phase for Saint-Boniface and Gare Maritime. To add another, include a nonempty `phases` array of `{"label":"original hall","year":1905}` objects. Use documented representative years for ranges. The question cycles through phases on later reads.
+
+[Review](research/8-astra-review.md) · [Implementation plan](research/9-astra-implementation-plan.md) · [Photo credits](CREDITS.md)
+
+## Earlier features
 
 New in v4.2 (from an outside review of other taste games):
 - **"What do you see that makes you say that?"** On Why, after choosing a lens, tap the photo to pin the evidence (one pin per lens, optional). Pins show at the reveal and in Study; the Taste tab sums up where your eye goes.
@@ -19,7 +37,7 @@ New in v4.2 (from an outside review of other taste games):
 
 ## Play
 
-- **On a phone (main path):** open the GitHub Pages site in Safari and use Share → Add to Home Screen. It works offline after the first visit, and the Home Screen app's storage is safer than a Safari tab, which iOS may clear after 7 days without a visit.
+- **On a phone (main path):** open the GitHub Pages site in Safari and use Share → Add to Home Screen. Wait for the offline-ready message on the start screen. It covers today’s critique. For the optional sort and Study collection, use Settings → Download or verify collection before disconnecting. Retry after an interrupted download.
 - **Single file (backup):** `dist/daily-crit-phone.html` holds every building's main photo and up to 3 more views inline (no service worker). Open it from Files. If the viewer can't keep data, the game says so.
 - **Desktop:** open `index.html` from a static server (`python3 -m http.server`) or from Pages. Keys: `1`–`7` Pulse, `K` "I know this", `Enter` next, `Space` ends the quiet look; in pairs `1`–`5`, `A`, `B`, `T` (toss-up).
 - **Backups:** Settings → Export backup (share sheet, download or clipboard). Import merges by event id, so you can combine devices; importing the same file twice adds nothing. A v2/v3 data dump also imports.
@@ -50,7 +68,13 @@ The build:
 ```sh
 pip install playwright && python -m playwright install chromium   # or pass --chrome /path/to/chrome
 python3 build.py && python3 tools/test_app.py --shots /tmp/shots
+node tools/test_model.js
+node tools/test_insights.js
+node tools/sim_taste.js                   # how often simulated players are told a lean, and whether it is true
+node tools/test_walls.js                 # wall sections: geometry, links, events
 node tools/sim_schedule.js 365 1 0.25     # days, seed, skip rate
+node tools/sim_schedule.js 365 3 0.25 --studio
+python3 tools/test_astra.py              # real service worker, offline and writing flows
 ```
 
 `tools/test_app.py` drives headless Chromium at 375×667, in light and dark. It covers the first-run taste sort, full sessions on days 1, 8 (flash) and 22 (Then & now), and every twist and the drawing flow. It also checks:
@@ -78,15 +102,32 @@ Set `drop: "YYYY-MM"` to hold a precedent back until that month.
 
 Add an item to `src/elevations.json`: `pid` (a library id), `title`, `w`/`h` in metres (y up from the ground), `els` (ground, rect, line, poly, arc, rep; classes solid, mass, glass, void, roof, column, water, earth), one `move` (`q`, `v0`, `min`, `max`, `step`, `unit`, `actual`, `label`, `why`) and `edit.delta`. Any coordinate may be an expression in `v` using digits and `+ - * / ( )`. Mark approximate values in `src`. `build.py` checks the expressions and extents.
 
+## Wall sections
+
+**Study → Wall sections** holds nine generic cold-climate details (base of a rainscreen wall, window sill, parapet, shelf angle, balcony slab with and without a thermal break, slab edge, CLT wall and floor, vented eave, curtain wall at a floor). Each asks one question about load, water, air or heat. Trace the path on the drawing or type a line, then **Compare** draws the path and says what it means, what usually goes wrong and what the detail does to what you see. Nothing is graded. They are teaching drawings, not any real building's detail and not for construction. Answers are saved as `wall {section, trace, text}` events (`trace` is up to 6 strokes of `[x, y]` from 0 to 1 across the drawing) and never reach the taste model. The reveal of a linked building may offer one as an extra, after the final rating.
+
+### Add a wall section
+
+Add an item to `src/walls.json`. Units are mm, x runs from outside to inside, y is up.
+
+- `id`, `title`, `kind` (`load`, `water`, `air`, `heat`), `assembly` (one line), `view` (`[x, y, width, height]`).
+- `els`: `r` (`x, y, w, h`), `p` (`pts`) and `l` (line, `pts`) with a material `m`, or `x` (text `s` at `x, y`). Materials are the `.w-*` and `.wl-*` classes in `src/template.html`. Layers may not overlap. Mark something that really passes through another layer `"over": 1`.
+- `key`: `[text, label x, label y, target x, target y]`, numbered in order and hidden until he has answered.
+- `q`, `answer` (`[{pts, arrow}]`, `arrow: 0` for a line without a head), optional `fault` paths (dashed, named by `faultLabel`) and `zone` (outlined, named by `zoneLabel`).
+- `why` (40 to 80 words), `wrong`, `design`, `links` (`[library id, view id, what to look for]`, shown only once that building has been met by name) and `sources` (`[label, https URL]`, pages you have opened).
+
+Check the laps, the vapour side and the load path before the prose. `build.py` checks the fields, `node tools/test_walls.js` the geometry and events. Then look at it at 375 px in light and dark.
+
 ## Layout
 
 | Path | What it is |
 |---|---|
 | `src/template.html` | Markup and CSS (system fonts, no external requests); `/*DATA*/` and `/*APP*/` are filled by the build |
-| `src/app/*.js` | App logic, concatenated in this order: `util`, `store`, `model`, `schedule`, `insights_base`, `ui`, `session`, `tabs`, `main` |
-| `src/sw.js` | Service-worker template (network-first page with a 3 s timeout, cache-first hashed images, prefetch of the next 3 days) |
+| `src/app/*.js` | App logic, concatenated in this order: `util`, `store`, `model`, `schedule`, `insights_base`, `ui`, `session`, `drills`, `walls`, `finds`, `tabs`, `offline`, `studio`, `tasteStudy`, `dialogue`, `drawing`, `main` |
+| `src/sw.js` | Service-worker template (network-first page with a 3 s timeout, cache-first hashed images, verified current session and tomorrow’s forecast) |
 | `src/library/<id>.json` | One precedent per file |
 | `src/glossary.json` | Paired opposites (`{pairs:[{id, lens, a:{id,term,def}, b:{id,term,def}, note, src, aliases:{a,b}}]}`); optional, with a built-in fallback |
+| `src/walls.json` | Wall sections for Study (see "Add a wall section") |
 | `src/insights.js` | Extra insight templates; optional (see "Insights") |
 | `tools/migrate_v3.py` | One-off conversion of the v3 sources (now in `legacy/v3-src/`) into library files |
 | `tools/test_app.py`, `tools/sim_schedule.js` | Tests |
@@ -152,7 +193,8 @@ The session lives in `localStorage["dailycrit.v4.session"]`.
 The close card shows one observation a day, never repeating a template within 7 days. Templates come from two places:
 
 - **`src/app/insights_base.js`** (built in). These get `ctx = {day, m, today, events, L, fmt, lensName, name, revealed, topLens, topAxis}`, where:
-  - `m` is the model from `model.js` (pulses, canon, axes, placement, consistency, independence, blindness, slow, exposure, articulation, feels, feelCount, feelReads (each feel joined to that look's settled Pulse and Why lenses), n);
+  - `m` is the model from `model.js` (pulses, canon, lean, placement, consistency, independence, blindness, slow, exposure, articulation, feels, feelCount, feelReads (each feel joined to that look's settled Pulse and Why lenses), n);
+  - `m.lean` is where he leans on the five axes, worked out only when asked for. Each building gets one score: its blind ratings against the ratings around them, plus its pairs. All five axes are fitted together, with region, housing, worship and period held level, and the scores are then shuffled across the buildings. An axis is `claimed` only when it beats the strongest axis in at least 98% of shuffles, from 20 buildings or more. No other template may claim an axis lean;
   - `today` holds today's `blind`, `still`, `reveal`, `latency`, `known`, `flash`, `feel` and `ids`.
 - **`src/insights.js`** (optional). It is used through its own `buildInsightCtx`. The engine passes it the log translated to its conventions: first-sight is `ctx:"first"` with `ms` and `knew`, and the settled Pulse is `ctx:"blind"`.
 
@@ -166,3 +208,27 @@ Each template is `{id, guard(ctx), text(ctx), refs(ctx) or why(ctx)}`, and `refs
 4. Settings > Back up progress: the share sheet should open, and "Save to Files" should work.
 5. Settings > Import that file: it should report 0 events added (nothing duplicated).
 6. Optional: open dist/daily-crit-phone.html from Files. If it says progress can't be saved there, use the Home Screen app as your main copy.
+
+## Periodic Taste Study
+
+Open **Study → Start Taste Study** anytime. Rate up to 30 anonymous alternate views. After six responses you can compare early. Up to three pairs of positively rated photographs invite you to consider which place you would visit, design or miss. Reflections are optional. Pause and resume in the same browser.
+
+Completed studies appear in **Study → Past studies** and travel with normal backups. They leave daily scheduling and scores unchanged. The 90-day return date is a suggestion. Each new study brings back up to six previous photographs for direct comparison, and other views can recur by chance. Run `node tools/test_taste_study.js` to check study history and isolation.
+
+## The weekly drawing
+
+**Study → Draw** sets up 30 to 45 minutes on paper: one decision from a building met this week (your own words, pins and principles come first) and one small brief. Draw three answers before judging any, mark the strongest, and write one line on what it costs. A photo of the sheet is optional. Drafts survive a reload. After 28 days the drawing comes back with the brief and photo only; answer what works, what it costs and what to redraw, then see both days side by side, turn it into a principle or draw it again. From the third session of a week without a drawing, the close card carries one line about it, and **Not this week** hides it until Monday.
+
+Drawings stay out of the taste profile, pairs and insights. Photos sit in the same IndexedDB store as finds, under `draw:` keys, and travel only in **Back up with photos**. Briefs live in `src/briefs.json`: `id`, `title`, `site`, `need`, `constraint`, `size`, `draw`, `lenses` (for matching) and `level` (1 to 3). The build checks them.
+
+## The six-week check
+
+**Study → Drawings and six-week check** holds a ten-minute critique of an unnamed building and a 45-minute sketch, both put away for 42 days. **Note a decision** logs real design decisions that changed, and which principle or building they came from. After six weeks you repeat both, then show an experienced architect two pairs marked X and Y, on screen, printed or as one saved HTML file with no dates. Three or more traced decisions and a preference for the later work means keep going; one or none means cut to once a week and draw instead; anything else means adjust. It is a personal check, not proof.
+
+Event kinds: `drawing`, `drawing-back`, `drawing-del`, `check`, `checkmark`, `checkstop`, `decision` (validated in `store.js`). Run `node tools/test_drawing.js` and `python3 tools/test_drawing_app.py`.
+
+## Continue the critique
+
+After a completed daily read or from a revealed building in Study, choose **Continue the critique**. Four local prompts explore one detail, a changed setting and different users. Open **Continue in ChatGPT** to review and copy a brief with your observations and current principles. Paste it manually if you want a conversation. The app sends nothing to a model.
+
+Use **Record an idea** or **Record outcome** to save an observation, propose a principle, or test an existing one. **Notebook → Principles** shows dated evidence across versions. Counts distinguish individual assessments from distinct projects. Unresolved observations stay open. Sunday review uses current versions. Drafts resume in the same browser. Completed critiques and versions travel in the standard backup. Run `node tools/test_dialogue.js` to check this workflow.

@@ -34,13 +34,21 @@ DC.idb = function(mode, fn){
 DC.idbPut = function(fid, url){return DC.idb('readwrite', function(st){st.put(url, fid)})};
 DC.idbDel = function(fid){return DC.idb('readwrite', function(st){st.delete(fid)})};
 DC.idbGet = function(fid){return DC.idb('readonly', function(st){return st.get(fid)})};
+// Finds only: the drawings' photos (drawing.js) share this store under "draw:" keys and are read one at a time.
 DC.idbAll = function(){
   return DC.idb('readonly', function(st){
     var out = {};
     var c = st.openCursor();
-    c.onsuccess = function(){ var cur = c.result; if(cur){ out[cur.key] = cur.value; cur.continue(); } };
+    c.onsuccess = function(){ var cur = c.result; if(cur){ if(String(cur.key).indexOf('draw:')!==0) out[cur.key] = cur.value; cur.continue(); } };
     return {box:out};
   }).then(function(r){return (r && r.box) || {}});
+};
+// "Delete everything": every photo, finds and drawings alike, with their names in memory and localStorage.
+DC.photosClear = function(){
+  DC.findImgs = {}; DC.findPhotos = {};
+  try{localStorage.removeItem(DC.FKEY)}catch(e){}
+  if(DC.drawForget) DC.drawForget();
+  return DC.idb('readwrite', function(st){st.clear()}).then(function(){return true}, function(){return DC.findsOK===false});
 };
 DC.findsCheck = function(){
   if(typeof indexedDB==='undefined' || !indexedDB){ DC.findsOK = false; return Promise.resolve(false); }
@@ -139,7 +147,7 @@ DC.addFind = function(meta, img){
   return DC.idbPut(fid, img.url).then(function(){
     DC.findsOK = true;
     DC.findImgs[fid] = img.url; DC.findPhotos[fid] = 1; DC.findPhotosSave();
-    var e = DC.log('find', Object.assign({fid:fid, name:clean(meta.name), arch:clean(meta.arch), year:clean(meta.year, 20), place:clean(meta.place), caught:clean(meta.caught, 200), w:img.w, h:img.h}, (typeof meta.p==='number' && meta.p>=-3 && meta.p<=3) ? {p:meta.p} : {}));
+    var e = DC.log('find', Object.assign({fid:fid, project:meta.project==='yes', name:clean(meta.name), arch:clean(meta.arch), year:clean(meta.year, 20), place:clean(meta.place), caught:clean(meta.caught, 200), w:img.w, h:img.h}, (typeof meta.p==='number' && meta.p>=-3 && meta.p<=3) ? {p:meta.p} : {}));
     DC.save(); DC.findsRegister(); DC.M = DC.model(DC.store.events, DC.lib);
     return e;
   });
@@ -157,6 +165,9 @@ DC.deleteFind = function(fid){
 };
 // Restore photos from a "with photos" backup. Resolves to the number restored.
 DC.findsRestore = function(finds){
+  return DC.findsRestoreOwn(finds).then(function(n){return DC.drawRestore ? DC.drawRestore(finds).then(function(k){return n+k}) : n});
+};
+DC.findsRestoreOwn = function(finds){
   var fids = Object.keys(finds||{}).filter(function(fid){return /^[a-z0-9]{4,24}$/.test(fid) && typeof finds[fid]==='string' && /^data:image\//.test(finds[fid])});
   if(!fids.length) return Promise.resolve(0);
   var n = 0;
@@ -166,8 +177,11 @@ DC.findsRestore = function(finds){
     DC.findsOK = true; DC.findPhotosSave(); DC.findsRegister(); DC.findSwapImages(); return n;
   }, function(){ DC.findPhotosSave(); DC.findsRegister(); return n; });
 };
-// finds:{fid: dataURL} for the live finds, re-encoded at 1024 px, q0.7.
+// finds:{fid: dataURL} for the live finds, re-encoded at 1024 px, q0.7, and the drawings' photos.
 DC.findsExport = function(){
+  return DC.findsExportOwn().then(function(out){return DC.drawExport ? DC.drawExport(out) : out});
+};
+DC.findsExportOwn = function(){
   var out = {};
   if(DC.findsOK===false) return Promise.resolve(out);
   return DC.idbAll().then(function(all){
@@ -194,10 +208,10 @@ DC.renderFindReveal = function(S, vid, p){
     (bits.length ? '<p class="label who">'+bits.map(esc).join(' · ')+'</p>' : '')+
     then+(c.text?'<p class="prose" style="margin:0 0 8px">Today you said: “'+esc(c.text)+'”</p>':'')+
     (notes?'<ul class="notes prose">'+notes+'</ul>':'<p class="small mute">You didn’t write a note when you saved it.</p>')+
-    '<div class="hr"></div><p class="label">Now that you know</p><p class="q" style="font-size:18px">Where are you?</p>'+DC.ui.pulse('pulse', c.re, blindP)+
-    '<p class="small mute">The faint mark is where you were blind ('+DC.fmtPulse(blindP)+')'+(fw?', feeling <span class="you">'+esc(fw)+'</span>':'')+'. Your finds stay out of your taste profile; they are for you to compare.</p>'+
+    '<div class="hr"></div><p class="label">Final rating · required</p><p class="q" style="font-size:18px">Now that you know, how do you feel?</p>'+DC.ui.pulse('pulse', c.re, blindP)+
+    '<p class="small mute">Your earlier rating was ('+DC.fmtPulse(blindP)+')'+(fw?', feeling <span class="you">'+esc(fw)+'</span>':'')+'. Your finds stay out of your taste profile; they are for you to compare.</p>'+
     '<p class="q" style="font-size:18px;margin-top:14px">Still a keeper?</p>'+DC.ui.chips('fkeep', DC.FIND_KEEP, c.keep||null, {sm:true})+
-    '<div class="row end"><span></span>'+DC.ui.next('Next', c.re!=null, 'reveal')+'</div></div></div>';
+    DC.ui.finalActions(c,blindP)+'</div></div>';
 };
 
 // ------------------------------------------------------------------ Study: "Your finds"
@@ -218,6 +232,7 @@ DC.findsHtml = function(st){
       '<input type="file" id="findfile" accept="image/*" class="sr" aria-hidden="true" tabindex="-1">'+
       '<button class="btn ghost" data-act="findpick">'+(st.findImg?'Choose another photo':'Choose a photo')+'</button>'+
       (st.findErr?'<p class="small" style="color:var(--warn)">'+esc(st.findErr)+'</p>':'')+
+      '<label class="small">Blind return<select class="field" data-in="ff-project"><option value="no">Find · 21 days</option><option value="yes"'+(ff.project==='yes'?' selected':'')+'>My own project · 90 days</option></select></label>'+
       '<input class="field" data-in="ff-caught" enterkeyhint="next" autocomplete="off" placeholder="What caught you? (one line)" value="'+esc(ff.caught||'')+'">'+
       '<div class="findgrid">'+
         '<input class="field" data-in="ff-name" autocomplete="off" placeholder="Name (optional)" value="'+esc(ff.name||'')+'">'+
@@ -237,7 +252,7 @@ DC.findsHtml = function(st){
   };
   // Waiting finds show no photo and no name: they are meant to come back blind.
   var wait = waiting.length ? '<ul class="journal small findwait">'+waiting.map(function(e){
-    var due = DC.addDays(e.day, DC.FIND_DUE), left = DC.dayNum(due) - today;
+    var due = DC.addDays(e.day, e.project?90:DC.FIND_DUE), left = DC.dayNum(due) - today;
     return '<li><span>Saved '+esc(DC.fmtDay(e.day))+' · '+(left>0?'back from about '+esc(DC.fmtDay(due)):'due now')+(DC.findPhotos[e.fid]?'':' · photo not on this device')+'</span><span class="row">'+del(e)+'</span></li>'}).join('')+'</ul>' : '';
   var cards = back.length ? '<div class="cards" style="margin-top:12px">'+back.map(function(e){
     var pid = 'f_'+e.fid;
@@ -284,8 +299,9 @@ DC.findFileChosen = function(file){
 DC.act.findsave = function(){
   var st = DC.T.study; if(!st.findImg || st.findBusy) return;
   st.findBusy = true; DC.render();
+  var own=st.ff && st.ff.project==='yes';
   DC.addFind(st.ff||{}, st.findImg).then(function(){
-    st.findBusy = false; st.addFind = false; st.findImg = null; st.ff = {}; DC.toast('Saved. It comes back blind in about three weeks.'); DC.render();
+    st.findBusy = false; st.addFind = false; st.findImg = null; st.ff = {}; DC.toast(own?'Saved for a blind review in about 90 days.':'Saved. It comes back blind in about three weeks.'); DC.render();
   }, function(e){ st.findBusy = false; st.findErr = 'Couldn’t save the photo: '+(e&&e.message||e); DC.render(); });
 };
 DC.act.finddel = function(v){DC.T.study.confirmDel = v; DC.render()};

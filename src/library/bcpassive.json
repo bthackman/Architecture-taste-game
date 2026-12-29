@@ -1,0 +1,261 @@
+{
+  "id": "bcpassive",
+  "name": "BC Passive House Factory",
+  "arch": "Hemsworth Architecture",
+  "year": 2014,
+  "yearNote": "Expanded in 2021 to about 36,000 square feet; the photographs show the original building.",
+  "place": "Pemberton, British Columbia",
+  "country": "Canada",
+  "region": "canada",
+  "subregion": "west",
+  "ca": true,
+  "type": "workshop",
+  "scale": "large",
+  "era": "2000-2019",
+  "mv": "Contemporary timber industrial",
+  "fame": 1,
+  "divisive": false,
+  "ax": [
+    0,
+    -2,
+    -2,
+    0,
+    -1
+  ],
+  "intent": "A plant in the Pemberton Valley where wall panels for low-energy buildings are made. It is a plain rectangular box, built almost entirely of wood, with an office and showroom tucked into one corner.",
+  "ask": "How much design does a good box need?",
+  "take": "Nobody asks for a beautiful shed, which is why I like that this one never raises its voice. The whole idea is a slot of glass at the top of the wall, so the people building panels get sky and not just lamps. The slatted cladding does more than it needs to; a tighter budget could have used plain boards without much loss. But the lesson is one an ordinary client could afford: draw the frame carefully, line it up with the work, then stop.",
+  "bf": [
+    [
+      "tectonics",
+      "Douglas fir glulam frames stand every six metres; the walls are solid timber panels twelve metres long."
+    ],
+    [
+      "order",
+      "The timber superstructure went up in eight days."
+    ],
+    [
+      "light",
+      "The outside slats are spaced closer on the south and west, where the sun is stronger."
+    ],
+    [
+      "use",
+      "The office and showroom are built to the Passive House standard."
+    ]
+  ],
+  "cv": [
+    "Gare Maritime",
+    "there timber buildings stand inside an old industrial hall; here the hall itself is the timber"
+  ],
+  "notes": [
+    [
+      "site",
+      "An industrial lot in the Pemberton Valley, north of Whistler."
+    ],
+    [
+      "tectonics",
+      "The slats are unfinished fir and larch, left to weather."
+    ]
+  ],
+  "subtract": {
+    "moves": [
+      "The band of windows under the roof",
+      "The wood slat screen",
+      "The exposed timber frame",
+      "The corner showroom"
+    ],
+    "text": "The first timber bay was built to stand by itself, so the next could go up without bracing. The superstructure took eight days.",
+    "src": "https://www.dezeen.com/2016/05/26/hemsworth-architecture-bc-passive-house-factory-prefabricated-wooden-panels-passivhaus-canada/",
+    "moveViews": [
+      "bcpassive_3",
+      "bcpassive_4",
+      "bcpassive",
+      "bcpassive_p1"
+    ]
+  },
+  "consequence": {
+    "cost": {
+      "text": "The enlarged plant and its land were assessed at $12.9 million in 2026. No construction cost is published.",
+      "src": "https://assets.cushmanwakefield.com/-/pmedia/280284/0/property-brochure---bc-passive-house.pdf"
+    },
+    "trouble": {
+      "text": "In 2026 the business, plant and land were for sale. The sales brochure put output at about 30 per cent of what the plant could theoretically make.",
+      "src": "https://assets.cushmanwakefield.com/-/pmedia/280284/0/property-brochure---bc-passive-house.pdf"
+    }
+  },
+  "sources": [
+    {
+      "label": "Think Wood: BC Passive House Factory",
+      "url": "https://www.thinkwood.com/construction-projects/bc-passive-house-factory",
+      "kind": "reference"
+    },
+    {
+      "label": "Dezeen: Hemsworth creates all-wood Passivhaus factory",
+      "url": "https://www.dezeen.com/2016/05/26/hemsworth-architecture-bc-passive-house-factory-prefabricated-wooden-panels-passivhaus-canada/",
+      "kind": "magazine"
+    },
+    {
+      "label": "ArchDaily: BC Passive House Factory",
+      "url": "https://www.archdaily.com/789988/bc-passive-house-factory-hemsworth-architecture",
+      "kind": "magazine"
+    },
+    {
+      "label": "Cushman & Wakefield: sale brochure, 2026",
+      "url": "https://assets.cushmanwakefield.com/-/pmedia/280284/0/property-brochure---bc-passive-house.pdf",
+      "kind": "reference"
+    }
+  ],
+  "drafted": "claude",
+  "views": [
+    {
+      "vid": "bcpassive",
+      "type": "interior",
+      "hero": true,
+      "photoQ": 3,
+      "alt": "BC Passive House Factory: the assembly floor",
+      "alt_blind": "People at work on a wide concrete floor among stacks of lumber, under a timber frame, timber walls and a yellow overhead crane.",
+      "credit": {
+        "author": "Ema Peter (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/789988/bc-passive-house-factory-hemsworth-architecture"
+      },
+      "ph": [
+        [
+          "order",
+          "Evenly spaced timber frames set the rhythm, and the crane rails run along them."
+        ],
+        [
+          "light",
+          "A continuous strip of windows runs just under the roof, above the level of the work."
+        ],
+        [
+          "tectonics",
+          "Columns, beams, joists and wall panels are all wood, left bare; only the floor and crane are not."
+        ]
+      ]
+    },
+    {
+      "vid": "bcpassive_2",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 3,
+      "caption": "The loading side",
+      "alt": "BC Passive House Factory: loading side",
+      "alt_blind": "A long flat-roofed box clad in horizontal wood slats with two white overhead doors, in front of dark forested mountains.",
+      "credit": {
+        "author": "Ema Peter (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/789988/bc-passive-house-factory-hemsworth-architecture"
+      },
+      "ph": [
+        [
+          "form",
+          "One flat box, with two loading doors and three small ones and no attempt to dress them up."
+        ],
+        [
+          "site",
+          "The long level roofline sits under a jagged mountain ridge."
+        ]
+      ]
+    },
+    {
+      "vid": "bcpassive_3",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 3,
+      "caption": "The timber wall and stair to the mezzanine",
+      "alt": "BC Passive House Factory: mezzanine wall",
+      "alt_blind": "A high timber hall with a solid wood stair rising along a wood wall to a blue upper level, crossed by a stripe of sunlight.",
+      "credit": {
+        "author": "Ema Peter (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/789988/bc-passive-house-factory-hemsworth-architecture"
+      },
+      "ph": [
+        [
+          "light",
+          "Sun enters through the high strip of glass and draws a diagonal across the wall."
+        ],
+        [
+          "tectonics",
+          "The stair’s solid side is the same timber panel as the wall it climbs."
+        ]
+      ]
+    },
+    {
+      "vid": "bcpassive_4",
+      "type": "detail",
+      "hero": false,
+      "photoQ": 3,
+      "caption": "Slats, high windows and the corner showroom",
+      "alt": "BC Passive House Factory: slatted corner",
+      "alt_blind": "A corner at dusk with horizontal wood slats running over a lit strip window, above a recessed glass meeting room.",
+      "credit": {
+        "author": "Ema Peter (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/789988/bc-passive-house-factory-hemsworth-architecture"
+      },
+      "ph": [
+        [
+          "tectonics",
+          "The slats run straight past the high windows but open up there, so one skin does for wall and shade."
+        ],
+        [
+          "form",
+          "The corner is carved away at the ground to make a covered glass room."
+        ]
+      ]
+    },
+    {
+      "vid": "bcpassive_p1",
+      "type": "plan",
+      "hero": false,
+      "photoQ": 2,
+      "caption": "Ground-floor and mezzanine plans",
+      "alt": "BC Passive House Factory: plans",
+      "alt_blind": "Two plans of a large rectangular hall with a grid of columns, one row down the middle and small rooms in the lower left corner.",
+      "credit": {
+        "author": "Hemsworth Architecture (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/789988/bc-passive-house-factory-hemsworth-architecture"
+      },
+      "ph": [
+        [
+          "order",
+          "One row of columns down the middle leaves two long clear bays."
+        ],
+        [
+          "use",
+          "Small rooms are packed into one corner; only the showroom’s walls go off the square."
+        ]
+      ]
+    },
+    {
+      "vid": "bcpassive_s1",
+      "type": "section",
+      "hero": false,
+      "photoQ": 1,
+      "caption": "Cross-section with labels",
+      "alt": "BC Passive House Factory: cross-section",
+      "alt_blind": "A simple section drawing of a low wide hall with a stair rising to a mezzanine and a numbered list at the right.",
+      "credit": {
+        "author": "Hemsworth Architecture (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/789988/bc-passive-house-factory-hemsworth-architecture"
+      },
+      "ph": [
+        [
+          "space",
+          "The offices stack two floors inside the height of one hall."
+        ]
+      ]
+    }
+  ],
+  "tech": [
+    {
+      "vid": "bcpassive_p1",
+      "q": "Where are the columns, and what does that arrangement give the people building panels?",
+      "a": "They stand in the side walls and in one line down the middle, on frames six metres apart. That leaves two long bays with nothing in the way, so panels and cranes can travel the length of the hall."
+    }
+  ]
+}

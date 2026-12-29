@@ -3,7 +3,7 @@
   "name": "Boston City Hall",
   "arch": "Kallmann McKinnell & Knowles (with Campbell, Aldrich & Nulty)",
   "year": 1968,
-  "yearNote": "Competition 1962; completed 1968.",
+  "yearNote": "Competition 1962; first occupied late 1967; dedicated February 1969.",
   "place": "Boston, Massachusetts",
   "country": "USA",
   "region": "usa",
@@ -24,7 +24,17 @@
   ],
   "intent": "A competition-winning city hall on a vast brick plaza: a concrete building that expresses its parts, with public departments at the base, the mayor’s office and council chamber projecting in the middle, and a repeated band of office windows crowning the top.",
   "ask": "Do you see civic honesty here, or hostility?",
-  "take": "I’ve come around on this one, slowly. It’s heavy, it’s hard to love on a grey day, and the brick plaza is far too big and too empty. But it does something most civic buildings won’t: it tells you what’s inside from the outside. The council chamber and the mayor’s rooms get their own shapes, and the routine offices get the repeating top. Worth stealing: let the important rooms show on the facade, even when the result isn’t pretty.",
+  "take": "Honesty is not the same as charm, and this building is a good place to feel the difference. The council chamber and the mayor’s rooms push out of the front as their own shapes; the routine offices line up above. You can read a government from the pavement. You may still not want to walk in, because the entrance sits in shadow at the far side of a very large, very bare plaza. I admire the facade as a diagram and wish someone had fought as hard for the doorway.",
+  "consequence": {
+    "cost": {
+      "text": "The building cost $26.5 million, plus $1.8 million for the land; an earlier budget had been $20 million. Concrete work alone was about 35 percent of construction.",
+      "src": "https://en.wikipedia.org/wiki/Boston_City_Hall"
+    },
+    "trouble": {
+      "text": "Workers found it cold and leaky, with doors that sometimes locked people in. Heating, hot water and windows have since been replaced.",
+      "src": "https://en.wikipedia.org/wiki/Boston_City_Hall"
+    }
+  },
   "bf": [
     [
       "order",
@@ -52,7 +62,7 @@
   "reception": {
     "open": "acclaimed by critics",
     "now": "divided; renovated and defended",
-    "note": "Ranked among the greatest American buildings in a 1976 AIA poll, yet regularly named on public lists of ugliest buildings.",
+    "note": "Historians and architects placed it among the ten greatest American buildings in a 1976 poll, yet it has appeared on several lists of the world’s ugliest.",
     "src": "https://en.wikipedia.org/wiki/Boston_City_Hall"
   },
   "subtract": {
@@ -198,11 +208,11 @@
       "ph": [
         [
           "form",
-          "The important rooms push out of the facade as separate concrete blocks."
+          "Several rooms push out of the facade as separate concrete blocks."
         ],
         [
           "tectonics",
-          "Heavy precast fins and cast concrete piers show the weight of the building."
+          "Heavy concrete fins and tall piers make the weight of the building plain."
         ]
       ]
     },
