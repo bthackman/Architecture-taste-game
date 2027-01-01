@@ -1,0 +1,269 @@
+{
+  "id": "tourbp",
+  "name": "Transformation of Tour Bois-le-Prêtre",
+  "arch": "Frédéric Druot with Lacaton & Vassal",
+  "year": 2011,
+  "yearNote": null,
+  "place": "Paris, France",
+  "country": "France",
+  "region": "europe",
+  "subregion": null,
+  "ca": false,
+  "type": "housing",
+  "scale": "large",
+  "era": "2000-2019",
+  "mv": "Transformation of postwar housing",
+  "fame": 2,
+  "divisive": false,
+  "ax": [
+    -2,
+    -2,
+    -2,
+    0,
+    -2
+  ],
+  "drop": "2027-01",
+  "intent": "A 1961 social-housing tower of 96 flats, due to be torn down, was kept and wrapped instead. A new prefabricated structure was added to each long side, giving every flat a glazed winter garden and a balcony, while the residents stayed in their homes during the work.",
+  "ask": "Is adding space to an old building less architecture than building a new one?",
+  "take": "I think this is one of the most important buildings of its decade, and I know it will not win any beauty contest. It argues that the greenest, fairest move is usually to keep what exists and add generously. The winter garden is the whole idea: cheap glass and curtains, and a flat of 40 square metres suddenly has a room with a view of Paris. If anything unsettles me, it’s how anonymous the tower is from the street. Maybe that’s honesty.",
+  "bf": [
+    [
+      "idea",
+      "The architects argued for transforming the tower instead of demolishing it, adding new space to the outside of every flat."
+    ],
+    [
+      "tectonics",
+      "The new winter gardens and balconies are a prefabricated structure set against the old facade."
+    ],
+    [
+      "use",
+      "About 400 residents stayed in the building throughout the works; rents stayed the same."
+    ],
+    [
+      "context",
+      "The tower was designed by Raymond Lopez and completed in 1961; its facade had been overclad with insulated panels in the 1980s."
+    ]
+  ],
+  "cv": [
+    "Quinta Monroy",
+    "another project that treats housing as something to add to rather than finish"
+  ],
+  "notes": [
+    [
+      "space",
+      "The winter gardens on the east and west facades are about 2 metres (6 ft 7 in) deep."
+    ],
+    [
+      "light",
+      "Full-height sliding glass replaces the old small windows, so the flats open to the light on both sides."
+    ],
+    [
+      "order",
+      "New lifts were added at each end of the tower to make it fully wheelchair-accessible."
+    ]
+  ],
+  "subtract": {
+    "moves": [
+      "The glazed winter gardens",
+      "The open balconies beyond them",
+      "Full-height sliding glass in place of small windows",
+      "Keeping the tower instead of demolishing it"
+    ],
+    "moveViews": [
+      "tourbp",
+      "tourbp_5",
+      "tourbp_2",
+      "tourbp_3"
+    ],
+    "text": "The winter garden is the idea: a cheap, unheated, glazed room that every flat gains, which changes how the whole flat is lived in.",
+    "src": "https://www.moma.org/interactives/exhibitions/2010/smallscalebigchange/projects/transformation_of_tour_boise_le_pretre.html"
+  },
+  "consequence": {
+    "cost": {
+      "text": "Architectural Record put the work at about $150,000 per flat, against a typical figure of over $200,000 to demolish and rebuild.",
+      "src": "https://www.architecturalrecord.com/articles/5819-renewed-promise"
+    },
+    "winter": {
+      "text": "Lacaton says the added layer cut the building’s heating-energy demand by 60 percent.",
+      "src": "https://www.architecturalrecord.com/articles/5819-renewed-promise"
+    }
+  },
+  "sources": [
+    {
+      "label": "Lacaton & Vassal: Tour Bois le Prêtre",
+      "url": "https://www.lacatonvassal.com/index.php?idp=56",
+      "kind": "architect"
+    },
+    {
+      "label": "Architectural Record: Renewed Promise",
+      "url": "https://www.architecturalrecord.com/articles/5819-renewed-promise",
+      "kind": "magazine"
+    },
+    {
+      "label": "MoMA, Small Scale, Big Change (2010)",
+      "url": "https://www.moma.org/interactives/exhibitions/2010/smallscalebigchange/projects/transformation_of_tour_boise_le_pretre.html",
+      "kind": "reference"
+    }
+  ],
+  "drafted": "claude",
+  "views": [
+    {
+      "vid": "tourbp",
+      "type": "interior",
+      "hero": true,
+      "photoQ": 3,
+      "alt": "Tour Bois-le-Prêtre: a winter garden",
+      "alt_blind": "A long, narrow glazed room with a patterned sofa, a rug and potted plants, with glass walls on both sides: large panes to the city on the left, sliding glass doors into the flat on the right.",
+      "credit": {
+        "author": "Druot, Lacaton & Vassal",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.lacatonvassal.com/index.php?idp=56"
+      },
+      "ph": [
+        [
+          "space",
+          "A narrow room of glass on both sides: outer glazing to the city, sliding doors into the flat."
+        ],
+        [
+          "use",
+          "The resident has made it a sitting room, with a sofa, rug and plants."
+        ],
+        [
+          "light",
+          "Light comes from the whole outer wall, softened by the ribbed glass panels."
+        ]
+      ]
+    },
+    {
+      "vid": "tourbp_2",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Tour Bois-le-Prêtre: a flat before the work",
+      "alt_blind": "An empty room with worn parquet, a radiator, and small windows with a solid panel below them opening onto a narrow balcony.",
+      "credit": {
+        "author": "Druot, Lacaton & Vassal",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.lacatonvassal.com/index.php?idp=56"
+      },
+      "caption": "A flat before the transformation",
+      "ph": [
+        [
+          "light",
+          "Small windows above a solid parapet: the view starts at chest height."
+        ],
+        [
+          "space",
+          "The narrow balcony beyond is too shallow to sit in."
+        ]
+      ]
+    },
+    {
+      "vid": "tourbp_3",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Tour Bois-le-Prêtre after the work",
+      "alt_blind": "A tall residential tower wrapped in glass balconies and winter gardens, seen down a tree-lined Paris boulevard with street lamps and cars.",
+      "credit": {
+        "author": "Druot, Lacaton & Vassal",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.lacatonvassal.com/index.php?idp=56"
+      },
+      "caption": "The tower after the transformation",
+      "ph": [
+        [
+          "form",
+          "The tower now reads as layers of glass and balconies, not as a solid wall with windows."
+        ]
+      ]
+    },
+    {
+      "vid": "tourbp_4",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Tour Bois-le-Prêtre before the work",
+      "alt_blind": "A pinkish-beige concrete-panel facade with rows of small windows, seen at a low angle from the street with trees to the right.",
+      "credit": {
+        "author": "Druot, Lacaton & Vassal",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.lacatonvassal.com/index.php?idp=56"
+      },
+      "caption": "The old facade",
+      "ph": [
+        [
+          "order",
+          "Rows of small identical windows in heavy cladding panels."
+        ]
+      ]
+    },
+    {
+      "vid": "tourbp_5",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Tour Bois-le-Prêtre: winter garden and balcony",
+      "alt_blind": "A narrow glazed room with a small table and chairs on artificial grass, a cabinet and mirror, with an open balcony beyond the glass on the left and other towers in the distance.",
+      "credit": {
+        "author": "Druot, Lacaton & Vassal",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.lacatonvassal.com/index.php?idp=56"
+      },
+      "caption": "The winter garden with the balcony beyond",
+      "ph": [
+        [
+          "space",
+          "Two new layers: an enclosed winter garden, then an open balcony beyond the glass."
+        ]
+      ]
+    },
+    {
+      "vid": "tourbp_s1",
+      "type": "section",
+      "hero": false,
+      "photoQ": 2,
+      "alt": "Tour Bois-le-Prêtre: section, existing and project",
+      "alt_blind": "Two cross-sections of a tall residential tower side by side, labelled existing and project, with new layers added to both sides of the second one.",
+      "credit": {
+        "author": "Druot, Lacaton & Vassal",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.lacatonvassal.com/index.php?idp=56"
+      },
+      "caption": "Cross-section, before and after",
+      "ph": [
+        [
+          "order",
+          "The project section shows new layers added along both long faces of the old tower."
+        ]
+      ]
+    },
+    {
+      "vid": "tourbp_p1",
+      "type": "plan",
+      "hero": false,
+      "photoQ": 2,
+      "alt": "Tour Bois-le-Prêtre: typical floor plan",
+      "alt_blind": "A floor plan of a residential floor with flats labelled T2, T3 and T4, a blue band of new space along the top and bottom edges, and green additions at each end.",
+      "credit": {
+        "author": "Druot, Lacaton & Vassal",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.lacatonvassal.com/index.php?idp=56"
+      },
+      "caption": "Typical floor, with the new strips in blue",
+      "ph": [
+        [
+          "use",
+          "Every flat, T2 to T4, gains a strip of new space along the outside wall."
+        ]
+      ]
+    }
+  ],
+  "tech": [
+    {
+      "vid": "tourbp_p1",
+      "q": "The new strip along each facade is unheated. How does it still save heating energy?",
+      "a": "It acts as a buffer. The glazed winter garden warms up in sun and shelters the old facade from wind and cold, so the heated flat behind it loses less heat. Residents open or close it with the season."
+    }
+  ]
+}

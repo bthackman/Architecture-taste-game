@@ -1,0 +1,261 @@
+{
+  "id": "juvet",
+  "name": "Juvet Landscape Hotel",
+  "arch": "Jensen & Skodvin Architects",
+  "year": 2008,
+  "yearNote": null,
+  "place": "Valldal, Norway",
+  "country": "Norway",
+  "region": "europe",
+  "subregion": null,
+  "ca": false,
+  "type": "hotel",
+  "scale": "small",
+  "era": "2000-2019",
+  "mv": "Contemporary Norwegian landscape architecture",
+  "fame": 2,
+  "divisive": false,
+  "ax": [
+    -2,
+    -1,
+    -2,
+    -2,
+    -1
+  ],
+  "drop": "2027-01",
+  "intent": "A hotel for a local landowner, Knut Slinning, on a farmstead by the Gudbrandsjuvet gorge. Instead of one building, the rooms are small separate cabins set among the trees, each raised on thin steel rods so the rock and moss are left untouched, and each with a full glass wall facing its own view.",
+  "ask": "Is the room the view, or the dark box you watch it from?",
+  "take": "This is a hotel that works by leaving things out. The rooms are dark, almost blank boxes, so the only event is the glass wall and whatever the forest does outside it. I think that is a harder discipline than it looks; most architects would have added a fireplace or a feature. The steel legs are the other quiet decision, keeping the ground as it was. I’m less sure the darkness is as kind on a grey November week as in the photographs.",
+  "bf": [
+    [
+      "site",
+      "Each room stands on steel rods about 30 mm across, so no rock had to be blasted or terrain changed."
+    ],
+    [
+      "order",
+      "designboom counts nine rooms and a separate spa building, with a master plan that allows for more."
+    ],
+    [
+      "use",
+      "Rooms are placed so guests cannot see each other, and each glass wall frames a different part of the gorge."
+    ],
+    [
+      "context",
+      "The hotel was the setting for the film Ex Machina and an episode of Succession."
+    ]
+  ],
+  "cv": [
+    "The Pierre",
+    "another small retreat that lets the ground and rock stay as they are"
+  ],
+  "notes": [
+    [
+      "atmos",
+      "Interiors are dark, so the glass wall becomes a bright picture of the forest."
+    ],
+    [
+      "tectonics",
+      "The cabins are timber boxes clad in boards that have weathered grey, on slender steel legs."
+    ]
+  ],
+  "subtract": {
+    "moves": [
+      "The full glass wall",
+      "The dark interior",
+      "The steel legs over untouched ground",
+      "Rooms set apart among the trees"
+    ],
+    "moveViews": [
+      "juvet",
+      "juvet",
+      "juvet_2",
+      "juvet_4"
+    ],
+    "text": "The glass wall is the room: with the interior kept dark and plain, the forest outside becomes the only thing to look at.",
+    "src": "https://www.designboom.com/architecture/juvet-landscape-hotel-norwegian-retreat-succession-04-25-2023/"
+  },
+  "consequence": {
+    "winter": {
+      "text": "The nearest airport is about 100 km away and the train to Åndalsnes runs only in summer, so guests are advised to bring a car.",
+      "src": "https://theculturetrip.com/europe/norway/articles/why-this-hotel-in-rural-norway-looks-so-familiar"
+    }
+  },
+  "sources": [
+    {
+      "label": "ArchDaily: Juvet Landscape Hotel / JSA",
+      "url": "https://www.archdaily.com/8600/juvet-landscape-hotel-jsa",
+      "kind": "magazine"
+    },
+    {
+      "label": "designboom: Juvet Landscape Hotel",
+      "url": "https://www.designboom.com/architecture/juvet-landscape-hotel-norwegian-retreat-succession-04-25-2023/",
+      "kind": "magazine"
+    },
+    {
+      "label": "Culture Trip: Why this hotel in rural Norway looks so familiar",
+      "url": "https://theculturetrip.com/europe/norway/articles/why-this-hotel-in-rural-norway-looks-so-familiar",
+      "kind": "reference"
+    }
+  ],
+  "drafted": "claude",
+  "views": [
+    {
+      "vid": "juvet",
+      "type": "interior",
+      "hero": true,
+      "photoQ": 3,
+      "alt": "Juvet Landscape Hotel: a room",
+      "alt_blind": "A dark room with a floor-to-ceiling glass wall looking out at birch trees, mossy rocks and ferns, with sunlight falling across the floor.",
+      "credit": {
+        "author": "Jensen & Skodvin Architects (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/8600/juvet-landscape-hotel-jsa"
+      },
+      "ph": [
+        [
+          "atmos",
+          "The room is almost black, so the glass wall reads as a bright picture."
+        ],
+        [
+          "site",
+          "The view is close up: moss, rocks and birch trunks a few metres away, not a distant panorama."
+        ],
+        [
+          "light",
+          "Sun through the glass throws tree shadows across the dark floor."
+        ]
+      ]
+    },
+    {
+      "vid": "juvet_2",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Juvet Landscape Hotel: a cabin on its legs",
+      "alt_blind": "A small box clad in grey timber boards with a mirrored glass end, raised on thin steel legs above a steep, mossy, fern-covered slope in a birch wood.",
+      "credit": {
+        "author": "Jensen & Skodvin Architects (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/8600/juvet-landscape-hotel-jsa"
+      },
+      "caption": "A room raised on steel legs",
+      "ph": [
+        [
+          "site",
+          "Thin steel legs hold the cabin above the slope; the ground under it is left as moss and fern."
+        ],
+        [
+          "form",
+          "A plain timber box with one end entirely of glass."
+        ]
+      ]
+    },
+    {
+      "vid": "juvet_3",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Juvet Landscape Hotel: the spa in winter",
+      "alt_blind": "A dark room with deep red walls, two grey stone benches and a bowl of stones in the foreground, facing a tall glass wall onto a snowy river and mountains.",
+      "credit": {
+        "author": "Jensen & Skodvin Architects (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/8600/juvet-landscape-hotel-jsa"
+      },
+      "caption": "The spa building in winter",
+      "ph": [
+        [
+          "atmos",
+          "Dark red walls and grey stone frame a white winter view."
+        ],
+        [
+          "site",
+          "The glass faces straight down the river valley to snowy peaks."
+        ]
+      ]
+    },
+    {
+      "vid": "juvet_4",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Juvet Landscape Hotel: cabin in the trees",
+      "alt_blind": "The long side of a grey timber-clad box among birch trees on a slope, with a glass end catching the light and a valley beyond.",
+      "credit": {
+        "author": "Jensen & Skodvin Architects (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/8600/juvet-landscape-hotel-jsa"
+      },
+      "caption": "Timber weathered grey",
+      "ph": [
+        [
+          "tectonics",
+          "The boards have weathered to the grey of the tree bark."
+        ]
+      ]
+    },
+    {
+      "vid": "juvet_p1",
+      "type": "plan",
+      "hero": false,
+      "photoQ": 2,
+      "alt": "Juvet Landscape Hotel: plan of one room",
+      "alt_blind": "A small floor plan of a T-shaped cabin with a living area and beds at the top, a narrow bathroom in the stem and a side room.",
+      "credit": {
+        "author": "Jensen & Skodvin Architects (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/8600/juvet-landscape-hotel-jsa"
+      },
+      "caption": "Plan of one room",
+      "blur": [
+        [
+          0.78,
+          0.86,
+          1.0,
+          0.96
+        ]
+      ],
+      "ph": [
+        [
+          "order",
+          "Bathroom and storage are pushed into the narrow stem; the wide end is left open towards the glass."
+        ]
+      ]
+    },
+    {
+      "vid": "juvet_s1",
+      "type": "section",
+      "hero": false,
+      "photoQ": 2,
+      "alt": "Juvet Landscape Hotel: section",
+      "alt_blind": "A construction section through a cabin raised on three thin legs above uneven rock, with a bathroom on one side and an open room beside it.",
+      "credit": {
+        "author": "Jensen & Skodvin Architects (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/8600/juvet-landscape-hotel-jsa"
+      },
+      "caption": "Section through a room",
+      "blur": [
+        [
+          0.78,
+          0.86,
+          1.0,
+          0.96
+        ]
+      ],
+      "ph": [
+        [
+          "site",
+          "Thin legs of different lengths reach down to the uneven rock."
+        ]
+      ]
+    }
+  ],
+  "tech": [
+    {
+      "vid": "juvet_s1",
+      "q": "The ground under the cabin is uneven rock. How is the floor kept level without blasting?",
+      "a": "Each leg is a slender steel rod set into the rock at its own length, so the cabin’s floor is level while the ground under it stays as it was."
+    }
+  ]
+}

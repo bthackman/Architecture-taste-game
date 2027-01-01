@@ -1,0 +1,269 @@
+{
+  "id": "farmingkg",
+  "name": "Farming Kindergarten",
+  "arch": "VTN Architects (Vo Trong Nghia Architects)",
+  "year": 2013,
+  "yearNote": null,
+  "place": "Biên Hòa, Đồng Nai, Vietnam",
+  "country": "Vietnam",
+  "region": "asia",
+  "subregion": null,
+  "ca": false,
+  "type": "school",
+  "scale": "large",
+  "era": "2000-2019",
+  "mv": "Contemporary tropical green architecture",
+  "fame": 2,
+  "divisive": false,
+  "ax": [
+    -1,
+    1,
+    2,
+    0,
+    -1
+  ],
+  "drop": "2027-01",
+  "intent": "A kindergarten for 500 children of workers at a neighbouring shoe factory. A single looping green roof, drawn as a triple ring, holds the classrooms beneath it, wraps three playground courtyards and ramps down to the ground so children can walk up onto the vegetable garden on top.",
+  "ask": "Is the roof a garden, a playground or a lesson?",
+  "take": "The plan is one gesture, and I usually distrust one-gesture plans. This one earns it, because the loop does real work: it shades narrow classrooms so they ventilate, encloses safe yards and gives children a hill to climb. The garden on top turns a green roof from a sustainability badge into a curriculum. What I’d watch is upkeep. A roof farm for 500 small children needs gardeners, and buildings like this age badly the moment the planting stops.",
+  "bf": [
+    [
+      "idea",
+      "The architects describe the roof as a triple ring drawn with a single stroke, making three courtyards."
+    ],
+    [
+      "use",
+      "The roof slopes to the ground at two ends and carries a vegetable garden where children learn to grow food."
+    ],
+    [
+      "light",
+      "Windows on both the outer and courtyard walls give daylight and cross-ventilation; the classrooms have no air conditioning."
+    ],
+    [
+      "tectonics",
+      "Precast concrete louvres shade the outer walls, and factory waste water is recycled to irrigate the planting and flush toilets."
+    ]
+  ],
+  "cv": [
+    "Legacy Park Elementary School",
+    "another school that breaks a big roll into small, child-sized places"
+  ],
+  "notes": [
+    [
+      "site",
+      "It sits beside the factory whose workers’ children it serves."
+    ],
+    [
+      "space",
+      "Under the raised ring, the ground floor is open and shaded, so play continues out of the sun."
+    ]
+  ],
+  "subtract": {
+    "moves": [
+      "The looping roof that ramps to the ground",
+      "The vegetable garden on the roof",
+      "The courtyards inside the loops",
+      "The stepped seats under the roof"
+    ],
+    "moveViews": [
+      "farmingkg_2",
+      "farmingkg_4",
+      "farmingkg",
+      "farmingkg_5"
+    ],
+    "text": "The continuous roof is everything: shade, insulation, playground, garden and the way up to it, in one line.",
+    "src": "https://www.dezeen.com/2014/11/11/farming-kindergarten-vo-trong-nghia-architects-vietnam-vegetable-garden/"
+  },
+  "consequence": {
+    "cost": {
+      "text": "It was reported to cost about US$500 per square metre, including equipment, and to use about 25% less energy than similar kindergartens after its first year.",
+      "src": "https://hanoitimes.vn/vietnamese-kindergartens-design-draws-plaudits-12209.html"
+    }
+  },
+  "sources": [
+    {
+      "label": "ArchDaily: Farming Kindergarten / VTN Architects",
+      "url": "https://www.archdaily.com/566580/farming-kindergarten-vo-trong-nghia-architects",
+      "kind": "magazine"
+    },
+    {
+      "label": "Dezeen: Farming Kindergarten",
+      "url": "https://www.dezeen.com/2014/11/11/farming-kindergarten-vo-trong-nghia-architects-vietnam-vegetable-garden/",
+      "kind": "magazine"
+    },
+    {
+      "label": "Hanoi Times: Vietnamese kindergarten’s design draws plaudits",
+      "url": "https://hanoitimes.vn/vietnamese-kindergartens-design-draws-plaudits-12209.html",
+      "kind": "reference"
+    }
+  ],
+  "drafted": "claude",
+  "views": [
+    {
+      "vid": "farmingkg",
+      "type": "exterior",
+      "hero": true,
+      "photoQ": 3,
+      "alt": "Farming Kindergarten: courtyard under the ring",
+      "alt_blind": "Small children running across a round lawn with two young trees, enclosed by a curving two-storey white building with a grass roof edge and a railing above.",
+      "credit": {
+        "author": "Photo via ArchDaily (VTN Architects)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/566580/farming-kindergarten-vo-trong-nghia-architects"
+      },
+      "ph": [
+        [
+          "space",
+          "The building curves all the way round, so the lawn is a safe room open to the sky."
+        ],
+        [
+          "form",
+          "The roof edge is a continuous curve, rising and falling around the yard."
+        ],
+        [
+          "use",
+          "The ground floor sits back under the upper floor, giving shade at the edge of the lawn."
+        ]
+      ]
+    },
+    {
+      "vid": "farmingkg_2",
+      "type": "context",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Farming Kindergarten from above",
+      "alt_blind": "An aerial view of a looping building shaped like three joined rings, covered in a green roof, in a triangular site next to large industrial sheds, with a city beyond.",
+      "credit": {
+        "author": "Photo via ArchDaily (VTN Architects)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/566580/farming-kindergarten-vo-trong-nghia-architects"
+      },
+      "caption": "The triple ring from above",
+      "ph": [
+        [
+          "form",
+          "One ribbon of green roof loops three times to make three enclosed yards."
+        ],
+        [
+          "site",
+          "Large factory sheds sit right next to the site."
+        ]
+      ]
+    },
+    {
+      "vid": "farmingkg_3",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Farming Kindergarten: classroom",
+      "alt_blind": "A bright white classroom with green and blue children’s tables and chairs, a wooden floor, windows on the left with plants outside, and a window into a corridor on the far wall.",
+      "credit": {
+        "author": "Photo via ArchDaily (VTN Architects)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/566580/farming-kindergarten-vo-trong-nghia-architects"
+      },
+      "caption": "A classroom",
+      "ph": [
+        [
+          "light",
+          "Windows on the outer wall and a window on the inner wall let light and air cross the room."
+        ],
+        [
+          "atmos",
+          "Plain white walls and bright furniture: the children supply the colour."
+        ]
+      ]
+    },
+    {
+      "vid": "farmingkg_4",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Farming Kindergarten: the roof garden",
+      "alt_blind": "An adult and children crouched among rows of vegetables on a planted roof, with a fenced round opening looking down into a courtyard behind them.",
+      "credit": {
+        "author": "Photo via ArchDaily (VTN Architects)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/566580/farming-kindergarten-vo-trong-nghia-architects"
+      },
+      "caption": "Growing food on the roof",
+      "ph": [
+        [
+          "use",
+          "The roof is a vegetable patch that children work in, not just a green surface."
+        ],
+        [
+          "site",
+          "A railing lines the opening where the roof looks down into a courtyard."
+        ]
+      ]
+    },
+    {
+      "vid": "farmingkg_5",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Farming Kindergarten: stepped seating",
+      "alt_blind": "Wide white steps used as seats under a concrete roof, with a few children and adults sitting on them, round columns and an open side to a lawn.",
+      "credit": {
+        "author": "Photo via ArchDaily (VTN Architects)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/566580/farming-kindergarten-vo-trong-nghia-architects"
+      },
+      "caption": "Steps to sit on under the roof",
+      "ph": [
+        [
+          "use",
+          "Broad steps double as seats for a group, under cover and open at the side."
+        ]
+      ]
+    },
+    {
+      "vid": "farmingkg_p1",
+      "type": "plan",
+      "hero": false,
+      "photoQ": 2,
+      "alt": "Farming Kindergarten: ground floor plan",
+      "alt_blind": "A triangular site plan with a thin building that loops around three oval courtyards full of trees, with rows of small rooms along the loop.",
+      "credit": {
+        "author": "VTN Architects (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/566580/farming-kindergarten-vo-trong-nghia-architects"
+      },
+      "caption": "Ground floor plan",
+      "ph": [
+        [
+          "order",
+          "Classrooms are strung in a single thin line along the loop, one room deep."
+        ]
+      ]
+    },
+    {
+      "vid": "farmingkg_s1",
+      "type": "section",
+      "hero": false,
+      "photoQ": 2,
+      "alt": "Farming Kindergarten: environmental section",
+      "alt_blind": "A labelled section diagram with a sloping green roof, existing trees, operable windows, deep eaves, a solar water heater, green louvres and a pipe recycling water from a factory.",
+      "credit": {
+        "author": "VTN Architects (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/566580/farming-kindergarten-vo-trong-nghia-architects"
+      },
+      "caption": "Environmental section",
+      "ph": [
+        [
+          "tectonics",
+          "Labels point to the green roof, deep eaves, louvres and water recycled from the factory."
+        ]
+      ]
+    }
+  ],
+  "tech": [
+    {
+      "vid": "farmingkg_p1",
+      "q": "Why is the building only one room deep all the way round?",
+      "a": "So every classroom has windows on two sides, the outer wall and the courtyard, and can be cooled by cross-ventilation instead of air conditioning. The thin line also lets the roof slope down to the ground as a walkable ramp."
+    }
+  ]
+}

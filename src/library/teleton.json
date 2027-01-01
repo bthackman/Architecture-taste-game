@@ -1,0 +1,261 @@
+{
+  "id": "teleton",
+  "name": "Teletón Children’s Rehabilitation Centre",
+  "arch": "Gabinete de Arquitectura (Solano Benítez)",
+  "year": 2010,
+  "yearNote": "2009–2010, in two stages",
+  "place": "Lambaré, Paraguay",
+  "country": "Paraguay",
+  "region": "latam",
+  "subregion": null,
+  "ca": false,
+  "type": "health clinic",
+  "scale": "medium",
+  "era": "2000-2019",
+  "mv": "Contemporary Paraguayan brick",
+  "fame": 1,
+  "divisive": false,
+  "ax": [
+    0,
+    2,
+    1,
+    0,
+    2
+  ],
+  "drop": "2027-01",
+  "intent": "A renovation and extension of a 30-year-old rehabilitation centre for children, paid for by a yearly televised fundraiser. Gabinete de Arquitectura reused rubble from the old buildings and built with brick: a long lattice vault of brick triangles shades a garden walk, and a solid brick vault covers a corridor of small rooms.",
+  "ask": "Can you feel how little money there was?",
+  "take": "I love this and I am a little suspicious of how much I love it. The brick lattice is thrilling: a cheap material, a lot of labour and one clever geometry, and the result throws a net of shadow over the grass. It makes poverty of means look like abundance. My question is the everyday one, whether a vault open to rain and sun is as useful to a child in a wheelchair as it is photogenic. The brick vault over the corridor answers that better.",
+  "bf": [
+    [
+      "context",
+      "The centres are funded by a single annual telethon; the architects say every brick placed came from a social donation."
+    ],
+    [
+      "tectonics",
+      "Rubble from the renovation was reused in precast elements, rubble vaults and ceramic slabs with structural roles."
+    ],
+    [
+      "order",
+      "The project was built in two stages, in 2009 and 2010, on a 13,800 m² site."
+    ],
+    [
+      "context",
+      "Structural engineers were Enrique Granada (first stage) and Carlos Escobar (second stage)."
+    ]
+  ],
+  "cv": [
+    "SESC Pompéia",
+    "another Latin American project that turns tough, cheap materials into a generous public place"
+  ],
+  "notes": [
+    [
+      "light",
+      "The triangular openings of the lattice throw a net of shadow across the lawn beneath it."
+    ],
+    [
+      "form",
+      "The lattice sits on slender concrete legs along one side and touches the ground on the other."
+    ]
+  ],
+  "subtract": {
+    "moves": [
+      "The brick lattice vault",
+      "Its shadow pattern on the garden",
+      "The solid brick vault over the corridor",
+      "Brick cast in timber moulds"
+    ],
+    "moveViews": [
+      "teleton",
+      "teleton",
+      "teleton_3",
+      "teleton_4"
+    ],
+    "text": "The brick lattice is the signature: an ordinary brick, placed in triangles, spans the garden and turns the walk into a shaded room.",
+    "src": "https://arqa.com/arquitectura/centro-de-rehabilitacion-teleton.html"
+  },
+  "consequence": {
+    "cost": {
+      "text": "The centres are built from the money raised by one annual telethon; the architects say each brick was the product of a social contribution.",
+      "src": "https://urbannext.net/teleton"
+    }
+  },
+  "sources": [
+    {
+      "label": "ArchDaily: Teletón Children’s Rehabilitation Center",
+      "url": "https://www.archdaily.com/773980/telethon-childrens-rehabilitation-center-gabinete-de-arquitectura",
+      "kind": "magazine"
+    },
+    {
+      "label": "UrbanNext: Teletón",
+      "url": "https://urbannext.net/teleton",
+      "kind": "magazine"
+    },
+    {
+      "label": "ARQA: Centro de rehabilitación Teletón",
+      "url": "https://arqa.com/arquitectura/centro-de-rehabilitacion-teleton.html",
+      "kind": "magazine"
+    }
+  ],
+  "drafted": "claude",
+  "views": [
+    {
+      "vid": "teleton",
+      "type": "exterior",
+      "hero": true,
+      "photoQ": 3,
+      "alt": "Teletón Rehabilitation Centre: under the brick vault",
+      "alt_blind": "A long curved vault made of brick arranged in triangles, open between the bricks, over a green lawn with a net of shadow; slender concrete legs hold one side, and a large tree stands at the far end.",
+      "credit": {
+        "author": "Federico Cairoli (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/773980/telethon-childrens-rehabilitation-center-gabinete-de-arquitectura"
+      },
+      "blur": [
+        [
+          0.435,
+          0.675,
+          0.495,
+          0.715
+        ]
+      ],
+      "ph": [
+        [
+          "tectonics",
+          "Bricks are set in a lattice of triangles, with open sky between them."
+        ],
+        [
+          "light",
+          "Sun through the lattice throws a net of sharp shadows across the grass."
+        ],
+        [
+          "form",
+          "The vault rises from the ground on one side and rests on thin concrete legs on the other."
+        ]
+      ]
+    },
+    {
+      "vid": "teleton_2",
+      "type": "context",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Teletón Rehabilitation Centre from the street",
+      "alt_blind": "A low brick lattice vault behind a wall along a busy street with power lines, a large tree rising behind it and a person walking past.",
+      "credit": {
+        "author": "Federico Cairoli (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/773980/telethon-childrens-rehabilitation-center-gabinete-de-arquitectura"
+      },
+      "caption": "From the street",
+      "blur": [
+        [
+          0.64,
+          0.7,
+          0.8,
+          0.86
+        ]
+      ],
+      "ph": [
+        [
+          "site",
+          "From the street it is just a long, low brick mound behind a wall."
+        ]
+      ]
+    },
+    {
+      "vid": "teleton_3",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Teletón Rehabilitation Centre: brick vault corridor",
+      "alt_blind": "A corridor under a tall, smooth curved vault of red brick, with orange doors in a white brick wall on one side and bright light at the far end.",
+      "credit": {
+        "author": "Gabinete de Arquitectura (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/773980/telethon-childrens-rehabilitation-center-gabinete-de-arquitectura"
+      },
+      "caption": "A brick vault over a corridor of rooms",
+      "ph": [
+        [
+          "tectonics",
+          "The vault is solid brick here, smooth and closed, unlike the open lattice."
+        ],
+        [
+          "light",
+          "Light pours in from the open end and reflects off the curved brick."
+        ]
+      ]
+    },
+    {
+      "vid": "teleton_4",
+      "type": "detail",
+      "hero": false,
+      "photoQ": 2,
+      "alt": "Teletón Rehabilitation Centre: building the lattice",
+      "alt_blind": "A view down into a deep timber mould lined with old planks, where two workers are laying bricks in a grid at the bottom.",
+      "credit": {
+        "author": "Gabinete de Arquitectura (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/773980/telethon-childrens-rehabilitation-center-gabinete-de-arquitectura"
+      },
+      "caption": "Laying brick in a timber mould",
+      "ph": [
+        [
+          "tectonics",
+          "Bricks are laid in a grid inside a mould made of reused timber planks."
+        ]
+      ]
+    },
+    {
+      "vid": "teleton_5",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Teletón Rehabilitation Centre: the lattice from the lawn",
+      "alt_blind": "A long, low curved lattice of brick triangles on a lawn under a clear blue sky, with a tall tree growing up behind the middle.",
+      "credit": {
+        "author": "Federico Cairoli (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/773980/telethon-childrens-rehabilitation-center-gabinete-de-arquitectura"
+      },
+      "caption": "The lattice from the garden",
+      "ph": [
+        [
+          "form",
+          "Seen from the side, the vault is a long, low hump of brick lace."
+        ],
+        [
+          "site",
+          "A large tree was kept right behind it."
+        ]
+      ]
+    },
+    {
+      "vid": "teleton_p1",
+      "type": "plan",
+      "hero": false,
+      "photoQ": 2,
+      "alt": "Teletón Rehabilitation Centre: plan and section",
+      "alt_blind": "A black-and-white plan of a long corridor with a row of small rooms on one side, next to a small section showing a curved vault beside a low block.",
+      "credit": {
+        "author": "Gabinete de Arquitectura (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/773980/telethon-childrens-rehabilitation-center-gabinete-de-arquitectura"
+      },
+      "caption": "Plan and section of the vaulted wing",
+      "ph": [
+        [
+          "order",
+          "A row of small rooms lines one side of a long corridor under the vault."
+        ]
+      ]
+    }
+  ],
+  "tech": [
+    {
+      "vid": "teleton_p1",
+      "q": "Why does a brick vault suit a row of small rooms like this?",
+      "a": "A vault spans in compression, so plain brick can cover the corridor without steel or concrete beams; the small rooms underneath only need light walls because they don’t carry the roof."
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "id": "butaro",
+  "name": "Butaro District Hospital",
+  "arch": "MASS Design Group",
+  "year": 2011,
+  "yearNote": null,
+  "place": "Butaro, Burera District, Rwanda",
+  "country": "Rwanda",
+  "region": "africa",
+  "subregion": null,
+  "ca": false,
+  "type": "hospital",
+  "scale": "large",
+  "era": "2000-2019",
+  "mv": "Contemporary public-interest design",
+  "fame": 2,
+  "divisive": false,
+  "ax": [
+    1,
+    -2,
+    -1,
+    -1,
+    1
+  ],
+  "drop": "2027-01",
+  "intent": "A district hospital for the Rwandan Ministry of Health and Partners In Health. The wards are planned against airborne infection: rooms ventilate across their width, patients and visitors move along open-air corridors, and the buildings step down a hillside terraced with local volcanic stone.",
+  "ask": "Can a building be kind without being pretty?",
+  "take": "This is the kind of building I want more architects to be proud of. The big idea is a ventilation diagram, not a form, and the architecture is mostly the honest consequence of it: high rooms, windows on both sides, corridors outside. The stone walls are where it becomes more than engineering, a skill the district now owns. If I push back on anything, it is the photographs, which make a working hospital look serene. The clinical detail deserves as much attention as the view.",
+  "bf": [
+    [
+      "use",
+      "There is no mechanical air handling; rooms have windows on opposite walls, high-volume low-speed fans and ultraviolet germicidal lights to cut airborne infection such as TB."
+    ],
+    [
+      "order",
+      "Patients and staff move between buildings on covered outdoor corridors, which keeps crowds out of indoor halls."
+    ],
+    [
+      "tectonics",
+      "Masons were trained to lay the local volcanic stone with very little mortar; MASS says the joinery method has since been copied in the region."
+    ],
+    [
+      "context",
+      "The project created over 4,000 jobs, and MASS says more than 80% of the construction budget stayed in the regional economy."
+    ]
+  ],
+  "cv": [
+    "Gando Primary School",
+    "another building in rural Africa where the construction process is as much the project as the result"
+  ],
+  "notes": [
+    [
+      "site",
+      "The wards step down a hillside and open onto terraces that look across the valley."
+    ],
+    [
+      "light",
+      "Clerestory windows high in the wards let hot air out and daylight in."
+    ]
+  ],
+  "subtract": {
+    "moves": [
+      "Windows on both sides of every ward",
+      "The open-air corridors",
+      "The volcanic stone walls",
+      "The big ceiling fans"
+    ],
+    "moveViews": [
+      "butaro",
+      "butaro_4",
+      "butaro_3",
+      "butaro"
+    ],
+    "text": "Cross-ventilation is the idea that shapes everything: the width of the wards, the height of the rooms and the decision to put circulation outdoors.",
+    "src": "https://modelofarchitecture.org/projects/butaro-district-hospital"
+  },
+  "consequence": {
+    "cost": {
+      "text": "Architectural Record put the cost at $4.4 million, with nearly 3,900 local residents hired to build it.",
+      "src": "https://www.architecturalrecord.com/articles/6449-butaro-hospital-by-mass-design-group"
+    }
+  },
+  "sources": [
+    {
+      "label": "MASS Design Group: Butaro District Hospital",
+      "url": "https://modelofarchitecture.org/projects/butaro-district-hospital",
+      "kind": "architect"
+    },
+    {
+      "label": "Architectural Record: Butaro Hospital",
+      "url": "https://www.architecturalrecord.com/articles/6449-butaro-hospital-by-mass-design-group",
+      "kind": "magazine"
+    },
+    {
+      "label": "ArchDaily: Butaro Hospital",
+      "url": "https://www.archdaily.com/165892/butaro-hospital-mass-design-group",
+      "kind": "magazine"
+    }
+  ],
+  "drafted": "claude",
+  "views": [
+    {
+      "vid": "butaro",
+      "type": "interior",
+      "hero": true,
+      "photoQ": 3,
+      "alt": "Butaro District Hospital: a ward",
+      "alt_blind": "A tall white ward with rows of beds, mosquito nets hanging from the ceiling, a big ceiling fan, windows on both side walls and high windows above, and an orange divider down the middle.",
+      "credit": {
+        "author": "Iwan Baan (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/165892/butaro-hospital-mass-design-group"
+      },
+      "ph": [
+        [
+          "use",
+          "Windows on both side walls and high windows above let air cross the room and leave at the top."
+        ],
+        [
+          "space",
+          "The room is much taller than a normal ward, and a large slow fan hangs in the height."
+        ],
+        [
+          "atmos",
+          "Plain white walls, with one orange partition as the only colour."
+        ]
+      ]
+    },
+    {
+      "vid": "butaro_2",
+      "type": "context",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Butaro District Hospital from above",
+      "alt_blind": "Several low white buildings with red tile roofs stepping down a green, terraced hillside, with stone retaining walls, a large tree and misty valleys behind.",
+      "credit": {
+        "author": "Iwan Baan (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/165892/butaro-hospital-mass-design-group"
+      },
+      "caption": "The campus on its hillside",
+      "ph": [
+        [
+          "site",
+          "The buildings follow the contours in separate long wings rather than one large block."
+        ],
+        [
+          "form",
+          "Red tile roofs and white walls, with grey stone walls holding the terraces."
+        ]
+      ]
+    },
+    {
+      "vid": "butaro_3",
+      "type": "detail",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Butaro District Hospital: stone wall",
+      "alt_blind": "A wall of irregular grey stones fitted tightly together, with a deep concrete-framed window looking into a lit room, above a bed of green plants.",
+      "credit": {
+        "author": "Iwan Baan (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/165892/butaro-hospital-mass-design-group"
+      },
+      "caption": "Volcanic stone, laid with little mortar",
+      "ph": [
+        [
+          "tectonics",
+          "Irregular stones are fitted so closely that hardly any mortar shows."
+        ],
+        [
+          "form",
+          "A deep concrete frame sets the window into the thickness of the wall."
+        ]
+      ]
+    },
+    {
+      "vid": "butaro_4",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Butaro District Hospital: outdoor corridor",
+      "alt_blind": "A sunny open-air terrace between white walls, with a doctor in a white coat, visitors leaning on a low wall and a person in a wheelchair, looking over misty hills.",
+      "credit": {
+        "author": "Iwan Baan (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/165892/butaro-hospital-mass-design-group"
+      },
+      "caption": "Circulation in the open air",
+      "ph": [
+        [
+          "use",
+          "People wait and move outside, along a terrace, instead of in an indoor corridor."
+        ],
+        [
+          "site",
+          "A low stone wall gives the terrace a view across the valley."
+        ]
+      ]
+    },
+    {
+      "vid": "butaro_s1",
+      "type": "section",
+      "hero": false,
+      "photoQ": 2,
+      "alt": "Butaro District Hospital: ventilation section",
+      "alt_blind": "A diagrammatic section through a ward on a hillside, with arrows showing air moving across the room and up through the roof, numbered notes and a lower floor below.",
+      "credit": {
+        "author": "MASS Design Group (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/165892/butaro-hospital-mass-design-group"
+      },
+      "caption": "Section: how the ward breathes",
+      "ph": [
+        [
+          "use",
+          "Arrows show air crossing the ward and rising out at the roof, with fans and UV lights marked."
+        ]
+      ]
+    },
+    {
+      "vid": "butaro_d1",
+      "type": "drawing",
+      "hero": false,
+      "photoQ": 2,
+      "alt": "Butaro District Hospital: skylight roof detail",
+      "alt_blind": "An axonometric construction drawing of a roof with translucent sheeting, timber-like roof tiles and steel trusses, meeting a stone wall, with many labels.",
+      "credit": {
+        "author": "MASS Design Group (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/165892/butaro-hospital-mass-design-group"
+      },
+      "caption": "Skylight roof construction detail",
+      "ph": [
+        [
+          "tectonics",
+          "Translucent roofing sits over the structure, so parts of the roof let in daylight."
+        ]
+      ]
+    },
+    {
+      "vid": "butaro_p1",
+      "type": "plan",
+      "hero": false,
+      "photoQ": 2,
+      "alt": "Butaro District Hospital: site plan",
+      "alt_blind": "A site plan with several long, narrow buildings following a curved hillside road, surrounded by trees.",
+      "credit": {
+        "author": "MASS Design Group (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/165892/butaro-hospital-mass-design-group"
+      },
+      "caption": "Site plan",
+      "ph": [
+        [
+          "order",
+          "Separate narrow wings follow the slope, each thin enough to ventilate across its width."
+        ]
+      ]
+    }
+  ],
+  "tech": [
+    {
+      "vid": "butaro_s1",
+      "q": "Without mechanical ventilation, what sets how wide a ward can be?",
+      "a": "Cross-ventilation does. Air has to be able to pass from windows on one side to windows on the other, so the wards are narrow, tall and open on both sides, with high vents and fans to move the air out at the top."
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "id": "ravenwood",
+  "name": "Brandenburg’s Ravenwood",
+  "arch": "Salmela Architect",
+  "year": 1997,
+  "yearNote": "completed by 1998, when it won an AIA Honor Award",
+  "place": "near Ely, Minnesota",
+  "country": "USA",
+  "region": "usa",
+  "subregion": null,
+  "ca": false,
+  "type": "house",
+  "scale": "small",
+  "era": "1975-1999",
+  "mv": "Midwestern modern regionalism",
+  "fame": 1,
+  "divisive": false,
+  "ax": [
+    0,
+    1,
+    -1,
+    -2,
+    2
+  ],
+  "drop": "2027-01",
+  "intent": "A house and studio for the nature photographer Jim Brandenburg and his wife Judy, on their land near the Boundary Waters. Salmela kept their original log cabin and added several pieces, each with its own roof, material and texture, around a gravel drive like a tiny wilderness village.",
+  "ask": "Do you want a house to be one thing, or a small village of things?",
+  "take": "I like that this refuses to be one building. Each part gets its own roof and its own material, and the whole thing reads like a farmstead that grew over fifty years. That is a risky move; done badly it is a theme park. Here the discipline is in the plan and the light: long ribbon windows at desk height, a studio that works like a workshop. I’d trade one of the roof shapes for a little more quiet, but I would happily work in that studio.",
+  "bf": [
+    [
+      "order",
+      "The original log cabin was kept; new parts were added around a gravel drive, each with its own roof form and material."
+    ],
+    [
+      "tectonics",
+      "A dry-laid taconite wall, board-and-batten siding in deep colours, a shingle roof, a dark grey concrete-block chimney and a cedar-clad box with ribbon windows."
+    ],
+    [
+      "use",
+      "The studio holds the photographer’s library and workspace on the ground floor, with an office loft above."
+    ],
+    [
+      "context",
+      "It received a national AIA Honor Award in 1998; a juror praised how the windows frame the landscape."
+    ]
+  ],
+  "cv": [
+    "Emerson Sauna",
+    "another Salmela building that plays steep Nordic roofs against plain boxes"
+  ],
+  "notes": [
+    [
+      "tectonics",
+      "Inside, tongue-and-groove cedar lines the walls and ceilings over grey slate floors."
+    ],
+    [
+      "site",
+      "Visitors pass the studio, cross a wooden porch and go round the cabin to reach the waterfall."
+    ]
+  ],
+  "subtract": {
+    "moves": [
+      "Separate roofs for each part",
+      "The ribbon window along the desk",
+      "The dry-laid stone walls by the drive",
+      "Cedar lining over slate floors"
+    ],
+    "moveViews": [
+      "ravenwood_2",
+      "ravenwood",
+      "ravenwood_3",
+      "ravenwood_4"
+    ],
+    "text": "Breaking the house into separate pieces, each with its own roof and material, is what makes it feel like a small village in the woods.",
+    "src": "https://www.architectmagazine.com/practice/light-from-both-sides_o/"
+  },
+  "sources": [
+    {
+      "label": "Salmela Architect: Brandenburg’s Ravenwood",
+      "url": "https://www.salmelaarchitect.com/Brandenburg-s-Ravenwood",
+      "kind": "architect"
+    },
+    {
+      "label": "Residential Architect (2005): Light From Both Sides",
+      "url": "https://www.architectmagazine.com/practice/light-from-both-sides_o/",
+      "kind": "magazine"
+    }
+  ],
+  "drafted": "claude",
+  "views": [
+    {
+      "vid": "ravenwood",
+      "type": "interior",
+      "hero": true,
+      "photoQ": 3,
+      "alt": "Ravenwood: the studio",
+      "alt_blind": "A long timber-lined workroom with a continuous desk under ribbon windows onto the forest, a camera on a tripod, a steel stair to a loft, bookshelves and a slate floor.",
+      "credit": {
+        "author": "© Peter Bastianelli-Kerze, via salmelaarchitect.com",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.salmelaarchitect.com/Brandenburg-s-Ravenwood"
+      },
+      "ph": [
+        [
+          "use",
+          "A desk runs the full length of the wall under a continuous band of windows."
+        ],
+        [
+          "tectonics",
+          "Warm cedar boards on walls and ceiling, a dark slate floor and a black steel stair."
+        ],
+        [
+          "space",
+          "A loft and open timber beams fill the upper half of the tall room."
+        ]
+      ]
+    },
+    {
+      "vid": "ravenwood_2",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Ravenwood from the drive",
+      "alt_blind": "A group of dark wooden buildings with steep shingled roofs, a low grass-roofed box clad in orange timber, a grey block chimney and tall pine trunks in front.",
+      "credit": {
+        "author": "© Peter Bastianelli-Kerze, via salmelaarchitect.com",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.salmelaarchitect.com/Brandenburg-s-Ravenwood"
+      },
+      "caption": "The buildings along the drive",
+      "ph": [
+        [
+          "form",
+          "Several roofs of different pitches and heights sit side by side."
+        ],
+        [
+          "tectonics",
+          "Each part has its own material: dark siding, orange boards, shingles, block."
+        ]
+      ]
+    },
+    {
+      "vid": "ravenwood_3",
+      "type": "context",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Ravenwood: the gravel drive",
+      "alt_blind": "A gravel drive between dry-stacked dark stone walls, leading past a dark building with large windows towards a gabled timber building in a misty forest.",
+      "credit": {
+        "author": "© Peter Bastianelli-Kerze, via salmelaarchitect.com",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.salmelaarchitect.com/Brandenburg-s-Ravenwood"
+      },
+      "caption": "Stone walls along the drive",
+      "ph": [
+        [
+          "site",
+          "Dark stone is stacked dry into low walls along the drive."
+        ]
+      ]
+    },
+    {
+      "vid": "ravenwood_4",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Ravenwood: attic bedroom",
+      "alt_blind": "Two low beds under a steep white-boarded gable roof, on a grey slate floor, with a lit timber screen and small ladder between them in a pointed opening.",
+      "credit": {
+        "author": "© Peter Bastianelli-Kerze, via salmelaarchitect.com",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.salmelaarchitect.com/Brandenburg-s-Ravenwood"
+      },
+      "caption": "A bedroom under the roof",
+      "ph": [
+        [
+          "space",
+          "The bedroom is the inside of the roof: a steep white gable over two low beds."
+        ]
+      ]
+    },
+    {
+      "vid": "ravenwood_5",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Ravenwood in winter",
+      "alt_blind": "Dark buildings with steep snow-covered roofs among snowy pines and birches, seen from across a white clearing.",
+      "credit": {
+        "author": "© Peter Bastianelli-Kerze, via salmelaarchitect.com",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.salmelaarchitect.com/Brandenburg-s-Ravenwood"
+      },
+      "caption": "In winter",
+      "ph": [
+        [
+          "form",
+          "Steep roofs shed the snow while the dark walls stand out against it."
+        ]
+      ]
+    },
+    {
+      "vid": "ravenwood_6",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Ravenwood: the stair",
+      "alt_blind": "A narrow steep stair of open pale treads rising between cedar-lined walls under a pitched ceiling, towards a small lit gable at the top.",
+      "credit": {
+        "author": "© Peter Bastianelli-Kerze, via salmelaarchitect.com",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.salmelaarchitect.com/Brandenburg-s-Ravenwood"
+      },
+      "caption": "The stair up through the house",
+      "ph": [
+        [
+          "space",
+          "A narrow, steep stair rises through the house towards a small lit gable."
+        ]
+      ]
+    }
+  ]
+}
