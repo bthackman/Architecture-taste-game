@@ -1,0 +1,244 @@
+{
+  "id": "quintamonroy",
+  "name": "Quinta Monroy",
+  "arch": "ELEMENTAL (Alejandro Aravena)",
+  "year": 2003,
+  "yearNote": null,
+  "place": "Iquique, Chile",
+  "country": "Chile",
+  "region": "latam",
+  "subregion": null,
+  "ca": false,
+  "type": "housing",
+  "scale": "large",
+  "era": "2000-2019",
+  "mv": "Incremental social housing",
+  "fame": 2,
+  "divisive": false,
+  "ax": [
+    0,
+    -2,
+    -2,
+    -1,
+    0
+  ],
+  "drop": "2027-01",
+  "intent": "Social housing for 93 families who had occupied the site in central Iquique for decades. The subsidy could only build about half a house each, so ELEMENTAL built the expensive half, structure, kitchen, bathroom and stair, and left a gap beside each one for the families to fill in themselves.",
+  "ask": "Would you rather design the whole house, or the half that lets someone finish it?",
+  "take": "I admire this more than I like looking at it, and I think that’s the point. The finished photographs of the empty frames are pure architecture-school: grey blocks, neat gaps, a lovely rhythm. The real building is the second photograph, where the families have filled it in. Aravena designed the part that is hardest to add later and let go of the rest. I’d argue with the politics of leaving residents to finish the job, but not with the section.",
+  "bf": [
+    [
+      "idea",
+      "ELEMENTAL built “half a good house”: the structure, kitchen, bathroom and stair, leaving room beside each unit for the family to build the rest."
+    ],
+    [
+      "order",
+      "Houses and two-storey apartments are stacked so every family has a ground or an upper floor they can extend into."
+    ],
+    [
+      "context",
+      "Each family had about US$10,000 of subsidy, US$7,500 for building and US$2,500 for land."
+    ],
+    [
+      "use",
+      "The 93 homes are grouped around shared courtyards."
+    ]
+  ],
+  "cv": [
+    "Habitat 67",
+    "another housing project where the open gaps between units matter as much as the units"
+  ],
+  "notes": [
+    [
+      "tectonics",
+      "Concrete block walls and concrete floors carry the building; the additions are whatever each family can afford."
+    ]
+  ],
+  "subtract": {
+    "moves": [
+      "The gaps left for families to fill",
+      "The stair outside each upper flat",
+      "The shared courtyards",
+      "The concrete frame and core"
+    ],
+    "moveViews": [
+      "quintamonroy",
+      "quintamonroy",
+      "quintamonroy_2",
+      "quintamonroy_3"
+    ],
+    "text": "The empty space between units is the design: it tells each family where to build and keeps the additions within a frame.",
+    "src": "https://en.wikipedia.org/wiki/Quinta_Monroy"
+  },
+  "consequence": {
+    "cost": {
+      "text": "Each family had about US$10,000 in subsidy, of which US$7,500 went to building. Within a year of occupancy, each house’s value had doubled.",
+      "src": "https://en.wikipedia.org/wiki/Quinta_Monroy"
+    },
+    "trouble": {
+      "text": "By 2017 every unit had been changed. Many additions used low-durability materials, some encroached on the shared courtyards, and critics argue the model shifts the cost of finishing housing onto low-income residents.",
+      "src": "https://en.wikipedia.org/wiki/Quinta_Monroy"
+    }
+  },
+  "sources": [
+    {
+      "label": "ArchDaily: Quinta Monroy / ELEMENTAL",
+      "url": "https://www.archdaily.com/10775/quinta-monroy-elemental",
+      "kind": "magazine"
+    },
+    {
+      "label": "Wikipedia: Quinta Monroy",
+      "url": "https://en.wikipedia.org/wiki/Quinta_Monroy",
+      "kind": "reference"
+    }
+  ],
+  "drafted": "claude",
+  "views": [
+    {
+      "vid": "quintamonroy",
+      "type": "exterior",
+      "hero": true,
+      "photoQ": 3,
+      "alt": "Quinta Monroy as built, before additions",
+      "alt_blind": "Three tall, narrow grey concrete-block houses with open gaps between them, each with a timber stair climbing to an upper door, under a clear blue sky.",
+      "credit": {
+        "author": "Cristobal Palma / Estudio Palma (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/10775/quinta-monroy-elemental"
+      },
+      "ph": [
+        [
+          "order",
+          "Solid units alternate with empty gaps of the same width."
+        ],
+        [
+          "tectonics",
+          "Bare concrete block, plain windows and simple timber stairs: nothing extra."
+        ],
+        [
+          "form",
+          "The gaps read as missing teeth, waiting to be filled."
+        ]
+      ]
+    },
+    {
+      "vid": "quintamonroy_2",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Quinta Monroy after the families moved in",
+      "alt_blind": "The same row of houses with the gaps now filled in, painted yellow, blue and grey, with new windows, a balcony, parked cars and a resident on a stair.",
+      "credit": {
+        "author": "ELEMENTAL (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/10775/quinta-monroy-elemental"
+      },
+      "caption": "The same row, filled in",
+      "ph": [
+        [
+          "use",
+          "The gaps are filled in, each in a different colour and material."
+        ],
+        [
+          "order",
+          "The original grey frame still sets the rhythm under all the changes."
+        ]
+      ]
+    },
+    {
+      "vid": "quintamonroy_3",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Quinta Monroy: an unfinished ground floor",
+      "alt_blind": "A bare concrete room with a simple sink on a stand, a freestanding partition, block walls and unfinished timber panels, with a concrete column in the middle.",
+      "credit": {
+        "author": "ELEMENTAL (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/10775/quinta-monroy-elemental"
+      },
+      "caption": "The shell as handed over",
+      "ph": [
+        [
+          "use",
+          "The room is left as a shell: a sink, a column and bare walls, for the family to fit out."
+        ],
+        [
+          "tectonics",
+          "Rough concrete ceiling and block walls, with plywood panels filling openings."
+        ]
+      ]
+    },
+    {
+      "vid": "quintamonroy_4",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Quinta Monroy: a lived-in living room",
+      "alt_blind": "A small living room with tiled floor, a patterned sofa, a television and a heavy timber stair rising against a white wall.",
+      "credit": {
+        "author": "ELEMENTAL (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/10775/quinta-monroy-elemental"
+      },
+      "caption": "A unit after fitting out",
+      "ph": [
+        [
+          "space",
+          "A stout timber stair fills one wall of the small room."
+        ],
+        [
+          "use",
+          "The family has added floor tiles, furniture and finishes to the shell."
+        ]
+      ]
+    },
+    {
+      "vid": "quintamonroy_p1",
+      "type": "plan",
+      "hero": false,
+      "photoQ": 2,
+      "alt": "Quinta Monroy: ground floor plan",
+      "alt_blind": "A floor plan of three narrow units with bathroom and stair at the top of each, and dashed empty spaces between them marked for future extension.",
+      "credit": {
+        "author": "ELEMENTAL (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/10775/quinta-monroy-elemental"
+      },
+      "caption": "Plan with room to grow",
+      "ph": [
+        [
+          "order",
+          "Wet rooms and stairs are built; the dashed zones between units are left for later."
+        ]
+      ]
+    },
+    {
+      "vid": "quintamonroy_s1",
+      "type": "section",
+      "hero": false,
+      "photoQ": 2,
+      "alt": "Quinta Monroy: section",
+      "alt_blind": "A cross-section through three units showing a ground-floor house and a two-storey flat above, with stairs inside and labelled spaces for future rooms.",
+      "credit": {
+        "author": "ELEMENTAL (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/10775/quinta-monroy-elemental"
+      },
+      "caption": "Section: house below, flat above",
+      "ph": [
+        [
+          "order",
+          "A house on the ground and a two-storey flat on top share one frame."
+        ]
+      ]
+    }
+  ],
+  "tech": [
+    {
+      "vid": "quintamonroy_p1",
+      "q": "Which parts of a house did the architects choose to build first, and why those?",
+      "a": "The structure, the bathroom, the kitchen and the stair: the parts that are expensive, technical or dangerous to add later. Bedrooms and living space, which families can build with ordinary skills, were left as gaps."
+    }
+  ]
+}

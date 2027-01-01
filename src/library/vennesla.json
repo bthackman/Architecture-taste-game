@@ -1,0 +1,257 @@
+{
+  "id": "vennesla",
+  "name": "Vennesla Library and Culture House",
+  "arch": "Helen & Hard",
+  "year": 2011,
+  "yearNote": null,
+  "place": "Vennesla, Norway",
+  "country": "Norway",
+  "region": "europe",
+  "subregion": null,
+  "ca": false,
+  "type": "library",
+  "scale": "medium",
+  "era": "2000-2019",
+  "mv": "Contemporary Nordic timber",
+  "fame": 2,
+  "divisive": false,
+  "ax": [
+    -1,
+    2,
+    1,
+    0,
+    -1
+  ],
+  "drop": "2027-01",
+  "intent": "A small-town library and café that joins an existing community house and learning centre, and opens with a glass front onto the town square. Twenty-seven glulam ribs carry the roof and also shape the shelving, seating and study nooks beneath them.",
+  "ask": "Would you come here to read, or to be seen reading?",
+  "take": "I find this one easy to love at first and harder to trust. Twenty-seven ribs that are roof, shelf, bench and light fitting at once is a beautiful piece of economy on paper. In use, it ties every book and seat to the structure, so the library can never rearrange itself. A Norwegian critic called it jewellery, and that sticks. Still, if a small town gets one expressive building a generation, it might as well be the one people gather in.",
+  "bf": [
+    [
+      "tectonics",
+      "Helen & Hard describe 27 ribs that set the roof geometry and the layout of the open floor beneath them."
+    ],
+    [
+      "use",
+      "The building links an existing community house and learning centre, so library, café and meeting rooms share one front door."
+    ],
+    [
+      "site",
+      "The glass front and covered loggia face the main town square, which the architects treat as the library’s forecourt."
+    ],
+    [
+      "context",
+      "It won the Norwegian state prize for good building (Statens byggeskikkpris) for 2012."
+    ]
+  ],
+  "cv": [
+    "Calgary Central Library",
+    "another timber-ribbed library that tries to be a town’s living room"
+  ],
+  "notes": [
+    [
+      "light",
+      "Long light strips run along the underside of the ribs, so the structure is also the lighting."
+    ],
+    [
+      "order",
+      "Study places sit in the thick perimeter between ribs, leaving the middle of the floor open."
+    ]
+  ],
+  "subtract": {
+    "moves": [
+      "The ribs that turn into shelves",
+      "The glass front on the square",
+      "The slatted timber gable",
+      "The reading nooks between ribs"
+    ],
+    "moveViews": [
+      "vennesla",
+      "vennesla_3",
+      "vennesla_2",
+      "vennesla_4"
+    ],
+    "text": "The ribs are the project: 27 of them set the roof, the plan and the places to sit. Take them away and you have a glass box with furniture.",
+    "src": "https://helenhard.no/work/vennesla-library/"
+  },
+  "consequence": {
+    "cost": {
+      "text": "It cost about 80 million Norwegian kroner.",
+      "src": "https://en.wikipedia.org/wiki/Vennesla_Library_and_Culture_House"
+    },
+    "trouble": {
+      "text": "A 2012 Morgenbladet opinion piece called it beautiful but poorly suited to a library, because the shelves and benches are built into the structure and can’t be moved.",
+      "src": "https://en.wikipedia.org/wiki/Vennesla_Library_and_Culture_House"
+    }
+  },
+  "sources": [
+    {
+      "label": "Helen & Hard: Vennesla Library",
+      "url": "https://helenhard.no/work/vennesla-library/",
+      "kind": "architect"
+    },
+    {
+      "label": "ArchDaily: Vennesla Library and Culture House",
+      "url": "https://www.archdaily.com/209340/vennesla-library-and-culture-house-helen-hard",
+      "kind": "magazine"
+    },
+    {
+      "label": "Wikipedia: Vennesla Library and Culture House",
+      "url": "https://en.wikipedia.org/wiki/Vennesla_Library_and_Culture_House",
+      "kind": "reference"
+    }
+  ],
+  "drafted": "claude",
+  "views": [
+    {
+      "vid": "vennesla",
+      "type": "interior",
+      "hero": true,
+      "photoQ": 3,
+      "alt": "Vennesla Library: the reading hall",
+      "alt_blind": "A long, pale hall of curved timber ribs that sweep down from the ceiling and bend into bookshelves and seats, with light strips along each rib and a glazed end wall.",
+      "credit": {
+        "author": "Emile Ashley (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/209340/vennesla-library-and-culture-house-helen-hard"
+      },
+      "ph": [
+        [
+          "tectonics",
+          "Each timber rib bends from the ceiling down into a bookshelf and a seat, one piece of structure doing three jobs."
+        ],
+        [
+          "light",
+          "Strip lights run along the underside of the ribs, so the structure draws lines of light down the room."
+        ],
+        [
+          "space",
+          "The ribs repeat down the length of the hall, pulling your eye to the glazed end."
+        ]
+      ]
+    },
+    {
+      "vid": "vennesla_2",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Vennesla Library: the slatted gable",
+      "alt_blind": "A tall, sharply angled building clad in vertical orange-brown timber slats, standing on a street corner with small trees in front.",
+      "credit": {
+        "author": "Emile Ashley (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/209340/vennesla-library-and-culture-house-helen-hard"
+      },
+      "caption": "The slatted timber gable on the street",
+      "ph": [
+        [
+          "form",
+          "The end of the building leans and folds like a cut, not a square box."
+        ],
+        [
+          "tectonics",
+          "Vertical timber slats wrap the wall, thin enough to read as a screen over the windows behind."
+        ]
+      ]
+    },
+    {
+      "vid": "vennesla_3",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Vennesla Library from the square at dusk",
+      "alt_blind": "A low building with a folded grey roof and a fully glazed front, lit warmly from inside, facing a paved square with concrete planters at dusk.",
+      "credit": {
+        "author": "Emile Ashley (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/209340/vennesla-library-and-culture-house-helen-hard"
+      },
+      "caption": "The glass front on the town square",
+      "ph": [
+        [
+          "site",
+          "The glazed front faces a paved square, so the lit interior becomes the square’s backdrop."
+        ],
+        [
+          "form",
+          "A single folded roof dips low at one end and rises over the glass at the other."
+        ]
+      ]
+    },
+    {
+      "vid": "vennesla_4",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Vennesla Library: a study nook",
+      "alt_blind": "A narrow, tall alcove lined with bookshelves on both sides, a single desk and chair under a window, and a column of tall windows above.",
+      "credit": {
+        "author": "Emile Ashley (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/209340/vennesla-library-and-culture-house-helen-hard"
+      },
+      "caption": "A study place between the ribs",
+      "ph": [
+        [
+          "space",
+          "A narrow slot between shelves holds one desk and one chair."
+        ],
+        [
+          "light",
+          "Light falls from tall windows high above the desk as well as the low window in front of it."
+        ]
+      ]
+    },
+    {
+      "vid": "vennesla_5",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Vennesla Library: ribs and shelving",
+      "alt_blind": "Curved pale timber ribs running down a room, each bending into a stepped bookshelf, with arched windows between them along the wall.",
+      "credit": {
+        "author": "Emile Ashley (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/209340/vennesla-library-and-culture-house-helen-hard"
+      },
+      "caption": "Where the ribs meet the floor",
+      "ph": [
+        [
+          "order",
+          "The windows sit in the gaps between ribs, so structure and openings keep the same rhythm."
+        ],
+        [
+          "use",
+          "Shelves step down at the foot of each rib to a height you can reach and sit on."
+        ]
+      ]
+    },
+    {
+      "vid": "vennesla_p1",
+      "type": "plan",
+      "hero": false,
+      "photoQ": 2,
+      "alt": "Vennesla Library: ground floor plan",
+      "alt_blind": "A floor plan with a long angled wing of repeated parallel lines at the bottom left, an auditorium with stepped seating at the right, and smaller rooms at the top left.",
+      "credit": {
+        "author": "Helen & Hard (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/209340/vennesla-library-and-culture-house-helen-hard"
+      },
+      "caption": "Ground floor plan",
+      "ph": [
+        [
+          "order",
+          "The ribbed library wing is angled off the older buildings it joins, with an auditorium beside it."
+        ]
+      ]
+    }
+  ],
+  "tech": [
+    {
+      "vid": "vennesla_p1",
+      "q": "The library wing swings off at an angle from the older buildings. What does the angle do?",
+      "a": "The angled wing is the ribbed library hall. Because its sides are not parallel, the ribs get longer as the wing widens, so no two are quite the same, which is why the sweep of the room feels drawn rather than repeated."
+    }
+  ]
+}

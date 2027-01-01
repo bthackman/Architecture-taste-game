@@ -1,0 +1,282 @@
+{
+  "id": "kuokkala",
+  "name": "Kuokkala Church",
+  "arch": "OOPEAA (Lassila Hirvilammi Architects)",
+  "year": 2010,
+  "yearNote": null,
+  "place": "Jyväskylä, Finland",
+  "country": "Finland",
+  "region": "europe",
+  "subregion": null,
+  "ca": false,
+  "type": "sacred",
+  "scale": "medium",
+  "era": "2000-2019",
+  "mv": "Contemporary Finnish timber church",
+  "fame": 1,
+  "divisive": false,
+  "ax": [
+    1,
+    1,
+    0,
+    1,
+    1
+  ],
+  "drop": "2027-01",
+  "intent": "A Lutheran parish church for a new suburb of Jyväskylä, on the edge of its market square. Outside it is a steep, dark slate tent; inside, a glulam frame and a timber gridshell make a pale, woven nave. The church and the parish hall can open into one space.",
+  "ask": "Does a church need to look like a church from the street?",
+  "take": "What I like here is the trade. Outside it gives the suburb one clear, slightly stern sign: a slate tent and a tower, no charm offered. Inside it spends everything on one surface, the woven ceiling, and lets the rest stay plain. That restraint is what makes the ceiling work. My doubt is the outside in summer: dark slate against bright grass can look like a bunker. In snow, it is exactly right.",
+  "bf": [
+    [
+      "tectonics",
+      "The ceiling is a wooden gridshell fixed to a glulam frame, assembled and laminated in place in three sections."
+    ],
+    [
+      "use",
+      "The church hall and the parish meeting hall can be joined into one large space; a gallery between them holds the organ."
+    ],
+    [
+      "site",
+      "It stands on the market square of a new district, with a separate bell tower on the square."
+    ],
+    [
+      "context",
+      "OOPEAA (then Lassila Hirvilammi) won an invited competition in 2006."
+    ]
+  ],
+  "cv": [
+    "Säynätsalo Town Hall",
+    "another Finnish civic room that is dark and closed outside and warm with timber inside"
+  ],
+  "notes": [
+    [
+      "tectonics",
+      "Locally sourced spruce is used throughout; the altar furniture is lime wood."
+    ],
+    [
+      "form",
+      "Roof and walls are one continuous slate skin, so there is no eave or wall line, just a folded mass."
+    ]
+  ],
+  "subtract": {
+    "moves": [
+      "The woven timber ceiling",
+      "The slate skin over roof and walls",
+      "The free-standing tower",
+      "The glazed wall to the parish hall"
+    ],
+    "moveViews": [
+      "kuokkala_3",
+      "kuokkala_2",
+      "kuokkala_4",
+      "kuokkala_5"
+    ],
+    "text": "The gridshell does the emotional work inside: it turns a plain tall room into something that feels woven and held.",
+    "src": "https://www.dezeen.com/2010/08/18/kuokkala-church-by-lassila-hirvilammi/"
+  },
+  "consequence": {
+    "cost": {
+      "text": "In late 2009 the project was estimated at about 9.6 million euros, for a church hall seating about 275.",
+      "src": "https://yle.fi/a/3-5993176"
+    },
+    "trouble": {
+      "text": "Finnish broadcaster Yle called the build challenging because the timber work was done by hand on site rather than from prefabricated parts.",
+      "src": "https://yle.fi/a/3-5993176"
+    }
+  },
+  "sources": [
+    {
+      "label": "OOPEAA: Kuokkala Church",
+      "url": "https://oopeaa.com/?p=6689",
+      "kind": "architect"
+    },
+    {
+      "label": "Dezeen: Kuokkala Church",
+      "url": "https://www.dezeen.com/2010/08/18/kuokkala-church-by-lassila-hirvilammi/",
+      "kind": "magazine"
+    },
+    {
+      "label": "ArchDaily: Kuokkala Church",
+      "url": "https://www.archdaily.com/72755/kuokkala-church-lassila-hirvilammi",
+      "kind": "magazine"
+    },
+    {
+      "label": "Yle (Finnish), December 2009",
+      "url": "https://yle.fi/a/3-5993176",
+      "kind": "reference"
+    }
+  ],
+  "drafted": "claude",
+  "views": [
+    {
+      "vid": "kuokkala",
+      "type": "interior",
+      "hero": true,
+      "photoQ": 3,
+      "alt": "Kuokkala Church: the nave",
+      "alt_blind": "A tall, pale timber nave whose ceiling is a dense woven lattice of wooden strips, rising to a narrow skylight over a white altar wall hung with round wooden discs.",
+      "credit": {
+        "author": "Jussi Tiainen (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/72755/kuokkala-church-lassila-hirvilammi"
+      },
+      "ph": [
+        [
+          "tectonics",
+          "Thin timber strips cross and overlap into a woven lattice that covers the whole ceiling."
+        ],
+        [
+          "light",
+          "Daylight comes from a narrow slot at the ridge and washes down the white wall behind the altar."
+        ],
+        [
+          "atmos",
+          "Everything is pale wood or white: the colour of the room is the colour of the material."
+        ]
+      ]
+    },
+    {
+      "vid": "kuokkala_2",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Kuokkala Church in winter",
+      "alt_blind": "A steep, pointed building covered entirely in dark grey slate tiles, with a tall copper cross on its face and a low band of timber-framed windows at the bottom, in deep snow.",
+      "credit": {
+        "author": "Jussi Tiainen (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/72755/kuokkala-church-lassila-hirvilammi"
+      },
+      "caption": "The slate gable in snow",
+      "ph": [
+        [
+          "form",
+          "Roof and wall are one steep, dark surface; there is no eave between them."
+        ],
+        [
+          "site",
+          "Only a low strip of windows at ground level breaks the slate, where people come and go."
+        ]
+      ]
+    },
+    {
+      "vid": "kuokkala_3",
+      "type": "detail",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Kuokkala Church: ceiling lattice",
+      "alt_blind": "A close view of crossing pale timber strips forming diamond shapes over a smooth board wall, with sunlight casting a pattern of light and shadow.",
+      "credit": {
+        "author": "Jussi Tiainen (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/72755/kuokkala-church-lassila-hirvilammi"
+      },
+      "caption": "The gridshell close up",
+      "ph": [
+        [
+          "tectonics",
+          "Each strip passes over and under the next, as in basket weaving."
+        ],
+        [
+          "light",
+          "Sun through the lattice throws a second, shadow lattice on the wall."
+        ]
+      ]
+    },
+    {
+      "vid": "kuokkala_4",
+      "type": "exterior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Kuokkala Church and its tower",
+      "alt_blind": "A tall, thin leaning tower clad in dark slate with a copper lattice panel, beside a pointed slate building, steps and a lawn, with shops in the background.",
+      "credit": {
+        "author": "Jussi Tiainen (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/72755/kuokkala-church-lassila-hirvilammi"
+      },
+      "caption": "The tower on the square",
+      "ph": [
+        [
+          "site",
+          "The thin tower stands apart, between the church and the shops, marking it from across the square."
+        ],
+        [
+          "form",
+          "Tower and church share the same dark slate and the same sharp angles."
+        ]
+      ]
+    },
+    {
+      "vid": "kuokkala_5",
+      "type": "interior",
+      "hero": false,
+      "photoQ": 3,
+      "alt": "Kuokkala Church: looking back towards the hall",
+      "alt_blind": "A pale timber nave with rows of simple wooden chairs, looking back under the lattice ceiling towards a gallery and a glass wall with another room beyond.",
+      "credit": {
+        "author": "Jussi Tiainen (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/72755/kuokkala-church-lassila-hirvilammi"
+      },
+      "caption": "Towards the gallery and parish hall",
+      "ph": [
+        [
+          "space",
+          "A glass wall under the gallery lets the room behind become part of the nave."
+        ],
+        [
+          "order",
+          "Plain rows of light wooden chairs keep the floor calm under the busy ceiling."
+        ]
+      ]
+    },
+    {
+      "vid": "kuokkala_s1",
+      "type": "section",
+      "hero": false,
+      "photoQ": 2,
+      "alt": "Kuokkala Church: cross-section",
+      "alt_blind": "A black-and-white cross-section of a steep, tent-like building, with a curved inner ceiling under a straight outer roof and a low side room under the slope.",
+      "credit": {
+        "author": "OOPEAA (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/72755/kuokkala-church-lassila-hirvilammi"
+      },
+      "caption": "Cross-section",
+      "ph": [
+        [
+          "form",
+          "The inner ceiling is a soft curve tucked under the straight, sharp outer roof."
+        ]
+      ]
+    },
+    {
+      "vid": "kuokkala_p1",
+      "type": "plan",
+      "hero": false,
+      "photoQ": 2,
+      "alt": "Kuokkala Church: ground floor plan",
+      "alt_blind": "A black-and-white floor plan of an irregular, thick-walled block with two halls of chairs side by side and smaller rooms around the edges.",
+      "credit": {
+        "author": "OOPEAA (via ArchDaily)",
+        "lic": "© all rights reserved; personal study use",
+        "page": "https://www.archdaily.com/72755/kuokkala-church-lassila-hirvilammi"
+      },
+      "caption": "Ground floor plan",
+      "ph": [
+        [
+          "use",
+          "Two halls of seating sit side by side, so they can be opened into one."
+        ]
+      ]
+    }
+  ],
+  "tech": [
+    {
+      "vid": "kuokkala_s1",
+      "q": "The section shows a curved ceiling inside a straight-sided roof. What goes in the gap between them?",
+      "a": "Structure and services: the glulam frame and the roof build-up sit in the wedge between the inner gridshell and the outer slate roof, which frees the inner surface to take the shape the architects wanted."
+    }
+  ]
+}

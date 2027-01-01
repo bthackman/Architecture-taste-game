@@ -1,6 +1,6 @@
 # Handoff: taste game redesign
 
-Updated: 2026-12-28. Read this first if you are picking the work up.
+Updated: 2027-01-01. Read this first if you are picking the work up.
 
 ## After every critique · Obsidian
 
@@ -12,6 +12,13 @@ End each architectural critique with a ready-to-paste Markdown entry and this re
 - Where relevant, link a working principle and record whether the project supports it, challenges it, depends on context or leaves the question open. Preserve earlier wording when revising a principle.
 - The player pastes the entry into their private vault. Copying a brief or saving a browser session does not sync it to Obsidian. Use the game’s JSON backup for restoring the app.
 - Keep the vault path, private notes, photos and personal exports out of GitHub.
+
+## Library drop 2027-01 (monthly task, 2027-01-01)
+- +9 precedents, all `drop: "2027-01"`, none Canadian (library 96, 47 Canadian = 48%): vennesla (Helen & Hard, Norway), kuokkala (OOPEAA, Finland), butaro (MASS, Rwanda), quintamonroy (ELEMENTAL, Chile), farmingkg (VTN, Vietnam), juvet (Jensen & Skodvin, Norway), tourbp (Druot, Lacaton & Vassal, Paris), teleton (Gabinete de Arquitectura, Paraguay), ravenwood (Salmela, Minnesota; the third Salmela work).
+- 6 of 9 open on an interior; every one has 6–7 views with a plan, section or drawing except ravenwood (no drawings published).
+- Photos from ArchDaily, lacatonvassal.com and salmelaarchitect.com. Blur boxes hide a sign on teleton/teleton_2 and the JSA title block on juvet_p1/juvet_s1.
+- ravenwood has no `consequence` (no sourced cost, trouble or winter fact found). Kuokkala's cost is a 2009 estimate (Yle).
+- Tests: test_all.sh all ok; sim_taste PASS. Phone file 13.9 MB of the 14 MB budget; more alternates were pushed out.
 
 ## v5.0 (2026-12-28, from the effectiveness study, issues #4 to #10)
 - Includes PR #3 (v4.4). New modules: `src/app/drawing.js` + `src/briefs.json`, `src/app/walls.js` + `src/walls.json`.
